@@ -7,90 +7,110 @@
 <style>
 :root{--paper:#f7f4ee;--ink:#25221d;--muted:#756f65;--line:#ded8cd;--rose:#bd4560;--gold:#d58b2b;--green:#48735e;--blue:#4a6fa5;--panel:#fffdf8}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--paper);color:var(--ink);font:16px/1.65 'DM Sans',system-ui,sans-serif}
-.wrap{width:min(900px,calc(100% - 40px));margin:0 auto}
+body{background:var(--paper);color:var(--ink);font:15.5px/1.55 'DM Sans',system-ui,sans-serif}
+.wrap{width:min(940px,calc(100% - 36px));margin:0 auto}
 .top{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 .top a{text-decoration:none;color:var(--muted)}.top .mark{color:var(--rose);font-weight:700}
-.hero{padding:24px 0 20px;border-bottom:1px solid var(--line)}
+.hero{padding:26px 0 8px}
 .eyebrow{color:var(--rose);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
-h1{margin-top:13px;font:500 clamp(1.9rem,5vw,3rem)/1.02 Fraunces,serif;letter-spacing:-.04em}
-.hero p:not(.eyebrow){max-width:640px;margin-top:8px;color:var(--muted);font-size:16px;line-height:1.55}
-section{padding:24px 0;border-bottom:1px solid var(--line)}
-h2{font:500 1.8rem/1.15 Fraunces,serif;margin-bottom:10px}
-h3{font:500 1.3rem/1.2 Fraunces,serif;margin-bottom:6px}
-p{max-width:680px;margin-top:10px}
-.muted{color:var(--muted)}
-.dials{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:20px}
-.dials div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
-.dials b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)}
-.step{display:grid;grid-template-columns:10px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
-.step:first-of-type{margin-top:18px}
-.dot{width:10px;height:10px;border-radius:50%;margin-top:9px;background:var(--rose);box-shadow:0 0 0 5px #bd45601c}
-.step:nth-of-type(2) .dot{background:var(--gold);box-shadow:0 0 0 5px #d58b2b1c}
-.step:nth-of-type(3) .dot{background:var(--green);box-shadow:0 0 0 5px #48735e1c}
-.term{display:inline-block;background:#bd45601a;color:var(--rose);border-radius:99px;padding:1px 10px;font-size:13px;font-weight:700}
-ul{margin:10px 0 0 20px;max-width:680px}li{margin-top:6px}
-.map{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px;background:var(--panel);border:1px solid var(--line)}
-.map th,.map td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
-.map th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.scroll{overflow-x:auto}.map{min-width:560px}
-.callout{background:var(--panel);border-left:4px solid var(--rose);padding:16px 20px;margin-top:18px;border-radius:0 8px 8px 0;max-width:720px}
-.footer{padding:14px 0 28px;color:var(--muted);font-size:13px}.footer a{color:var(--ink)}
+h1{margin-top:6px;font:500 clamp(1.9rem,5vw,2.9rem)/1.05 Fraunces,serif;letter-spacing:-.035em}
+.lede{margin-top:8px;color:var(--muted);font-size:16px;max-width:none}
+section{padding:22px 0 10px}
+h2{font:500 1.35rem/1.15 Fraunces,serif;margin-bottom:4px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--rose);border-radius:10px;padding:14px 16px}
+.card.b{border-top-color:var(--gold)}.card.c{border-top-color:var(--green)}.card.d{border-top-color:var(--blue)}
+.card .k{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)}
+.card.b .k{color:var(--gold)}.card.c .k{color:var(--green)}.card.d .k{color:var(--blue)}
+.card h3{font:500 1.1rem/1.2 Fraunces,serif;margin:3px 0 6px}
+.card p{font-size:14.5px}
+.card .tech{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:var(--muted);font-size:13px}
+/* production line */
+.line{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.st{flex:1 1 90px;text-align:center;border:1px solid var(--line);border-radius:8px;padding:10px 6px;background:#fff}
+.st b{display:block;font-size:13px}.st span{display:block;font-size:11.5px;color:var(--muted);line-height:1.3;margin-top:2px}
+.st.gate{background:#bd45601a;border-color:#bd456040}
+.st.out{background:#48735e1a;border-color:#48735e40}
+.st.insp{background:#d58b2b22;border-color:#d58b2b55}
+.ar{align-self:center;color:var(--muted);font-size:18px}
+.back{flex-basis:100%;display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);color:var(--rose);font-size:13px;font-weight:500}
+.back i{flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--rose) 0 8px,transparent 8px 14px)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:13px;color:var(--muted)}
+.legend b{color:var(--ink)}
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.kit div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px}
+.kit b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{width:100%;min-width:560px;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:#f1ece2}
+td:first-child{font-weight:700;white-space:nowrap}tr:last-child td{border-bottom:0}
+.callout{margin-top:14px;background:var(--panel);border-left:4px solid var(--rose);padding:12px 16px;border-radius:0 8px 8px 0}
+.footer{padding:18px 0 30px;color:var(--muted);font-size:13px}.footer a{color:var(--ink)}
 </style></head>
 <body><div class="wrap">
-<header class="top"><a href="/super-simplified/">← Super Simplified</a><span class="mark">Super Simplified</span></header>
+<header class="top"><a href="/super-simplified/">← Super Simplified</a><span class="mark">Neural networks</span></header>
 <main>
-<section class="hero"><p class="eyebrow">Neural networks</p>
+<div class="hero"><p class="eyebrow">Super Simplified</p>
 <h1>How a neural network learns.</h1>
-<p>Forward pass, loss and backpropagation, explained as a chair workshop and a pot of soup.</p></section>
+<p class="lede">Guess, measure how wrong it was, trace the error back, adjust. Here's that loop in a chair workshop and a pot of soup.</p></div>
 
-<section><h2>The technical version</h2>
-<ul>
-<li><b>Forward pass.</b> Inputs flow through layers. Each layer multiplies by a weight matrix, adds a bias and applies a non-linear activation function (ReLU, GELU, sigmoid).</li>
-<li><b>Loss.</b> A loss function (cross-entropy, mean squared error) measures how wrong the prediction is.</li>
-<li><b>Backward pass (backpropagation).</b> Gradients of the loss with respect to every weight are computed using the chain rule.</li>
-</ul></section>
+<section><h2>The three steps</h2><p class="sub">The technical version, side by side with the everyday one.</p>
+<div class="cards">
+<div class="card"><span class="k">1 · Forward pass</span><h3>Make a guess</h3><p>The input flows through the layers and a prediction comes out.</p><p class="tech">Each layer multiplies by a weight matrix, adds a bias and applies a non-linear activation (ReLU, GELU, sigmoid).</p></div>
+<div class="card b"><span class="k">2 · Loss</span><h3>Measure how wrong it was</h3><p>One number says how far the guess was from the right answer.</p><p class="tech">A loss function (cross-entropy, mean squared error) measures how wrong the prediction is.</p></div>
+<div class="card c"><span class="k">3 · Backward pass</span><h3>Trace the blame, then adjust</h3><p>Work out how much each setting contributed to the error, then nudge each one.</p><p class="tech">Backpropagation: gradients of the loss with respect to every weight, computed with the chain rule.</p></div>
+</div></section>
 
-<section><h2>A chair workshop</h2>
-<p class="muted">You make chairs on a line with four stations: cutting, planing, sanding and finishing. Each station has dials for saw angle, plane depth, sanding pressure and stain amount. Those dials are the <b>weights</b>.</p>
-<div class="dials">
-<div><b>Weights</b>The dials at every station.</div>
-<div><b>Bias</b>A fixed offset, like a jig that always shifts the cut 2 mm.</div>
-<div><b>Activation</b>A quality gate between stations that decides what moves on.</div>
-<div><b>Prediction</b>The finished chair.</div></div>
+<section><h2>Analogy 1: a chair workshop</h2><p class="sub">Four stations, each with dials. The dials are the weights.</p>
+<div class="line">
+<div class="st"><b>Cut</b><span>saw angle</span></div><span class="ar">→</span>
+<div class="st gate"><b>Gate</b><span>passes only what is in spec</span></div><span class="ar">→</span>
+<div class="st"><b>Plane</b><span>cut depth</span></div><span class="ar">→</span>
+<div class="st gate"><b>Gate</b><span>activation</span></div><span class="ar">→</span>
+<div class="st"><b>Sand</b><span>pressure</span></div><span class="ar">→</span>
+<div class="st"><b>Finish</b><span>stain amount</span></div><span class="ar">→</span>
+<div class="st out"><b>Chair</b><span>the prediction</span></div><span class="ar">→</span>
+<div class="st insp"><b>Inspector</b><span>scores it: the loss</span></div>
+<div class="back">◀ <i></i> blame flows back, station by station (backpropagation) <i></i> ◀</div>
+</div>
+<div class="legend"><span><b>Dials</b> = weights</span><span><b>Jig that always shifts the cut 2 mm</b> = bias</span><span><b>Quality gate</b> = activation function</span><span><b>Inspector's score</b> = loss</span></div>
+<div class="cards" style="margin-top:14px">
+<div class="card"><span class="k">Forward pass</span><p>A raw board goes down the line. Each station adjusts it according to its dials, and a gate stops anything under spec. A chair comes out.</p></div>
+<div class="card b"><span class="k">Loss</span><p>The inspector checks it: legs 3 mm uneven, seat rough, stain blotchy. One score for how wrong it is.</p></div>
+<div class="card c"><span class="k">Backward pass</span><p>Uneven legs began at cutting. Roughness is partly from planing. The stain is the finishing station. Each dial's share of blame is its gradient, and each dial is turned a little.</p></div>
+</div>
+<div class="callout">Repeat for thousands of chairs and the dials settle into the right positions. That is <b>training</b>. The gates matter: without them, four stations would act like one big station and couldn't learn anything subtle.</div>
+</section>
 
-<div class="step"><span class="dot"></span><div><span class="term">1. Forward pass</span><h3>The board goes down the line</h3>
-<p>A raw board enters station 1. Each station adjusts it according to its dials, then hands it to the next. Between stations, a gate stops anything under spec so that only usable pieces continue. That gate is why four stations can learn something subtle instead of acting like one big station. Out comes a chair.</p></div></div>
-<div class="step"><span class="dot"></span><div><span class="term">2. Loss</span><h3>The inspector scores the chair</h3>
-<p>The inspector checks the chair against the design. The legs are 3 mm uneven, the seat is rough and the stain is blotchy. They give it one score for how wrong it is. Cross-entropy and mean squared error are just different ways of working out that score.</p></div></div>
-<div class="step"><span class="dot"></span><div><span class="term">3. Backward pass</span><h3>Trace the blame back through the line</h3>
-<p>The inspector works backward. The uneven legs began at cutting. The roughness is partly from planing. The blotchy stain is mostly the finishing station. Each station's mistake affects every station after it, so the blame is worked out one station at a time, from the end to the start. That is the <b>chain rule</b>, and each dial's share of the blame is its <b>gradient</b>.</p>
-<p>Then each dial is turned a small amount in the direction that reduces the defect. That is the <b>weight update</b>.</p></div></div>
-<p>Repeat that for thousands of chairs and the dials settle into the right positions. That is <b>training</b>.</p></section>
-
-<section><h2>Same idea, in a kitchen</h2>
-<p>You cook a soup from a recipe: ingredients go through the steps (<b>forward pass</b>). You taste it and decide "too salty, a bit bland" (<b>loss</b>). You reason backward: the broth was salty, the extra soy sauce made it worse, and the spices were too light (<b>backpropagation</b>). Next time you adjust each amount slightly (<b>weight update</b>). After many pots, the recipe is tuned.</p></section>
+<section><h2>Analogy 2: a pot of soup</h2><p class="sub">Same loop, in a kitchen.</p>
+<div class="kit">
+<div><b>Forward pass</b>Cook the soup from the recipe.</div>
+<div><b>Loss</b>Taste it: "too salty, a bit bland."</div>
+<div><b>Backpropagation</b>The broth was salty, the soy sauce made it worse, the spices were light.</div>
+<div><b>Weight update</b>Change each amount slightly for the next pot.</div>
+</div></section>
 
 <section><h2>Side by side</h2>
-<div class="scroll"><table class="map">
+<div class="scroll"><table>
 <tr><th>Neural network</th><th>Chair workshop</th><th>Soup</th></tr>
 <tr><td>Weights</td><td>Dial settings at each station</td><td>Amount of each ingredient</td></tr>
 <tr><td>Bias</td><td>A jig that always shifts the cut</td><td>The pinch of salt that is always in the pot</td></tr>
-<tr><td>Activation function</td><td>A quality gate between stations</td><td>Only adding the herbs once the broth is hot enough</td></tr>
+<tr><td>Activation function</td><td>A quality gate between stations</td><td>Adding herbs only once the broth is hot enough</td></tr>
 <tr><td>Prediction</td><td>The finished chair</td><td>The finished soup</td></tr>
 <tr><td>Loss</td><td>The inspector's score</td><td>"Too salty, a bit bland"</td></tr>
-<tr><td>Backpropagation</td><td>Tracing each defect back to its station</td><td>Working out which step caused which problem</td></tr>
+<tr><td>Backpropagation</td><td>Tracing each defect to its station</td><td>Working out which step caused which problem</td></tr>
 <tr><td>Gradient</td><td>Each dial's share of the blame</td><td>How much each ingredient mattered</td></tr>
 <tr><td>Weight update</td><td>Turning each dial a little</td><td>Changing the amounts for the next pot</td></tr>
 </table></div></section>
 
 <section><h2>Where the analogy bends</h2>
-<ul>
-<li>A chair-maker adjusts a handful of dials. A neural network adjusts <b>billions</b> of weights at once, each by a tiny amount.</li>
-<li>The inspector is not a person. Gradients are computed mathematically, exactly and automatically.</li>
-<li>Adjustments are deliberately small. A big change would overshoot, like swinging a dial from "too loose" to "far too tight."</li>
-</ul>
-<div class="callout"><b>The one-line version:</b> make a guess, measure how wrong it was, trace the error back to its causes, and nudge each cause a little. Repeat millions of times.</div></section>
+<div class="cards">
+<div class="card d"><h3>Scale</h3><p>A chair-maker adjusts a handful of dials. A network adjusts billions of weights at once, each by a tiny amount.</p></div>
+<div class="card d"><h3>Automatic blame</h3><p>The inspector isn't a person. Gradients are computed mathematically, exactly and automatically.</p></div>
+<div class="card d"><h3>Small steps</h3><p>Adjustments are deliberately small. A big change would overshoot, like swinging a dial from "too loose" to "far too tight."</p></div>
+</div></section>
 </main>
 <footer class="footer"><a href="/super-simplified/">Return to Super Simplified ↗</a></footer>
 </div></body></html>
