@@ -1,13 +1,396 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Super Simplified — Mekasone</title>
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HPE Slingshot: When the Network Is the Computer — Super Simplified</title>
+<meta name="description" content="A field guide to the Slingshot interconnect for HPC architects, pre-sales, consulting and operations: Rosetta, Dragonfly, adaptive routing, congestion control, Slingshot 400 and the 2026 landscape.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f7f4ee;--ink:#25221d;--muted:#756f65;--line:#ded8cd;--rose:#bd4560;--gold:#d58b2b;--green:#48735e;--panel:#fffdf8}*{box-sizing:border-box;margin:0;padding:0}body{background:var(--paper);color:var(--ink);font:16px/1.65 'DM Sans',system-ui,sans-serif}.wrap{width:min(900px,calc(100% - 40px));margin:0 auto}.top{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.12em;text-transform:uppercase}.top a{text-decoration:none;color:var(--muted)}.top .mark{color:var(--rose);font-weight:600}.hero{padding:26px 0 22px;border-bottom:1px solid var(--line)}.eyebrow{color:var(--rose);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}.hero h1{margin-top:6px;font:500 1.85rem/1.12 Fraunces,serif;letter-spacing:-.02em}.hero h1 em{font-style:italic;font-weight:400;color:var(--muted)}@media(min-width:640px){.hero h1{font-size:2.15rem}}.hero p:not(.eyebrow){max-width:620px;margin-top:10px;color:var(--muted);font-size:15px;line-height:1.5}.section{padding:22px 0;border-bottom:1px solid var(--line)}.section h2{font:500 1.35rem/1.2 Fraunces,serif;letter-spacing:-.02em}.section>p{max-width:650px;margin-top:4px;font-size:14px;color:var(--muted)}.topic-list{display:grid;gap:0;margin-top:14px}.topic{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--line);text-decoration:none}.topic:last-child{border-bottom:1px solid var(--line)}.topic-dot{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px #d58b2b1c}.topic:nth-child(1) .topic-dot{background:var(--rose);box-shadow:0 0 0 5px #bd45601c}.topic:nth-child(3) .topic-dot{background:var(--green);box-shadow:0 0 0 5px #48735e1c}.topic:nth-child(4) .topic-dot{background:#4a6fa5;box-shadow:0 0 0 5px #4a6fa51c}.topic:nth-child(5) .topic-dot{background:#7a5aa6;box-shadow:0 0 0 5px #7a5aa61c}.topic:nth-child(6) .topic-dot{background:#2f8f9d;box-shadow:0 0 0 5px #2f8f9d1c}.topic h3{font:500 1.35rem/1.2 Fraunces,serif}.topic p{margin-top:2px;color:var(--muted);font-size:13px;line-height:1.4}.topic .arrow{color:var(--muted);font-size:18px;transition:color .16s,transform .16s}.topic:hover h3,.topic:hover .arrow{color:var(--rose)}.topic:hover .arrow{transform:translateX(3px)}.note{padding:10px 0;color:var(--muted);font-size:13px}.footer{padding:14px 0 28px;color:var(--muted);font-size:13px}.footer a{color:var(--ink)}@media(max-width:620px){.wrap{width:min(100% - 28px,900px)}.hero{padding:20px 0 16px}.topic{grid-template-columns:10px minmax(0,1fr) auto;gap:13px}.topic h3{font-size:1.25rem}}
-</style>
-</head>
-<body><div class="wrap"><header class="top"><a href="/">← Mekasone / Published Work</a><span class="mark">Super Simplified</span></header><main><section class="hero"><p class="eyebrow">A small index of big ideas</p><h1>Super <em>Simplified.</em></h1><p>A growing collection of plain-language explanations for technical concepts—the kind you can carry into a conversation, a design review, or the next thing you build.</p></section><section class="section"><h2>Choose a topic.</h2><p>Each page keeps the core idea intact, then removes the unnecessary ceremony.</p><div class="topic-list"><a class="topic" href="/super-simplified/ai-ed/"><span class="topic-dot" aria-hidden="true"></span><div><h3>AI'ed <span style="color:var(--muted)">(AI things)</span></h3><p>Models, agents, skills, harnesses, and MCP in one readable mental model.</p></div><span class="arrow">↗</span></a><a class="topic" href="/super-simplified/llm-model-runtime-map/"><span class="topic-dot" aria-hidden="true"></span><div><h3>LLM Model &amp; Runtime Map</h3><p>Foundation and frontier models, fine-tuning, RAG, context, agents, and inference—without forcing them into one straight pipeline.</p></div><span class="arrow">↗</span></a><a class="topic" href="/super-simplified/api-authentication-mechanisms/"><span class="topic-dot" aria-hidden="true"></span><div><h3>API Authentication Mechanisms</h3><p>API keys, tokens, certificates, cookies, SAML, WebAuthn, and OIDC—explained through technical purpose and practical analogies.</p></div><span class="arrow">↗</span></a><a class="topic" href="/super-simplified/ai-foundation-frontier/"><span class="topic-dot" aria-hidden="true"></span><div><h3>AI: Foundation, Frontier, Fine-Tuning and Inference</h3><p>The four stages of a model's life, explained with everyday analogies and mapped to software engineering terms.</p></div><span class="arrow">↗</span></a><a class="topic" href="/super-simplified/neural-network-training/"><span class="topic-dot" aria-hidden="true"></span><div><h3>How a Neural Network Learns</h3><p>Forward pass, loss, and backpropagation—explained with a chair workshop and a pot of soup.</p></div><span class="arrow">↗</span></a><a class="topic" href="/super-simplified/slingshot-interconnect/"><span class="topic-dot" aria-hidden="true"></span><div><h3>HPE Slingshot: When the Network Is the Computer</h3><p>Rosetta, Dragonfly, adaptive routing, Slingshot 400 and sizing—a field guide for HPC architects and operators.</p></div><span class="arrow">↗</span></a></div><p class="note">More topics will join this index as they earn a simpler explanation.</p></section></main><footer class="footer"><a href="/">Return to the main collection ↗</a></footer></div></body></html>
+:root{--paper:#f7f4ee;--ink:#25221d;--muted:#756f65;--line:#ded8cd;--rose:#bd4560;--gold:#d58b2b;--green:#48735e;--blue:#4a6fa5;--panel:#fffdf8;--soft:#f1ece2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:15.5px/1.6 'DM Sans',system-ui,sans-serif}
+.wrap{width:min(980px,calc(100% - 36px));margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.top a{text-decoration:none;color:var(--muted)}.top .mark{color:var(--rose);font-weight:600}
+.hero{padding:28px 0 12px}
+.eyebrow{color:var(--rose);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+h1{margin-top:6px;font:500 1.85rem/1.12 Fraunces,serif;letter-spacing:-.02em;max-width:46rem}
+@media(min-width:640px){h1{font-size:2.3rem}}
+h1 em{font-style:italic;font-weight:400;color:var(--muted)}
+.lede{margin-top:10px;color:var(--muted);font-size:16px;max-width:46rem}
+.meta{margin-top:10px;font-size:12.5px;color:var(--muted)}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px}
+nav.toc a{font-size:12.5px;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:3px 11px}
+nav.toc a:hover{border-color:var(--rose);color:var(--rose)}
+section{padding:26px 0 8px;border-top:1px solid var(--line);margin-top:22px}
+h2{font:500 1.45rem/1.2 Fraunces,serif;letter-spacing:-.02em;margin-bottom:4px}
+h2 .n{color:var(--rose);font-size:.9rem;font-family:'DM Sans';font-weight:700;letter-spacing:.12em;margin-right:8px}
+h3{font:500 1.12rem/1.25 Fraunces,serif;margin:18px 0 6px}
+p{margin-top:8px;max-width:50rem}
+.sub{color:var(--muted);font-size:14px}
+ul,ol{margin:8px 0 0 20px;max-width:50rem}li{margin-top:4px}
+a{color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font:500 1.5rem/1.1 Fraunces,serif;color:var(--rose)}
+.stat span{font-size:12.5px;color:var(--muted);line-height:1.35;display:block;margin-top:3px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--rose);border-radius:10px;padding:13px 16px}
+.card.b{border-top-color:var(--gold)}.card.c{border-top-color:var(--green)}.card.d{border-top-color:var(--blue)}
+.card .k{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)}
+.card.b .k{color:var(--gold)}.card.c .k{color:var(--green)}.card.d .k{color:var(--blue)}
+.card h4{font:500 1.05rem/1.2 Fraunces,serif;margin:3px 0 5px}
+.card p,.card li{font-size:14px;margin-top:4px}.card ul{margin-left:18px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-top:12px}
+table{width:100%;min-width:640px;border-collapse:collapse;font-size:13.5px}
+th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--soft);position:sticky;top:0}
+td:first-child{font-weight:600}tr:last-child td{border-bottom:0}
+.fig{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.fig svg{width:100%;height:auto;display:block}
+.cap{font-size:12.5px;color:var(--muted);margin-top:8px;max-width:none}
+.cap b{color:var(--ink)}
+svg text{font-family:'DM Sans',system-ui,sans-serif}
+.callout{margin-top:14px;background:var(--panel);border-left:4px solid var(--rose);padding:12px 16px;border-radius:0 8px 8px 0;max-width:52rem}
+.callout.warn{border-left-color:var(--gold)}.callout.ok{border-left-color:var(--green)}
+.callout b.t{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+/* flowcharts */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-top:6px}
+.fb{flex:1 1 130px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:13px;text-align:center}
+.fb b{display:block;font-size:12.5px}.fb span{color:var(--muted);font-size:12px;display:block;line-height:1.35;margin-top:2px}
+.fb.dec{background:#d58b2b1f;border-color:#d58b2b66;border-radius:22px}
+.fb.go{background:#48735e1a;border-color:#48735e55}
+.fb.no{background:#bd45601a;border-color:#bd456055}
+.fb.info{background:#4a6fa51a;border-color:#4a6fa555}
+.ar{align-self:center;color:var(--muted);font-size:18px}
+.lane{margin-top:10px}.lane .lbl{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;border-radius:99px;padding:1px 9px;background:#bd45601a;color:var(--rose)}
+.tag.g{background:#48735e1a;color:var(--green)}.tag.y{background:#d58b2b22;color:#9a6212}.tag.b{background:#4a6fa51a;color:var(--blue)}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+pre{background:#25221d;color:#f3efe6;border-radius:10px;padding:12px 14px;overflow-x:auto;margin-top:10px;line-height:1.5}
+code{background:var(--soft);border-radius:4px;padding:1px 5px}pre code{background:none;padding:0}
+.footer{padding:22px 0 36px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:28px}.footer a{color:var(--ink)}
+.src li{font-size:13px}
+@media print{nav.toc,.top{display:none}section{break-inside:avoid-page}}
+</style></head>
+<body><div class="wrap">
+<header class="top"><a href="/super-simplified/">← Super Simplified</a><span class="mark">HPC interconnects</span></header>
+<main>
+<div class="hero">
+<p class="eyebrow">Technical field guide · 2026 edition</p>
+<h1>HPE Slingshot: <em>when the network is the computer.</em></h1>
+<p class="lede">How the Slingshot interconnect works, why it matters at exascale, what changed with Slingshot 400, and what pre-sales, consulting, operations and system designers each need to know. Built for solutions architects, DevOps and HPC engineers, and the managers who fund them.</p>
+<p class="meta">Benchmarks reflect the November 2025 TOP500 and HPCG lists, the latest I could verify. Check top500.org for any newer edition. Sources are listed at the end.</p>
+<nav class="toc">
+<a href="#summary">1 · Summary</a><a href="#why">2 · Why the network matters</a><a href="#rosetta">3 · The Rosetta switch</a><a href="#dragonfly">4 · Dragonfly topology</a><a href="#routing">5 · Routing &amp; congestion</a><a href="#stack">6 · Software stack</a><a href="#s400">7 · Slingshot 400</a><a href="#landscape">8 · Landscape</a><a href="#roles">9 · By role</a><a href="#sizing">10 · Sizing</a><a href="#ops">11 · Operations</a><a href="#limits">12 · Limits</a><a href="#sources">Sources</a>
+</nav></div>
+
+<section id="summary" style="border-top:0;margin-top:6px">
+<h2><span class="n">01</span>Summary for decision makers</h2>
+<p>On a machine with hundreds of thousands of endpoints, the network sets how much of the compute you can actually use. Slingshot is HPE Cray's answer: a high-radix switch (Rosetta), a low-diameter Dragonfly topology, adaptive routing and fine-grained congestion control, all running on an Ethernet-compatible protocol so it can plug into standard data-center infrastructure.</p>
+<div class="stats">
+<div class="stat"><b>64 × 200G</b><span>ports per Rosetta switch (12.8 Tb/s each way)</span></div>
+<div class="stat"><b>3 hops</b><span>maximum switch-to-switch distance in a Dragonfly</span></div>
+<div class="stat"><b>~2.0–2.3 µs</b><span>8-byte latency on a quiet system, same switch to cross-group</span></div>
+<div class="stat"><b>279,040</b><span>endpoints in the largest one-dimensional design (261,632 addressable)</span></div>
+<div class="stat"><b>64 × 400G</b><span>Slingshot 400: 51.2 Tb/s bidirectional per switch</span></div>
+<div class="stat"><b>Top 3</b><span>El Capitan, Frontier and Aurora all run Slingshot-11</span></div>
+</div>
+<div class="cards">
+<div class="card c"><span class="k">Advantages</span><ul><li>Consistent latency and bandwidth regardless of job placement</li><li>Congestion control that slows only the offending traffic</li><li>Standard Ethernet interoperability and a path to Ultra Ethernet</li><li>Proven at exascale in production</li></ul></div>
+<div class="card b"><span class="k">Trade-offs</span><ul><li>Single-vendor fabric ecosystem and tooling</li><li>Dragonfly rewards good routing and QoS configuration</li><li>Cabling plan (copper reach, optical groups) needs careful design</li></ul></div>
+<div class="card d"><span class="k">Recent change</span><ul><li>Slingshot 400 doubles link speed to 400G on PCIe Gen5 hosts</li><li>Adds overlays, more traffic classes and in-band telemetry</li><li>Targets unified HPC and AI clusters</li></ul></div>
+</div>
+</section>
+
+<section id="why">
+<h2><span class="n">02</span>Why the network matters as much as the CPUs</h2>
+<p>HPL (the TOP500 benchmark) is dense linear algebra: lots of arithmetic per byte moved. HPCG is closer to real scientific codes: sparse matrices, halo exchanges between neighbours and global reductions. It stresses memory bandwidth and communication latency, so it runs far below HPL on every large machine.</p>
+<div class="fig">
+<svg viewBox="0 0 760 270" role="img" aria-label="Bar chart of HPL divided by HPCG for five systems">
+<text x="10" y="18" font-size="13" font-weight="700" fill="#25221d">HPL ÷ HPCG: how many times slower real-world-style work runs (Nov 2025)</text>
+<g font-size="12" fill="#25221d">
+<text x="10" y="58">El Capitan</text><rect x="110" y="44" width="311" height="20" rx="4" fill="#bd4560"/><text x="427" y="59" font-weight="700">104×</text>
+<text x="10" y="94">Frontier</text><rect x="110" y="80" width="288" height="20" rx="4" fill="#d58b2b"/><text x="404" y="95" font-weight="700">96×</text>
+<text x="10" y="130">Aurora</text><rect x="110" y="116" width="540" height="20" rx="4" fill="#4a6fa5"/><text x="656" y="131" font-weight="700">180×</text>
+<text x="10" y="166">LUMI</text><rect x="110" y="152" width="248" height="20" rx="4" fill="#48735e"/><text x="364" y="167" font-weight="700">83×</text>
+<text x="10" y="202">Fugaku</text><rect x="110" y="188" width="83" height="20" rx="4" fill="#756f65"/><text x="199" y="203" font-weight="700">28×</text>
+</g>
+<text x="10" y="236" font-size="11.5" fill="#756f65">Computed from TOP500 Nov 2025: Rmax (HPL) ÷ HPCG. El Capitan 1,809 PF ÷ 17.41 PF; Frontier 1,353 ÷ 14.05; Aurora 1,012 ÷ 5.61;</text>
+<text x="10" y="252" font-size="11.5" fill="#756f65">LUMI 379.7 ÷ 4.59; Fugaku 442.0 ÷ 16.0. Fugaku uses Tofu-D; the others use Slingshot-11.</text>
+</svg>
+<p class="cap"><b>Figure 1.</b> The gap between peak-style and application-style performance is large and varies by machine.</p></div>
+<div class="callout warn"><b class="t">Accuracy note on the "50×" claim</b>The gap is often quoted as "about 50×". On the November 2025 list it is closer to 28× to 180×, and about 100× for the top two. Also, the gap is mostly <b>memory bandwidth</b>, since HPCG moves a lot of data per floating-point operation. Communication is a real second factor (halo exchanges, small global reductions), and it grows with scale. The accurate pitch is: <i>the network decides whether the machine scales; memory decides how fast each node is.</i></div>
+<div class="flow" style="margin-top:14px">
+<div class="fb info"><b>Compute step</b><span>Local math on each node</span></div><span class="ar">→</span>
+<div class="fb info"><b>Halo exchange</b><span>Small messages to neighbours</span></div><span class="ar">→</span>
+<div class="fb dec"><b>Global reduction</b><span>Every node waits on the slowest</span></div><span class="ar">→</span>
+<div class="fb no"><b>Tail latency</b><span>One congested path delays all</span></div>
+</div>
+<p class="cap"><b>Figure 2.</b> In tightly coupled codes, the slowest message sets the pace for everyone. This is why Slingshot focuses on tail latency and congestion, not just peak bandwidth.</p>
+</section>
+
+<section id="rosetta">
+<h2><span class="n">03</span>The Rosetta switch</h2>
+<div class="scroll"><table>
+<tr><th>Attribute</th><th>Value</th><th>Why it matters</th></tr>
+<tr><td>Ports</td><td>64 × 200 Gb/s each way</td><td>High radix means fewer hops and fewer switches</td></tr>
+<tr><td>Port signalling</td><td>4 lanes × 56 Gb/s PAM-4, ~50 Gb/s usable per lane after FEC</td><td>200 Gb/s usable per port</td></tr>
+<tr><td>Aggregate</td><td>12.8 Tb/s each way (25.6 Tb/s bidirectional)</td><td>Capacity per switch</td></tr>
+<tr><td>Power</td><td>Up to 250 W</td><td>Switch power budget in rack and facility design</td></tr>
+<tr><td>Silicon</td><td>TSMC 16 nm</td><td>Mature process, built before 2020</td></tr>
+<tr><td>Internal structure</td><td>32 tiles: crossbar, adaptive routing, congestion logic</td><td>No single 64-port arbiter to become a bottleneck</td></tr>
+<tr><td>Internal path</td><td>At most 2 hops across tiles</td><td>Short, predictable on-chip latency</td></tr>
+<tr><td>Queueing</td><td>Virtual output queues plus request/grant</td><td>A blocked output does not stall unrelated traffic</td></tr>
+</table></div>
+<div class="fig">
+<svg viewBox="0 0 760 330" role="img" aria-label="Block diagram of the Rosetta switch tiles">
+<rect x="10" y="10" width="480" height="300" rx="12" fill="#fff" stroke="#ded8cd"/>
+<text x="24" y="32" font-size="12.5" font-weight="700" fill="#25221d">Rosetta ASIC (illustrative layout)</text>
+<g stroke="#ded8cd" fill="#f1ece2">
+<rect x="26" y="48" width="48" height="52" rx="6"/><rect x="82" y="48" width="48" height="52" rx="6"/><rect x="138" y="48" width="48" height="52" rx="6"/><rect x="194" y="48" width="48" height="52" rx="6"/><rect x="250" y="48" width="48" height="52" rx="6"/><rect x="306" y="48" width="48" height="52" rx="6"/><rect x="362" y="48" width="48" height="52" rx="6"/><rect x="418" y="48" width="48" height="52" rx="6"/>
+<rect x="26" y="108" width="48" height="52" rx="6"/><rect x="82" y="108" width="48" height="52" rx="6"/><rect x="138" y="108" width="48" height="52" rx="6"/><rect x="194" y="108" width="48" height="52" rx="6"/><rect x="250" y="108" width="48" height="52" rx="6"/><rect x="306" y="108" width="48" height="52" rx="6"/><rect x="362" y="108" width="48" height="52" rx="6"/><rect x="418" y="108" width="48" height="52" rx="6"/>
+<rect x="26" y="168" width="48" height="52" rx="6"/><rect x="82" y="168" width="48" height="52" rx="6"/><rect x="138" y="168" width="48" height="52" rx="6"/><rect x="194" y="168" width="48" height="52" rx="6"/><rect x="250" y="168" width="48" height="52" rx="6"/><rect x="306" y="168" width="48" height="52" rx="6"/><rect x="362" y="168" width="48" height="52" rx="6"/><rect x="418" y="168" width="48" height="52" rx="6"/>
+<rect x="26" y="228" width="48" height="52" rx="6"/><rect x="82" y="228" width="48" height="52" rx="6"/><rect x="138" y="228" width="48" height="52" rx="6"/><rect x="194" y="228" width="48" height="52" rx="6"/><rect x="250" y="228" width="48" height="52" rx="6"/><rect x="306" y="228" width="48" height="52" rx="6"/><rect x="362" y="228" width="48" height="52" rx="6"/><rect x="418" y="228" width="48" height="52" rx="6"/>
+</g>
+<g font-size="10.5" fill="#756f65" text-anchor="middle"><text x="50" y="78">2 ports</text><text x="106" y="78">2 ports</text><text x="162" y="78">2 ports</text><text x="218" y="78">…</text><text x="274" y="78">…</text><text x="330" y="78">…</text><text x="386" y="78">…</text><text x="442" y="78">2 ports</text></g>
+<text x="250" y="298" font-size="11" fill="#756f65" text-anchor="middle">32 tiles × 2 ports = 64 ports · tiles joined by an on-chip network (≤ 2 hops)</text>
+<g font-size="12" fill="#25221d">
+<rect x="520" y="14" width="230" height="56" rx="8" fill="#bd45601a" stroke="#bd456055"/><text x="534" y="36" font-weight="700">Crossbar</text><text x="534" y="54" font-size="11.5" fill="#756f65">Distributed across tiles</text>
+<rect x="520" y="82" width="230" height="56" rx="8" fill="#d58b2b22" stroke="#d58b2b66"/><text x="534" y="104" font-weight="700">Adaptive routing</text><text x="534" y="122" font-size="11.5" fill="#756f65">Picks path using load estimates</text>
+<rect x="520" y="150" width="230" height="56" rx="8" fill="#48735e1a" stroke="#48735e55"/><text x="534" y="172" font-weight="700">Congestion logic</text><text x="534" y="190" font-size="11.5" fill="#756f65">Tracks flows per endpoint pair</text>
+<rect x="520" y="218" width="230" height="56" rx="8" fill="#4a6fa51a" stroke="#4a6fa555"/><text x="534" y="240" font-weight="700">VOQ + request/grant</text><text x="534" y="258" font-size="11.5" fill="#756f65">No head-of-line blocking</text>
+</g></svg>
+<p class="cap"><b>Figure 3.</b> Rosetta block diagram. The 4×8 tile arrangement is illustrative; what is documented is 32 tiles, no single arbiter and at most two on-chip hops.</p></div>
+<div class="callout ok"><b class="t">Why virtual output queues matter</b>In a simple input-queued switch, a packet waiting for a busy output blocks the packets behind it, even ones headed elsewhere (head-of-line blocking). Keeping a separate queue per output and using a request/grant handshake lets unrelated traffic keep moving.</div>
+</section>
+
+<section id="dragonfly">
+<h2><span class="n">04</span>Dragonfly topology</h2>
+<p>Dragonfly is the default Slingshot topology. Switches are grouped. Inside a group, every switch connects to every other (copper). Groups connect to every other group with long optical cables. The result is a network with a diameter of three switch-to-switch hops, so job placement matters much less than on older fabrics.</p>
+<div class="fig">
+<svg viewBox="0 0 760 360" role="img" aria-label="Dragonfly topology diagram with four groups">
+<defs><marker id="a" markerWidth="6" markerHeight="6" refX="3" refY="3"><circle cx="3" cy="3" r="2" fill="#bd4560"/></marker></defs>
+<g stroke="#bd4560" stroke-width="2" stroke-dasharray="6 5" fill="none">
+<path d="M215 90 L545 90"/><path d="M130 160 L130 220"/><path d="M630 160 L630 220"/><path d="M215 290 L545 290"/><path d="M200 150 L560 240"/><path d="M560 150 L200 240"/></g>
+<g fill="#fff" stroke="#ded8cd"><rect x="40" y="30" width="180" height="130" rx="16"/><rect x="540" y="30" width="180" height="130" rx="16"/><rect x="40" y="215" width="180" height="130" rx="16"/><rect x="540" y="215" width="180" height="130" rx="16"/></g>
+<g stroke="#48735e" stroke-width="1.5" fill="none">
+<path d="M70 70 L190 70 L190 130 L70 130 Z M70 70 L190 130 M190 70 L70 130"/>
+<path d="M570 70 L690 70 L690 130 L570 130 Z M570 70 L690 130 M690 70 L570 130"/>
+<path d="M70 255 L190 255 L190 315 L70 315 Z M70 255 L190 315 M190 255 L70 315"/>
+<path d="M570 255 L690 255 L690 315 L570 315 Z M570 255 L690 315 M690 255 L570 315"/></g>
+<g fill="#25221d">
+<circle cx="70" cy="70" r="9"/><circle cx="190" cy="70" r="9"/><circle cx="70" cy="130" r="9"/><circle cx="190" cy="130" r="9"/>
+<circle cx="570" cy="70" r="9"/><circle cx="690" cy="70" r="9"/><circle cx="570" cy="130" r="9"/><circle cx="690" cy="130" r="9"/>
+<circle cx="70" cy="255" r="9"/><circle cx="190" cy="255" r="9"/><circle cx="70" cy="315" r="9"/><circle cx="190" cy="315" r="9"/>
+<circle cx="570" cy="255" r="9"/><circle cx="690" cy="255" r="9"/><circle cx="570" cy="315" r="9"/><circle cx="690" cy="315" r="9"/></g>
+<g font-size="12" font-weight="700" fill="#756f65"><text x="52" y="50">Group 0</text><text x="552" y="50">Group 1</text><text x="52" y="235">Group 2</text><text x="552" y="235">Group 3</text></g>
+<g font-size="11.5" fill="#25221d"><text x="380" y="190" text-anchor="middle" font-weight="700">Every group links to every other group</text><text x="380" y="206" text-anchor="middle" fill="#756f65">(optical, up to 100 m)</text></g>
+<g font-size="11" fill="#48735e"><text x="130" y="105" text-anchor="middle">all-to-all copper</text><text x="630" y="105" text-anchor="middle">all-to-all copper</text></g>
+<text x="380" y="352" font-size="11" fill="#756f65" text-anchor="middle">Each switch (black dot) also carries 16 compute nodes on copper, not drawn. Real groups have 32 switches.</text>
+</svg>
+<p class="cap"><b>Figure 4.</b> Dragonfly in miniature: green lines are the fully connected switches inside a group, dashed red lines are the group-to-group optical links.</p></div>
+<h3>Where the 64 ports go</h3>
+<div class="fig"><svg viewBox="0 0 760 120" role="img" aria-label="Port budget bar for a Rosetta switch in a 32-switch group">
+<rect x="20" y="30" width="190" height="34" fill="#bd4560" rx="4"/><text x="115" y="52" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">16 nodes</text>
+<rect x="210" y="30" width="372" height="34" fill="#48735e"/><text x="396" y="52" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">31 local links (to the other switches in the group)</text>
+<rect x="582" y="30" width="158" height="34" fill="#d58b2b" rx="4"/><text x="661" y="52" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">17 global</text>
+<g font-size="11.5" fill="#756f65" text-anchor="middle"><text x="115" y="84">copper · ≤ 2.6 m</text><text x="396" y="84">copper</text><text x="661" y="84">optical · ≤ 100 m</text></g>
+<text x="20" y="108" font-size="11.5" fill="#756f65">16 + 31 + 17 = 64. The 48 non-node ports are 31 local plus 17 global.</text></svg>
+<p class="cap"><b>Figure 5.</b> Port budget for the largest one-dimensional design (32 switches per group).</p></div>
+<h3>Latency is nearly flat with distance</h3>
+<div class="fig"><svg viewBox="0 0 760 170" role="img" aria-label="Latency bars for same switch, same group and different group">
+<text x="10" y="18" font-size="13" font-weight="700" fill="#25221d">8-byte message latency on a quiet system (µs)</text>
+<g font-size="12" fill="#25221d">
+<text x="10" y="56">Same switch</text><rect x="130" y="42" width="400" height="20" rx="4" fill="#48735e"/><text x="538" y="57" font-weight="700">2.0</text>
+<text x="10" y="92">Same group</text><rect x="130" y="78" width="420" height="20" rx="4" fill="#d58b2b"/><text x="558" y="93" font-weight="700">2.1</text>
+<text x="10" y="128">Different group</text><rect x="130" y="114" width="460" height="20" rx="4" fill="#bd4560"/><text x="598" y="129" font-weight="700">2.3</text></g>
+<text x="10" y="158" font-size="11.5" fill="#756f65">From 16 KiB up, latency differs by under 10% and bandwidth by under 15% with distance. Bars start at zero.</text></svg>
+<p class="cap"><b>Figure 6.</b> Reported Slingshot latencies. A 15% spread from nearest to farthest is why placement-aware scheduling is a smaller lever here.</p></div>
+</section>
+
+<section id="routing">
+<h2><span class="n">05</span>Adaptive routing and congestion control</h2>
+<p>Two separate mechanisms keep the fabric healthy: <b>routing</b> chooses the path for each packet, and <b>congestion control</b> slows down senders that are overloading a destination.</p>
+<div class="lane"><span class="lbl">Adaptive routing, per packet</span>
+<div class="flow">
+<div class="fb info"><b>Packet enters</b><span>From the NIC at the source switch</span></div><span class="ar">→</span>
+<div class="fb info"><b>Candidate paths</b><span>Minimal (≤3 hops) and non-minimal via another group</span></div><span class="ar">→</span>
+<div class="fb dec"><b>Compare load</b><span>Queue depth and link state</span></div><span class="ar">→</span>
+<div class="fb go"><b>Least loaded wins</b><span>Usually minimal; detours when it is busy</span></div><span class="ar">→</span>
+<div class="fb info"><b>Forward</b><span>Delivered in order where required</span></div>
+</div></div>
+<div class="lane"><span class="lbl">Congestion control, per flow</span>
+<div class="flow">
+<div class="fb no"><b>Hot spot</b><span>Many senders target one destination</span></div><span class="ar">→</span>
+<div class="fb dec"><b>Detect</b><span>Hardware tracks traffic between every pair of endpoints</span></div><span class="ar">→</span>
+<div class="fb info"><b>Identify</b><span>Which flows are causing the overload</span></div><span class="ar">→</span>
+<div class="fb go"><b>Throttle only those</b><span>Rest of the fabric is untouched</span></div><span class="ar">→</span>
+<div class="fb go"><b>Victims keep going</b><span>Better average and tail latency</span></div>
+</div></div>
+<p class="cap"><b>Figure 7.</b> Routing avoids busy paths. Congestion control stops the cause. Both are in hardware.</p>
+<div class="cards">
+<div class="card"><span class="k">Compared with ECN-style schemes</span><p>Classic Ethernet congestion marking is described in the Slingshot literature as hard to tune and slow to converge. Slingshot instead tracks flows per endpoint pair and acts quickly on those.</p></div>
+<div class="card b"><span class="k">Traffic classes</span><p>Highly tunable classes let you separate, for example, MPI, storage and management traffic, with guarantees and priorities. Slingshot 400 adds more classes.</p></div>
+<div class="card c"><span class="k">Evidence</span><p>The SC20 analysis found applications on Slingshot were less affected by congestion than on previous-generation networks, in tests with a victim job and an aggressor job.</p></div>
+</div>
+</section>
+
+<section id="stack">
+<h2><span class="n">06</span>Software stack and how an application reaches the wire</h2>
+<div class="fig"><svg viewBox="0 0 760 360" role="img" aria-label="Software stack block diagram">
+<g font-size="13" fill="#25221d" text-anchor="middle">
+<rect x="150" y="14" width="460" height="46" rx="8" fill="#fff" stroke="#ded8cd"/><text x="380" y="42" font-weight="700">Applications (simulation, AI training, analytics)</text>
+<rect x="150" y="70" width="140" height="46" rx="8" fill="#4a6fa51a" stroke="#4a6fa555"/><text x="220" y="98">MPI</text>
+<rect x="310" y="70" width="140" height="46" rx="8" fill="#4a6fa51a" stroke="#4a6fa555"/><text x="380" y="98">NCCL / RCCL</text>
+<rect x="470" y="70" width="140" height="46" rx="8" fill="#4a6fa51a" stroke="#4a6fa555"/><text x="540" y="98">SHMEM / PGAS</text>
+<rect x="150" y="126" width="460" height="46" rx="8" fill="#d58b2b22" stroke="#d58b2b66"/><text x="380" y="154" font-weight="700">libfabric (OFI) · CXI provider · or standard TCP/IP sockets</text>
+<rect x="150" y="182" width="460" height="46" rx="8" fill="#bd45601a" stroke="#bd456055"/><text x="380" y="210" font-weight="700">Slingshot NIC (MPI/RDMA offload) · Slingshot Transport over Ethernet</text>
+<rect x="150" y="238" width="460" height="46" rx="8" fill="#48735e1a" stroke="#48735e55"/><text x="380" y="266" font-weight="700">Rosetta switches · Dragonfly fabric · optical + copper links</text>
+<rect x="150" y="294" width="460" height="46" rx="8" fill="#f1ece2" stroke="#ded8cd"/><text x="380" y="322">Fabric manager · telemetry · QoS · routing configuration</text></g>
+<g font-size="11.5" fill="#756f65"><text x="624" y="98">HPC</text><text x="624" y="154">API</text><text x="624" y="210">Host</text><text x="624" y="266">Network</text><text x="624" y="322">Control</text></g>
+</svg>
+<p class="cap"><b>Figure 8.</b> Layered view. Verify exact component names and versions against the HPE documentation for your software release.</p></div>
+<p>Two practical points. First, because the wire format is an optimised Ethernet protocol, a Slingshot fabric can talk to standard Ethernet devices and IP storage without gateway nodes. Second, applications normally reach the NIC through libfabric and the MPI library, so most tuning is in MPI/libfabric settings rather than the application.</p>
+</section>
+
+<section id="s400">
+<h2><span class="n">07</span>Slingshot 400: what is new in 2026</h2>
+<div class="scroll"><table>
+<tr><th>Feature</th><th>Slingshot (Slingshot-11)</th><th>Slingshot 400</th></tr>
+<tr><td>Port speed</td><td>200 Gb/s</td><td>400 Gb/s</td></tr>
+<tr><td>Switch ports</td><td>64</td><td>64</td></tr>
+<tr><td>Switch bandwidth</td><td>12.8 Tb/s each way</td><td>51.2 Tb/s bidirectional</td></tr>
+<tr><td>Switch SerDes</td><td>256 lanes at ~50 Gb/s usable</td><td>256 SerDes at 100G signalling</td></tr>
+<tr><td>Host interface</td><td>200G NIC (PCIe Gen4-era)</td><td>Single-port 400G NIC on PCIe Gen5</td></tr>
+<tr><td>Scale</td><td>~261,000 addressable endpoints</td><td>Over 260,000 endpoints</td></tr>
+<tr><td>New capabilities</td><td>Adaptive routing, congestion control, QoS</td><td>Overlays for security and cloud isolation, more traffic classes, in-band telemetry, transport link aggregation (Ethernet and Slingshot traffic over fabrics)</td></tr>
+<tr><td>Form factors</td><td>EX blades, standalone</td><td>4064 1U switch (32 × QSFP-DD, each 2 × 400G), 4064EX blade for Cray EX</td></tr>
+<tr><td>Platforms</td><td>Cray EX, XD</td><td>Cray XD, EX and GX; ProLiant XD/DL servers</td></tr>
+</table></div>
+<div class="cards">
+<div class="card c"><span class="k">Why it matters for AI</span><p>400G per node on PCIe Gen5 aligns with modern GPU servers. Overlays and isolation make it practical to run multiple tenants, and telemetry helps explain AI-training stalls.</p></div>
+<div class="card d"><span class="k">Ultra Ethernet</span><p>The Slingshot Transport protocol is described as the cornerstone of the HPC-optimised Ethernet work led by the Ultra Ethernet Consortium. That points toward an open, multi-vendor future for the same ideas.</p></div>
+<div class="card b"><span class="k">Check before you quote</span><p>Delivery dates, NIC options and software support vary by platform and release. Confirm with HPE before committing a schedule.</p></div>
+</div>
+</section>
+
+<section id="landscape">
+<h2><span class="n">08</span>Where Slingshot fits in 2026</h2>
+<div class="scroll"><table>
+<tr><th>Option</th><th>Typical strengths</th><th>Things to weigh</th></tr>
+<tr><td>HPE Slingshot (200 / 400)</td><td>Congestion control, Dragonfly scale, Ethernet interoperability, exascale track record</td><td>HPE-centred ecosystem; best matched to Cray platforms</td></tr>
+<tr><td>NVIDIA InfiniBand (NDR / XDR)</td><td>Mature RDMA ecosystem, in-network compute, tight GPU integration; used by JUPITER Booster</td><td>Proprietary fabric; different congestion model</td></tr>
+<tr><td>Ethernet AI fabrics (RoCE, vendor-tuned Ethernet)</td><td>Familiar operations, broad vendor choice</td><td>Tuning for lossless behaviour and incast is on you</td></tr>
+<tr><td>Ultra Ethernet (UEC)</td><td>Open standard for HPC and AI over Ethernet; early products arriving</td><td>Still maturing; check product and software support</td></tr>
+<tr><td>Cornelis Omni-Path</td><td>HPC-oriented fabric from an independent vendor</td><td>Smaller installed base at the very top end</td></tr>
+</table></div>
+<div class="callout"><b class="t">Vendor claim, stated plainly</b>HPE says Slingshot 400 delivers better application performance than InfiniBand "with Ethernet economics". That is a vendor statement. For a customer decision, ask for benchmark data on that customer's own codes and scale.</div>
+<div class="callout ok"><b class="t">Production evidence</b>In the November 2025 TOP500, El Capitan (No. 1), Frontier (No. 2) and Aurora (No. 3) use Slingshot-11, as do LUMI and Alps. El Capitan leads HPCG at 17.41 PFlop/s. JUPITER Booster, the fourth exascale system, uses a different interconnect.</div>
+</section>
+
+<section id="roles">
+<h2><span class="n">09</span>What each role needs</h2>
+<div class="cards">
+<div class="card"><span class="k">Pre-sales architect</span><h4>Qualify, size, position</h4>
+<ul><li>Ask: node count, GPU vs CPU, job size, MPI vs AI collectives, storage path, tenancy and security needs.</li><li>Size with the formulas in section 10. Quote groups, cables and switches, not just node counts.</li><li>Position against InfiniBand and Ethernet on congestion behaviour and scale, with proof points, not slogans.</li><li>Be honest about HPCG vs HPL: avoid the "50×" line.</li></ul></div>
+<div class="card b"><span class="k">Consulting / post-sales</span><h4>Install, validate, tune</h4>
+<ul><li>Validate cabling against the plan: copper reach limits (2.6 m node links), optical for groups.</li><li>Acceptance: point-to-point latency and bandwidth across same switch, same group and across groups; all-to-all; congestion test with a victim and aggressor job.</li><li>Tune MPI/libfabric settings per release, then record the baseline.</li><li>Hand over runbooks and a measured baseline.</li></ul></div>
+<div class="card c"><span class="k">Operations / DevOps</span><h4>Run, observe, automate</h4>
+<ul><li>Monitor link state, error and retry counters, congestion events and per-class utilisation.</li><li>Keep fabric configuration in version control and push changes through review.</li><li>Automate health checks before every large job and after maintenance.</li><li>Plan firmware and software upgrades per group.</li></ul></div>
+<div class="card d"><span class="k">HPC system designer</span><h4>Topology and balance</h4>
+<ul><li>Choose groups and global links to meet the traffic pattern (section 10).</li><li>Match NIC speed to node compute and PCIe generation.</li><li>Plan power for switches, optical cable counts and cooling.</li><li>Decide how storage and cloud connect: native Ethernet gateways or overlays.</li></ul></div>
+</div>
+<h3>Design workflow</h3>
+<div class="flow">
+<div class="fb info"><b>1 Workloads</b><span>MPI, AI, mixed; message sizes</span></div><span class="ar">→</span>
+<div class="fb info"><b>2 Scale</b><span>Endpoints and growth</span></div><span class="ar">→</span>
+<div class="fb dec"><b>3 Topology</b><span>Dragonfly or fat-tree</span></div><span class="ar">→</span>
+<div class="fb info"><b>4 Sizing</b><span>Groups, global links, cables</span></div><span class="ar">→</span>
+<div class="fb info"><b>5 Services</b><span>QoS, storage, tenancy</span></div><span class="ar">→</span>
+<div class="fb go"><b>6 Validate</b><span>Acceptance tests and baseline</span></div>
+</div>
+<p class="cap"><b>Figure 9.</b> A repeatable path from requirements to a validated fabric.</p>
+</section>
+
+<section id="sizing">
+<h2><span class="n">10</span>Sizing a Dragonfly</h2>
+<p>Use these terms: <b>p</b> = nodes per switch (16), <b>a</b> = switches per group (32), <b>h</b> = global links per switch (17), <b>g</b> = number of groups. Radix check: p + (a − 1) + h = 16 + 31 + 17 = 64.</p>
+<div class="callout ok"><b class="t">Formulas</b>
+Nodes per group = p × a = 512 &nbsp;·&nbsp; Global ports per group = a × h = 544<br>
+Maximum groups at one global link per group pair = a × h + 1 = 545<br>
+Endpoints = 512 × g &nbsp;·&nbsp; Global links per group pair ≈ 544 ÷ (g − 1)</div>
+<div class="scroll"><table>
+<tr><th>Groups (g)</th><th>Endpoints</th><th>Switches</th><th>Global links per group pair</th><th>Reading</th></tr>
+<tr><td>10</td><td>5,120</td><td>320</td><td>~60</td><td>Very high global bandwidth; consider fewer global cables</td></tr>
+<tr><td>50</td><td>25,600</td><td>1,600</td><td>~11</td><td>Generous global capacity</td></tr>
+<tr><td>100</td><td>51,200</td><td>3,200</td><td>~5.5</td><td>Comfortable for most mixed workloads</td></tr>
+<tr><td>256</td><td>131,072</td><td>8,192</td><td>~2.1</td><td>Global capacity starts to matter for all-to-all</td></tr>
+<tr><td>511</td><td>261,632</td><td>16,352</td><td>~1.07</td><td>Addressing limit per the SC20 paper</td></tr>
+<tr><td>545</td><td>279,040</td><td>17,440</td><td>1.0</td><td>Theoretical maximum at full global bandwidth</td></tr>
+</table></div>
+<div class="cards">
+<div class="card"><span class="k">Worked example: 545 groups</span><ul><li>Optical cables: 545 × 544 ÷ 2 = 148,240 group-to-group links</li><li>Switches: 32 × 545 = 17,440</li><li>Switch power ceiling: 17,440 × 250 W ≈ 4.4 MW (an upper bound)</li><li>Group injection ≈ 512 × 200 Gb/s = 102.4 Tb/s; global ≈ 544 × 200 Gb/s = 108.8 Tb/s</li></ul></div>
+<div class="card b"><span class="k">Rules of thumb</span><ul><li>Fewer groups means more global links per pair, so you can taper the optical build and save cost.</li><li>Keep copper node links under 2.6 m; plan rack layout around it.</li><li>The 511-group addressing limit is lower than the 545 theoretical maximum.</li></ul></div>
+<div class="card d"><span class="k">Slingshot 400 note</span><p>The switch still has 64 ports, so the group and endpoint arithmetic is unchanged. Each link is 400G, so per-node bandwidth doubles.</p></div>
+</div>
+</section>
+
+<section id="ops">
+<h2><span class="n">11</span>Operations playbook</h2>
+<h3>Day-1 validation commands (verify names for your release)</h3>
+<pre><code># confirm the libfabric CXI provider is present on a node
+fi_info -p cxi
+
+# NIC status and counters (tool names vary by release)
+cxi_stat
+
+# point-to-point checks with the OSU micro-benchmarks
+mpirun -n 2 osu_latency      # same switch, same group, across groups
+mpirun -n 2 osu_bw
+mpirun -n 512 osu_alltoall   # stress the global links</code></pre>
+<div class="scroll"><table>
+<tr><th>Symptom</th><th>Likely area</th><th>First actions</th></tr>
+<tr><td>Latency higher than baseline for one node pair</td><td>Cable, port or routing state</td><td>Check link state and error counters; compare to a same-group pair; reseat or replace the cable</td></tr>
+<tr><td>All-to-all slow across groups only</td><td>Global links, imbalance</td><td>Verify all optical links are up; check for dropped links or a degraded group</td></tr>
+<tr><td>One job slows another</td><td>Congestion or QoS misconfiguration</td><td>Look at congestion events and traffic class assignments; rerun the victim and aggressor test</td></tr>
+<tr><td>Intermittent job failures after maintenance</td><td>Firmware or configuration drift</td><td>Diff configuration against version control; roll back or reapply</td></tr>
+<tr><td>Storage traffic hurts MPI</td><td>No class separation</td><td>Place storage in its own traffic class; verify limits and priorities</td></tr>
+</table></div>
+<div class="flow" style="margin-top:12px">
+<div class="fb info"><b>Alert</b><span>Telemetry threshold crossed</span></div><span class="ar">→</span>
+<div class="fb dec"><b>Scope</b><span>One node, one switch, one group, or fabric-wide?</span></div><span class="ar">→</span>
+<div class="fb info"><b>Isolate</b><span>Drain nodes or links</span></div><span class="ar">→</span>
+<div class="fb go"><b>Fix and verify</b><span>Rerun the baseline test</span></div><span class="ar">→</span>
+<div class="fb info"><b>Record</b><span>Update runbook</span></div>
+</div>
+<p class="cap"><b>Figure 10.</b> Incident flow. Scoping first prevents draining a whole group for a single bad cable.</p>
+</section>
+
+<section id="limits">
+<h2><span class="n">12</span>Limits, risks and open questions</h2>
+<ul>
+<li><b>Ecosystem concentration.</b> Slingshot is designed and sold by HPE. Ultra Ethernet is the route toward multi-vendor.</li>
+<li><b>Benchmarks are not your workload.</b> HPL and HPCG are indicators, not guarantees. Test your own codes.</li>
+<li><b>Dragonfly depends on routing.</b> Poor tuning, a failed optical link or a bad QoS plan shows up quickly at scale.</li>
+<li><b>Dated numbers.</b> Latency figures come from published analysis of the 200G generation on quiet systems; production systems under load will differ.</li>
+<li><b>Roadmap risk.</b> Slingshot 400 availability and AI-oriented features should be confirmed per platform before they enter a proposal.</li>
+</ul>
+<div class="callout warn"><b class="t">Corrections to the original brief</b>(1) "HPCG is about 50× slower than HPL" is closer to 28–180× today. (2) The gap is mostly memory bandwidth, with communication as a growing second factor. (3) 279,040 is the theoretical maximum, and 261,632 is the addressable size. (4) 12.8 Tb/s is per direction; 25.6 Tb/s is bidirectional.</div>
+</section>
+
+<section id="sources">
+<h2>Sources</h2>
+<ol class="src">
+<li>De Sensi, Di Girolamo, McMahon, Roweth, Hoefler. <i>An In-Depth Analysis of the Slingshot Interconnect</i>, SC20. danieledesensi.github.io/assets/pdf/2020_SC.pdf</li>
+<li>Roweth et al. <i>The HPE Slingshot 400 Expedition</i>, CUG 2025. cug.org/proceedings/cug2025_proceedings/includes/files/pap109s2-file1.pdf</li>
+<li>HPE Slingshot interconnect 400 QuickSpecs. hpe.com (collateral a50002547enw)</li>
+<li>HPE Slingshot interconnect 400 product page. buy.hpe.com</li>
+<li>TOP500 Highlights, November 2025. top500.org/lists/top500/2025/11/highs/</li>
+<li>HPCG, November 2025. top500.org/lists/hpcg/2025/11/</li>
+</ol>
+<p class="sub">Derived figures (HPL ÷ HPCG ratios, sizing table, cable and power estimates) are my calculations from the numbers above. Competitive comparisons are qualitative and should be checked against current vendor data.</p>
+</section>
+</main>
+<footer class="footer"><a href="/super-simplified/">Return to Super Simplified ↗</a></footer>
+</div></body></html>
