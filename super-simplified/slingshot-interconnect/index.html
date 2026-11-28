@@ -79,10 +79,10 @@ code{background:var(--soft);border-radius:4px;padding:1px 5px}pre code{backgroun
 <div class="hero">
 <p class="eyebrow">Technical field guide · 2026 edition</p>
 <h1>HPE Slingshot: <em>when the network is the computer.</em></h1>
-<p class="lede"><I>How the Slingshot interconnect works, why it matters at exascale, what changed with Slingshot 400, and what pre-sales, consulting, operations and system designers each need to know. Built for solutions architects, DevOps and HPC engineers, and the managers who fund them.</I></p>
+<p class="lede">How the Slingshot interconnect works, why it matters at exascale, what changed with Slingshot 400, and what pre-sales, consulting, operations and system designers each need to know. Built for solutions architects, DevOps and HPC engineers, and the managers who fund them.</p>
 <p class="meta">Benchmarks reflect the November 2025 TOP500 and HPCG lists, the latest I could verify. Check top500.org for any newer edition. Sources are listed at the end.</p>
 <nav class="toc">
-<a href="#summary">1 · Summary</a><a href="#why">2 · Why the network matters</a><a href="#rosetta">3 · The Rosetta switch</a><a href="#dragonfly">4 · Dragonfly topology</a><a href="#routing">5 · Routing &amp; congestion</a><a href="#stack">6 · Software stack</a><a href="#s400">7 · Slingshot 400</a><a href="#landscape">8 · Landscape</a><a href="#roles">9 · By role</a><a href="#sizing">10 · Sizing</a><a href="#ops">11 · Operations</a><a href="#limits">12 · Limits</a><a href="#sources">Sources</a>
+<a href="#summary">1 · Summary</a><a href="#why">2 · Why the network matters</a><a href="#rosetta">3 · The Rosetta switch</a><a href="#dragonfly">4 · Dragonfly topology</a><a href="#routing">5 · Routing &amp; congestion</a><a href="#stack">6 · Software stack</a><a href="#s400">7 · Slingshot 400</a><a href="#perlmutter">8 · Perlmutter</a><a href="#landscape">9 · Landscape</a><a href="#roles">10 · By role</a><a href="#sizing">11 · Sizing</a><a href="#ops">12 · Operations</a><a href="#limits">13 · Limits</a><a href="#sources">Sources</a>
 </nav></div>
 
 <section id="summary" style="border-top:0;margin-top:6px">
@@ -275,8 +275,68 @@ code{background:var(--soft);border-radius:4px;padding:1px 5px}pre code{backgroun
 </div>
 </section>
 
+<section id="perlmutter">
+<h2><span class="n">08</span>Case study: NERSC Perlmutter</h2>
+<p>Perlmutter at NERSC (Lawrence Berkeley National Laboratory) is a useful, openly documented example of a production Slingshot-11 system. It is an HPE Cray EX (Shasta) machine with 3,072 CPU-only nodes and 1,792 GPU-accelerated nodes. It shows how the Dragonfly ideas above turn into chassis, cables and node counts. Source: <a href="https://docs.nersc.gov/systems/perlmutter/architecture/">NERSC Perlmutter Architecture</a>.</p>
+<div class="scroll"><table>
+<tr><th>Partition</th><th>Nodes</th><th>Per node</th><th>Slingshot-11 NICs per node</th></tr>
+<tr><td>GPU, 40 GB</td><td>1,536</td><td>1 × AMD EPYC 7763 (64 cores), 4 × NVIDIA A100 40 GB, 256 GB DDR4</td><td>4</td></tr>
+<tr><td>GPU, 80 GB</td><td>256</td><td>1 × AMD EPYC 7763, 4 × NVIDIA A100 80 GB, 256 GB DDR4</td><td>4</td></tr>
+<tr><td>CPU only</td><td>3,072</td><td>2 × AMD EPYC 7763 (2 × 64 cores), 512 GB DDR4</td><td>1</td></tr>
+<tr><td>Login</td><td>40</td><td>2 × AMD EPYC 7713, 1 × A100 40 GB, 512 GB, 960 GB local SSD</td><td>2 (PCIe 4.0)</td></tr>
+</table></div>
+<div class="stats">
+<div class="stat"><b>69.5 PF</b><span>GPU partition peak FP64 from the GPUs (140 PF tensor)</span></div>
+<div class="stat"><b>15.4 PF</b><span>CPU partition peak FP64</span></div>
+<div class="stat"><b>25 GB/s</b><span>per NIC each way (200G, PCIe 4.0)</span></div>
+<div class="stat"><b>100 GB/s</b><span>injection per GPU node each way (4 NICs; derived)</span></div>
+<div class="stat"><b>44 PB</b><span>all-flash scratch, 7.8 TB/s read, 6.6 TB/s write</span></div>
+</div>
+<h3>Chassis and cabling</h3>
+<div class="fig">
+<img src="perlmutter-chassis.png" alt="Diagram of a single CPU compute chassis (top) and a single GPU compute chassis (bottom) showing Cassini NICs, Rosetta switch blades and L0, L1 and L2 connections" style="width:100%;height:auto;border-radius:8px;display:block" loading="lazy">
+<p class="cap"><b>Figure 11.</b> (Top) A single CPU compute chassis; (bottom) a single GPU compute chassis, showing Rosetta switch blades and the L0, L1 and L2 connection types. Image from the <a href="https://docs.nersc.gov/systems/perlmutter/architecture/">NERSC Perlmutter Architecture documentation</a>, used here with attribution.</p></div>
+<div class="cards">
+<div class="card"><span class="k">GPU cabinet</span><ul><li>8 chassis, each with 8 compute blades and 4 switch blades</li><li>2 GPU nodes per blade; 4 NICs per node</li><li>32 switch blades form two 16-switch Dragonfly groups</li></ul></div>
+<div class="card b"><span class="k">CPU cabinet</span><ul><li>8 chassis, each with 8 compute blades and 2 switch blades</li><li>4 CPU nodes per blade; 1 NIC per node</li><li>One 16-switch Dragonfly group per cabinet</li></ul></div>
+<div class="card c"><span class="k">No backplane</span><p>There is no backplane carrying network traffic between compute blades. Switch blades sit at the rear of the cabinet and connect directly to the blades at the front.</p></div>
+</div>
+<div class="scroll"><table>
+<tr><th>Level</th><th>Also called</th><th>Medium</th><th>Connects</th><th>Detail on Perlmutter</th></tr>
+<tr><td>L0</td><td>Host or edge links</td><td>Copper</td><td>Nodes to switches</td><td>One cable carries two links, split into two single-link node connections</td></tr>
+<tr><td>L1</td><td>Group or local links</td><td>Copper</td><td>Switches within a group</td><td>16-switch groups, fully connected, with two cables (four links) per switch pair</td></tr>
+<tr><td>L2</td><td>Global links</td><td>Optical</td><td>Groups to groups, and subsystems to subsystems</td><td>Each optical cable carries two links per direction</td></tr>
+</table></div>
+<div class="callout"><b class="t">Three separate dragonflies</b>Each HPE Cray EX system has three subsystems (compute, IO and service), each with its own Dragonfly topology. L2 cables also connect the subsystems.</div>
+<h3>What this teaches</h3>
+<div class="cards">
+<div class="card d"><span class="k">Dragonfly is configurable</span><p>Perlmutter uses 16-switch groups, not the 32-switch groups in the maximum design from section 4. Group size is a design parameter. The sizing logic in section 11 carries over, but with fewer switches per group, so the link counts per switch pair change (Perlmutter uses four links per switch pair inside a group).</p></div>
+<div class="card d"><span class="k">NIC count shapes the node</span><p>CPU nodes have one 200G NIC. GPU nodes have four, so each GPU is close to its own NIC. In 2022 the GPU nodes moved from 2 × 12.5 GB/s to 4 × 25 GB/s when they were upgraded to Slingshot-11.</p></div>
+<div class="card d"><span class="k">Storage is part of the network</span><p>In March 2025 NERSC moved the links to its Global Homes, Global Common and Community file systems to RoCE as part of a network-fabric upgrade, which shows Ethernet-compatible traffic sharing a facility fabric.</p></div>
+</div>
+<h3>Operating history (from the NERSC timeline)</h3>
+<div class="scroll"><table>
+<tr><th>When</th><th>Event</th></tr>
+<tr><td>Nov 2020 – Mar 2021</td><td>Phase 1 delivered; system dedicated on 27 May 2021</td></tr>
+<tr><td>11 May 2022</td><td>Slingshot-11 CPU nodes available to users</td></tr>
+<tr><td>From 11 Jul 2022</td><td>GPU nodes upgraded to Slingshot-11; Slingshot-10 GPU nodes retired around August 2022</td></tr>
+<tr><td>21 Dec 2022</td><td>256 GPU nodes with 80 GB GPUs and 1,536 new CPU nodes added</td></tr>
+<tr><td>Jan 2025</td><td>Fabric-wide rebuild to improve stability</td></tr>
+<tr><td>Feb 2026</td><td>Operating system moved to COS 3.3 (SLES 15 SP6)</td></tr>
+<tr><td>19 Aug 2026</td><td>Slingshot 2.3.2 software release applied, the latest entry on the timeline when I read it</td></tr>
+</table></div>
+<p class="sub">Operational lesson: the fabric software, host software, OS and programming environment all move several times a year. Plan upgrade windows, regression tests and rollbacks as a routine part of running the system.</p>
+<h3>Two settings worth knowing (NERSC network guidance)</h3>
+<pre><code># default: hardware message matching, falling back to software when hardware queues fill
+export FI_CXI_RX_MATCH_MODE=hybrid     # "hardware" can fail jobs that send very many MPI messages
+
+# ask the MPI library to print network counters and timeouts at the end of a job (levels 1 to 5)
+export MPICH_OFI_CXI_COUNTER_REPORT=2  # see man intro_mpi for what each level prints</code></pre>
+<p>Hybrid matching adds a small memory overhead, generally under 2% of node memory according to NERSC. The counter report is a quick first check when a job is slower than expected.</p>
+</section>
+
 <section id="landscape">
-<h2><span class="n">08</span>Where Slingshot fits in 2026</h2>
+<h2><span class="n">09</span>Where Slingshot fits in 2026</h2>
 <div class="scroll"><table>
 <tr><th>Option</th><th>Typical strengths</th><th>Things to weigh</th></tr>
 <tr><td>HPE Slingshot (200 / 400)</td><td>Congestion control, Dragonfly scale, Ethernet interoperability, exascale track record</td><td>HPE-centred ecosystem; best matched to Cray platforms</td></tr>
@@ -290,16 +350,16 @@ code{background:var(--soft);border-radius:4px;padding:1px 5px}pre code{backgroun
 </section>
 
 <section id="roles">
-<h2><span class="n">09</span>What each role needs</h2>
+<h2><span class="n">10</span>What each role needs</h2>
 <div class="cards">
 <div class="card"><span class="k">Pre-sales architect</span><h4>Qualify, size, position</h4>
-<ul><li>Ask: node count, GPU vs CPU, job size, MPI vs AI collectives, storage path, tenancy and security needs.</li><li>Size with the formulas in section 10. Quote groups, cables and switches, not just node counts.</li><li>Position against InfiniBand and Ethernet on congestion behaviour and scale, with proof points, not slogans.</li><li>Be honest about HPCG vs HPL: avoid the "50×" line.</li></ul></div>
+<ul><li>Ask: node count, GPU vs CPU, job size, MPI vs AI collectives, storage path, tenancy and security needs.</li><li>Size with the formulas in section 11. Quote groups, cables and switches, not just node counts.</li><li>Position against InfiniBand and Ethernet on congestion behaviour and scale, with proof points, not slogans.</li><li>Be honest about HPCG vs HPL: avoid the "50×" line.</li></ul></div>
 <div class="card b"><span class="k">Consulting / post-sales</span><h4>Install, validate, tune</h4>
 <ul><li>Validate cabling against the plan: copper reach limits (2.6 m node links), optical for groups.</li><li>Acceptance: point-to-point latency and bandwidth across same switch, same group and across groups; all-to-all; congestion test with a victim and aggressor job.</li><li>Tune MPI/libfabric settings per release, then record the baseline.</li><li>Hand over runbooks and a measured baseline.</li></ul></div>
 <div class="card c"><span class="k">Operations / DevOps</span><h4>Run, observe, automate</h4>
 <ul><li>Monitor link state, error and retry counters, congestion events and per-class utilisation.</li><li>Keep fabric configuration in version control and push changes through review.</li><li>Automate health checks before every large job and after maintenance.</li><li>Plan firmware and software upgrades per group.</li></ul></div>
 <div class="card d"><span class="k">HPC system designer</span><h4>Topology and balance</h4>
-<ul><li>Choose groups and global links to meet the traffic pattern (section 10).</li><li>Match NIC speed to node compute and PCIe generation.</li><li>Plan power for switches, optical cable counts and cooling.</li><li>Decide how storage and cloud connect: native Ethernet gateways or overlays.</li></ul></div>
+<ul><li>Choose groups and global links to meet the traffic pattern (section 11).</li><li>Match NIC speed to node compute and PCIe generation.</li><li>Plan power for switches, optical cable counts and cooling.</li><li>Decide how storage and cloud connect: native Ethernet gateways or overlays.</li></ul></div>
 </div>
 <h3>Design workflow</h3>
 <div class="flow">
@@ -314,7 +374,7 @@ code{background:var(--soft);border-radius:4px;padding:1px 5px}pre code{backgroun
 </section>
 
 <section id="sizing">
-<h2><span class="n">10</span>Sizing a Dragonfly</h2>
+<h2><span class="n">11</span>Sizing a Dragonfly</h2>
 <p>Use these terms: <b>p</b> = nodes per switch (16), <b>a</b> = switches per group (32), <b>h</b> = global links per switch (17), <b>g</b> = number of groups. Radix check: p + (a − 1) + h = 16 + 31 + 17 = 64.</p>
 <div class="callout ok"><b class="t">Formulas</b>
 Nodes per group = p × a = 512 &nbsp;·&nbsp; Global ports per group = a × h = 544<br>
@@ -337,13 +397,16 @@ Endpoints = 512 × g &nbsp;·&nbsp; Global links per group pair ≈ 544 ÷ (g �
 </section>
 
 <section id="ops">
-<h2><span class="n">11</span>Operations playbook</h2>
+<h2><span class="n">12</span>Operations playbook</h2>
 <h3>Day-1 validation commands (verify names for your release)</h3>
 <pre><code># confirm the libfabric CXI provider is present on a node
 fi_info -p cxi
 
 # NIC status and counters (tool names vary by release)
 cxi_stat
+
+# print network counters and timeouts at the end of an MPI job
+export MPICH_OFI_CXI_COUNTER_REPORT=2
 
 # point-to-point checks with the OSU micro-benchmarks
 mpirun -n 2 osu_latency      # same switch, same group, across groups
@@ -368,7 +431,7 @@ mpirun -n 512 osu_alltoall   # stress the global links</code></pre>
 </section>
 
 <section id="limits">
-<h2><span class="n">12</span>Limits, risks and open questions</h2>
+<h2><span class="n">13</span>Limits, risks and open questions</h2>
 <ul>
 <li><b>Ecosystem concentration.</b> Slingshot is designed and sold by HPE. Ultra Ethernet is the route toward multi-vendor.</li>
 <li><b>Benchmarks are not your workload.</b> HPL and HPCG are indicators, not guarantees. Test your own codes.</li>
@@ -388,8 +451,11 @@ mpirun -n 512 osu_alltoall   # stress the global links</code></pre>
 <li>HPE Slingshot interconnect 400 product page. buy.hpe.com</li>
 <li>TOP500 Highlights, November 2025. top500.org/lists/top500/2025/11/highs/</li>
 <li>HPCG, November 2025. top500.org/lists/hpcg/2025/11/</li>
+<li>NERSC. <i>Perlmutter Architecture</i>. docs.nersc.gov/systems/perlmutter/architecture/ (chassis figure reproduced with attribution)</li>
+<li>NERSC. <i>Perlmutter Timeline</i>. docs.nersc.gov/systems/perlmutter/timeline/</li>
+<li>NERSC. <i>Network (Slingshot host software settings)</i>. docs.nersc.gov/performance/network/</li>
 </ol>
-<p class="sub">Derived figures (HPL ÷ HPCG ratios, sizing table, cable and power estimates) are my calculations from the numbers above. Competitive comparisons are qualitative and should be checked against current vendor data.</p>
+<p class="sub">Derived figures (HPL ÷ HPCG ratios, sizing table, cable and power estimates, Perlmutter GPU-node injection of 4 × 25 GB/s) are my calculations from the numbers above. Competitive comparisons are qualitative and should be checked against current vendor data.</p>
 </section>
 </main>
 <footer class="footer"><a href="/super-simplified/">Return to Super Simplified ↗</a></footer>
