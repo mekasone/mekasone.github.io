@@ -5,6328 +5,13 @@
 `);for(l=a=0;a<S.length&&!S[a].includes("DetermineComponentFrameRoot");)a++;for(;l<w.length&&!w[l].includes("DetermineComponentFrameRoot");)l++;if(a===S.length||l===w.length)for(a=S.length-1,l=w.length-1;1<=a&&0<=l&&S[a]!==w[l];)l--;for(;1<=a&&0<=l;a--,l--)if(S[a]!==w[l]){if(a!==1||l!==1)do if(a--,l--,0>l||S[a]!==w[l]){var L=`
 `+S[a].replace(" at new "," at ");return t.displayName&&L.includes("<anonymous>")&&(L=L.replace("<anonymous>",t.displayName)),L}while(1<=a&&0<=l);break}}}finally{_r=!1,Error.prepareStackTrace=n}return(n=t?t.displayName||t.name:"")?ji(n):""}function k0(t){switch(t.tag){case 26:case 27:case 5:return ji(t.type);case 16:return ji("Lazy");case 13:return ji("Suspense");case 19:return ji("SuspenseList");case 0:case 15:return Lr(t.type,!1);case 11:return Lr(t.type.render,!1);case 1:return Lr(t.type,!0);case 31:return ji("Activity");default:return""}}function Nf(t){try{var e="";do e+=k0(t),t=t.return;while(t);return e}catch(n){return`
 Error generating stack: `+n.message+`
-`+n.stack}}function Me(t){switch(typeof t){case"bigint":case"boolean":case"number":case"string":case"undefined":return t;case"object":return t;default:return""}}function Of(t){var e=t.type;return(t=t.nodeName)&&t.toLowerCase()==="input"&&(e==="checkbox"||e==="radio")}function Y0(t){var e=Of(t)?"checked":"value",n=Object.getOwnPropertyDescriptor(t.constructor.prototype,e),a=""+t[e];if(!t.hasOwnProperty(e)&&typeof n<"u"&&typeof n.get=="function"&&typeof n.set=="function"){var l=n.get,u=n.set;return Object.defineProperty(t,e,{configurable:!0,get:function(){return l.call(this)},set:function(m){a=""+m,u.call(this,m)}}),Object.defineProperty(t,e,{enumerable:n.enumerable}),{getValue:function(){return a},setValue:function(m){a=""+m},stopTracking:function(){t._valueTracker=null,delete t[e]}}}}function ks(t){t._valueTracker||(t._valueTracker=Y0(t))}function zf(t){if(!t)return!1;var e=t._valueTracker;if(!e)return!0;var n=e.getValue(),a="";return t&&(a=Of(t)?t.checked?"true":"false":t.value),t=a,t!==n?(e.setValue(t),!0):!1}function Ys(t){if(t=t||(typeof document<"u"?document:void 0),typeof t>"u")return null;try{return t.activeElement||t.body}catch{return t.body}}var q0=/[\n"\\]/g;function De(t){return t.replace(q0,function(e){return"\\"+e.charCodeAt(0).toString(16)+" "})}function Gr(t,e,n,a,l,u,m,g){t.name="",m!=null&&typeof m!="function"&&typeof m!="symbol"&&typeof m!="boolean"?t.type=m:t.removeAttribute("type"),e!=null?m==="number"?(e===0&&t.value===""||t.value!=e)&&(t.value=""+Me(e)):t.value!==""+Me(e)&&(t.value=""+Me(e)):m!=="submit"&&m!=="reset"||t.removeAttribute("value"),e!=null?Hr(t,m,Me(e)):n!=null?Hr(t,m,Me(n)):a!=null&&t.removeAttribute("value"),l==null&&u!=null&&(t.defaultChecked=!!u),l!=null&&(t.checked=l&&typeof l!="function"&&typeof l!="symbol"),g!=null&&typeof g!="function"&&typeof g!="symbol"&&typeof g!="boolean"?t.name=""+Me(g):t.removeAttribute("name")}function Uf(t,e,n,a,l,u,m,g){if(u!=null&&typeof u!="function"&&typeof u!="symbol"&&typeof u!="boolean"&&(t.type=u),e!=null||n!=null){if(!(u!=="submit"&&u!=="reset"||e!=null))return;n=n!=null?""+Me(n):"",e=e!=null?""+Me(e):n,g||e===t.value||(t.value=e),t.defaultValue=e}a=a??l,a=typeof a!="function"&&typeof a!="symbol"&&!!a,t.checked=g?t.checked:!!a,t.defaultChecked=!!a,m!=null&&typeof m!="function"&&typeof m!="symbol"&&typeof m!="boolean"&&(t.name=m)}function Hr(t,e,n){e==="number"&&Ys(t.ownerDocument)===t||t.defaultValue===""+n||(t.defaultValue=""+n)}function Ei(t,e,n,a){if(t=t.options,e){e={};for(var l=0;l<n.length;l++)e["$"+n[l]]=!0;for(n=0;n<t.length;n++)l=e.hasOwnProperty("$"+t[n].value),t[n].selected!==l&&(t[n].selected=l),l&&a&&(t[n].defaultSelected=!0)}else{for(n=""+Me(n),e=null,l=0;l<t.length;l++){if(t[l].value===n){t[l].selected=!0,a&&(t[l].defaultSelected=!0);return}e!==null||t[l].disabled||(e=t[l])}e!==null&&(e.selected=!0)}}function Vf(t,e,n){if(e!=null&&(e=""+Me(e),e!==t.value&&(t.value=e),n==null)){t.defaultValue!==e&&(t.defaultValue=e);return}t.defaultValue=n!=null?""+Me(n):""}function Bf(t,e,n,a){if(e==null){if(a!=null){if(n!=null)throw Error(o(92));if(At(a)){if(1<a.length)throw Error(o(93));a=a[0]}n=a}n==null&&(n=""),e=n}n=Me(e),t.defaultValue=n,a=t.textContent,a===n&&a!==""&&a!==null&&(t.value=a)}function Mi(t,e){if(e){var n=t.firstChild;if(n&&n===t.lastChild&&n.nodeType===3){n.nodeValue=e;return}}t.textContent=e}var X0=new Set("animationIterationCount aspectRatio borderImageOutset borderImageSlice borderImageWidth boxFlex boxFlexGroup boxOrdinalGroup columnCount columns flex flexGrow flexPositive flexShrink flexNegative flexOrder gridArea gridRow gridRowEnd gridRowSpan gridRowStart gridColumn gridColumnEnd gridColumnSpan gridColumnStart fontWeight lineClamp lineHeight opacity order orphans scale tabSize widows zIndex zoom fillOpacity floodOpacity stopOpacity strokeDasharray strokeDashoffset strokeMiterlimit strokeOpacity strokeWidth MozAnimationIterationCount MozBoxFlex MozBoxFlexGroup MozLineClamp msAnimationIterationCount msFlex msZoom msFlexGrow msFlexNegative msFlexOrder msFlexPositive msFlexShrink msGridColumn msGridColumnSpan msGridRow msGridRowSpan WebkitAnimationIterationCount WebkitBoxFlex WebKitBoxFlexGroup WebkitBoxOrdinalGroup WebkitColumnCount WebkitColumns WebkitFlex WebkitFlexGrow WebkitFlexPositive WebkitFlexShrink WebkitLineClamp".split(" "));function _f(t,e,n){var a=e.indexOf("--")===0;n==null||typeof n=="boolean"||n===""?a?t.setProperty(e,""):e==="float"?t.cssFloat="":t[e]="":a?t.setProperty(e,n):typeof n!="number"||n===0||X0.has(e)?e==="float"?t.cssFloat=n:t[e]=(""+n).trim():t[e]=n+"px"}function Lf(t,e,n){if(e!=null&&typeof e!="object")throw Error(o(62));if(t=t.style,n!=null){for(var a in n)!n.hasOwnProperty(a)||e!=null&&e.hasOwnProperty(a)||(a.indexOf("--")===0?t.setProperty(a,""):a==="float"?t.cssFloat="":t[a]="");for(var l in e)a=e[l],e.hasOwnProperty(l)&&n[l]!==a&&_f(t,l,a)}else for(var u in e)e.hasOwnProperty(u)&&_f(t,u,e[u])}function kr(t){if(t.indexOf("-")===-1)return!1;switch(t){case"annotation-xml":case"color-profile":case"font-face":case"font-face-src":case"font-face-uri":case"font-face-format":case"font-face-name":case"missing-glyph":return!1;default:return!0}}var P0=new Map([["acceptCharset","accept-charset"],["htmlFor","for"],["httpEquiv","http-equiv"],["crossOrigin","crossorigin"],["accentHeight","accent-height"],["alignmentBaseline","alignment-baseline"],["arabicForm","arabic-form"],["baselineShift","baseline-shift"],["capHeight","cap-height"],["clipPath","clip-path"],["clipRule","clip-rule"],["colorInterpolation","color-interpolation"],["colorInterpolationFilters","color-interpolation-filters"],["colorProfile","color-profile"],["colorRendering","color-rendering"],["dominantBaseline","dominant-baseline"],["enableBackground","enable-background"],["fillOpacity","fill-opacity"],["fillRule","fill-rule"],["floodColor","flood-color"],["floodOpacity","flood-opacity"],["fontFamily","font-family"],["fontSize","font-size"],["fontSizeAdjust","font-size-adjust"],["fontStretch","font-stretch"],["fontStyle","font-style"],["fontVariant","font-variant"],["fontWeight","font-weight"],["glyphName","glyph-name"],["glyphOrientationHorizontal","glyph-orientation-horizontal"],["glyphOrientationVertical","glyph-orientation-vertical"],["horizAdvX","horiz-adv-x"],["horizOriginX","horiz-origin-x"],["imageRendering","image-rendering"],["letterSpacing","letter-spacing"],["lightingColor","lighting-color"],["markerEnd","marker-end"],["markerMid","marker-mid"],["markerStart","marker-start"],["overlinePosition","overline-position"],["overlineThickness","overline-thickness"],["paintOrder","paint-order"],["panose-1","panose-1"],["pointerEvents","pointer-events"],["renderingIntent","rendering-intent"],["shapeRendering","shape-rendering"],["stopColor","stop-color"],["stopOpacity","stop-opacity"],["strikethroughPosition","strikethrough-position"],["strikethroughThickness","strikethrough-thickness"],["strokeDasharray","stroke-dasharray"],["strokeDashoffset","stroke-dashoffset"],["strokeLinecap","stroke-linecap"],["strokeLinejoin","stroke-linejoin"],["strokeMiterlimit","stroke-miterlimit"],["strokeOpacity","stroke-opacity"],["strokeWidth","stroke-width"],["textAnchor","text-anchor"],["textDecoration","text-decoration"],["textRendering","text-rendering"],["transformOrigin","transform-origin"],["underlinePosition","underline-position"],["underlineThickness","underline-thickness"],["unicodeBidi","unicode-bidi"],["unicodeRange","unicode-range"],["unitsPerEm","units-per-em"],["vAlphabetic","v-alphabetic"],["vHanging","v-hanging"],["vIdeographic","v-ideographic"],["vMathematical","v-mathematical"],["vectorEffect","vector-effect"],["vertAdvY","vert-adv-y"],["vertOriginX","vert-origin-x"],["vertOriginY","vert-origin-y"],["wordSpacing","word-spacing"],["writingMode","writing-mode"],["xmlnsXlink","xmlns:xlink"],["xHeight","x-height"]]),Z0=/^[\u0000-\u001F ]*j[\r\n\t]*a[\r\n\t]*v[\r\n\t]*a[\r\n\t]*s[\r\n\t]*c[\r\n\t]*r[\r\n\t]*i[\r\n\t]*p[\r\n\t]*t[\r\n\t]*:/i;function qs(t){return Z0.test(""+t)?"javascript:throw new Error('React has blocked a javascript: URL as a security precaution.')":t}var Yr=null;function qr(t){return t=t.target||t.srcElement||window,t.correspondingUseElement&&(t=t.correspondingUseElement),t.nodeType===3?t.parentNode:t}var Di=null,Ci=null;function Gf(t){var e=Si(t);if(e&&(t=e.stateNode)){var n=t[ce]||null;t:switch(t=e.stateNode,e.type){case"input":if(Gr(t,n.value,n.defaultValue,n.defaultValue,n.checked,n.defaultChecked,n.type,n.name),e=n.name,n.type==="radio"&&e!=null){for(n=t;n.parentNode;)n=n.parentNode;for(n=n.querySelectorAll('input[name="'+De(""+e)+'"][type="radio"]'),e=0;e<n.length;e++){var a=n[e];if(a!==t&&a.form===t.form){var l=a[ce]||null;if(!l)throw Error(o(90));Gr(a,l.value,l.defaultValue,l.defaultValue,l.checked,l.defaultChecked,l.type,l.name)}}for(e=0;e<n.length;e++)a=n[e],a.form===t.form&&zf(a)}break t;case"textarea":Vf(t,n.value,n.defaultValue);break t;case"select":e=n.value,e!=null&&Ei(t,!!n.multiple,e,!1)}}}var Xr=!1;function Hf(t,e,n){if(Xr)return t(e,n);Xr=!0;try{var a=t(e);return a}finally{if(Xr=!1,(Di!==null||Ci!==null)&&(Cl(),Di&&(e=Di,t=Ci,Ci=Di=null,Gf(e),t)))for(e=0;e<t.length;e++)Gf(t[e])}}function Ta(t,e){var n=t.stateNode;if(n===null)return null;var a=n[ce]||null;if(a===null)return null;n=a[e];t:switch(e){case"onClick":case"onClickCapture":case"onDoubleClick":case"onDoubleClickCapture":case"onMouseDown":case"onMouseDownCapture":case"onMouseMove":case"onMouseMoveCapture":case"onMouseUp":case"onMouseUpCapture":case"onMouseEnter":(a=!a.disabled)||(t=t.type,a=!(t==="button"||t==="input"||t==="select"||t==="textarea")),t=!a;break t;default:t=!1}if(t)return null;if(n&&typeof n!="function")throw Error(o(231,e,typeof n));return n}var en=!(typeof window>"u"||typeof window.document>"u"||typeof window.document.createElement>"u"),Pr=!1;if(en)try{var Aa={};Object.defineProperty(Aa,"passive",{get:function(){Pr=!0}}),window.addEventListener("test",Aa,Aa),window.removeEventListener("test",Aa,Aa)}catch{Pr=!1}var Sn=null,Zr=null,Xs=null;function kf(){if(Xs)return Xs;var t,e=Zr,n=e.length,a,l="value"in Sn?Sn.value:Sn.textContent,u=l.length;for(t=0;t<n&&e[t]===l[t];t++);var m=n-t;for(a=1;a<=m&&e[n-a]===l[u-a];a++);return Xs=l.slice(t,1<a?1-a:void 0)}function Ps(t){var e=t.keyCode;return"charCode"in t?(t=t.charCode,t===0&&e===13&&(t=13)):t=e,t===10&&(t=13),32<=t||t===13?t:0}function Zs(){return!0}function Yf(){return!1}function fe(t){function e(n,a,l,u,m){this._reactName=n,this._targetInst=l,this.type=a,this.nativeEvent=u,this.target=m,this.currentTarget=null;for(var g in t)t.hasOwnProperty(g)&&(n=t[g],this[g]=n?n(u):u[g]);return this.isDefaultPrevented=(u.defaultPrevented!=null?u.defaultPrevented:u.returnValue===!1)?Zs:Yf,this.isPropagationStopped=Yf,this}return v(e.prototype,{preventDefault:function(){this.defaultPrevented=!0;var n=this.nativeEvent;n&&(n.preventDefault?n.preventDefault():typeof n.returnValue!="unknown"&&(n.returnValue=!1),this.isDefaultPrevented=Zs)},stopPropagation:function(){var n=this.nativeEvent;n&&(n.stopPropagation?n.stopPropagation():typeof n.cancelBubble!="unknown"&&(n.cancelBubble=!0),this.isPropagationStopped=Zs)},persist:function(){},isPersistent:Zs}),e}var Jn={eventPhase:0,bubbles:0,cancelable:0,timeStamp:function(t){return t.timeStamp||Date.now()},defaultPrevented:0,isTrusted:0},Ks=fe(Jn),ja=v({},Jn,{view:0,detail:0}),K0=fe(ja),Kr,Qr,Ea,Qs=v({},ja,{screenX:0,screenY:0,clientX:0,clientY:0,pageX:0,pageY:0,ctrlKey:0,shiftKey:0,altKey:0,metaKey:0,getModifierState:Jr,button:0,buttons:0,relatedTarget:function(t){return t.relatedTarget===void 0?t.fromElement===t.srcElement?t.toElement:t.fromElement:t.relatedTarget},movementX:function(t){return"movementX"in t?t.movementX:(t!==Ea&&(Ea&&t.type==="mousemove"?(Kr=t.screenX-Ea.screenX,Qr=t.screenY-Ea.screenY):Qr=Kr=0,Ea=t),Kr)},movementY:function(t){return"movementY"in t?t.movementY:Qr}}),qf=fe(Qs),Q0=v({},Qs,{dataTransfer:0}),F0=fe(Q0),J0=v({},ja,{relatedTarget:0}),Fr=fe(J0),W0=v({},Jn,{animationName:0,elapsedTime:0,pseudoElement:0}),$0=fe(W0),I0=v({},Jn,{clipboardData:function(t){return"clipboardData"in t?t.clipboardData:window.clipboardData}}),tx=fe(I0),ex=v({},Jn,{data:0}),Xf=fe(ex),nx={Esc:"Escape",Spacebar:" ",Left:"ArrowLeft",Up:"ArrowUp",Right:"ArrowRight",Down:"ArrowDown",Del:"Delete",Win:"OS",Menu:"ContextMenu",Apps:"ContextMenu",Scroll:"ScrollLock",MozPrintableKey:"Unidentified"},ix={8:"Backspace",9:"Tab",12:"Clear",13:"Enter",16:"Shift",17:"Control",18:"Alt",19:"Pause",20:"CapsLock",27:"Escape",32:" ",33:"PageUp",34:"PageDown",35:"End",36:"Home",37:"ArrowLeft",38:"ArrowUp",39:"ArrowRight",40:"ArrowDown",45:"Insert",46:"Delete",112:"F1",113:"F2",114:"F3",115:"F4",116:"F5",117:"F6",118:"F7",119:"F8",120:"F9",121:"F10",122:"F11",123:"F12",144:"NumLock",145:"ScrollLock",224:"Meta"},ax={Alt:"altKey",Control:"ctrlKey",Meta:"metaKey",Shift:"shiftKey"};function sx(t){var e=this.nativeEvent;return e.getModifierState?e.getModifierState(t):(t=ax[t])?!!e[t]:!1}function Jr(){return sx}var lx=v({},ja,{key:function(t){if(t.key){var e=nx[t.key]||t.key;if(e!=="Unidentified")return e}return t.type==="keypress"?(t=Ps(t),t===13?"Enter":String.fromCharCode(t)):t.type==="keydown"||t.type==="keyup"?ix[t.keyCode]||"Unidentified":""},code:0,location:0,ctrlKey:0,shiftKey:0,altKey:0,metaKey:0,repeat:0,locale:0,getModifierState:Jr,charCode:function(t){return t.type==="keypress"?Ps(t):0},keyCode:function(t){return t.type==="keydown"||t.type==="keyup"?t.keyCode:0},which:function(t){return t.type==="keypress"?Ps(t):t.type==="keydown"||t.type==="keyup"?t.keyCode:0}}),rx=fe(lx),ox=v({},Qs,{pointerId:0,width:0,height:0,pressure:0,tangentialPressure:0,tiltX:0,tiltY:0,twist:0,pointerType:0,isPrimary:0}),Pf=fe(ox),ux=v({},ja,{touches:0,targetTouches:0,changedTouches:0,altKey:0,metaKey:0,ctrlKey:0,shiftKey:0,getModifierState:Jr}),cx=fe(ux),fx=v({},Jn,{propertyName:0,elapsedTime:0,pseudoElement:0}),hx=fe(fx),dx=v({},Qs,{deltaX:function(t){return"deltaX"in t?t.deltaX:"wheelDeltaX"in t?-t.wheelDeltaX:0},deltaY:function(t){return"deltaY"in t?t.deltaY:"wheelDeltaY"in t?-t.wheelDeltaY:"wheelDelta"in t?-t.wheelDelta:0},deltaZ:0,deltaMode:0}),mx=fe(dx),px=v({},Jn,{newState:0,oldState:0}),yx=fe(px),gx=[9,13,27,32],Wr=en&&"CompositionEvent"in window,Ma=null;en&&"documentMode"in document&&(Ma=document.documentMode);var xx=en&&"TextEvent"in window&&!Ma,Zf=en&&(!Wr||Ma&&8<Ma&&11>=Ma),Kf=" ",Qf=!1;function Ff(t,e){switch(t){case"keyup":return gx.indexOf(e.keyCode)!==-1;case"keydown":return e.keyCode!==229;case"keypress":case"mousedown":case"focusout":return!0;default:return!1}}function Jf(t){return t=t.detail,typeof t=="object"&&"data"in t?t.data:null}var wi=!1;function vx(t,e){switch(t){case"compositionend":return Jf(e);case"keypress":return e.which!==32?null:(Qf=!0,Kf);case"textInput":return t=e.data,t===Kf&&Qf?null:t;default:return null}}function bx(t,e){if(wi)return t==="compositionend"||!Wr&&Ff(t,e)?(t=kf(),Xs=Zr=Sn=null,wi=!1,t):null;switch(t){case"paste":return null;case"keypress":if(!(e.ctrlKey||e.altKey||e.metaKey)||e.ctrlKey&&e.altKey){if(e.char&&1<e.char.length)return e.char;if(e.which)return String.fromCharCode(e.which)}return null;case"compositionend":return Zf&&e.locale!=="ko"?null:e.data;default:return null}}var Sx={color:!0,date:!0,datetime:!0,"datetime-local":!0,email:!0,month:!0,number:!0,password:!0,range:!0,search:!0,tel:!0,text:!0,time:!0,url:!0,week:!0};function Wf(t){var e=t&&t.nodeName&&t.nodeName.toLowerCase();return e==="input"?!!Sx[t.type]:e==="textarea"}function $f(t,e,n,a){Di?Ci?Ci.push(a):Ci=[a]:Di=a,e=Ul(e,"onChange"),0<e.length&&(n=new Ks("onChange","change",null,n,a),t.push({event:n,listeners:e}))}var Da=null,Ca=null;function Tx(t){Om(t,0)}function Fs(t){var e=Sa(t);if(zf(e))return t}function If(t,e){if(t==="change")return e}var th=!1;if(en){var $r;if(en){var Ir="oninput"in document;if(!Ir){var eh=document.createElement("div");eh.setAttribute("oninput","return;"),Ir=typeof eh.oninput=="function"}$r=Ir}else $r=!1;th=$r&&(!document.documentMode||9<document.documentMode)}function nh(){Da&&(Da.detachEvent("onpropertychange",ih),Ca=Da=null)}function ih(t){if(t.propertyName==="value"&&Fs(Ca)){var e=[];$f(e,Ca,t,qr(t)),Hf(Tx,e)}}function Ax(t,e,n){t==="focusin"?(nh(),Da=e,Ca=n,Da.attachEvent("onpropertychange",ih)):t==="focusout"&&nh()}function jx(t){if(t==="selectionchange"||t==="keyup"||t==="keydown")return Fs(Ca)}function Ex(t,e){if(t==="click")return Fs(e)}function Mx(t,e){if(t==="input"||t==="change")return Fs(e)}function Dx(t,e){return t===e&&(t!==0||1/t===1/e)||t!==t&&e!==e}var xe=typeof Object.is=="function"?Object.is:Dx;function wa(t,e){if(xe(t,e))return!0;if(typeof t!="object"||t===null||typeof e!="object"||e===null)return!1;var n=Object.keys(t),a=Object.keys(e);if(n.length!==a.length)return!1;for(a=0;a<n.length;a++){var l=n[a];if(!Cr.call(e,l)||!xe(t[l],e[l]))return!1}return!0}function ah(t){for(;t&&t.firstChild;)t=t.firstChild;return t}function sh(t,e){var n=ah(t);t=0;for(var a;n;){if(n.nodeType===3){if(a=t+n.textContent.length,t<=e&&a>=e)return{node:n,offset:e-t};t=a}t:{for(;n;){if(n.nextSibling){n=n.nextSibling;break t}n=n.parentNode}n=void 0}n=ah(n)}}function lh(t,e){return t&&e?t===e?!0:t&&t.nodeType===3?!1:e&&e.nodeType===3?lh(t,e.parentNode):"contains"in t?t.contains(e):t.compareDocumentPosition?!!(t.compareDocumentPosition(e)&16):!1:!1}function rh(t){t=t!=null&&t.ownerDocument!=null&&t.ownerDocument.defaultView!=null?t.ownerDocument.defaultView:window;for(var e=Ys(t.document);e instanceof t.HTMLIFrameElement;){try{var n=typeof e.contentWindow.location.href=="string"}catch{n=!1}if(n)t=e.contentWindow;else break;e=Ys(t.document)}return e}function to(t){var e=t&&t.nodeName&&t.nodeName.toLowerCase();return e&&(e==="input"&&(t.type==="text"||t.type==="search"||t.type==="tel"||t.type==="url"||t.type==="password")||e==="textarea"||t.contentEditable==="true")}var Cx=en&&"documentMode"in document&&11>=document.documentMode,Ri=null,eo=null,Ra=null,no=!1;function oh(t,e,n){var a=n.window===n?n.document:n.nodeType===9?n:n.ownerDocument;no||Ri==null||Ri!==Ys(a)||(a=Ri,"selectionStart"in a&&to(a)?a={start:a.selectionStart,end:a.selectionEnd}:(a=(a.ownerDocument&&a.ownerDocument.defaultView||window).getSelection(),a={anchorNode:a.anchorNode,anchorOffset:a.anchorOffset,focusNode:a.focusNode,focusOffset:a.focusOffset}),Ra&&wa(Ra,a)||(Ra=a,a=Ul(eo,"onSelect"),0<a.length&&(e=new Ks("onSelect","select",null,e,n),t.push({event:e,listeners:a}),e.target=Ri)))}function Wn(t,e){var n={};return n[t.toLowerCase()]=e.toLowerCase(),n["Webkit"+t]="webkit"+e,n["Moz"+t]="moz"+e,n}var Ni={animationend:Wn("Animation","AnimationEnd"),animationiteration:Wn("Animation","AnimationIteration"),animationstart:Wn("Animation","AnimationStart"),transitionrun:Wn("Transition","TransitionRun"),transitionstart:Wn("Transition","TransitionStart"),transitioncancel:Wn("Transition","TransitionCancel"),transitionend:Wn("Transition","TransitionEnd")},io={},uh={};en&&(uh=document.createElement("div").style,"AnimationEvent"in window||(delete Ni.animationend.animation,delete Ni.animationiteration.animation,delete Ni.animationstart.animation),"TransitionEvent"in window||delete Ni.transitionend.transition);function $n(t){if(io[t])return io[t];if(!Ni[t])return t;var e=Ni[t],n;for(n in e)if(e.hasOwnProperty(n)&&n in uh)return io[t]=e[n];return t}var ch=$n("animationend"),fh=$n("animationiteration"),hh=$n("animationstart"),wx=$n("transitionrun"),Rx=$n("transitionstart"),Nx=$n("transitioncancel"),dh=$n("transitionend"),mh=new Map,ao="abort auxClick beforeToggle cancel canPlay canPlayThrough click close contextMenu copy cut drag dragEnd dragEnter dragExit dragLeave dragOver dragStart drop durationChange emptied encrypted ended error gotPointerCapture input invalid keyDown keyPress keyUp load loadedData loadedMetadata loadStart lostPointerCapture mouseDown mouseMove mouseOut mouseOver mouseUp paste pause play playing pointerCancel pointerDown pointerMove pointerOut pointerOver pointerUp progress rateChange reset resize seeked seeking stalled submit suspend timeUpdate touchCancel touchEnd touchStart volumeChange scroll toggle touchMove waiting wheel".split(" ");ao.push("scrollEnd");function _e(t,e){mh.set(t,e),Fn(e,[t])}var ph=new WeakMap;function Ce(t,e){if(typeof t=="object"&&t!==null){var n=ph.get(t);return n!==void 0?n:(e={value:t,source:e,stack:Nf(e)},ph.set(t,e),e)}return{value:t,source:e,stack:Nf(e)}}var we=[],Oi=0,so=0;function Js(){for(var t=Oi,e=so=Oi=0;e<t;){var n=we[e];we[e++]=null;var a=we[e];we[e++]=null;var l=we[e];we[e++]=null;var u=we[e];if(we[e++]=null,a!==null&&l!==null){var m=a.pending;m===null?l.next=l:(l.next=m.next,m.next=l),a.pending=l}u!==0&&yh(n,l,u)}}function Ws(t,e,n,a){we[Oi++]=t,we[Oi++]=e,we[Oi++]=n,we[Oi++]=a,so|=a,t.lanes|=a,t=t.alternate,t!==null&&(t.lanes|=a)}function lo(t,e,n,a){return Ws(t,e,n,a),$s(t)}function zi(t,e){return Ws(t,null,null,e),$s(t)}function yh(t,e,n){t.lanes|=n;var a=t.alternate;a!==null&&(a.lanes|=n);for(var l=!1,u=t.return;u!==null;)u.childLanes|=n,a=u.alternate,a!==null&&(a.childLanes|=n),u.tag===22&&(t=u.stateNode,t===null||t._visibility&1||(l=!0)),t=u,u=u.return;return t.tag===3?(u=t.stateNode,l&&e!==null&&(l=31-ge(n),t=u.hiddenUpdates,a=t[l],a===null?t[l]=[e]:a.push(e),e.lane=n|536870912),u):null}function $s(t){if(50<es)throw es=0,du=null,Error(o(185));for(var e=t.return;e!==null;)t=e,e=t.return;return t.tag===3?t.stateNode:null}var Ui={};function Ox(t,e,n,a){this.tag=t,this.key=n,this.sibling=this.child=this.return=this.stateNode=this.type=this.elementType=null,this.index=0,this.refCleanup=this.ref=null,this.pendingProps=e,this.dependencies=this.memoizedState=this.updateQueue=this.memoizedProps=null,this.mode=a,this.subtreeFlags=this.flags=0,this.deletions=null,this.childLanes=this.lanes=0,this.alternate=null}function ve(t,e,n,a){return new Ox(t,e,n,a)}function ro(t){return t=t.prototype,!(!t||!t.isReactComponent)}function nn(t,e){var n=t.alternate;return n===null?(n=ve(t.tag,e,t.key,t.mode),n.elementType=t.elementType,n.type=t.type,n.stateNode=t.stateNode,n.alternate=t,t.alternate=n):(n.pendingProps=e,n.type=t.type,n.flags=0,n.subtreeFlags=0,n.deletions=null),n.flags=t.flags&65011712,n.childLanes=t.childLanes,n.lanes=t.lanes,n.child=t.child,n.memoizedProps=t.memoizedProps,n.memoizedState=t.memoizedState,n.updateQueue=t.updateQueue,e=t.dependencies,n.dependencies=e===null?null:{lanes:e.lanes,firstContext:e.firstContext},n.sibling=t.sibling,n.index=t.index,n.ref=t.ref,n.refCleanup=t.refCleanup,n}function gh(t,e){t.flags&=65011714;var n=t.alternate;return n===null?(t.childLanes=0,t.lanes=e,t.child=null,t.subtreeFlags=0,t.memoizedProps=null,t.memoizedState=null,t.updateQueue=null,t.dependencies=null,t.stateNode=null):(t.childLanes=n.childLanes,t.lanes=n.lanes,t.child=n.child,t.subtreeFlags=0,t.deletions=null,t.memoizedProps=n.memoizedProps,t.memoizedState=n.memoizedState,t.updateQueue=n.updateQueue,t.type=n.type,e=n.dependencies,t.dependencies=e===null?null:{lanes:e.lanes,firstContext:e.firstContext}),t}function Is(t,e,n,a,l,u){var m=0;if(a=t,typeof t=="function")ro(t)&&(m=1);else if(typeof t=="string")m=Uv(t,n,B.current)?26:t==="html"||t==="head"||t==="body"?27:5;else t:switch(t){case lt:return t=ve(31,n,e,l),t.elementType=lt,t.lanes=u,t;case C:return In(n.children,l,u,e);case H:m=8,l|=24;break;case V:return t=ve(12,n,e,l|2),t.elementType=V,t.lanes=u,t;case Z:return t=ve(13,n,e,l),t.elementType=Z,t.lanes=u,t;case nt:return t=ve(19,n,e,l),t.elementType=nt,t.lanes=u,t;default:if(typeof t=="object"&&t!==null)switch(t.$$typeof){case G:case _:m=10;break t;case q:m=9;break t;case k:m=11;break t;case at:m=14;break t;case Q:m=16,a=null;break t}m=29,n=Error(o(130,t===null?"null":typeof t,"")),a=null}return e=ve(m,n,e,l),e.elementType=t,e.type=a,e.lanes=u,e}function In(t,e,n,a){return t=ve(7,t,a,e),t.lanes=n,t}function oo(t,e,n){return t=ve(6,t,null,e),t.lanes=n,t}function uo(t,e,n){return e=ve(4,t.children!==null?t.children:[],t.key,e),e.lanes=n,e.stateNode={containerInfo:t.containerInfo,pendingChildren:null,implementation:t.implementation},e}var Vi=[],Bi=0,tl=null,el=0,Re=[],Ne=0,ti=null,an=1,sn="";function ei(t,e){Vi[Bi++]=el,Vi[Bi++]=tl,tl=t,el=e}function xh(t,e,n){Re[Ne++]=an,Re[Ne++]=sn,Re[Ne++]=ti,ti=t;var a=an;t=sn;var l=32-ge(a)-1;a&=~(1<<l),n+=1;var u=32-ge(e)+l;if(30<u){var m=l-l%5;u=(a&(1<<m)-1).toString(32),a>>=m,l-=m,an=1<<32-ge(e)+l|n<<l|a,sn=u+t}else an=1<<u|n<<l|a,sn=t}function co(t){t.return!==null&&(ei(t,1),xh(t,1,0))}function fo(t){for(;t===tl;)tl;ÛˆÞ
-K‹J^Ý\ËYÏ]\ËšÙ^O[‹\ËœÚX›[™Ï]\Ë˜Ú[]\Ëœ™]\›]\ËœÝ]S›ÙO]\Ë\O]\Ë™[[Y[\O[[\Ëš[™^L\Ëœ™YÛX[\]\Ëœ™Y[[\Ëœ[™[™Ô›ÜÏYK\Ë™\[™[˜ÚY\Ï]\Ë›Y[[Ú^™YÝ]O]\Ë\]T]Y]YO]\Ë›Y[[Ú^™Y›ÜÏ[[\Ë›[ÙOXK\ËœÝX™YQ›YÜÏ]\Ë™›YÜÏL\Ë™[][ÛœÏ[[\Ë˜Ú[[™\Ï]\Ë›[™\ÏL\Ë˜[\›˜]O[[Y[˜Ý[Ûˆ™JK‹J^Ü™]\›ˆ™]ÈÞ
-K‹J_Y[˜Ý[Ûˆ›Ê
-^Ü™]\›ˆ]œ›ÝÝ\KJ]]š\Ô™XXÝÛÛ\Û™[
-_Y[˜Ý[Ûˆ›ŠJ^Ý˜\ˆ]˜[\›˜]NÜ™]\›ˆOO[[Ê]™JYËKšÙ^K›[ÙJK‹™[[Y[\O]™[[Y[\K‹\O]\K‹œÝ]S›ÙO]œÝ]S›ÙK‹˜[\›˜]O]˜[\›˜]O[ŠNŠ‹œ[™[™Ô›ÜÏYK‹\O]\K‹™›YÜÏL‹œÝX™YQ›YÜÏL‹™[][ÛœÏ[[
-K‹™›YÜÏ]™›YÜÉLLMÌL‹‹˜Ú[[™\Ï]˜Ú[[™\Ë‹›[™\Ï]›[™\Ë‹˜Ú[]˜Ú[‹›Y[[Ú^™Y›ÜÏ]›Y[[Ú^™Y›ÜË‹›Y[[Ú^™YÝ]O]›Y[[Ú^™YÝ]K‹\]T]Y]YO]\]T]Y]YKO]™\[™[˜ÚY\Ë‹™\[™[˜ÚY\ÏYOOO[[Û[žÛ[™\Î™K›[™\Ëš\œÝÛÛ^™K™š\œÝÛÛ^K‹œÚX›[™Ï]œÚX›[™Ë‹š[™^]š[™^‹œ™Y]œ™Y‹‹œ™YÛX[\]œ™YÛX[\ŸY[˜Ý[ÛˆÚ
-J^Ý™›YÜÉMLLMÌMÝ˜\ˆ]˜[\›˜]NÜ™]\›ˆOO[[Ê˜Ú[[™\ÏL›[™\ÏYK˜Ú[[[œÝX™YQ›YÜÏL›Y[[Ú^™Y›ÜÏ[[›Y[[Ú^™YÝ]O[[\]T]Y]YO[[™\[™[˜ÚY\Ï[[œÝ]S›ÙO[[
-NŠ˜Ú[[™\Ï[‹˜Ú[[™\Ë›[™\Ï[‹›[™\Ë˜Ú[[‹˜Ú[œÝX™YQ›YÜÏL™[][ÛœÏ[[›Y[[Ú^™Y›ÜÏ[‹›Y[[Ú^™Y›ÜË›Y[[Ú^™YÝ]O[‹›Y[[Ú^™YÝ]K\]T]Y]YO[‹\]T]Y]YK\O[‹\KO[‹™\[™[˜ÚY\Ë™\[™[˜ÚY\ÏYOOO[[Û[žÛ[™\Î™K›[™\Ëš\œÝÛÛ^™K™š\œÝÛÛ^JKY[˜Ý[Ûˆ\ÊK‹KJ^Ý˜\ˆOLÚYŠO]\[ÙˆOH™[˜Ý[ÛˆŠ\›Ê
-I‰ŠOLJNÙ[ÙHYŠ\[ÙˆOHœÝš[™ÈŠ[OU]Š‹‹˜Ý\œ™[
-OÌŽOOHš[ŸOOHšXYŸOOH˜›ÙHÌÎNÙ[ÙHœÝÚ]Ú
-
-^ØØ\ÙHœ™]\›ˆ]™JÌK‹K
-K™[[Y[\O[›[™\Ï]KØØ\ÙHÎœ™]\›ˆ[Š‹˜Ú[™[‹KJNØØ\ÙH›ONLØœ™XZÎØØ\ÙHŽœ™]\›ˆ]™JL‹‹KŠK™[[Y[\OU‹›[™\Ï]KØØ\ÙHŽœ™]\›ˆ]™JLË‹K
-K™[[Y[\OV‹›[™\Ï]KØØ\ÙHœ™]\›ˆ]™JNK‹K
-K™[[Y[\O[›[™\Ï]KÙY˜][šYŠ\[ÙˆOH›Øš™XÝ‰‰OO[[
-\ÝÚ]Ú
-‰	\[ÙŠ^ØØ\ÙHÎ˜Ø\ÙHÎ›OLLØœ™XZÈØØ\ÙHN›ONNØœ™XZÈØØ\ÙHÎ›OLLNØœ™XZÈØØ\ÙH]›OLMØœ™XZÈØØ\ÙHN›OLM‹O[[Øœ™XZÈ[OLŽKQ\œ›ÜŠÊLÌOO[[È›[Ž\[ÙˆˆŠJKO[[\™]\›ˆO]™JK‹K
-KK™[[Y[\O]K\OXKK›[™\Ï]K_Y[˜Ý[Ûˆ[ŠK‹J^Ü™]\›ˆ]™JËKJK›[™\Ï[‹Y[˜Ý[ÛˆÛÊKŠ^Ü™]\›ˆ]™J‹[JK›[™\Ï[‹Y[˜Ý[Ûˆ[ÊKŠ^Ü™]\›ˆO]™J˜Ú[™[ˆOO[[Ý˜Ú[™[Ž–×KšÙ^KJKK›[™\Ï[‹KœÝ]S›ÙO^ØÛÛZ[™\’[™›Î˜ÛÛZ[™\’[™›Ë[™[™ÐÚ[™[Ž›[[\[Y[][ÛŽš[\[Y[][ÛŸK_]˜\ˆšOV×KšOL[[[L™OV×K™OLO[[[LKÛHˆŽÙ[˜Ý[ÛˆZJJ^ÕšVÐšJÊ×OY[šVÐšJÊ×O]][Y_Y[˜Ý[Ûˆ
-KŠ^Ô™VÓ™JÊ×OX[‹™VÓ™JÊ×O\Û‹™VÓ™JÊ×O]KO]Ý˜\ˆOX[ŽÝ\ÛŽÝ˜\ˆLÌ‹YÙJJKLNØI_ŠO
-KŠÏLNÝ˜\ˆOLÌ‹YÙJJJÛÚYŠÌJ^Ý˜\ˆO[[	MNÝOJIŠOJKLJKÔÝš[™ÊÌŠKO[KO[K[LOÌ‹YÙJJJÛKÛ]JÝY[ÙH[LO_KÛ]Y[˜Ý[ÛˆÛÊ
-^Ýœ™]\›ˆOO[[	‰ŠZJJK
-K
-J_Y[˜Ý[Ûˆ›Ê
-^Ù›ÜŠÝOO]Ê]UšVËKPšWKšVÐšWO[[[UšVËKPšWKšVÐšWO[[Ù›ÜŠÝOO]NÊ]OT™VËKS™WK™VÓ™WO[[ÛT™VËKS™WK™VÓ™WO[[[T™VËKS™WK™VÓ™WO[[]˜\ˆ™O[[[[ÝHLKšO[[OHLKÏQ\œ›ÜŠÊLNJJNÙ[˜Ý[ÛˆZJ
-^Ý˜\ˆOQ\œ›ÜŠÊNˆŠJNÝ›ÝÈ˜JÙJK
-JKßY[˜Ý[Ûˆš
-
-^Ý˜\ˆO]œÝ]S›ÙK]\KO]›Y[[Ú^™Y›ÜÎÜÝÚ]Ú
-VØYWO]VØÙWOXKŠ^ØØ\ÙH™X[ÙÈŽ™Ý
-˜Ø[˜Ù[‹JKÝ
-˜ÛÜÙH‹JNØœ™XZÎØØ\ÙHšYœ˜[YHŽ˜Ø\ÙH›Øš™XÝŽ˜Ø\ÙH™[X™YŽ™Ý
-›ØY‹JNØœ™XZÎØØ\ÙHšY[ÈŽ˜Ø\ÙH˜]Y[ÈŽ™›ÜŠLÛ\Ë›[™ÝÛŠÊÊYÝ
-\ÖÛ—KJNØœ™XZÎØØ\ÙHœÛÝ\˜ÙHŽ™Ý
-™\œ›Üˆ‹JNØœ™XZÎØØ\ÙHš[YÈŽ˜Ø\ÙHš[XYÙHŽ˜Ø\ÙH›[šÈŽ™Ý
-™\œ›Üˆ‹JKÝ
-›ØY‹JNØœ™XZÎØØ\ÙH™]Z[ÈŽ™Ý
-ÙÙÛH‹JNØœ™XZÎØØ\ÙHš[œ]Ž™Ý
-š[˜[Y‹JKYŠKK˜[YKK™Y˜][˜[YKK˜ÚXÚÙYK™Y˜][ÚXÚÙYK\KK›˜[YKL
-KÜÊJNØœ™XZÎØØ\ÙHœÙ[XÝŽ™Ý
-š[˜[Y‹JNØœ™XZÎØØ\ÙH^\™XHŽ™Ý
-š[˜[Y‹JK™ŠKK˜[YKK™Y˜][˜[YKK˜Ú[™[ŠKÜÊJ_[XK˜Ú[™[‹\[ÙˆˆOHœÝš[™È‰‰\[ÙˆˆOH›[X™\ˆ‰‰\[ÙˆˆOH˜šYÚ[ŸK^ÛÛ[OOHˆŠÛŸKœÝ\™\ÜÒY˜][Û•Ø\›š[™ÏOOHL›JK^ÛÛ[ŠOÊKœÜÝ™\ˆO[[	‰ŠÝ
-˜™Y›Ü™]ÙÙÛH‹JKÝ
-ÙÙÛH‹JJKK›Û”ØÜ›ÛO[[	‰™Ý
-œØÜ›Û‹JKK›Û”ØÜ›Û[™O[[	‰™Ý
-œØÜ›Û[™‹JKK›ÛÛXÚÈO[[	‰ŠK›Û˜ÛXÚÏU›
-KOHL
-N™OHLK_ZJ
-_Y[˜Ý[Ûˆš
-
-^Ù›ÜŠ™O]œ™]\›ŽÜ™NÊ\ÝÚ]Ú
-™KYÊ^ØØ\ÙHN˜Ø\ÙHLÎ”OHLNÜ™]\›ŽØØ\ÙHÎ˜Ø\ÙHÎ”OHLÜ™]\›ŽÙY˜][œ™O\™Kœ™]\›Ÿ_Y[˜Ý[Ûˆ˜J
-^ÚYŠOO\™J\™]\›ˆLNÚYŠTÝ
-\™]\›ˆš
-
-KÝHLLNÝ˜\ˆO]YËŽÚYŠ
-YHOOLÉ‰™HOOLÊI‰Š
-YOOOMJI‰Š]\KHJˆOOH™›Ü›H‰‰›ˆOOH˜]ÛˆŠ_ÝJ\K›Y[[Ú^™Y›ÜÊJKH[ŠK‰‰	‰šZJ
-Kš
-
-KOOOLLÊ^ÚYŠ]›Y[[Ú^™YÝ]K]OO[[Ý™ZY˜]Y›[]
-]›ÝÈ\œ›ÜŠÊÌMÊJNÝžÙ›ÜŠ]›™^ÚX›[™ËOLÝÊ^ÚYŠ››ÙU\OOON
-ZYŠ]™]KOOH‹ÉŠ^ÚYŠOOOL
-^ÐQÙJ›™^ÚX›[™ÊNØœ™XZÈYKK_Y[ÙHˆOOH‰‰‰›ˆOOH‰H‰‰›ˆOOH‰ÈŸJÊÎÝ]›™^ÚX›[™ßP[[_Y[ÙHOOOLÏÊOPÛŠ\JOÊ^KO[[]
-NYJN\™OÑÙJœÝ]S›ÙK›™^ÚX›[™ÊN›[Ü™]\›ˆLY[˜Ý[ÛˆØJ
-^Ð\™O[[ÝHL_Y[˜Ý[ÛˆÚ
-
-^Ý˜\ˆ[šNÜ™]\›ˆOO[[	‰ŠYOOO[[ÛYO]›YKœ\Ú˜\JYK
-KšO[[
-KY[˜Ý[Ûˆ˜J
-^ÛšOOO[[ÛšOVÝN›šKœ\Ú
-
-_]˜\ˆ[ÏT
-[
-KZO[[[[Ù[˜Ý[ÛˆŠKŠ^ÓÊ[ËK—ØÝ\œ™[˜[YJKK—ØÝ\œ™[˜[YO[ŸY[˜Ý[Ûˆ›Š
-^Ý—ØÝ\œ™[˜[YO[[Ë˜Ý\œ™[Ê[Ê_Y[˜Ý[ÛˆÊKŠ^Ù›ÜŠÝOO[[Ê^Ý˜\ˆO]˜[\›˜]NÚYŠ
-˜Ú[[™\É™JHOOYOÊ˜Ú[[™\ßYKHOO[[	‰ŠK˜Ú[[™\ßYJJN˜HOO[[	‰ŠK˜Ú[[™\É™JHOOYI‰ŠK˜Ú[[™\ßYJKOO[ŠXœ™XZÎÝ]œ™]\›Ÿ_Y[˜Ý[Ûˆ[ÊK‹J^Ý˜\ˆ]˜Ú[Ù›ÜŠOO[[	‰Šœ™]\›]
-NÛOO[[Ê^Ý˜\ˆO[™\[™[˜ÚY\ÎÚYŠHOO[[
-^Ý˜\ˆO[˜Ú[ÝO]K™š\œÝÛÛ^Ý™›ÜŠÝHOO[[Ê^Ý˜\ˆÏ]NÝO[Ù›ÜŠ˜\ˆÏLÔÏK›[™ÝÔÊÊÊZYŠË˜ÛÛ^OOYVÔ×J^ÝK›[™\ß[‹Ï]K˜[\›˜]KÈOO[[	‰ŠË›[™\ß[ŠKÊKœ™]\›‹‹
-K_
-O[[
-NØœ™XZÈ]OYË›™^_Y[ÙHYŠYÏOOLN
-^ÚYŠO[œ™]\›‹OOO[[
-]›ÝÈ\œ›ÜŠÊÍJJNÛK›[™\ß[‹O[K˜[\›˜]KHOO[[	‰ŠK›[™\ß[ŠKÊK‹
-KO[[Y[ÙHO[˜Ú[ÚYŠHOO[[
-[Kœ™]\›[Ù[ÙH›ÜŠO[ÛHOO[[Ê^ÚYŠOOO]
-^ÛO[[Øœ™XZßZYŠ[KœÚX›[™ËOO[[
-^Ûœ™]\›[Kœ™]\›‹O[Øœ™XZß[O[Kœ™]\›Ÿ[[__Y[˜Ý[ÛˆXJK‹J^Ý[[Ù›ÜŠ˜\ˆYKOHLNÛOO[[Ê^ÚYŠ]J^ÚYŠ
-™›YÜÉLŽ
-HOOL
-]OHLÙ[ÙHYŠ
-™›YÜÉŒŒŒM
-HOOL
-Xœ™XZßZYŠYÏOOLL
-^Ý˜\ˆO[˜[\›˜]NÚYŠOOO[[
-]›ÝÈ\œ›ÜŠÊÎÊJNÚYŠO[K›Y[[Ú^™Y›ÜËHOO[[
-^Ý˜\ˆÏ[\NÞJœ[™[™Ô›ÜË˜[YKK˜[YJ_
-OO[[Ýœ\Ú
-ÊNVÙ×J__Y[ÙHYŠOOU˜Ý\œ™[
-^ÚYŠO[˜[\›˜]KOOO[[
-]›ÝÈ\œ›ÜŠÊÎÊJNÛK›Y[[Ú^™YÝ]K›Y[[Ú^™YÝ]HOO[›Y[[Ú^™YÝ]K›Y[[Ú^™YÝ]I‰ŠOO[[Ýœ\Ú
-\ÊNVÝ\×J_[[œ™]\›Ÿ]OO[[	‰ž[ÊK‹JKK™›YÜßLŒŒMY[˜Ý[Ûˆ›
-
-^Ù›ÜŠ]™š\œÝÛÛ^ÝOO[[Ê^ÚYŠ^J˜ÛÛ^—ØÝ\œ™[˜[YK›Y[[Ú^™Y˜[YJJ\™]\›ˆLÝ]›™^\™]\›ˆL_Y[˜Ý[ÛˆÚJ
-^ØZO][[]™\[™[˜ÚY\ËOO[[	‰Š™š\œÝÛÛ^[[
-_Y[˜Ý[ÛˆÙJ
-^Ü™]\›ˆ
-ZK
-_Y[˜Ý[Ûˆ[
-J^Ü™]\›ˆZOOO[[	‰œÚJ
-K
-J_Y[˜Ý[Ûˆ
-J^Ý˜\ˆYK—ØÝ\œ™[˜[YNÚYŠO^ØÛÛ^™KY[[Ú^™Y˜[YN›‹™^›[KOO[[
-^ÚYŠOO[[
-]›ÝÈ\œ›ÜŠÊÌ
-JNÛYK™\[™[˜ÚY\Ï^Û[™\ÎŒš\œÝÛÛ^™_K™›YÜßMLŽY[ÙH[‹›™^YNÜ™]\›ˆŸ]˜\ˆž]\[ÙˆX›ÜÛÛ›Û\HÐX›ÜÛÛ›Û\Ž™[˜Ý[ÛŠ
-^Ý˜\ˆV×KO]\ËœÚYÛ˜[^ØX›ÜYˆLKY]™[\Ý[™\Ž™[˜Ý[ÛŠ‹J^Ýœ\Ú
-J__NÝ\Ë˜X›ÜY[˜Ý[ÛŠ
-^ÙK˜X›ÜYHL™›Ü‘XXÚ
-[˜Ý[ÛŠŠ^Ü™]\›ˆŠ
-_J__K^ZK[œÝX›WÜØÚY[PØ[˜XÚËžZK[œÝX›WÓ›Ü›X[š[Üš]K^É	\[ÙŽ—ËÛÛœÝ[Y\Ž›[›ÝšY\Ž›[ØÝ\œ™[˜[YN›[ØÝ\œ™[˜[YLŽ›[Ý™XYÛÝ[ŒNÙ[˜Ý[ÛˆÛÊ
-^Ü™]\›žØÛÛ›Û\Ž›™]Èž]N›™]ÈX\™YÛÝ[Œ_Y[˜Ý[Ûˆ˜J
-^Ýœ™YÛÝ[KKœ™YÛÝ[OOL	‰•^
-ž[˜Ý[ÛŠ
-^Ý˜ÛÛ›Û\‹˜X›Ü
-
-_J_]˜\ˆ˜O[[ÏLÚOLO[[Ù[˜Ý[Ûˆž
-J^ÚYŠ˜OOO[[
-^Ý˜\ˆP˜OV×NÞÏLÚOXJ
-KO^ÜÝ]\Îˆœ[™[™È‹˜[YN›ÚY[Ž™[˜Ý[ÛŠJ^Û‹œ\Ú
-J___\™]\›ˆÊÊËK[ŠZZ
-K_Y[˜Ý[ÛˆZ
-
-^ÚYŠK^ÏOOL	‰˜HOO[[
-^ÓHOO[[	‰ŠKœÝ]\ÏH™[š[YŠNÝ˜\ˆP˜NÐ˜O[[ÚOLO[[Ù›ÜŠ˜\ˆOLÙO›[™ÝÙJÊÊJÙWJJ
-__Y[˜Ý[ÛˆÞ
-J^Ý˜\ˆV×KO^ÜÝ]\Îˆœ[™[™È‹˜[YN›[™X\ÛÛŽ›[[Ž™[˜Ý[ÛŠ
-^Û‹œ\Ú
-
-__NÜ™]\›ˆ[Š[˜Ý[ÛŠ
-^ØKœÝ]\ÏH™[š[Y‹K˜[YOYNÙ›ÜŠ˜\ˆLÛ‹›[™ÝÛ
-ÊÊJ–ÛJJJ_K[˜Ý[ÛŠ
-^Ù›ÜŠKœÝ]\ÏHœ™Z™XÝY‹Kœ™X\ÛÛ[LÛ‹›[™ÝÛ
-ÊÊJ–ÛJJ›ÚY
-_JK_]˜\ˆš^‹”ÎÞ‹”ÏY[˜Ý[ÛŠJ^Ý\[ÙˆOOH›Øš™XÝ‰‰™HOO[[	‰\[ÙˆK[OH™[˜Ý[Ûˆ‰‰ž
-JKšOO[[	‰šš
-J_NÝ˜\ˆOT
-[
-NÙ[˜Ý[Ûˆ›Ê
-^Ý˜\ˆ[K˜Ý\œ™[Ü™]\›ˆOO[[ÝžœÛÛYØXÚ_Y[˜Ý[Ûˆ[
-J^ÙOOO[[ÓÊKK˜Ý\œ™[
-N“ÊKKœÛÛ
-_Y[˜Ý[ÛˆZ
-
-^Ý˜\ˆ]›Ê
-NÜ™]\›ˆOO[[Û[žÜ\™[”—ØÝ\œ™[˜[YKÛÛ_]˜\ˆØOQ\œ›ÜŠÊŒ
-JKZQ\œ›ÜŠÊÍ
-JKÛQ\œ›ÜŠÊMŠJK›Ï^Ý[Ž™[˜Ý[ÛŠ
-^ß_NÙ[˜Ý[Ûˆ
-
-^Ü™]\›ˆ]œÝ]\ËOOH™[š[YŸOOHœ™Z™XÝYŸY[˜Ý[Ûˆ
-
-^ßY[˜Ý[ÛˆÚ
-KŠ^ÜÝÚ]Ú
-]Û—KOO]›ÚYÝœ\Ú
-JN›ˆOOYI‰ŠK[Š
-KO[ŠKKœÝ]\Ê^ØØ\ÙH™[š[YŽœ™]\›ˆK˜[YNØØ\ÙHœ™Z™XÝYŽ›ÝÈYKœ™X\ÛÛ‹š
-
-KÙY˜][šYŠ\[ÙˆKœÝ]\ÏOHœÝš[™ÈŠYK[Š
-NÙ[Ù^ÚYŠ^OO[[	‰ŒLœÚ[Ý\Ü[™ÛÝ[\Š]›ÝÈ\œ›ÜŠÊŠJNÝYKœÝ]\ÏHœ[™[™È‹[Š[˜Ý[ÛŠJ^ÚYŠKœÝ]\ÏOOHœ[™[™ÈŠ^Ý˜\ˆYNÛœÝ]\ÏH™[š[Y‹˜[YOX__K[˜Ý[ÛŠJ^ÚYŠKœÝ]\ÏOOHœ[™[™ÈŠ^Ý˜\ˆYNÛœÝ]\ÏHœ™Z™XÝY‹œ™X\ÛÛX__J_\ÝÚ]Ú
-KœÝ]\Ê^ØØ\ÙH™[š[YŽœ™]\›ˆK˜[YNØØ\ÙHœ™Z™XÝYŽ›ÝÈYKœ™X\ÛÛ‹š
-
-K]›ÝÈOYKØ__]˜\ˆO[[Ù[˜Ý[ÛˆÚ
-
-^ÚYŠOOO[[
-]›ÝÈ\œ›ÜŠÊNJJNÝ˜\ˆSNÜ™]\›ˆO[[Y[˜Ý[Ûˆš
-
-^ÚYŠOOWØ_OO\Û
-]›ÝÈ\œ›ÜŠÊÊJ_]˜\ˆ[HLNÙ[˜Ý[ÛˆÛÊ
-^Ý\]T]Y]YO^Ø˜\ÙTÝ]N›Y[[Ú^™YÝ]Kš\œÝ˜\ÙU\]N›[\Ý˜\ÙU\]N›[Ú\™YžÜ[™[™Î›[[™\ÎŒY[Ø[˜XÚÜÎ›[KØ[˜XÚÜÎ›[_Y[˜Ý[ÛˆÊJ^Ý]\]T]Y]YKK\]T]Y]YOOO]	‰ŠK\]T]Y]YO^Ø˜\ÙTÝ]N˜˜\ÙTÝ]Kš\œÝ˜\ÙU\]N™š\œÝ˜\ÙU\]K\Ý˜\ÙU\]N›\Ý˜\ÙU\]KÚ\™YœÚ\™YØ[˜XÚÜÎ›[J_Y[˜Ý[Ûˆ›Š
-^Ü™]\›žÛ[™NYÎŒ^[ØY›[Ø[˜XÚÎ›[™^›[_Y[˜Ý[Ûˆ[ŠKŠ^Ý˜\ˆO]\]T]Y]YNÚYŠOOO[[
-\™]\›ˆ[ÚYŠOXKœÚ\™Y
-	ŒŠHOOL
-^Ý˜\ˆXKœ[™[™ÎÜ™]\›ˆOO[[ÙK›™^YNŠK›™^[›™^›™^YJKKœ[™[™ÏYKOIÊ
-KZ
-[ŠK_\™]\›ˆÜÊKKŠK	Ê
-_Y[˜Ý[ÛˆØJKŠ^ÚYŠOYK\]T]Y]YKHOO[[	‰ŠOYKœÚ\™Y
-‰NM
-HOOL
-J^Ý˜\ˆOYK›[™\ÎØI]œ[™[™Ó[™\ËŸXKK›[™\Ï[‹YŠŠ__Y[˜Ý[Ûˆ[ÊJ^Ý˜\ˆ]\]T]Y]YKO]˜[\›˜]NÚYŠHOO[[	‰ŠOXK\]T]Y]YKOOXJJ^Ý˜\ˆ[[O[[ÚYŠ[‹™š\œÝ˜\ÙU\]KˆOO[[
-^ÙÞÝ˜\ˆO^Û[™N›‹›[™KYÎ›‹YË^[ØY›‹œ^[ØYØ[˜XÚÎ›[™^›[NÝOOO[[Û]O[NO]K›™^[K[‹›™^]Ú[JˆOO[[
-NÝOOO[[Û]OYNO]K›™^Y_Y[ÙH]OYNÛ^Ø˜\ÙTÝ]N˜K˜˜\ÙTÝ]Kš\œÝ˜\ÙU\]N›\Ý˜\ÙU\]NKÚ\™Y˜KœÚ\™YØ[˜XÚÜÎ˜K˜Ø[˜XÚÜßK\]T]Y]YO[ŽÜ™]\›Ÿ][‹›\Ý˜\ÙU\]KOO[[Û‹™š\œÝ˜\ÙU\]OYN›™^YK‹›\Ý˜\ÙU\]OY_]˜\ˆ›ÏHLNÙ[˜Ý[ÛˆJ
-^ÚYŠ›Ê^Ý˜\ˆSNÚYŠOO[[
-]›ÝÈ_Y[˜Ý[ÛˆØJK‹J^Ú›ÏHLNÝ˜\ˆ]\]T]Y]YNÐ[HLNÝ˜\ˆO[™š\œÝ˜\ÙU\]KO[›\Ý˜\ÙU\]KÏ[œÚ\™Yœ[™[™ÎÚYŠÈOO[[
-^ÛœÚ\™Yœ[™[™Ï[[Ý˜\ˆÏYËÏTË›™^ÔË›™^[[OOO[[ÝO]Î›K›™^]ËOTÎÝ˜\ˆ]˜[\›˜]NÓOO[[	‰ŠS\]T]Y]YKÏS›\Ý˜\ÙU\]KÈOO[I‰ŠÏOO[[Ó™š\œÝ˜\ÙU\]O]Î™Ë›™^]Ë›\Ý˜\ÙU\]OTÊJ_ZYŠHOO[[
-^Ý˜\ˆ[˜˜\ÙTÝ]NÛOL]ÏTÏ[[Ï]NÙÞÝ˜\ˆYË›[™I‹MLÍŽÌLLËTˆOOYË›[™NÚYŠÊ	”ŠOOOTŽŠI”ŠOOOTŠ^ÔˆOOL	‰”OOWÚI‰Š›ÏHL
-KOO[[	‰ŠS›™^^Û[™NŒYÎ™ËYË^[ØY™Ëœ^[ØYØ[˜XÚÎ›[™^›[JNÝžÝ˜\ˆÝ]YÎÔYNÝ˜\ˆÝ[ŽÜÝÚ]Ú
-YÊ^ØØ\ÙHNšYŠÝ\œ^[ØY\[ÙˆÝOH™[˜Ý[ÛˆŠ^ÖXÝ˜Ø[
-ÝŠNØœ™XZÈVXÝØœ™XZÈØØ\ÙHÎ˜Ý™›YÜÏXÝ™›YÜÉ‹MMLÍßLŽØØ\ÙHšYŠÝ\œ^[ØY]\[ÙˆÝOH™[˜Ý[ÛˆØÝ˜Ø[
-ÝŠN˜ÝO[[
-Xœ™XZÈÖ]ŠßKŠNØœ™XZÈØØ\ÙHŽ[HL_TYË˜Ø[˜XÚËˆOO[[	‰Š™›YÜßM‰‰Š™›YÜßNNLŠK[˜Ø[˜XÚÜËOO[[Û˜Ø[˜XÚÜÏVÔ—N“‹œ\Ú
-ŠJ_Y[ÙH^Û[™N”‹YÎ™ËYË^[ØY™Ëœ^[ØYØ[˜XÚÎ™Ë˜Ø[˜XÚË™^›[KOO[[ÊÏSS‹ÏV
-N“S›™^S‹_TŽÚYŠÏYË›™^ÏOO[[
-^ÚYŠÏ[œÚ\™Yœ[™[™ËÏOO[[
-Xœ™XZÎÓYËÏS‹›™^‹›™^[[›\Ý˜\ÙU\]OS‹œÚ\™Yœ[™[™Ï[[_]Ú[JL
-NÓOO[[	‰ŠÏV
-K˜˜\ÙTÝ]OTË™š\œÝ˜\ÙU\]O]Ë›\Ý˜\ÙU\]OSOOO[[	‰ŠœÚ\™Y›[™\ÏL
-K›Ÿ[K›[™\Ï[K›Y[[Ú^™YÝ]OV_Y[˜Ý[Ûˆš
-J^ÚYŠ\[ÙˆOH™[˜Ý[ÛˆŠ]›ÝÈ\œ›ÜŠÊNLK
-JNÝ˜Ø[
-J_Y[˜Ý[ÛˆÚ
-J^Ý˜\ˆ]˜Ø[˜XÚÜÎÚYŠˆOO[[
-Y›ÜŠ˜Ø[˜XÚÜÏ[[LÝ‹›[™ÝÝ
-ÊÊSš
-–ÝKJ_]˜\ˆÚOT
-[
-K›T
-
-NÙ[˜Ý[Ûˆš
-J^Ý[[‹Ê›
-KÊÚKJK[]K˜˜\ÙS[™\ßY[˜Ý[Ûˆ[Ê
-^ÓÊ›[ŠKÊÚKÚK˜Ý\œ™[
-_Y[˜Ý[Ûˆ[Ê
-^Û[\›˜Ý\œ™[ÊÚJKÊ›
-_]˜\ˆ[L][[][[Ý[[ÛHLKOHLKšOHLK[LXOLÚO[[LÙ[˜Ý[ÛˆÝ
-
-^Ý›ÝÈ\œ›ÜŠÊÌŒJJ_Y[˜Ý[ÛˆÊJ^ÚYŠOOO[[
-\™]\›ˆLNÙ›ÜŠ˜\ˆLÛK›[™Ý	‰››[™ÝÛŠÊÊZYŠ^JÛ—KVÛ—JJ\™]\›ˆLNÜ™]\›ˆLY[˜Ý[ÛˆÛÊK‹KJ^Ü™]\›ˆ[]K]YKK›Y[[Ú^™YÝ]O[[K\]T]Y]YO[[K›[™\ÏL‹’]OO[[›Y[[Ú^™YÝ]OOO[[ÞY™ÙšOHLKO[ŠK
-KšOHLKI‰ŠOUš
-K‹K
-JKZ
-
-K_Y[˜Ý[ÛˆZ
-
-^Þ‹’\Ý˜\ˆOS]OO[[	‰“]›™^OO[[ÚYŠ[LÝS][][[ÛHLKXOLÚO[[J]›ÝÈ\œ›ÜŠÊÌ
-JNÝOO[[
-]™\[™[˜ÚY\ËOO[[	‰››
-
-I‰ŠHL
-J_Y[˜Ý[Ûˆš
-K‹J^Û]]Ý˜\ˆLÙÞÚYŠI‰ŠÚO[[
-KXOLOHLKO[
-]›ÝÈ\œ›ÜŠÊÌJJNÚYŠ
-ÏLKÝS][[\]T]Y]YHO[[
-^Ý˜\ˆO]\]T]Y]YNÝK›\ÝY™™XÝ[[K™]™[Ï[[KœÝÜ™\Ï[[K›Y[[ÐØXÚHO[[	‰ŠK›Y[[ÐØXÚKš[™^L
-_^‹’TOYJ‹J_]Ú[JJNÜ™]\›ˆ_Y[˜Ý[ÛˆÞ
-
-^Ý˜\ˆ^‹’O]\ÙTÝ]J
-VÌNÜ™]\›ˆO]\[ÙˆK[OH™[˜Ý[ÛˆÜXJJN™K]\ÙTÝ]J
-VÌK
-]OO[[Ó]›Y[[Ú^™YÝ]N›[
-HOO]	‰Š]™›YÜßLL
-K_Y[˜Ý[ÛˆÛÊ
-^Ý˜\ˆ][OOLÜ™]\›ˆ[LY[˜Ý[Ûˆ›ÊKŠ^ÙK\]T]Y]YO]\]T]Y]YKK™›YÜÉKLŒLË›[™\É_›ŸY[˜Ý[Ûˆ›Ê
-^ÚYŠÛ
-^Ù›ÜŠ]›Y[[Ú^™YÝ]NÝOO[[Ê^Ý˜\ˆO]œ]Y]YNÙHOO[[	‰ŠKœ[™[™Ï[[
-K]›™^[ÛHL_S[LÝS][][[OHLKXO][LÚO[[Y[˜Ý[ÛˆJ
-^Ý˜\ˆ^ÛY[[Ú^™YÝ]N›[˜\ÙTÝ]N›[˜\ÙT]Y]YN›[]Y]YN›[™^›[NÜ™]\›ˆÝOO[[Û]›Y[[Ú^™YÝ]OZÝ]šÝZÝ›™^]ÝY[˜Ý[Ûˆ]
-
-^ÚYŠ]OO[[
-^Ý˜\ˆ[]˜[\›˜]NÝ]OO[[Ý›Y[[Ú^™YÝ]N›[Y[ÙHS]›™^Ý˜\ˆOZÝOO[[Û]›Y[[Ú^™YÝ]NšÝ›™^ÚYŠHOO[[
-ZÝYK]]Ù[Ù^ÚYŠOO[[
-]›ÝÈ]˜[\›˜]OOO[[Ñ\œ›ÜŠÊÊJN‘\œ›ÜŠÊÌL
-JNÓ]]^ÛY[[Ú^™YÝ]N“]›Y[[Ú^™YÝ]K˜\ÙTÝ]N“]˜˜\ÙTÝ]K˜\ÙT]Y]YN“]˜˜\ÙT]Y]YK]Y]YN“]œ]Y]YK™^›[KÝOO[[Û]›Y[[Ú^™YÝ]OZÝ]šÝZÝ›™^]\™]\›ˆÝY[˜Ý[ÛˆÛÊ
-^Ü™]\›žÛ\ÝY™™XÝ›[]™[Î›[ÝÜ™\Î›[Y[[ÐØXÚN›[_Y[˜Ý[ÛˆXJ
-^Ý˜\ˆOVXNÜ™]\›ˆXJÏLKÚOOO[[	‰ŠÚOV×JKPÚ
-ÚKJKO[]
-ÝOO[[ÙK›Y[[Ú^™YÝ]NšÝ›™^
-OOO[[	‰ŠOYK˜[\›˜]K‹’YOOO[[K›Y[[Ú^™YÝ]OOO[[ÞY™Ù
-KY[˜Ý[ÛˆÛ
-
-^ÚYŠOO[[	‰\[ÙˆOH›Øš™XÝŠ^ÚYŠ\[Ùˆ[OH™[˜Ý[ÛˆŠ\™]\›ˆXJ
-NÚYŠ‰	\[ÙOOWÊ\™]\›ˆÙJ
-_]›ÝÈ\œ›ÜŠÊÎÝš[™Ê
-JJ_Y[˜Ý[Ûˆ›Ê
-^Ý˜\ˆO[[[]\]T]Y]YNÚYŠˆOO[[	‰ŠO[‹›Y[[ÐØXÚJKOO[[
-^Ý˜\ˆO[]˜[\›˜]NØHOO[[	‰ŠOXK\]T]Y]YKHOO[[	‰ŠOXK›Y[[ÐØXÚKHO[[	‰ŠO^Ù]N˜K™]K›X\
-[˜Ý[ÛŠ
-^Ü™]\›ˆœÛXÙJ
-_JK[™^ŒJJJ_ZYŠOO[[	‰ŠO^Ù]N–×K[™^ŒJKOO[[	‰ŠSÛÊ
-K]\]T]Y]YO[ŠK‹›Y[[ÐØXÚOYKYK™]VÙKš[™^KOO]›ÚY
-Y›ÜŠYK™]VÙKš[™^OP\œ˜^J
-KOLØOØJÊÊ[–ØWOZ]Ü™]\›ˆKš[™^
-ÊËŸY[˜Ý[ÛˆÛŠJ^Ü™]\›ˆ\[ÙˆOOH™[˜Ý[ÛˆÙJ
-N™_Y[˜Ý[Ûˆ›
-
-^Ý˜\ˆOV]
-
-NÜ™]\›ˆ[ÊK]
-_Y[˜Ý[Ûˆ[ÊKŠ^Ý˜\ˆO]œ]Y]YNÚYŠOOO[[
-]›ÝÈ\œ›ÜŠÊÌLJJNØK›\Ý™[™\™Y™YXÙ\[ŽÝ˜\ˆ]˜˜\ÙT]Y]YKOXKœ[™[™ÎÚYŠHOO[[
-^ÚYŠOO[[
-^Ý˜\ˆO[›™^Û›™^]K›™^K›™^[_YK˜˜\ÙT]Y]YO[]KKœ[™[™Ï[[ZYŠO]˜˜\ÙTÝ]KOO[[
-]›Y[[Ú^™YÝ]O]NÙ[Ù^ÙO[›™^Ý˜\ˆÏ[O[[Ï[[ÏYKHLNÙÞÝ˜\ˆ]Ë›[™I‹MLÍŽÌLLÎÚYŠOO]Ë›[™OÊ	–
-OOOVŠ[‰–
-OOOV
-^Ý˜\ˆ]Ëœ™]™\[™NÚYŠOOL
-TÈOO[[	‰ŠÏTË›™^^Û[™NŒ™]™\[™NŒXÝ[ÛŽË˜XÝ[Û‹\ÑXYÙ\”Ý]NËš\ÑXYÙ\”Ý]KXYÙ\”Ý]NË™XYÙ\”Ý]K™^›[JKOOWÚI‰ŠHL
-NÙ[ÙHYŠ
-[‰”ŠOOOTŠ^ÝÏ]Ë›™^OOWÚI‰ŠHL
-NØÛÛ[Y_Y[ÙH^Û[™NŒ™]™\[™NËœ™]™\[™KXÝ[ÛŽË˜XÝ[Û‹\ÑXYÙ\”Ý]NËš\ÑXYÙ\”Ý]KXYÙ\”Ý]NË™XYÙ\”Ý]K™^›[KÏOO[[ÊÏTÏVO]JN”ÏTË›™^V]›[™\ßT‹›ŸTŽÖ]Ë˜XÝ[Û‹šI‰›ŠK
-KO]Ëš\ÑXYÙ\”Ý]OÝË™XYÙ\”Ý]N›ŠK
-_Y[ÙH^Û[™N–™]™\[™NËœ™]™\[™KXÝ[ÛŽË˜XÝ[Û‹\ÑXYÙ\”Ý]NËš\ÑXYÙ\”Ý]KXYÙ\”Ý]NË™XYÙ\”Ý]K™^›[KÏOO[[ÊÏTÏT‹O]JN”ÏTË›™^T‹]›[™\ßV›ŸVÝÏ]Ë›™^]Ú[JÈOO[[	‰ÈOOYJNÚYŠÏOO[[ÛO]N”Ë›™^YË^JK›Y[[Ú^™YÝ]JI‰ŠHL	‰ŠSKˆOO[[
-JJ]›ÝÈŽÝ›Y[[Ú^™YÝ]O]K˜˜\ÙTÝ]O[K˜˜\ÙT]Y]YOTËK›\Ý™[™\™YÝ]O]_\™]\›ˆOO[[	‰ŠK›[™\ÏL
-KÝ›Y[[Ú^™YÝ]KK™\Ü]Ú_Y[˜Ý[Ûˆ›Ê
-^Ý˜\ˆOV]
-
-KYKœ]Y]YNÚYŠOO[[
-]›ÝÈ\œ›ÜŠÊÌLJJNÛ‹›\Ý™[™\™Y™YXÙ\]Ý˜\ˆO[‹™\Ü]Ú[‹œ[™[™ËOYK›Y[[Ú^™YÝ]NÚYŠOO[[
-^Û‹œ[™[™Ï[[Ý˜\ˆO[[›™^ÙÈO]
-KK˜XÝ[ÛŠKO[K›™^ÝÚ[JHOO[
-NÞJKK›Y[[Ú^™YÝ]J_
-HL
-KK›Y[[Ú^™YÝ]O]KK˜˜\ÙT]Y]YOOO[[	‰ŠK˜˜\ÙTÝ]O]JK‹›\Ý™[™\™YÝ]O]_\™]\›–ÝKW_Y[˜Ý[Ûˆš
-KŠ^Ý˜\ˆO[]V]
-
-KOTÝÚYŠJ^ÚYŠOO]›ÚY
-]›ÝÈ\œ›ÜŠÊÊJNÛ[Š
-_Y[ÙHYJ
-NÝ˜\ˆOH^J
-]
-K›Y[[Ú^™YÝ]KŠNÛI‰Š›Y[[Ú^™YÝ]O[‹HL
-K[œ]Y]YNÝ˜\ˆÏQÚ˜š[™
-[K
-NÚYŠJŒËÝJK™Ù]Û˜\ÚÝOOY__ÝOO[[	‰šÝ›Y[[Ú^™YÝ]KYÉŒJ^ÚYŠK™›YÜßLŒZJK
-
-K˜š[™
-[K‹JK[
-KOO[[
-]›ÝÈ\œ›ÜŠÊÍJJNÝ_
-[‰ŒL
-HOOLÚ
-KKŠ_\™]\›ˆŸY[˜Ý[ÛˆÚ
-KŠ^Ý™›YÜßLMŒÎ^ÙÙ]Û˜\ÚÝ™K˜[YN›ŸKO[]\]T]Y]YKOOO[[ÊOSÛÊ
-K]\]T]Y]YOYKKœÝÜ™\ÏVÝJNŠYKœÝÜ™\ËOO[[ÙKœÝÜ™\ÏVÝN›‹œ\Ú
-
-J_Y[˜Ý[Ûˆ
-K‹J^ÙK˜[YO[‹K™Ù]Û˜\ÚÝXK
-JI‰šÚ
-
-_Y[˜Ý[ÛˆÚ
-KŠ^Ü™]\›ˆŠ[˜Ý[ÛŠ
-^Ò
-JI‰šÚ
-
-_J_Y[˜Ý[Ûˆ
-
-^Ý˜\ˆO]™Ù]Û˜\ÚÝÝ]˜[YNÝž^Ý˜\ˆYJ
-NÜ™]\›ˆ^JŠ_XØ]ÚÜ™]\›ˆL_Y[˜Ý[ÛˆÚ
-
-^Ý˜\ˆO^šJŠNÙHOO[[	‰š™JKŠ_Y[˜Ý[Ûˆ›Ê
-^Ý˜\ˆOZJ
-NÚYŠ\[ÙˆOH™[˜Ý[ÛˆŠ^Ý˜\ˆ]ÚYŠ[Š
-KšJ^Ý›ŠL
-NÝž^ÛŠ
-_Yš[˜[^Ý›ŠLJ___\™]\›ˆK›Y[[Ú^™YÝ]OYK˜˜\ÙTÝ]O]Kœ]Y]YO^Ü[™[™Î›[[™\ÎŒ\Ü]Ú›[\Ý™[™\™Y™YXÙ\Ž›Û‹\Ý™[™\™YÝ]NK_Y[˜Ý[ÛˆZ
-K‹J^Ü™]\›ˆ˜˜\ÙTÝ]O[‹[Ê]\[ÙˆOOH™[˜Ý[ÛˆØN›ÛŠ_Y[˜Ý[Ûˆ
-K‹K
-^ÚYŠ[
-
-J]›ÝÈ\œ›ÜŠÊJJNÚYŠYK˜XÝ[Û‹OO[[
-^Ý˜\ˆO^Ü^[ØY›XÝ[ÛŽ™^›[\Õ˜[œÚ][ÛŽˆLÝ]\Îˆœ[™[™È‹˜[YN›[™X\ÛÛŽ›[\Ý[™\œÎ–×K[Ž™[˜Ý[ÛŠJ^ÝK›\Ý[™\œËœ\Ú
-J__NÞ‹•OO[[ÛŠL
-NKš\Õ˜[œÚ][ÛHLKJJKYKœ[™[™ËOO[[ÊK›™^YKœ[™[™Ï]KZ
-KJJNŠK›™^[‹›™^Kœ[™[™Ï[‹›™^]J__Y[˜Ý[ÛˆZ
-J^Ý˜\ˆYK˜XÝ[Û‹OYKœ^[ØY]œÝ]NÚYŠKš\Õ˜[œÚ][ÛŠ^Ý˜\ˆO^‹•O^ßNÞ‹•[NÝž^Ý˜\ˆÏ[ŠJKÏ^‹”ÎÔÈOO[[	‰”ÊKÊK
-KÊ_XØ]Ú
-Ê^×ÛÊKÊ_Yš[˜[^Þ‹•]__Y[ÙHž^ÝO[ŠJK
-KJ_XØ]Ú
-Ê^×ÛÊKÊ__Y[˜Ý[Ûˆ
-KŠ^ÛˆOO[[	‰\[ÙˆOH›Øš™XÝ‰‰\[Ùˆ‹[OH™[˜Ý[ÛˆÛ‹[Š[˜Ý[ÛŠJ^Ô
-KJ_K[˜Ý[ÛŠJ^Ü™]\›ˆÛÊKJ_JN”
-KŠ_Y[˜Ý[Ûˆ
-KŠ^ÙKœÝ]\ÏH™[š[Y‹K˜[YO[‹š
-JKœÝ]O[‹O]œ[™[™ËHOO[[	‰ŠYK›™^OOYOÝœ[™[™Ï[[Š[‹›™^K›™^[‹Z
-ŠJJ_Y[˜Ý[ÛˆÛÊKŠ^Ý˜\ˆO]œ[™[™ÎÚYŠœ[™[™Ï[[HOO[[
-^ØOXK›™^ÙÈKœÝ]\ÏHœ™Z™XÝY‹Kœ™X\ÛÛ[‹š
-JKOYK›™^ÝÚ[JHOOXJ_]˜XÝ[Û[[Y[˜Ý[Ûˆš
-
-^Ý]›\Ý[™\œÎÙ›ÜŠ˜\ˆOLÙO›[™ÝÙJÊÊJÙWJJ
-_Y[˜Ý[ÛˆÚ
-J^Ü™]\›ˆ_Y[˜Ý[ÛˆZ
-J^ÚYŠÝ
-^Ý˜\ˆ^™›Ü›TÝ]NÚYŠˆOO[[
-^ÝžÝ˜\ˆO[]ÚYŠÝ
-^ÚYŠ
-^ÙNžÙ›ÜŠ˜\ˆPOTNÛ››ÙU\HOONÊ^ÚYŠ]J^Û[[Øœ™XZÈ_ZYŠQÙJ›™^ÚX›[™ÊKOO[[
-^Û[[Øœ™XZÈ__]O[™]K]OOOH‘ˆHŸOOOH‘ˆÛ›[ZYŠ
-^ÐQÙJ›™^ÚX›[™ÊKO[™]OOOH‘ˆHŽØœ™XZÈ_ZZJJ_XOHL_XI‰ŠO[–ÌJ__\™]\›ˆZJ
-K‹›Y[[Ú^™YÝ]O[‹˜˜\ÙTÝ]OYKO^Ü[™[™Î›[[™\ÎŒ\Ü]Ú›[\Ý™[™\™Y™YXÙ\Ž’Ú\Ý™[™\™YÝ]N™_K‹œ]Y]YOXKY˜š[™
-[]JKK™\Ü]Ú[‹OP›ÊLJKOV[Ë˜š[™
-[]LKKœ]Y]YJKOZJ
-K^ÜÝ]N™K\Ü]Ú›[XÝ[ÛŽ[™[™Î›[KKœ]Y]YO[R˜š[™
-[]KŠK™\Ü]Ú[‹K›Y[[Ú^™YÝ]O]ÙK‹LW_Y[˜Ý[Ûˆš
-
-^Ý˜\ˆOV]
-
-NÜ™]\›ˆš
-K]
-_Y[˜Ý[Ûˆš
-KŠ^ÚYŠOU[ÊKÚ
-VÌKY›
-ÛŠVÌK\[ÙˆOOH›Øš™XÝ‰‰™HOO[[	‰\[ÙˆK[OH™[˜Ý[ÛˆŠ]ž^Ý˜\ˆO\XJJ_XØ]Ú
-J^Ý›ÝÈOOOWØOÜÛ›_Y[ÙHOYNÙOV]
-
-NÝ˜\ˆYKœ]Y]YKO[™\Ü]ÚÜ™]\›ˆˆOOYK›Y[[Ú^™YÝ]I‰Š]™›YÜßLŒZJK
-
-KÞ˜š[™
-[ŠK[
-JKØKK_Y[˜Ý[ÛˆÞ
-J^Ý˜XÝ[ÛY_Y[˜Ý[ÛˆÚ
-
-^Ý˜\ˆOV]
-
-KS]ÚYŠˆOO[[
-\™]\›ˆš
-K‹
-NÖ]
-
-KOYK›Y[[Ú^™YÝ]KV]
-
-NÝ˜\ˆO[‹œ]Y]YK™\Ü]ÚÜ™]\›ˆ‹›Y[[Ú^™YÝ]O]ÙKKLW_Y[˜Ý[ÛˆZJK‹J^Ü™]\›ˆ^ÝYÎÜ™X]N›‹\Î˜K[œÝ™K™^›[KO[]\]T]Y]YKOOO[[	‰ŠOSÛÊ
-K]\]T]Y]YOYJKYK›\ÝY™™XÝOO[[ÙK›\ÝY™™XÝ]›™^]ŠO[‹›™^‹›™^]›™^XKK›\ÝY™™XÝ]
-KY[˜Ý[Ûˆ
-
-^Ü™]\›žÙ\Ý›ÞN›ÚY™\ÛÝ\˜ÙN›ÚY_Y[˜Ý[Ûˆ	
-
-^Ü™]\›ˆ]
-
-K›Y[[Ú^™YÝ]_Y[˜Ý[Ûˆ
-K‹J^Ý˜\ˆZJ
-NØOXOOO]›ÚYÛ[˜K]™›YÜß]›Y[[Ú^™YÝ]OVZJ_K
-
-K‹J_Y[˜Ý[ÛˆJK‹J^Ý˜\ˆV]
-
-NØOXOOO]›ÚYÛ[˜NÝ˜\ˆO[›Y[[Ú^™YÝ]Kš[œÝÓ]OO[[	‰˜HOO[[	‰‘ÊK]›Y[[Ú^™YÝ]K™\ÊOÛ›Y[[Ú^™YÝ]OVZJKK‹JNŠ]™›YÜß]›Y[[Ú^™YÝ]OVZJ_KK‹JJ_Y[˜Ý[ÛˆZ
-J^Ù
-ÎLM‹J_Y[˜Ý[Ûˆ
-J^ÖJŒJ_Y[˜Ý[ÛˆY
-J^Ü™]\›ˆJ‹J_Y[˜Ý[Ûˆ™
-J^Ü™]\›ˆJJ_Y[˜Ý[ÛˆY
-J^ÚYŠ\[ÙˆOOH™[˜Ý[ÛˆŠ^Ý]
-
-NÝ˜\ˆYJ
-NÜ™]\›ˆ[˜Ý[ÛŠ
-^Ý\[ÙˆOH™[˜Ý[ÛˆÛŠ
-N™J[
-__ZYŠHO[[
-\™]\›ˆ]
-
-KK˜Ý\œ™[][˜Ý[ÛŠ
-^ÙK˜Ý\œ™[[[_Y[˜Ý[ÛˆY
-KŠ^Û[ˆO[[Û‹˜ÛÛ˜Ø]
-ÝJN›[JY˜š[™
-[K
-KŠ_Y[˜Ý[ÛˆÊ
-^ßY[˜Ý[ÛˆÙ
-J^Ý˜\ˆV]
-
-NÙOYOOO]›ÚYÛ[™NÝ˜\ˆO[‹›Y[[Ú^™YÝ]NÜ™]\›ˆHOO[[	‰‘ÊKVÌWJOØVÌNŠ‹›Y[[Ú^™YÝ]OVÝWK
-_Y[˜Ý[Ûˆ
-J^Ý˜\ˆV]
-
-NÙOYOOO]›ÚYÛ[™NÝ˜\ˆO[‹›Y[[Ú^™YÝ]NÚYŠHOO[[	‰‘ÊKVÌWJJ\™]\›ˆVÌNÚYŠO]
-
-KšJ^Ý›ŠL
-NÝž^Ý
-
-_Yš[˜[^Ý›ŠLJ__\™]\›ˆ‹›Y[[Ú^™YÝ]OVØKWK_Y[˜Ý[ÛˆÛÊKŠ^Ü™]\›ˆOO]›ÚY
-[‰ŒLÌÍÍN
-HOOLÝ›Y[[Ú^™YÝ]OYNŠ›Y[[Ú^™YÝ]O[‹][J
-K]›[™\ß]›Ÿ]Š_Y[˜Ý[Ûˆ™
-K‹J^Ü™]\›ˆJ‹JOÛŽ‘ÚK˜Ý\œ™[OO[[ÊQÛÊ‹JKJJ_
-HL
-K
-NŠ[‰ŠOOOLÊHL›Y[[Ú^™YÝ]O[ŠNŠ][J
-K]›[™\ß]›Ÿ]J_Y[˜Ý[ÛˆÙ
-K‹K
-^Ý˜\ˆOQ‹œÑ‹œ]HOOL	‰ŽOÝNŽÝ˜\ˆO^‹•Ï^ßNÞ‹•YË[ÊLKKŠNÝž^Ý˜\ˆÏ[
-
-KÏ^‹”ÎÚYŠÈOO[[	‰ÊËÊKÈOO[[	‰\[ÙˆÏOH›Øš™XÝ‰‰\[ÙˆË[OH™[˜Ý[ÛˆŠ^Ý˜\ˆWÞ
-ËJNÔJKYJ
-J_Y[ÙHJKKYJ
-J_XØ]Ú
-
-^ÔJKÝ[Ž™[˜Ý[ÛŠ
-^ßKÝ]\Îˆœ™Z™XÝY‹™X\ÛÛŽ–KYJ
-J_Yš[˜[^Ñ‹œ]K‹•[__Y[˜Ý[Ûˆ^
-
-^ßY[˜Ý[ÛˆÊK‹J^ÚYŠYÈOOMJ]›ÝÈ\œ›ÜŠÊÍŠJNÝ˜\ˆ]Y
-
-Kœ]Y]YNÛÙ
-K‹OO[[Ö^™[˜Ý[ÛŠ
-^Ü™]\›ˆÙ
-
-KŠJ_J_Y[˜Ý[ÛˆY
-
-^Ý˜\ˆO]›Y[[Ú^™YÝ]NÚYŠHOO[[
-\™]\›ˆNÙO^ÛY[[Ú^™YÝ]N’‹˜\ÙTÝ]N’‹˜\ÙT]Y]YN›[]Y]YNžÜ[™[™Î›[[™\ÎŒ\Ü]Ú›[\Ý™[™\™Y™YXÙ\Ž›Û‹\Ý™[™\™YÝ]N’ŸK™^›[NÝ˜\ˆ^ßNÜ™]\›ˆK›™^^ÛY[[Ú^™YÝ]N›‹˜\ÙTÝ]N›‹˜\ÙT]Y]YN›[]Y]YNžÜ[™[™Î›[[™\ÎŒ\Ü]Ú›[\Ý™[™\™Y™YXÙ\Ž›Û‹\Ý™[™\™YÝ]N›ŸK™^›[K›Y[[Ú^™YÝ]OYK]˜[\›˜]KOO[[	‰Š›Y[[Ú^™YÝ]OYJK_Y[˜Ý[ÛˆÙ
-
-^Ý˜\ˆO]Y
-
-K›™^œ]Y]YNÔJKßKYJ
-J_Y[˜Ý[ÛˆÛÊ
-^Ü™]\›ˆÙJ\Ê_Y[˜Ý[Ûˆ™
-
-^Ü™]\›ˆ]
-
-K›Y[[Ú^™YÝ]_Y[˜Ý[Ûˆ
-
-^Ü™]\›ˆ]
-
-K›Y[[Ú^™YÝ]_Y[˜Ý[Ûˆ^
-
-^Ù›ÜŠ˜\ˆO]œ™]\›ŽÙHOO[[Ê^ÜÝÚ]Ú
-KYÊ^ØØ\ÙH˜Ø\ÙHÎ˜\ˆPYJ
-NÝZ›ŠŠNÝ˜\ˆOQ[ŠKŠNØHOO[[	‰Š™JKKŠKØJKKŠJKO^ØØXÚN™ÛÊ
-_Kœ^[ØYYNÜ™]\›ŸYOYKœ™]\›Ÿ_Y[˜Ý[Ûˆ
-KŠ^Ý˜\ˆOPYJ
-NÛ^Û[™N˜K™]™\[™NŒXÝ[ÛŽ›‹\ÑXYÙ\”Ý]NˆLKXYÙ\”Ý]N›[™^›[K[
-
-OÛY
-KŠNŠ[ÊK‹JKˆOO[[	‰Š™J‹JK
-‹KJJJ_Y[˜Ý[Ûˆ
-KŠ^Ý˜\ˆOPYJ
-NÔJK‹J_Y[˜Ý[ÛˆJK‹J^Ý˜\ˆ^Û[™N˜K™]™\[™NŒXÝ[ÛŽ›‹\ÑXYÙ\”Ý]NˆLKXYÙ\”Ý]N›[™^›[NÚYŠ[
-
-J[Y
-K
-NÙ[Ù^Ý˜\ˆO]˜[\›˜]NÚYŠ›[™\ÏOOL	‰ŠOOO[[K›[™\ÏOOL
-I‰ŠOYK›\Ý™[™\™Y™YXÙ\‹HOO[[
-J]ž^Ý˜\ˆOYK›\Ý™[™\™YÝ]KÏ]JKŠNÚYŠš\ÑXYÙ\”Ý]OHL™XYÙ\”Ý]OYËJËJJ\™]\›ˆÜÊK
-KOO[[	‰’œÊ
-KL_XØ]ÚßZYŠ[ÊKJKˆOO[[
-\™]\›ˆ™J‹JK
-‹KJKL\™]\›ˆL_Y[˜Ý[Ûˆ[ÊK‹J^ÚYŠO^Û[™NŒ‹™]™\[™N˜J
-KXÝ[ÛŽ˜K\ÑXYÙ\”Ý]NˆLKXYÙ\”Ý]N›[™^›[K[
-
-J^ÚYŠJ]›ÝÈ\œ›ÜŠÊÎJJ_Y[ÙHO[Ê‹KŠKHOO[[	‰š™JKŠ_Y[˜Ý[Ûˆ[
-
-^Ý˜\ˆO]˜[\›˜]NÜ™]\›ˆOO[]HOO[[	‰™OOO[]Y[˜Ý[ÛˆY
-J^ÒO[ÛHLÝ˜\ˆ]œ[™[™ÎÛOO[[ÙK›™^YNŠK›™^[‹›™^‹›™^YJKœ[™[™ÏY_Y[˜Ý[Ûˆ
-KŠ^ÚYŠ
-‰NM
-HOOL
-^Ý˜\ˆOYK›[™\ÎØI]œ[™[™Ó[™\ËŸXKK›[™\Ï[‹YŠŠ__]˜\ˆ^Ü™XYÛÛ^œÙK\ÙN˜Û\ÙPØ[˜XÚÎ‘Ý\ÙPÛÛ^‘Ý\ÙQY™™XÝ‘Ý\ÙR[\\˜]]™R[™N‘Ý\ÙS^[Ý]Y™™XÝ‘Ý\ÙR[œÙ\[Û‘Y™™XÝ‘Ý\ÙSY[[Î‘Ý\ÙT™YXÙ\Ž‘Ý\ÙT™YŽ‘Ý\ÙTÝ]N‘Ý\ÙQXYÕ˜[YN‘Ý\ÙQY™\œ™Y˜[YN‘Ý\ÙU˜[œÚ][ÛŽ‘Ý\ÙTÞ[˜Ñ^\›˜[ÝÜ™N‘Ý\ÙRY‘Ý\ÙRÜÝ˜[œÚ][Û”Ý]\Î‘Ý\ÙQ›Ü›TÝ]N‘Ý\ÙPXÝ[Û”Ý]N‘Ý\ÙSÜ[Z\ÝXÎ‘Ý\ÙSY[[ÐØXÚN‘Ý\ÙPØXÚT™Yœ™\Ú‘ÝKY^Ü™XYÛÛ^œÙK\ÙN˜Û\ÙPØ[˜XÚÎ™[˜Ý[ÛŠJ^Ü™]\›ˆJ
-K›Y[[Ú^™YÝ]OVÝOOO]›ÚYÛ[™WKK\ÙPÛÛ^œÙK\ÙQY™™XÝ’Z\ÙR[\\˜]]™R[™N™[˜Ý[ÛŠKŠ^Û[ˆO[[Û‹˜ÛÛ˜Ø]
-ÝJN›[
-NMÌY˜š[™
-[K
-KŠ_K\ÙS^[Ý]Y™™XÝ™[˜Ý[ÛŠJ^Ü™]\›ˆ
-NMÌJ_K\ÙR[œÙ\[Û‘Y™™XÝ™[˜Ý[ÛŠJ^Ù
-‹J_K\ÙSY[[Î™[˜Ý[ÛŠJ^Ý˜\ˆZJ
-NÙOYOOO]›ÚYÛ[™NÝ˜\ˆO]
-
-NÚYŠšJ^Ý›ŠL
-NÝž^Ý
-
-_Yš[˜[^Ý›ŠLJ__\™]\›ˆ‹›Y[[Ú^™YÝ]OVØKWK_K\ÙT™YXÙ\Ž™[˜Ý[ÛŠKŠ^Ý˜\ˆOZJ
-NÚYŠˆOO]›ÚY
-^Ý˜\ˆ[ŠJNÚYŠšJ^Ý›ŠL
-NÝž^ÛŠJ_Yš[˜[^Ý›ŠLJ___Y[ÙHYNÜ™]\›ˆK›Y[[Ú^™YÝ]OXK˜˜\ÙTÝ]O[^Ü[™[™Î›[[™\ÎŒ\Ü]Ú›[\Ý™[™\™Y™YXÙ\Ž\Ý™[™\™YÝ]N›KKœ]Y]YO]]™\Ü]ÚV˜š[™
-[]
-KØK›Y[[Ú^™YÝ]K_K\ÙT™YŽ™[˜Ý[ÛŠ
-^Ý˜\ˆOZJ
-NÜ™]\›ˆ^ØÝ\œ™[KK›Y[[Ú^™YÝ]O]K\ÙTÝ]N™[˜Ý[ÛŠ
-^ÝP›Ê
-NÝ˜\ˆO]œ]Y]YKY˜š[™
-[]JNÜ™]\›ˆK™\Ü]Ú[‹Ý›Y[[Ú^™YÝ]K—_K\ÙQXYÕ˜[YN“Ë\ÙQY™\œ™Y˜[YN™[˜Ý[ÛŠJ^Ý˜\ˆZJ
-NÜ™]\›ˆÛÊ‹J_K\ÙU˜[œÚ][ÛŽ™[˜Ý[ÛŠ
-^Ý˜\ˆP›ÊLJNÜ™]\›ˆ[Ù˜š[™
-[]œ]Y]YKLLJKJ
-K›Y[[Ú^™YÝ]O]ÈLK_K\ÙTÞ[˜Ñ^\›˜[ÝÜ™N™[˜Ý[ÛŠKŠ^Ý˜\ˆO[]ZJ
-NÚYŠÝ
-^ÚYŠOO]›ÚY
-]›ÝÈ\œ›ÜŠÊÊJNÛ[Š
-_Y[Ù^ÚYŠYJ
-KOO[[
-]›ÝÈ\œ›ÜŠÊÍJJNÊ	ŒL
-HOOLÚ
-KKŠ_[›Y[[Ú^™YÝ]O[ŽÝ˜\ˆO^Ý˜[YN›‹Ù]Û˜\ÚÝ™_NÜ™]\›ˆœ]Y]YO]KZ
-Ú˜š[™
-[KK
-KÝJKK™›YÜßLŒZJK
-
-K˜š[™
-[KK‹JK[
-KŸK\ÙRY™[˜Ý[ÛŠ
-^Ý˜\ˆZJ
-KO^šY[YšY\”™Yš^ÚYŠÝ
-^Ý˜\ˆ\Û‹OX[ŽÛJIŸŠOÌ‹YÙJJKLJJKÔÝš[™ÊÌŠJÛ‹OH°ªÈŠÙJÈ”ˆŠÛ‹][
-ÊË‰‰ŠJÏH’ŠÛ‹ÔÝš[™ÊÌŠJKJÏH°®ÈŸY[ÙHS
-ÊËOH°ªÈŠÙJÈœˆŠÛ‹ÔÝš[™ÊÌŠJÈ°®ÈŽÜ™]\›ˆ›Y[[Ú^™YÝ]OY_K\ÙRÜÝ˜[œÚ][Û”Ý]\ÎšÛË\ÙQ›Ü›TÝ]N”Z\ÙPXÝ[Û”Ý]N”Z\ÙSÜ[Z\ÝXÎ™[˜Ý[ÛŠ
-^Ý˜\ˆOZJ
-NÙK›Y[[Ú^™YÝ]OYK˜˜\ÙTÝ]O]Ý˜\ˆ^Ü[™[™Î›[[™\ÎŒ\Ü]Ú›[\Ý™[™\™Y™YXÙ\Ž›[\Ý™[™\™YÝ]N›[NÜ™]\›ˆKœ]Y]YO[‹OV[Ë˜š[™
-[]LŠK‹™\Ü]ÚYKÝW_K\ÙSY[[ÐØXÚNž›Ë\ÙPØXÚT™Yœ™\Ú™[˜Ý[ÛŠ
-^Ü™]\›ˆJ
-K›Y[[Ú^™YÝ]O\^˜š[™
-[]
-__KÙ^Ü™XYÛÛ^œÙK\ÙN˜Û\ÙPØ[˜XÚÎœÙ\ÙPÛÛ^œÙK\ÙQY™™XÝ\ÙR[\\˜]]™R[™N˜Y\ÙR[œÙ\[Û‘Y™™XÝ™Y\ÙS^[Ý]Y™™XÝ›™\ÙSY[[Î›\ÙT™YXÙ\Ž™›\ÙT™YŽ‰\ÙTÝ]N™[˜Ý[ÛŠ
-^Ü™]\›ˆ›
-ÛŠ_K\ÙQXYÕ˜[YN“Ë\ÙQY™\œ™Y˜[YN™[˜Ý[ÛŠJ^Ý˜\ˆV]
-
-NÜ™]\›ˆ™
-‹]›Y[[Ú^™YÝ]KJ_K\ÙU˜[œÚ][ÛŽ™[˜Ý[ÛŠ
-^Ý˜\ˆY›
-ÛŠVÌKOV]
-
-K›Y[[Ú^™YÝ]NÜ™]\›–Ý\[ÙˆOH˜›ÛÛX[ˆÝœXJ
-KW_K\ÙTÞ[˜Ñ^\›˜[ÝÜ™Nš\ÙRY™™\ÙRÜÝ˜[œÚ][Û”Ý]\ÎšÛË\ÙQ›Ü›TÝ]N‘š\ÙPXÝ[Û”Ý]N‘š\ÙSÜ[Z\ÝXÎ™[˜Ý[ÛŠJ^Ý˜\ˆV]
-
-NÜ™]\›ˆZ
-‹]J_K\ÙSY[[ÐØXÚNž›Ë\ÙPØXÚT™Yœ™\ÚšK^Ü™XYÛÛ^œÙK\ÙN˜Û\ÙPØ[˜XÚÎœÙ\ÙPÛÛ^œÙK\ÙQY™™XÝ\ÙR[\\˜]]™R[™N˜Y\ÙR[œÙ\[Û‘Y™™XÝ™Y\ÙS^[Ý]Y™™XÝ›™\ÙSY[[Î›\ÙT™YXÙ\Ž•›Ë\ÙT™YŽ‰\ÙTÝ]N™[˜Ý[ÛŠ
-^Ü™]\›ˆ›ÊÛŠ_K\ÙQXYÕ˜[YN“Ë\ÙQY™\œ™Y˜[YN™[˜Ý[ÛŠJ^Ý˜\ˆV]
-
-NÜ™]\›ˆ]OO[[ÑÛÊ‹JNœ™
-‹]›Y[[Ú^™YÝ]KJ_K\ÙU˜[œÚ][ÛŽ™[˜Ý[ÛŠ
-^Ý˜\ˆU›ÊÛŠVÌKOV]
-
-K›Y[[Ú^™YÝ]NÜ™]\›–Ý\[ÙˆOH˜›ÛÛX[ˆÝœXJ
-KW_K\ÙTÞ[˜Ñ^\›˜[ÝÜ™Nš\ÙRY™™\ÙRÜÝ˜[œÚ][Û”Ý]\ÎšÛË\ÙQ›Ü›TÝ]N•Ú\ÙPXÝ[Û”Ý]N•Ú\ÙSÜ[Z\ÝXÎ™[˜Ý[ÛŠJ^Ý˜\ˆV]
-
-NÜ™]\›ˆ]OO[[ÖZ
-‹]JNŠ‹˜˜\ÙTÝ]O]Ý‹œ]Y]YK™\Ü]ÚJ_K\ÙSY[[ÐØXÚNž›Ë\ÙPØXÚT™Yœ™\ÚšKZO[[˜OLÙ[˜Ý[Ûˆ[
-
-^Ý˜\ˆOV˜NÜ™]\›ˆ˜JÏLKZOOO[[	‰ŠZOV×JKÚ
-ZKJ_Y[˜Ý[ÛˆØJJ^ÙOYKœ›ÜËœ™Y‹œ™YYHOO]›ÚYÙN›[Y[˜Ý[ÛˆÛ
-J^Ý›ÝÈK‰	\[ÙOOXÑ\œ›ÜŠÊLJJNŠSØš™XÝœ›ÝÝ\KÔÝš[™Ë˜Ø[
-JK\œ›ÜŠÊÌKOOH–ÛØš™XÝØš™XÝHÈ›Øš™XÝÚ]Ù^\ÈÈŠÓØš™XÝšÙ^\ÊJKš›Ú[Š‹ŠJÈŸHŽ
-JJ_Y[˜Ý[Ûˆ
-
-^Ý˜\ˆO]—Ú[š]Ü™]\›ˆJ—Ü^[ØY
-_Y[˜Ý[Ûˆ™
-
-^Ù[˜Ý[ÛˆJKŠ^ÚYŠ
-^Ý˜\ˆSK™[][ÛœÎÑOO[[ÊK™[][ÛœÏVÚ—KK™›YÜßLMŠN‘œ\Ú
-Š__Y[˜Ý[ÛˆŠKŠ^ÚYŠ]
-\™]\›ˆ[Ù›ÜŠÚˆOO[[ÊYJKŠKZ‹œÚX›[™ÎÜ™]\›ˆ[Y[˜Ý[ÛˆJJ^Ù›ÜŠ˜\ˆ[™]ÈX\ÓHOO[[ÊSKšÙ^HOO[[Ú‹œÙ]
-KšÙ^KJNš‹œÙ]
-Kš[™^JKOSKœÚX›[™ÎÜ™]\›ˆŸY[˜Ý[Ûˆ
-KŠ^Ü™]\›ˆO[›ŠKŠKKš[™^LKœÚX›[™Ï[[_Y[˜Ý[ÛˆJK‹
-^Ü™]\›ˆKš[™^QÊSK˜[\›˜]KOO[[ÊQš[™^ÊK™›YÜßMÌL‹ŠN‘
-NŠK™›YÜßMÌL‹ŠJNŠK™›YÜßLLMÍ‹Š_Y[˜Ý[ÛˆJJ^Ü™]\›ˆ	‰“K˜[\›˜]OOO[[	‰ŠK™›YÜßMÌLŠK_Y[˜Ý[ÛˆÊK‹J^Ü™]\›ˆOO[[‹YÈOOMÊ[ÛÊK›[ÙKJK‹œ™]\›SKŠNŠ[
-‹
-K‹œ™]\›SKŠ_Y[˜Ý[ÛˆÊK‹J^Ý˜\ˆQ\NÜ™]\›ˆOOPÏÓ
-K‹œ›ÜË˜Ú[™[‹KšÙ^JNšˆOO[[	‰Š‹™[[Y[\OOO]\[ÙˆOH›Øš™XÝ‰‰OO[[	‰‰	\[ÙOOTI‰ž
-
-OOOZ‹\JOÊ[
-‹œ›ÜÊKØJ‹
-K‹œ™]\›SKŠNŠR\Ê\KšÙ^Kœ›ÜË[K›[ÙKJKØJ‹
-K‹œ™]\›SKŠ_Y[˜Ý[ÛˆÊK‹J^Ü™]\›ˆOO[[‹YÈOOM‹œÝ]S›ÙK˜ÛÛZ[™\’[™›ÈOOQ˜ÛÛZ[™\’[™›ß‹œÝ]S›ÙKš[\[Y[][ÛˆOOQš[\[Y[][ÛÊ][ÊK›[ÙKJK‹œ™]\›SKŠNŠ[
-‹˜Ú[™[Ÿ×JK‹œ™]\›SKŠ_Y[˜Ý[Ûˆ
-K‹K
-^Ü™]\›ˆOO[[‹YÈOOMÏÊR[ŠK›[ÙKK
-K‹œ™]\›SKŠNŠ[
-‹
-K‹œ™]\›SKŠ_Y[˜Ý[Ûˆ
-K‹
-^ÚYŠ\[ÙˆOHœÝš[™È‰‰šˆOOHˆŸ\[ÙˆOH›[X™\ˆŸ\[ÙˆOH˜šYÚ[Š\™]\›ˆ[ÛÊˆŠÚ‹K›[ÙK
-K‹œ™]\›SKŽÚYŠ\[ÙˆOH›Øš™XÝ‰‰šˆOO[[
-^ÜÝÚ]Ú
-‹‰	\[ÙŠ^ØØ\ÙHœ™]\›ˆR\Ê‹\K‹šÙ^K‹œ›ÜË[K›[ÙK
-KØJŠKœ™]\›SKØØ\ÙHNœ™]\›ˆ][Ê‹K›[ÙK
-K‹œ™]\›SKŽØØ\ÙHN˜\ˆOZ‹—Ú[š]Ü™]\›ˆVJ‹—Ü^[ØY
-K
-K‹
-_ZYŠ]
-Š_
-ŠJ\™]\›ˆR[Š‹K›[ÙK[
-K‹œ™]\›SKŽÚYŠ\[Ùˆ‹[OH™[˜Ý[ÛˆŠ\™]\›ˆ
-K[
-ŠK
-NÚYŠ‹‰	\[ÙOOWÊ\™]\›ˆ
-K[
-KŠK
-NÙÛ
-KŠ_\™]\›ˆ[Y[˜Ý[ÛˆŠK‹J^Ý˜\ˆZˆOO[[Ú‹šÙ^N›[ÚYŠ\[ÙˆOHœÝš[™È‰‰‘OOHˆŸ\[ÙˆOH›[X™\ˆŸ\[ÙˆOH˜šYÚ[Š\™]\›ˆOO[[Û[™ÊK‹ˆŠÑJNÚYŠ\[ÙˆOH›Øš™XÝ‰‰‘OO[[
-^ÜÝÚ]Ú
-‰	\[ÙŠ^ØØ\ÙHœ™]\›ˆšÙ^OOO]ÔÊK‹JN›[ØØ\ÙHNœ™]\›ˆšÙ^OOO]ÝÊK‹JN›[ØØ\ÙHNœ™]\›ˆQ—Ú[š]]
-—Ü^[ØY
-KŠK‹J_ZYŠ]
-
-_
-
-J\™]\›ˆOO[[Û[“
-K‹K[
-NÚYŠ\[Ùˆ[OH™[˜Ý[ÛˆŠ\™]\›ˆŠK‹[
-
-KJNÚYŠ‰	\[ÙOOWÊ\™]\›ˆŠK‹[
-K
-KJNÙÛ
-K
-_\™]\›ˆ[Y[˜Ý[ÛˆŠK‹K
-^ÚYŠ\[ÙˆOOHœÝš[™È‰‰–HOOHˆŸ\[ÙˆOOH›[X™\ˆŸ\[ÙˆOOH˜šYÚ[Š\™]\›ˆOSK™Ù]
-
-_[Ê‹KˆŠÖK
-NÚYŠ\[ÙˆOOH›Øš™XÝ‰‰–HOO[[
-^ÜÝÚ]Ú
-K‰	\[ÙŠ^ØØ\ÙHœ™]\›ˆOSK™Ù]
-KšÙ^OOO[[Ñ–KšÙ^J_[Ê‹KK
-NØØ\ÙHNœ™]\›ˆOSK™Ù]
-KšÙ^OOO[[Ñ–KšÙ^J_[Ê‹KK
-NØØ\ÙHN˜\ˆVK—Ú[š]Ü™]\›ˆO\
-K—Ü^[ØY
-KŠK‹K
-_ZYŠ]
-J_
-JJ\™]\›ˆOSK™Ù]
-
-_[
-‹KK[
-NÚYŠ\[ÙˆK[OH™[˜Ý[ÛˆŠ\™]\›ˆŠK‹[
-JK
-NÚYŠK‰	\[ÙOOWÊ\™]\›ˆŠK‹[
-‹JK
-NÙÛ
-‹J_\™]\›ˆ[Y[˜Ý[ÛˆÝ
-K‹J^Ù›ÜŠ˜\ˆ[[[[ÝZ‹ÝZLÝ[[ÜÝOO[[	‰›Ý›[™ÝÛÝ
-ÊÊ^ÜÝš[™^›ÝÊÝ\ÝÝ[[
-N•Ý\ÝœÚX›[™ÎÝ˜\ˆTŠKÝÛÝKJNÚYŠOO[[
-^ÜÝOO[[	‰ŠÝUÝ
-NØœ™XZß]	‰œÝ	‰˜˜[\›˜]OOO[[	‰™JKÝ
-K]J‹Ý
-KOO[[ÝXœœÚX›[™ÏXXÝUÝZYŠÝOOQ›[™Ý
-\™]\›ˆŠKÝ
-KÝ	‰™ZJKÝ
-KÚYŠÝOO[[
-^Ù›ÜŠÛÝ›[™ÝÛÝ
-ÊÊ\ÝV
-KÛÝKJKÝOO[[	‰Š]JÝ‹Ý
-KOO[[Ý\ÝœœÚX›[™Ï\Ý\Ý
-NÜ™]\›ˆÝ	‰™ZJKÝ
-KY›ÜŠÝXJÝ
-NÛÝ›[™ÝÛÝ
-ÊÊUÝSŠÝKÝÛÝKJKÝOO[[	‰Š	‰•Ý˜[\›˜]HOO[[	‰œÝ™[]JÝšÙ^OOO[[ÛÝ•ÝšÙ^JK]JÝ‹Ý
-KOO[[ÝUÝœœÚX›[™ÏUÝUÝ
-NÜ™]\›ˆ	‰œÝ™›Ü‘XXÚ
-[˜Ý[ÛŠ[Š^Ü™]\›ˆJK[Š_JKÝ	‰™ZJKÝ
-KY[˜Ý[Ûˆ
-K‹J^ÚYŠO[[
-]›ÝÈ\œ›ÜŠÊMLJJNÙ›ÜŠ˜\ˆ[[[[ÝZ‹ÝZLÝ[[Q›™^
-
-NÜÝOO[[	‰ˆX™Û™NÛÝ
-ÊËQ›™^
-
-J^ÜÝš[™^›ÝÊÝ\ÝÝ[[
-N•Ý\ÝœÚX›[™ÎÝ˜\ˆ[TŠKÝ˜[YKJNÚYŠ[OO[[
-^ÜÝOO[[	‰ŠÝUÝ
-NØœ™XZß]	‰œÝ	‰–[‹˜[\›˜]OOO[[	‰™JKÝ
-K]J[‹‹Ý
-KOO[[ÝV[ŽœœÚX›[™ÏV[‹V[‹ÝUÝZYŠ™Û™J\™]\›ˆŠKÝ
-KÝ	‰™ZJKÝ
-KÚYŠÝOO[[
-^Ù›ÜŠÈX™Û™NÛÝ
-ÊËQ›™^
-
-JXV
-K˜[YKJKOO[[	‰Š]J‹Ý
-KOO[[ÝXœœÚX›[™ÏXX
-NÜ™]\›ˆÝ	‰™ZJKÝ
-KY›ÜŠÝXJÝ
-NÈX™Û™NÛÝ
-ÊËQ›™^
-
-JXSŠÝKÝ˜[YKJKOO[[	‰Š	‰˜˜[\›˜]HOO[[	‰œÝ™[]JšÙ^OOO[[ÛÝ˜šÙ^JK]J‹Ý
-KOO[[ÝXœœÚX›[™ÏXX
-NÜ™]\›ˆ	‰œÝ™›Ü‘XXÚ
-[˜Ý[ÛŠŠ^Ü™]\›ˆJKŠ_JKÝ	‰™ZJKÝ
-KY[˜Ý[ÛˆÝ
-K‹J^ÚYŠ\[ÙˆOH›Øš™XÝ‰‰‘OO[[	‰‘\OOOPÉ‰‘šÙ^OOO[[	‰ŠQœ›ÜË˜Ú[™[ŠK\[ÙˆOH›Øš™XÝ‰‰‘OO[[
-^ÜÝÚ]Ú
-‰	\[ÙŠ^ØØ\ÙHžÙ›ÜŠ˜\ˆQšÙ^NÚˆOO[[Ê^ÚYŠ‹šÙ^OOO]
-^ÚYŠQ\KOOPÊ^ÚYŠ‹YÏOOMÊ^ÛŠK‹œÚX›[™ÊKO[
-‹œ›ÜË˜Ú[™[ŠKKœ™]\›SKOVNØœ™XZÈ_Y[ÙHYŠ‹™[[Y[\OOO]\[ÙˆOH›Øš™XÝ‰‰OO[[	‰‰	\[ÙOOTI‰ž
-
-OOOZ‹\J^ÛŠK‹œÚX›[™ÊKO[
-‹œ›ÜÊKØJK
-KKœ™]\›SKOVNØœ™XZÈ[ŠKŠNØœ™XZßY[ÙHJKŠNÚZ‹œÚX›[™ßQ\OOOPÏÊOR[Šœ›ÜË˜Ú[™[‹K›[ÙKKšÙ^JKKœ™]\›SKOVJNŠOR\Ê\KšÙ^Kœ›ÜË[K›[ÙKJKØJK
-KKœ™]\›SKOVJ_\™]\›ˆJJNØØ\ÙHNžÙ›ÜŠQšÙ^NÚˆOO[[Ê^ÚYŠ‹šÙ^OOO]
-ZYŠ‹YÏOOM	‰š‹œÝ]S›ÙK˜ÛÛZ[™\’[™›ÏOOQ˜ÛÛZ[™\’[™›É‰š‹œÝ]S›ÙKš[\[Y[][ÛOOQš[\[Y[][ÛŠ^ÛŠK‹œÚX›[™ÊKO[
-‹˜Ú[™[Ÿ×JKKœ™]\›SKOVNØœ™XZÈY[Ù^ÛŠKŠNØœ™XZßY[ÙHJKŠNÚZ‹œÚX›[™ßVO][ÊK›[ÙKJKKœ™]\›SKOV_\™]\›ˆJJNØØ\ÙHNœ™]\›ˆQ—Ú[š]]
-—Ü^[ØY
-KÝ
-K‹J_ZYŠ]
-
-J\™]\›ˆÝ
-K‹JNÚYŠ
-
-J^ÚYŠZ
-
-K\[ÙˆOH™[˜Ý[ÛˆŠ]›ÝÈ\œ›ÜŠÊML
-JNÜ™]\›ˆ]˜Ø[
-
-K
-K‹J_ZYŠ\[Ùˆ[OH™[˜Ý[ÛˆŠ\™]\›ˆÝ
-K‹[
-
-KJNÚYŠ‰	\[ÙOOWÊ\™]\›ˆÝ
-K‹[
-K
-KJNÙÛ
-K
-_\™]\›ˆ\[ÙˆOHœÝš[™È‰‰‘OOHˆŸ\[ÙˆOH›[X™\ˆŸ\[ÙˆOH˜šYÚ[ÊHˆŠÑˆOO[[	‰š‹YÏOOMÊŠK‹œÚX›[™ÊKO[
-‹
-KKœ™]\›SKOVJNŠŠKŠKO[ÛÊK›[ÙKJKKœ™]\›SKOVJKJJJN›ŠKŠ_\™]\›ˆ[˜Ý[ÛŠK‹J^Ýž^Ö˜OLÝ˜\ˆPÝ
-K‹JNÜ™]\›ˆZO[[XØ]Ú
-Ý
-^ÚYŠÝOOWØ_ÝOO\Û
-]›ÝÈÝÝ˜\ˆ]™JŽKÝ[K›[ÙJNÜ™]\›ˆ›[™\ÏVKœ™]\›SK__]˜\ˆO]™
-L
-K™]™
-LJKÙOT
-[
-K™O[[Ù[˜Ý[ÛˆŠ
-^Ý˜\ˆO]˜[\›˜]NÓÊ˜Ý\œ™[	ŒJKÊÙK
-K™OOO[[	‰ŠOOO[[ÚK˜Ý\œ™[OO[[K›Y[[Ú^™YÝ]HOO[[
-I‰Š™O]
-_Y[˜Ý[ÛˆÙ
-
-^ÚYŠYÏOOLŒŠ^ÚYŠÊ˜Ý\œ™[
-KÊÙK
-K™OOO[[
-^Ý˜\ˆO]˜[\›˜]NÙHOO[[	‰™K›Y[[Ú^™YÝ]HOO[[	‰Š™O]
-__Y[ÙHÛŠ
-_Y[˜Ý[ÛˆÛŠ
-^ÓÊ˜Ý\œ™[
-KÊÙKÙK˜Ý\œ™[
-_Y[˜Ý[Ûˆ[Š
-^ÕÊÙJK™OOO]	‰Š™O[[
-KÊ
-_]˜\ˆT
-
-NÙ[˜Ý[Ûˆ
-
-^Ù›ÜŠ˜\ˆO]ÙHOO[[Ê^ÚYŠKYÏOOLLÊ^Ý˜\ˆYK›Y[[Ú^™YÝ]NÚYŠˆOO[[	‰Š[‹™ZY˜]YOO[[‹™]OOOH‰ÈŸÝJŠJJ\™]\›ˆ_Y[ÙHYŠKYÏOOLNI‰™K›Y[[Ú^™Y›ÜËœ™]™X[Ü™\ˆOO]›ÚY
-^ÚYŠ
-K™›YÜÉŒLŽ
-HOOL
-\™]\›ˆ_Y[ÙHYŠK˜Ú[OO[[
-^ÙK˜Ú[œ™]\›YKOYK˜Ú[ØÛÛ[Y_ZYŠOOO]
-Xœ™XZÎÙ›ÜŠÙKœÚX›[™ÏOO[[Ê^ÚYŠKœ™]\›OO[[Kœ™]\›OO]
-\™]\›ˆ[ÙOYKœ™]\›ŸYKœÚX›[™Ëœ™]\›YKœ™]\›‹OYKœÚX›[™ß\™]\›ˆ[Y[˜Ý[Ûˆ[ÊK‹J^ÙO]›Y[[Ú^™YÝ]K[ŠKJK[O[[ÙNŠßKKŠK›Y[[Ú^™YÝ]O[‹›[™\ÏOOL	‰Š\]T]Y]YK˜˜\ÙTÝ]O[Š_]˜\ˆÏ^Ù[œ]Y]YTÙ]Ý]N™[˜Ý[ÛŠKŠ^Ý]—Ü™XXÝ[\›˜[ÎÝ˜\ˆOPYJ
-KZ›ŠJNÛœ^[ØYYKˆO[[	‰Š˜Ø[˜XÚÏ[ŠKOQ[ŠJKHOO[[	‰Š™JKJKØJKJJ_K[œ]Y]YT™\XÙTÝ]N™[˜Ý[ÛŠKŠ^Ý]—Ü™XXÝ[\›˜[ÎÝ˜\ˆOPYJ
-KZ›ŠJNÛYÏLKœ^[ØYYKˆO[[	‰Š˜Ø[˜XÚÏ[ŠKOQ[ŠJKHOO[[	‰Š™JKJKØJKJJ_K[œ]Y]YQ›Ü˜ÙU\]N™[˜Ý[ÛŠJ^Ý]—Ü™XXÝ[\›˜[ÎÝ˜\ˆPYJ
-KOZ›ŠŠNØKYÏL‹HO[[	‰ŠK˜Ø[˜XÚÏYJKOQ[ŠKŠKHOO[[	‰Š™JKŠKØJKŠJ__NÙ[˜Ý[Ûˆ
-K‹KKJ^Ü™]\›ˆ]œÝ]S›ÙK\[ÙˆœÚÝ[ÛÛ\Û™[\]OOH™[˜Ý[ÛˆÝœÚÝ[ÛÛ\Û™[\]JKKJN™Kœ›ÝÝ\I‰™Kœ›ÝÝ\Kš\Ô\™T™XXÝÛÛ\Û™[È]ØJ‹J_]ØJJNˆLY[˜Ý[ÛˆY
-K‹J^ÝYKœÝ]K\[ÙˆK˜ÛÛ\Û™[Ú[™XÙZ]™T›ÜÏOH™[˜Ý[Ûˆ‰‰™K˜ÛÛ\Û™[Ú[™XÙZ]™T›ÜÊ‹JK\[ÙˆK•S”ÐQ‘WØÛÛ\Û™[Ú[™XÙZ]™T›ÜÏOH™[˜Ý[Ûˆ‰‰™K•S”ÐQ‘WØÛÛ\Û™[Ú[™XÙZ]™T›ÜÊ‹JKKœÝ]HOO]	‰–Ë™[œ]Y]YT™\XÙTÝ]JKKœÝ]K[
-_Y[˜Ý[ÛˆÚJJ^Ý˜\ˆYNÚYŠœ™Yˆš[ˆJ^Û^ßNÙ›ÜŠ˜\ˆH[ˆJXHOOHœ™Yˆ‰‰Š–ØWOYVØWJ_ZYŠ]™Y˜][›ÜÊ^ÛOOYI‰Š]ŠßKŠJNÙ›ÜŠ˜\ˆ[ˆ
-[–ÛOOO]›ÚY	‰Š–ÛO]ÛJ_\™]\›ˆŸ]˜\ˆ›]\[Ùˆ™\Ü\œ›ÜOH™[˜Ý[ÛˆÜ™\Ü\œ›ÜŽ™[˜Ý[ÛŠ
-^ÚYŠ\[ÙˆÚ[™ÝÏOH›Øš™XÝ‰‰\[ÙˆÚ[™ÝË‘\œ›Ü‘]™[OH™[˜Ý[ÛˆŠ^Ý˜\ˆO[™]ÈÚ[™ÝË‘\œ›Ü‘]™[
-™\œ›Üˆ‹ØX˜›\ÎˆLØ[˜Ù[X›NˆLY\ÜØYÙN\[ÙˆOH›Øš™XÝ‰‰OO[[	‰\[Ùˆ›Y\ÜØYÙOOHœÝš[™ÈÔÝš[™Ê›Y\ÜØYÙJN”Ýš[™Ê
-K\œ›ÜŽJNÚYŠ]Ú[™ÝË™\Ü]Ú]™[
-JJ\™]\›ŸY[ÙHYŠ\[Ùˆ›ØÙ\ÜÏOH›Øš™XÝ‰‰\[Ùˆ›ØÙ\ÜË™[Z]OH™[˜Ý[ÛˆŠ^Ü›ØÙ\ÜË™[Z]
-[˜Ø]YÚ^Ù\[Ûˆ‹
-NÜ™]\›ŸXÛÛœÛÛK™\œ›ÜŠ
-_NÙ[˜Ý[Ûˆ™
-
-^Ý›
-
-_Y[˜Ý[ÛˆY
-
-^ØÛÛœÛÛK™\œ›ÜŠ
-_Y[˜Ý[ÛˆY
-
-^Ý›
-
-_Y[˜Ý[Ûˆ›
-J^Ýž^Ý˜\ˆ]›Û•[˜Ø]YÚ\œ›ÜŽÛŠK˜[YKØÛÛ\Û™[ÝXÚÎ™KœÝXÚßJ_XØ]Ú
-J^ÜÙ][Y[Ý]
-[˜Ý[ÛŠ
-^Ý›ÝÈ_J__Y[˜Ý[Ûˆ
-KŠ^Ýž^Ý˜\ˆO]›ÛØ]YÚ\œ›ÜŽØJ‹˜[YKØÛÛ\Û™[ÝXÚÎ›‹œÝXÚË\œ›Ü›Ý[™\žN™KYÏOOLOÙKœÝ]S›ÙN›[J_XØ]Ú
-
-^ÜÙ][Y[Ý]
-[˜Ý[ÛŠ
-^Ý›ÝÈJ__Y[˜Ý[ÛˆÊKŠ^Ü™]\›ˆZ›ŠŠK‹YÏLË‹œ^[ØY^Ù[[Y[›[K‹˜Ø[˜XÚÏY[˜Ý[ÛŠ
-^Ø›
-J_KŸY[˜Ý[ÛˆÙ
-
-^Ü™]\›ˆZ›Š
-KYÏLËY[˜Ý[ÛˆÙ
-K‹J^Ý˜\ˆ[‹\K™Ù]\š]™YÝ]Qœ›ÛQ\œ›ÜŽÚYŠ\[ÙˆOH™[˜Ý[ÛˆŠ^Ý˜\ˆOXK˜[YNÝœ^[ØYY[˜Ý[ÛŠ
-^Ü™]\›ˆ
-J_K˜Ø[˜XÚÏY[˜Ý[ÛŠ
-^Ñ
-K‹J__]˜\ˆO[‹œÝ]S›ÙNÛHOO[[	‰\[ÙˆK˜ÛÛ\Û™[YØ]ÚOH™[˜Ý[Ûˆ‰‰Š˜Ø[˜XÚÏY[˜Ý[ÛŠ
-^Ñ
-K‹JK\[ÙˆOH™[˜Ý[Ûˆ‰‰Š[OO[[Õ[[™]ÈÙ]
-Ý\×JN•[‹˜Y
-\ÊJNÝ˜\ˆÏXKœÝXÚÎÝ\Ë˜ÛÛ\Û™[YØ]Ú
-K˜[YKØÛÛ\Û™[ÝXÚÎ™ÈOO[[ÙÎˆˆŸJ_J_Y[˜Ý[Ûˆž
-K‹K
-^ÚYŠ‹™›YÜßLÌÍŽHOO[[	‰\[ÙˆOOH›Øš™XÝ‰‰\[ÙˆK[OH™[˜Ý[ÛˆŠ^ÚYŠO[‹˜[\›˜]KHOO[[	‰•XJK‹L
-KSÙK˜Ý\œ™[ˆOO[[
-^ÜÝÚ]Ú
-‹YÊ^ØØ\ÙHLÎœ™]\›ˆ™OOO[[ÜJ
-N›‹˜[\›˜]OOO[[	‰—ÝOOL	‰ŠÝLÊK‹™›YÜÉKLMË‹™›YÜßMMLÍ‹‹›[™\Ï[OOOX›ÏÛ‹™›YÜßLMŒÎŠO[‹\]T]Y]YKOOO[[Û‹\]T]Y]YO[™]ÈÙ]
-ØWJN™K˜Y
-JKÝJK
-JKLNØØ\ÙHŒŽœ™]\›ˆ‹™›YÜßMMLÍ‹OOOX›ÏÛ‹™›YÜßLMŒÎŠO[‹\]T]Y]YKOOO[[ÊO^Ý˜[œÚ][ÛœÎ›[X\šÙ\’[œÝ[˜Ù\Î›[™]žT]Y]YN›™]ÈÙ]
-ØWJ_K‹\]T]Y]YOYJNŠYKœ™]žT]Y]YKOO[[ÙKœ™]žT]Y]YO[™]ÈÙ]
-ØWJN›‹˜Y
-JJKÝJK
-JKL_]›ÝÈ\œ›ÜŠÊÍK‹YÊJ_\™]\›ˆÝJK
-KJ
-KL_ZYŠÝ
-\™]\›ˆOSÙK˜Ý\œ™[HOO[[Ê
-K™›YÜÉMLÍŠOOOL	‰ŠK™›YÜßLMŠKK™›YÜßMMLÍ‹K›[™\Ï[HOOZÉ‰ŠQ\œ›ÜŠÊŒŠKØØ]\ÙN˜_JK˜JÙJŠJJJNŠHOOZÉ‰ŠOQ\œ›ÜŠÊŒÊKØØ]\ÙN˜_JK˜JÙJKŠJJK]˜Ý\œ™[˜[\›˜]K™›YÜßMMLÍ‹	K[›[™\ß[OPÙJKŠKTÊœÝ]S›ÙKK
-K[Ê
-KÝOOM	‰ŠÝLŠJKLNÝ˜\ˆOQ\œ›ÜŠÊLŒ
-KØØ]\ÙN˜_JNÚYŠOPÙJKŠKÏOO[[ÝÏVÝWNËœ\Ú
-JKÝOOM	‰ŠÝLŠKOOO[[
-\™]\›ˆLØOPÙJKŠKYNÙÞÜÝÚ]Ú
-‹YÊ^ØØ\ÙHÎœ™]\›ˆ‹™›YÜßMMLÍ‹[	‹[‹›[™\ß]TÊ‹œÝ]S›ÙKK
-K[Ê‹
-KLNØØ\ÙHNšYŠO[‹\KO[‹œÝ]S›ÙK
-‹™›YÜÉŒLŽ
-OOOL	‰Š\[ÙˆK™Ù]\š]™YÝ]Qœ›ÛQ\œ›ÜOH™[˜Ý[ÛˆŸHOO[[	‰\[ÙˆK˜ÛÛ\Û™[YØ]ÚOH™[˜Ý[Ûˆ‰‰Š[OO[[U[‹š\ÊJJJJ\™]\›ˆ‹™›YÜßMMLÍ‹	K[‹›[™\ß[PÙ
-
-KÙ
-‹JK[Ê‹
-KL_[[‹œ™]\›Ÿ]Ú[JˆOO[[
-NÜ™]\›ˆL_]˜\ˆ™Q\œ›ÜŠÊŒJJKHLNÙ[˜Ý[Ûˆ]
-K‹J^ÙK˜Ú[]OO[[Ø™
-K[‹JN–JK˜Ú[‹J_Y[˜Ý[Ûˆ™
-K‹K
-^Û[‹œ™[™\ŽÝ˜\ˆOYKœ™YŽÚYŠœ™Yˆš[ˆJ^Ý˜\ˆO^ßNÙ›ÜŠ˜\ˆÈ[ˆJYÈOOHœ™Yˆ‰‰ŠVÙ×OXVÙ×J_Y[ÙHOXNÜ™]\›ˆÚJJKOPÛÊK‹KK
-KÏ]ÛÊ
-KOO[[	‰ˆQÊ›ÊK
-KÛŠK
-JNŠÝ	‰™É‰˜ÛÊJKK™›YÜßLK]
-KK
-KK˜Ú[
-_Y[˜Ý[ÛˆÙ
-K‹K
-^ÚYŠOO[[
-^Ý˜\ˆO[‹\NÜ™]\›ˆ\[ÙˆOOH™[˜Ý[Ûˆ‰‰ˆ\›ÊJI‰K™Y˜][›ÜÏOO]›ÚY	‰›‹˜ÛÛ\\™OOO[[ÊKYÏLMKK\O]K™
-KKK
-JNŠR\Ê‹\K[KKK›[ÙK
-Kœ™YYKœ™Y‹œ™]\›YKK˜Ú[]
-_ZYŠO]˜Ú[R[Ê
-J^Ý˜\ˆO]K›Y[[Ú^™Y›ÜÎÚYŠ[‹˜ÛÛ\\™K[ˆOO[[ÛŽØKŠKJI‰œ™YOOYKœ™YŠ\™]\›ˆÛŠK
-_\™]\›ˆK™›YÜßLK[›ŠKJKœ™YYKœ™Y‹œ™]\›YKK˜Ú[]Y[˜Ý[Ûˆ™
-K‹K
-^ÚYŠOO[[
-^Ý˜\ˆO]›Y[[Ú^™Y›ÜÎÚYŠØJKJI‰œ™YOOYKœ™YŠZYŠHLKKœ[™[™Ô›ÜÏXO]K[Ê
-JJ™›YÜÉŒLÌLÌŠHOOL	‰ŠHL
-NÙ[ÙH™]\›ˆK›[™\Ï]›[™\ËÛŠK
-_\™]\›ˆ›ÊK‹K
-_Y[˜Ý[ÛˆY
-KŠ^Ý˜\ˆOYKœ[™[™Ô›ÜËXK˜Ú[™[‹O]OO[[Ý›Y[[Ú^™YÝ]N›[ÚYŠK›[ÙOOOHšY[ˆŠ^ÚYŠ
-K™›YÜÉŒLŽ
-HOOL
-^ÚYŠO]HOO[[ÝK˜˜\ÙS[™\ßŽ›‹OO[[
-^Ù›ÜŠYK˜Ú[]˜Ú[OLÛOO[[Ê]O]_›[™\ß˜Ú[[™\Ë[œÚX›[™ÎÙK˜Ú[[™\Ï]IŸ˜_Y[ÙHK˜Ú[[™\ÏLK˜Ú[[[Ü™]\›ˆ™
-KKŠ_ZYŠ
-‰LÍŽÌLLŠHOOL
-YK›Y[[Ú^™YÝ]O^Ø˜\ÙS[™\ÎŒØXÚTÛÛ›[KOO[[	‰˜[
-KHOO[[ÝK˜ØXÚTÛÛ›[
-KHOO[[Þš
-KJN‘[Ê
-KÙ
-JNÙ[ÙH™]\›ˆK›[™\ÏYK˜Ú[[™\ÏMLÍŽÌLL‹™
-KHOO[[ÝK˜˜\ÙS[™\ßŽ›‹Š_Y[ÙHHOO[[Ê[
-KK˜ØXÚTÛÛ
-Kš
-KJKÛŠ
-KK›Y[[Ú^™YÝ]O[[
-NŠOO[[	‰˜[
-K[
-K[Ê
-KÛŠ
-JNÜ™]\›ˆ]
-KŠKK˜Ú[Y[˜Ý[Ûˆ™
-K‹J^Ý˜\ˆ]›Ê
-NÜ™]\›ˆ[OO[[Û[žÜ\™[”—ØÝ\œ™[˜[YKÛÛ›KK›Y[[Ú^™YÝ]O^Ø˜\ÙS[™\Î›‹ØXÚTÛÛ›KOO[[	‰˜[
-K[
-K[Ê
-KÙ
-JKOO[[	‰•XJKKL
-K[Y[˜Ý[ÛˆÛ
-J^Ý˜\ˆYKœ™YŽÚYŠOO[[
-]OO[[	‰œ™YˆOO[[	‰ŠK™›YÜßMNMMŠNÙ[Ù^ÚYŠ\[ÙˆˆOH™[˜Ý[Ûˆ‰‰\[ÙˆˆOH›Øš™XÝŠ]›ÝÈ\œ›ÜŠÊŽ
-JNÊOO[[œ™YˆOO[ŠI‰ŠK™›YÜßMNMMŠ__Y[˜Ý[Ûˆ›ÊK‹K
-^Ü™]\›ˆÚJJKPÛÊK‹K›ÚY
-KO]ÛÊ
-KOO[[	‰ˆQÊ›ÊK
-KÛŠK
-JNŠÝ	‰˜I‰˜ÛÊJKK™›YÜßLK]
-K‹
-KK˜Ú[
-_Y[˜Ý[Ûˆ™
-K‹KJ^Ü™]\›ˆÚJJKK\]T]Y]YO[[Uš
-KK‹
-KZ
-
-KO]ÛÊ
-KOO[[	‰ˆQÊ›ÊKJKÛŠKJJNŠÝ	‰˜I‰˜ÛÊJKK™›YÜßLK]
-K‹JKK˜Ú[
-_Y[˜Ý[ÛˆÙ
-K‹K
-^ÚYŠÚJJKKœÝ]S›ÙOOO[[
-^Ý˜\ˆOUZKO[‹˜ÛÛ^\NÝ\[ÙˆOOH›Øš™XÝ‰‰›HOO[[	‰ŠO\ÙJJJKO[™]ÈŠKJKK›Y[[Ú^™YÝ]O]KœÝ]HOO[[	‰KœÝ]HOO]›ÚYÝKœÝ]N›[K\]\VËKœÝ]S›ÙO]KK—Ü™XXÝ[\›˜[ÏYKOYKœÝ]S›ÙKKœ›ÜÏXKKœÝ]OYK›Y[[Ú^™YÝ]KKœ™YœÏ^ßKÛÊJKO[‹˜ÛÛ^\KK˜ÛÛ^]\[ÙˆOOH›Øš™XÝ‰‰›HOO[[ÜÙJJN•ZKKœÝ]OYK›Y[[Ú^™YÝ]KO[‹™Ù]\š]™YÝ]Qœ›ÛT›ÜË\[ÙˆOOH™[˜Ý[Ûˆ‰‰Š[ÊK‹KJKKœÝ]OYK›Y[[Ú^™YÝ]JK\[Ùˆ‹™Ù]\š]™YÝ]Qœ›ÛT›ÜÏOH™[˜Ý[ÛˆŸ\[ÙˆK™Ù]Û˜\ÚÝ™Y›Ü™U\]OOH™[˜Ý[ÛˆŸ\[ÙˆK•S”ÐQ‘WØÛÛ\Û™[Ú[[Ý[OH™[˜Ý[Ûˆ‰‰\[ÙˆK˜ÛÛ\Û™[Ú[[Ý[OH™[˜Ý[ÛˆŸ
-O]KœÝ]K\[ÙˆK˜ÛÛ\Û™[Ú[[Ý[OH™[˜Ý[Ûˆ‰‰K˜ÛÛ\Û™[Ú[[Ý[
-
-K\[ÙˆK•S”ÐQ‘WØÛÛ\Û™[Ú[[Ý[OH™[˜Ý[Ûˆ‰‰K•S”ÐQ‘WØÛÛ\Û™[Ú[[Ý[
-
-KHOO]KœÝ]I‰–Ë™[œ]Y]YT™\XÙTÝ]JKKœÝ]K[
-KØJKKK
-KJ
-KKœÝ]OYK›Y[[Ú^™YÝ]JK\[ÙˆK˜ÛÛ\Û™[Y[Ý[OH™[˜Ý[Ûˆ‰‰ŠK™›YÜßMNMÌ
-KOHLY[ÙHYŠOO[[
-^ÝOYKœÝ]S›ÙNÝ˜\ˆÏYK›Y[[Ú^™Y›ÜËÏ[ÚJ‹ÊNÝKœ›ÜÏTÎÝ˜\ˆÏ]K˜ÛÛ^[‹˜ÛÛ^\NÛOUZK\[ÙˆOH›Øš™XÝ‰‰“OO[[	‰ŠO\ÙJ
-JNÝ˜\ˆ[‹™Ù]\š]™YÝ]Qœ›ÛT›ÜÎÓ]\[ÙˆOH™[˜Ý[ÛˆŸ\[ÙˆK™Ù]Û˜\ÚÝ™Y›Ü™U\]OOH™[˜Ý[Ûˆ‹ÏYKœ[™[™Ô›ÜÈOOYË\[ÙˆK•S”ÐQ‘WØÛÛ\Û™[Ú[™XÙZ]™T›ÜÈOH™[˜Ý[Ûˆ‰‰\[ÙˆK˜ÛÛ\Û™[Ú[™XÙZ]™T›ÜÈOH™[˜Ý[ÛˆŸ
-ßÈOO[JI‰Y
-KKKJK[HLNÝ˜\ˆYK›Y[[Ú^™YÝ]NÝKœÝ]OT‹ØJKKK
-KJ
-KÏYK›Y[[Ú^™YÝ]KßˆOO]ß[Ê\[ÙˆOH™[˜Ý[Ûˆ‰‰Š[ÊK‹JKÏYK›Y[[Ú^™YÝ]JK
-ÏP[Ÿ
-K‹ËK‹ËJJOÊ\[ÙˆK•S”ÐQ‘WØÛÛ\Û™[Ú[[Ý[OH™[˜Ý[Ûˆ‰‰\[ÙˆK˜ÛÛ\Û™[Ú[[Ý[OH™[˜Ý[ÛˆŸ
-\[ÙˆK˜ÛÛ\Û™[Ú[[Ý[OH™[˜Ý[Ûˆ‰‰K˜ÛÛ\Û™[Ú[[Ý[
-
-K\[ÙˆK•S”ÐQ‘WØÛÛ\Û™[Ú[[Ý[OH™[˜Ý[Ûˆ‰‰K•S”ÐQ‘WØÛÛ\Û™[Ú[[Ý[
-
-JK\[ÙˆK˜ÛÛ\Û™[Y[Ý[OH™[˜Ý[Ûˆ‰‰ŠK™›YÜßMNMÌ
-JNŠ\[ÙˆK˜ÛÛ\Û™[Y[Ý[OH™[˜Ý[Ûˆ‰‰ŠK™›YÜßMNMÌ
-KK›Y[[Ú^™Y›ÜÏXKK›Y[[Ú^™YÝ]O]ÊKKœ›ÜÏXKKœÝ]O]ËK˜ÛÛ^[KOTÊNŠ\[ÙˆK˜ÛÛ\Û™[Y[Ý[OH™[˜Ý[Ûˆ‰‰ŠK™›YÜßMNMÌ
-KOHLJ_Y[Ù^ÝOYKœÝ]S›ÙKÊJKOYK›Y[[Ú^™Y›ÜË[ÚJ‹JKKœ›ÜÏSYKœ[™[™Ô›ÜË]K˜ÛÛ^Ï[‹˜ÛÛ^\KÏUZK\[ÙˆÏOH›Øš™XÝ‰‰ÈOO[[	‰ŠÏ\ÙJÊJKÏ[‹™Ù]\š]™YÝ]Qœ›ÛT›ÜË
-Ï]\[ÙˆÏOH™[˜Ý[ÛˆŸ\[ÙˆK™Ù]Û˜\ÚÝ™Y›Ü™U\]OOH™[˜Ý[ÛˆŠ_\[ÙˆK•S”ÐQ‘WØÛÛ\Û™[Ú[™XÙZ]™T›ÜÈOH™[˜Ý[Ûˆ‰‰\[ÙˆK˜ÛÛ\Û™[Ú[™XÙZ]™T›ÜÈOH™[˜Ý[ÛˆŸ
-HOOVˆOOTÊI‰Y
-KKKÊK[HLKYK›Y[[Ú^™YÝ]KKœÝ]OT‹ØJKKK
-KJ
-NÝ˜\ˆYK›Y[[Ú^™YÝ]NÛHOOVˆOOSŸ[ŸOO[[	‰™\[™[˜ÚY\ÈOO[[	‰››
-™\[™[˜ÚY\ÊOÊ\[ÙˆÏOH™[˜Ý[Ûˆ‰‰Š[ÊK‹ËJKYK›Y[[Ú^™YÝ]JK
-P[Ÿ
-K‹K‹‹Ê_OO[[	‰™\[™[˜ÚY\ÈOO[[	‰››
-™\[™[˜ÚY\ÊJOÊß\[ÙˆK•S”ÐQ‘WØÛÛ\Û™[Ú[\]HOH™[˜Ý[Ûˆ‰‰\[ÙˆK˜ÛÛ\Û™[Ú[\]HOH™[˜Ý[ÛˆŸ
-\[ÙˆK˜ÛÛ\Û™[Ú[\]OOH™[˜Ý[Ûˆ‰‰K˜ÛÛ\Û™[Ú[\]JK‹ÊK\[ÙˆK•S”ÐQ‘WØÛÛ\Û™[Ú[\]OOH™[˜Ý[Ûˆ‰‰K•S”ÐQ‘WØÛÛ\Û™[Ú[\]JK‹ÊJK\[ÙˆK˜ÛÛ\Û™[Y\]OOH™[˜Ý[Ûˆ‰‰ŠK™›YÜßM
-K\[ÙˆK™Ù]Û˜\ÚÝ™Y›Ü™U\]OOH™[˜Ý[Ûˆ‰‰ŠK™›YÜßLL
-JNŠ\[ÙˆK˜ÛÛ\Û™[Y\]HOH™[˜Ý[ÛˆŸOOO]›Y[[Ú^™Y›ÜÉ‰”OO]›Y[[Ú^™YÝ]_
-K™›YÜßM
-K\[ÙˆK™Ù]Û˜\ÚÝ™Y›Ü™U\]HOH™[˜Ý[ÛˆŸOOO]›Y[[Ú^™Y›ÜÉ‰”OO]›Y[[Ú^™YÝ]_
-K™›YÜßLL
-KK›Y[[Ú^™Y›ÜÏXKK›Y[[Ú^™YÝ]OSŠKKœ›ÜÏXKKœÝ]OS‹K˜ÛÛ^TËOS
-NŠ\[ÙˆK˜ÛÛ\Û™[Y\]HOH™[˜Ý[ÛˆŸOOO]›Y[[Ú^™Y›ÜÉ‰”OO]›Y[[Ú^™YÝ]_
-K™›YÜßM
-K\[ÙˆK™Ù]Û˜\ÚÝ™Y›Ü™U\]HOH™[˜Ý[ÛˆŸOOO]›Y[[Ú^™Y›ÜÉ‰”OO]›Y[[Ú^™YÝ]_
-K™›YÜßLL
-KOHLJ_\™]\›ˆOXKÛ
-JKOJK™›YÜÉŒLŽ
-HOOL_OÊOYKœÝ]S›ÙKXI‰\[Ùˆ‹™Ù]\š]™YÝ]Qœ›ÛQ\œ›ÜˆOH™[˜Ý[ÛˆÛ[Kœ™[™\Š
-KK™›YÜßLKOO[[	‰˜OÊK˜Ú[VJK˜Ú[[
-KK˜Ú[VJK[‹
-JN’]
-K‹
-KK›Y[[Ú^™YÝ]O]KœÝ]KYK˜Ú[
-NXÛŠK
-KY[˜Ý[Ûˆ
-K‹J^Ü™]\›ˆØJ
-KK™›YÜßLM‹]
-K‹JKK˜Ú[]˜\ˆÛÏ^ÙZY˜]Y›[™YPÛÛ^›[™]žS[™NŒY˜][Û‘\œ›ÜœÎ›[NÙ[˜Ý[Ûˆ[Ê
-^Ü™]\›žØ˜\ÙS[™\ÎØXÚTÛÛ‘Z
-
-__Y[˜Ý[Ûˆ›ÊKŠ^Ü™]\›ˆ]OO[[Ý˜Ú[[™\ÉŸ›ŽŒI‰Š^™JKY[˜Ý[ÛˆÙ
-KŠ^Ý˜\ˆOYKœ[™[™Ô›ÜËHLKOJK™›YÜÉŒLŽ
-HOOLNÚYŠ
-O]J_
-O]OO[[	‰›Y[[Ú^™YÝ]OOO[[ÈLNŠ˜Ý\œ™[	ŒŠHOOL
-KI‰ŠHLK™›YÜÉKLLŽJKOJK™›YÜÉŒÌŠHOOLK™›YÜÉKLÌËOO[[
-^ÚYŠÝ
-^ÚYŠÑŠJNÛŠ
-KÝ
-^Ý˜\ˆÏPÎÚYŠÏYÊ^ÝžÙ›ÜŠÏYËÏTNÔË››ÙU\HOONÊ^ÚYŠYÊ^ÙÏ[[Øœ™XZÈZYŠÏQÙJË›™^ÚX›[™ÊKÏOO[[
-^ÙÏ[[Øœ™XZÈ_YÏTßYÈOO[[ÊK›Y[[Ú^™YÝ]O^ÙZY˜]Y™Ë™YPÛÛ^HOO[[ÞÚY˜[‹Ý™\™›ÝÎœÛŸN›[™]žS[™NLÍŽÌLL‹Y˜][Û‘\œ›ÜœÎ›[KÏ]™JN[[
-KËœÝ]S›ÙOYËËœ™]\›YKK˜Ú[TË™OYK[[ÏHL
-N”ÏHL_TßZJJ_ZYŠÏYK›Y[[Ú^™YÝ]KÈOO[[	‰ŠÏYË™ZY˜]YÈOO[[
-J\™]\›ˆÝJÊOÙK›[™\ÏLÌŽ™K›[™\ÏMLÍŽÌLL‹[Ý[ŠJ_\™]\›ˆÏXK˜Ú[™[‹OXK™˜[˜XÚËÊÛŠ
-KYK›[ÙKÏU
-Û[ÙNˆšY[ˆ‹Ú[™[Ž™ßK
-KOR[ŠK‹[
-KËœ™]\›YKKœ™]\›YKËœÚX›[™ÏXKK˜Ú[YËYK˜Ú[›Y[[Ú^™YÝ]OT[ÊŠK˜Ú[[™\ÏQ›ÊKŠKK›Y[[Ú^™YÝ]ORÛËJNŠŠJK›ÊKÊJ_ZYŠÏ]›Y[[Ú^™YÝ]KÈOO[[	‰ŠÏTË™ZY˜]YÈOO[[
-J^ÚYŠJYK™›YÜÉŒMÊŠJKK™›YÜÉKLMËOUÛÊKŠJN™K›Y[[Ú^™YÝ]HOO[[ÊÛŠ
-KK˜Ú[]˜Ú[K™›YÜßLLŽO[[
-NŠÛŠ
-KXK™˜[˜XÚËÏYK›[ÙKOU
-Û[ÙNˆš\ÚX›H‹Ú[™[Ž˜K˜Ú[™[ŸKÊKR[ŠË‹[
-K™›YÜßL‹Kœ™]\›YKœ™]\›YKKœÚX›[™Ï[K˜Ú[XKJK˜Ú[[ŠKOYK˜Ú[K›Y[[Ú^™YÝ]OT[ÊŠKK˜Ú[[™\ÏQ›ÊKŠKK›Y[[Ú^™YÝ]ORÛËO[
-NÙ[ÙHYŠŠJKÝJÊJ^ÚYŠOYË›™^ÚX›[™É‰™Ë›™^ÚX›[™Ë™]\Ù]J]˜\ˆÏ[K™ÜÝÛO]ËOQ\œ›ÜŠÊNJJKKœÝXÚÏHˆ‹K™YÙ\Ý[K˜JÝ˜[YN˜KÛÝ\˜ÙN›[ÝXÚÎ›[JKOUÛÊKŠ_Y[ÙHYŠXJK‹LJKOJ‰˜Ú[[™\ÊHOOLJ^ÚYŠO^HOO[[	‰ŠO[‰‹[‹OJIŠHOOLÌN“ÜŠJKOJIŠKœÝ\Ü[™Y[™\ßŠJHOOLÌ˜KHOOL	‰˜HOOTËœ™]žS[™JJ]›ÝÈËœ™]žS[™OXKšJJK™JKJK™ÙË™]OOOH‰ÈŸJ
-KOUÛÊKŠ_Y[ÙHË™]OOOH‰ÈÊK™›YÜßLNL‹K˜Ú[]˜Ú[O[[
-NŠTË™YPÛÛ^QÙJË›™^ÚX›[™ÊK™OYKÝHLšO[[OHLKOO[[	‰Š™VÓ™JÊ×OX[‹™VÓ™JÊ×O\Û‹™VÓ™JÊ×O]K[]šYÛ]›Ý™\™›ÝËOYJKOR›ÊKK˜Ú[™[ŠKK™›YÜßMMŠNÜ™]\›ˆ_\™]\›ˆÊÛŠ
-KXK™˜[˜XÚËÏYK›[ÙKÏ]˜Ú[ÏTËœÚX›[™ËO[›ŠËÛ[ÙNˆšY[ˆ‹Ú[™[Ž˜K˜Ú[™[ŸJKKœÝX™YQ›YÜÏTËœÝX™YQ›YÜÉLLMÌL‹ÈOO[[Û[›ŠË
-NŠR[ŠË‹[
-K™›YÜßLŠKœ™]\›YKKœ™]\›YKKœÚX›[™Ï[K˜Ú[XKO[YK˜Ú[Ï]˜Ú[›Y[[Ú^™YÝ]KÏOO[[ÙÏT[ÊŠNŠÏYË˜ØXÚTÛÛÈOO[[ÊÏT—ØÝ\œ™[˜[YKÏTËœ\™[OO]ÏÞÜ\™[ËÛÛßN”ÊN”ÏQZ
-
-KÏ^Ø˜\ÙS[™\Î™Ë˜˜\ÙS[™\ß‹ØXÚTÛÛ”ßJK›Y[[Ú^™YÝ]OYË˜Ú[[™\ÏQ›ÊKŠKK›Y[[Ú^™YÝ]ORÛËJNŠŠJK]˜Ú[[‹œÚX›[™Ë[›Š‹Û[ÙNˆš\ÚX›H‹Ú[™[Ž˜K˜Ú[™[ŸJK‹œ™]\›YK‹œÚX›[™Ï[[OO[[	‰ŠOYK™[][ÛœËOOO[[ÊK™[][ÛœÏVÝKK™›YÜßLMŠN›Kœ\Ú
-
-JKK˜Ú[[‹K›Y[[Ú^™YÝ]O[[Š_Y[˜Ý[Ûˆ›ÊJ^Ü™]\›ˆOU
-Û[ÙNˆš\ÚX›H‹Ú[™[Ž™_K›[ÙJKKœ™]\›]˜Ú[Y_Y[˜Ý[Ûˆ
-J^Ü™]\›ˆ]™JŒ‹[JK›[™\ÏLœÝ]S›ÙO^×Ýš\ÚXš[]NŒKÜ[™[™ÓX\šÙ\œÎ›[Ü™]žPØXÚN›[Ý˜[œÚ][ÛœÎ›[KY[˜Ý[ÛˆÛÊKŠ^Ü™]\›ˆJK˜Ú[[ŠKR›ÊKKœ[™[™Ô›ÜË˜Ú[™[ŠK™›YÜßL‹K›Y[[Ú^™YÝ]O[[Y[˜Ý[Ûˆ
-KŠ^Ý›[™\ßYNÝ˜\ˆO]˜[\›˜]NØHOO[[	‰ŠK›[™\ßYJKÊœ™]\›‹KŠ_Y[˜Ý[Ûˆ	ÊK‹K
-^Ý˜\ˆO]›Y[[Ú^™YÝ]NÝOOO[[Ý›Y[[Ú^™YÝ]O^Ú\Ð˜XÚÝØ\™Î™K™[™\š[™Î›[™[™\š[™ÔÝ\[YNŒ\Ý˜KZ[›‹Z[[ÙN›NŠKš\Ð˜XÚÝØ\™ÏYKKœ™[™\š[™Ï[[Kœ™[™\š[™ÔÝ\[YOLK›\ÝXKKZ[[‹KZ[[ÙO[
-_Y[˜Ý[ÛˆÙ
-KŠ^Ý˜\ˆOYKœ[™[™Ô›ÜËXKœ™]™X[Ü™\‹OXKZ[ÚYŠ]
-KK˜Ú[™[‹ŠKOV˜Ý\œ™[
-IŒŠHOOL
-XOXIŒ_‹K™›YÜßLLŽÙ[Ù^ÚYŠOO[[	‰Š™›YÜÉŒLŽ
-HOOL
-]™›ÜŠYK˜Ú[ÝOO[[Ê^ÚYŠYÏOOLLÊ]›Y[[Ú^™YÝ]HOO[[	‰’
-‹JNÙ[ÙHYŠYÏOOLNJR
-‹JNÙ[ÙHYŠ˜Ú[OO[[
-^Ý˜Ú[œ™]\›]]˜Ú[ØÛÛ[Y_ZYŠOOYJXœ™XZÈÙ›ÜŠÝœÚX›[™ÏOO[[Ê^ÚYŠœ™]\›OO[[œ™]\›OOYJXœ™XZÈÝ]œ™]\›Ÿ]œÚX›[™Ëœ™]\›]œ™]\›‹]œÚX›[™ßXIL_\ÝÚ]Ú
-ÊJK
-^ØØ\ÙH™›ÜØ\™ÈŽ™›ÜŠYK˜Ú[[[ÛˆOO[[Ê][‹˜[\›˜]KOO[[	‰ž
-
-OOO[[	‰Š[ŠK[‹œÚX›[™ÎÛ[OO[[ÊYK˜Ú[K˜Ú[[[
-NŠ[‹œÚX›[™Ë‹œÚX›[™Ï[[
-K	ÊKLK‹JNØœ™XZÎØØ\ÙH˜˜XÚÝØ\™ÈŽ™›ÜŠ[[YK˜Ú[K˜Ú[[[ÛOO[[Ê^ÚYŠ[˜[\›˜]KOO[[	‰ž
-
-OOO[[
-^ÙK˜Ú[[Øœ™XZß][œÚX›[™ËœÚX›[™Ï[‹[]IÊKL‹[JNØœ™XZÎØØ\ÙHÙÙ]\ˆŽ‰ÊKLK[[›ÚY
-NØœ™XZÎÙY˜][™K›Y[[Ú^™YÝ]O[[\™]\›ˆK˜Ú[Y[˜Ý[ÛˆÛŠKŠ^ÚYŠOO[[	‰ŠK™\[™[˜ÚY\Ï]™\[™[˜ÚY\ÊK›ŸYK›[™\Ë
-‰™K˜Ú[[™\ÊOOOL
-ZYŠOO[[
-^ÚYŠXJK‹LJK
-‰™K˜Ú[[™\ÊOOOL
-\™]\›ˆ[Y[ÙH™]\›ˆ[ÚYŠOO[[	‰™K˜Ú[OO]˜Ú[
-]›ÝÈ\œ›ÜŠÊMLÊJNÚYŠK˜Ú[OO[[
-^Ù›ÜŠYK˜Ú[[›Šœ[™[™Ô›ÜÊKK˜Ú[[‹‹œ™]\›YNÝœÚX›[™ÈOO[[Ê]]œÚX›[™Ë[‹œÚX›[™Ï[›Šœ[™[™Ô›ÜÊK‹œ™]\›YNÛ‹œÚX›[™Ï[[\™]\›ˆK˜Ú[Y[˜Ý[Ûˆ[ÊJ^Ü™]\›Š›[™\É™JHOOLÈLŠ]™\[™[˜ÚY\ËHJOO[[	‰››
-
-JJ_Y[˜Ý[ÛˆÞ
-KŠ^ÜÝÚ]Ú
-KYÊ^ØØ\ÙHÎž
-KKœÝ]S›ÙK˜ÛÛZ[™\’[™›ÊKŠK›Y[[Ú^™YÝ]K˜ØXÚJKØJ
-NØœ™XZÎØØ\ÙHÎ˜Ø\ÙHNžXJJNØœ™XZÎØØ\ÙHž
-KKœÝ]S›ÙK˜ÛÛZ[™\’[™›ÊNØœ™XZÎØØ\ÙHL•ŠKK\KK›Y[[Ú^™Y›ÜË˜[YJNØœ™XZÎØØ\ÙHLÎ˜\ˆOYK›Y[[Ú^™YÝ]NÚYŠHOO[[
-\™]\›ˆK™ZY˜]YOO[[ÊŠJKK™›YÜßLLŽ[
-NŠ‰™K˜Ú[˜Ú[[™\ÊHOOLÑÙ
-KŠNŠŠJKXÛŠKŠKOO[[ÝœÚX›[™Î›[
-NÑŠJNØœ™XZÎØØ\ÙHNN˜\ˆJ™›YÜÉŒLŽ
-HOOLÚYŠOJ‰™K˜Ú[[™\ÊHOOL_
-XJK‹LJKOJ‰™K˜Ú[[™\ÊHOOL
-K
-^ÚYŠJ\™]\›ˆÙ
-KŠNÙK™›YÜßLLŽZYŠYK›Y[[Ú^™YÝ]KOO[[	‰Šœ™[™\š[™Ï[[Z[[[›\ÝY™™XÝ[[
-KÊ˜Ý\œ™[
-KJXœ™XZÎÜ™]\›ˆ[ØØ\ÙHŒŽ˜Ø\ÙHŒÎœ™]\›ˆK›[™\ÏLY
-KŠNØØ\ÙH•ŠK›Y[[Ú^™YÝ]K˜ØXÚJ_\™]\›ˆÛŠKŠ_Y[˜Ý[ÛˆY
-KŠ^ÚYŠOO[[
-ZYŠ›Y[[Ú^™Y›ÜÈOOYKœ[™[™Ô›ÜÊQHLÙ[Ù^ÚYŠR[ÊŠI‰ŠK™›YÜÉŒLŽ
-OOOL
-\™]\›ˆHLKÞ
-KŠNÑJ™›YÜÉŒLÌLÌŠHOOLY[ÙHHLKÝ	‰ŠK™›YÜÉŒLMÍŠHOOL	‰ž
-K[Kš[™^
-NÜÝÚ]Ú
-K›[™\ÏLKYÊ^ØØ\ÙHMŽžÝYKœ[™[™Ô›ÜÎÝ˜\ˆOYK™[[Y[\KXK—Ú[š]ÚYŠO[
-K—Ü^[ØY
-KK\OXK\[ÙˆOOH™[˜Ý[ÛˆŠ\›ÊJOÊ[ÚJK
-KKYÏLKOWÙ
-[KKŠJNŠKYÏLOV›Ê[KKŠJNÙ[Ù^ÚYŠHO[[
-^ÚYŠXK‰	\[Ù‹OOZÊ^ÙKYÏLLKOS™
-[KKŠNØœ™XZÈY[ÙHYŠOOX]
-^ÙKYÏLMOSÙ
-[KKŠNØœ™XZÈ_]›ÝÈOSÝ
-J_K\œ›ÜŠÊÌ‹KˆŠJ__\™]\›ˆNØØ\ÙHœ™]\›ˆ›ÊKK\KKœ[™[™Ô›ÜËŠNØØ\ÙHNœ™]\›ˆOYK\K[ÚJKKœ[™[™Ô›ÜÊKÙ
-KKŠNØØ\ÙHÎžÚYŠ
-KKœÝ]S›ÙK˜ÛÛZ[™\’[™›ÊKOO[[
-]›ÝÈ\œ›ÜŠÊÎÊJNØOYKœ[™[™Ô›ÜÎÝ˜\ˆOYK›Y[[Ú^™YÝ]NÛ]K™[[Y[ÊJKØJKK[ŠNÝ˜\ˆOYK›Y[[Ú^™YÝ]NÚYŠO[K˜ØXÚKŠKJKHOO]K˜ØXÚI‰ž[ÊKÔK‹L
-KJ
-KO[K™[[Y[Kš\ÑZY˜]Y
-ZYŠO^Ù[[Y[˜K\ÑZY˜]YˆLKØXÚN›K˜ØXÚ_KK\]T]Y]YK˜˜\ÙTÝ]O]KK›Y[[Ú^™YÝ]O]KK™›YÜÉŒMŠ^ÙOS
-KKŠNØœ™XZÈY[ÙHYŠHOO[
-^ÛPÙJ\œ›ÜŠÊ
-JKJK˜J
-KOS
-KKŠNØœ™XZÈY[ÙH›ÜŠYKœÝ]S›ÙK˜ÛÛZ[™\’[™›Ë››ÙU\OOONOÝ]˜›ÙN]››ÙS˜[YOOOH’SÝ›ÝÛ™\‘ØÝ[Y[˜›ÙNQÙJ™š\œÝÚ[
-K™OYKÝHLšO[[OHLX™
-K[KŠKK˜Ú[[ŽÛŽÊ[‹™›YÜÏ[‹™›YÜÉ‹LßM‹[‹œÚX›[™ÎÙ[Ù^ÚYŠØJ
-KOOO[
-^ÙOXÛŠKŠNØœ™XZÈR]
-KKŠ_YOYK˜Ú[\™]\›ˆNØØ\ÙHŽœ™]\›ˆÛ
-JKOO[[ÊV›JK\K[Kœ[™[™Ô›ÜË[
-JOÙK›Y[[Ú^™YÝ]O[Ž”Ý
-YK\KYKœ[™[™Ô›ÜËOP›
-	˜Ý\œ™[
-K˜Ü™X]Q[[Y[
-ŠKVØYWOYKVØÙWO]YJK‹
-K]
-JKKœÝ]S›ÙOXJN™K›Y[[Ú^™YÝ]OV›JK\K›Y[[Ú^™Y›ÜËKœ[™[™Ô›ÜË›Y[[Ú^™YÝ]JK[ØØ\ÙHÎœ™]\›ˆXJJKOO[[	‰”Ý	‰ŠOYKœÝ]S›ÙO\[JK\KKœ[™[™Ô›ÜË	˜Ý\œ™[
-K™OYKOHLPÛŠK\JOÊO[QÙJK™š\œÝÚ[
-JN[
-K]
-KKœ[™[™Ô›ÜË˜Ú[™[‹ŠKÛ
-JKOO[[	‰ŠK™›YÜßMNMÌ
-KK˜Ú[ØØ\ÙHNœ™]\›ˆOO[[	‰”Ý	‰Š
-XOP
-I‰ŠOTÝŠKK\KKœ[™[™Ô›ÜËJKHOO[[ÊKœÝ]S›ÙOXK™OYKQÙJK™š\œÝÚ[
-KOHLKHL
-N›HLJKZJJJKXJJKYK\KOYKœ[™[™Ô›ÜËO]OO[[Ý›Y[[Ú^™Y›ÜÎ›[O]K˜Ú[™[‹ÝJJOØO[[›HOO[[	‰ÝJJI‰ŠK™›YÜßLÌŠKK›Y[[Ú^™YÝ]HOO[[	‰ŠPÛÊKÞ[[ŠK\Ë—ØÝ\œ™[˜[YO[
-KÛ
-JK]
-KKŠKK˜Ú[ØØ\ÙHŽœ™]\›ˆOO[[	‰”Ý	‰Š
-[P
-I‰ŠUŠ‹Kœ[™[™Ô›ÜËJKˆOO[[ÊKœÝ]S›ÙO[‹™OYK[[HL
-NHLJKZJJJK[ØØ\ÙHLÎœ™]\›ˆÙ
-KŠNØØ\ÙHœ™]\›ˆ
-KKœÝ]S›ÙK˜ÛÛZ[™\’[™›ÊKOYKœ[™[™Ô›ÜËOO[[ÙK˜Ú[VJK[KŠN’]
-KKŠKK˜Ú[ØØ\ÙHLNœ™]\›ˆ™
-KK\KKœ[™[™Ô›ÜËŠNØØ\ÙHÎœ™]\›ˆ]
-KKœ[™[™Ô›ÜËŠKK˜Ú[ØØ\ÙHœ™]\›ˆ]
-KKœ[™[™Ô›ÜË˜Ú[™[‹ŠKK˜Ú[ØØ\ÙHLŽœ™]\›ˆ]
-KKœ[™[™Ô›ÜË˜Ú[™[‹ŠKK˜Ú[ØØ\ÙHLœ™]\›ˆOYKœ[™[™Ô›ÜËŠKK\KK˜[YJK]
-KK˜Ú[™[‹ŠKK˜Ú[ØØ\ÙHNœ™]\›ˆYK\K—ØÛÛ^OYKœ[™[™Ô›ÜË˜Ú[™[‹ÚJJK\ÙJ
-KOXJ
-KK™›YÜßLK]
-KKŠKK˜Ú[ØØ\ÙHMœ™]\›ˆÙ
-KK\KKœ[™[™Ô›ÜËŠNØØ\ÙHMNœ™]\›ˆ™
-KK\KKœ[™[™Ô›ÜËŠNØØ\ÙHNNœ™]\›ˆÙ
-KŠNØØ\ÙHÌNœ™]\›ˆOYKœ[™[™Ô›ÜËYK›[ÙKO^Û[ÙN˜K›[ÙKÚ[™[Ž˜K˜Ú[™[ŸKOO[[ÊU
-KŠK‹œ™YYKœ™Y‹K˜Ú[[‹‹œ™]\›YKO[ŠNŠ[›Š˜Ú[JK‹œ™YYKœ™Y‹K˜Ú[[‹‹œ™]\›YKO[ŠKNØØ\ÙHŒŽœ™]\›ˆY
-KŠNØØ\ÙHœ™]\›ˆÚJJKO\ÙJ
-KOO[[Ê]›Ê
-KOO[[	‰Š^OYÛÊ
-KœÛÛYØXÚO]KKœ™YÛÝ[
-ÊËHOO[[	‰ŠœÛÛYØXÚS[™\ß[ŠK]JKK›Y[[Ú^™YÝ]O^Ü\™[˜KØXÚN›KÛÊJKŠK
-JNŠ
-›[™\É›ŠHOOL	‰ŠÊJKØJK[[ŠKJ
-JK]›Y[[Ú^™YÝ]KOYK›Y[[Ú^™YÝ]Kœ\™[OOXOÊ^Ü\™[˜KØXÚN˜_KK›Y[[Ú^™YÝ]O[K›[™\ÏOOL	‰ŠK›Y[[Ú^™YÝ]OYK\]T]Y]YK˜˜\ÙTÝ]O[
-KŠKJJNŠO]K˜ØXÚKŠKJKHOO[˜ØXÚI‰ž[ÊKÔK‹L
-JJK]
-KKœ[™[™Ô›ÜË˜Ú[™[‹ŠKK˜Ú[ØØ\ÙHŽN›ÝÈKœ[™[™Ô›Üß]›ÝÈ\œ›ÜŠÊMM‹KYÊJ_Y[˜Ý[Ûˆ›Š
-^Ý™›YÜßMY[˜Ý[ÛˆY
-J^ÚYŠK\HOOHœÝ[\ÚY]Ÿ
-KœÝ]K›ØY[™É
-HOOL
-]™›YÜÉKLMÍÍÌŒMÎÙ[ÙHYŠ™›YÜßLMÍÍÌŒM‹UÛJJJ^ÚYŠOSÙK˜Ý\œ™[HOO[[	‰Š
-	NM
-OOO]Ö™HOO[[Š	ŒŽLMMŒ
-HOO]	‰Š	LÍŽÌLLŠOOOLHOOV™JJ]›ÝÈOX›ËZÝ™›YÜßNNLŸ_Y[˜Ý[Ûˆ[
-J^ÙHOO[[	‰Š™›YÜßM
-K™›YÜÉŒMŒÎ	‰ŠO]YÈOOLŒÔÙŠ
-NLÍŽÌLL‹›[™\ßYKZ_YJ_Y[˜Ý[ÛˆXJJ^ÚYŠTÝ
-\ÝÚ]Ú
-Z[[ÙJ^ØØ\ÙHšY[ˆŽ™O]Z[Ù›ÜŠ˜\ˆ[[ÙHOO[[ÊYK˜[\›˜]HOO[[	‰ŠYJKOYKœÚX›[™ÎÛOO[[ÝZ[[[›‹œÚX›[™Ï[[Øœ™XZÎØØ\ÙH˜ÛÛ\ÙYŽ›]Z[Ù›ÜŠ˜\ˆO[[ÛˆOO[[Ê[‹˜[\›˜]HOO[[	‰ŠO[ŠK[‹œÚX›[™ÎØOOO[[Ù_Z[OO[[ÝZ[[[Z[œÚX›[™Ï[[˜KœÚX›[™Ï[[_Y[˜Ý[Ûˆ
-
-^Ý˜\ˆO]˜[\›˜]HOO[[	‰˜[\›˜]K˜Ú[OO]˜Ú[LOLÚYŠJY›ÜŠ˜\ˆ]˜Ú[ÛOO[[Ê[Ÿ[›[™\ß˜Ú[[™\Ë_[œÝX™YQ›YÜÉLLMÌL‹_[™›YÜÉLLMÌL‹œ™]\›][œÚX›[™ÎÙ[ÙH›ÜŠ]˜Ú[ÛOO[[Ê[Ÿ[›[™\ß˜Ú[[™\Ë_[œÝX™YQ›YÜË_[™›YÜËœ™]\›][œÚX›[™ÎÜ™]\›ˆœÝX™YQ›YÜßXK˜Ú[[™\Ï[‹_Y[˜Ý[Ûˆ^
-KŠ^Ý˜\ˆOYKœ[™[™Ô›ÜÎÜÝÚ]Ú
-›ÊJKKYÊ^ØØ\ÙHÌN˜Ø\ÙHMŽ˜Ø\ÙHMN˜Ø\ÙH˜Ø\ÙHLN˜Ø\ÙHÎ˜Ø\ÙH˜Ø\ÙHLŽ˜Ø\ÙHN˜Ø\ÙHMœ™]\›ˆ
-JK[ØØ\ÙHNœ™]\›ˆ
-JK[ØØ\ÙHÎœ™]\›ˆYKœÝ]S›ÙKO[[OO[[	‰ŠO]›Y[[Ú^™YÝ]K˜ØXÚJKK›Y[[Ú^™YÝ]K˜ØXÚHOOXI‰ŠK™›YÜßLŒ
-K›Š
-K	
-
-K‹œ[™[™ÐÛÛ^	‰Š‹˜ÛÛ^[‹œ[™[™ÐÛÛ^‹œ[™[™ÐÛÛ^[[
-K
-OO[[˜Ú[OO[[
-I‰Š˜JJOÙ›ŠJNOO[[›Y[[Ú^™YÝ]Kš\ÑZY˜]Y	‰ŠK™›YÜÉŒMŠOOOL
-K™›YÜßLLÚ
-
-JJK
-JK[ØØ\ÙHŽœ™]\›ˆYK›Y[[Ú^™YÝ]KOO[[Ê›ŠJKˆOO[[Ê
-JKY
-KŠJNŠ
-JKK™›YÜÉKLMÍÍÌŒMÊJN›ÛˆOO]›Y[[Ú^™YÝ]OÊ›ŠJK
-JKY
-KŠJNŠ
-JKK™›YÜÉKLMÍÍÌŒMÊNŠ›Y[[Ú^™Y›ÜÈOOXI‰™›ŠJK
-JKK™›YÜÉKLMÍÍÌŒMÊK[ØØ\ÙHÎ•\ÊJKI˜Ý\œ™[Ý˜\ˆYK\NÚYŠOO[[	‰™KœÝ]S›ÙHO[[
-]›Y[[Ú^™Y›ÜÈOOXI‰™›ŠJNÙ[Ù^ÚYŠXJ^ÚYŠKœÝ]S›ÙOOO[[
-]›ÝÈ\œ›ÜŠÊMŠJNÜ™]\›ˆ
-JK[]P‹˜Ý\œ™[˜JJOÝš
-JNŠ\[JKŠKKœÝ]S›ÙO]›ŠJJ_\™]\›ˆ
-JK[ØØ\ÙHNšYŠ\ÊJKYK\KOO[[	‰™KœÝ]S›ÙHO[[
-]›Y[[Ú^™Y›ÜÈOOXI‰™›ŠJNÙ[Ù^ÚYŠXJ^ÚYŠKœÝ]S›ÙOOO[[
-]›ÝÈ\œ›ÜŠÊMŠJNÜ™]\›ˆ
-JK[ZYŠP‹˜Ý\œ™[˜JJJ]š
-JNÙ[Ù^ÜÝÚ]Ú
-P›
-	˜Ý\œ™[
-K
-^ØØ\ÙHN[˜Ü™X]Q[[Y[”Êš‹ËÝÝÝËÌË›Ü™ËÌŒÜÝ™È‹ŠNØœ™XZÎØØ\ÙHŽ[˜Ü™X]Q[[Y[”Êš‹ËÝÝÝËÌË›Ü™ËÌNNNÓX]ÓX]S‹ŠNØœ™XZÎÙY˜][œÝÚ]Ú
-Š^ØØ\ÙHœÝ™ÈŽ[˜Ü™X]Q[[Y[”Êš‹ËÝÝÝËÌË›Ü™ËÌŒÜÝ™È‹ŠNØœ™XZÎØØ\ÙH›X]Ž[˜Ü™X]Q[[Y[”Êš‹ËÝÝÝËÌË›Ü™ËÌNNNÓX]ÓX]S‹ŠNØœ™XZÎØØ\ÙHœØÜš\Ž[˜Ü™X]Q[[Y[
-™]ˆŠKš[›™\’SHØÜš\ÜØÜš\ˆ‹]œ™[[Ý™PÚ[
-™š\œÝÚ[
-NØœ™XZÎØØ\ÙHœÙ[XÝŽ]\[ÙˆKš\ÏOHœÝš[™ÈÛ˜Ü™X]Q[[Y[
-œÙ[XÝ‹Ú\Î˜Kš\ßJN›˜Ü™X]Q[[Y[
-œÙ[XÝŠKK›][\OÝ›][\OHL˜KœÚ^™I‰ŠœÚ^™OXKœÚ^™JNØœ™XZÎÙY˜][]\[ÙˆKš\ÏOHœÝš[™ÈÛ˜Ü™X]Q[[Y[
-‹Ú\Î˜Kš\ßJN›˜Ü™X]Q[[Y[
-Š__]ØYWOYKØÙWOXNÝ™›ÜŠYK˜Ú[ÛOO[[Ê^ÚYŠYÏOOM_YÏOOMŠ]˜\[™Ú[
-œÝ]S›ÙJNÙ[ÙHYŠYÈOOM	‰›YÈOOLÉ‰›˜Ú[OO[[
-^Û˜Ú[œ™]\›[[˜Ú[ØÛÛ[Y_ZYŠOOYJXœ™XZÈÙ›ÜŠÛœÚX›[™ÏOO[[Ê^ÚYŠœ™]\›OO[[œ™]\›OOYJXœ™XZÈÛ[œ™]\›Ÿ[œÚX›[™Ëœ™]\›[œ™]\›‹[œÚX›[™ßYKœÝ]S›ÙO]ÝœÝÚ]Ú
-YJ‹JKŠ^ØØ\ÙH˜]ÛˆŽ˜Ø\ÙHš[œ]Ž˜Ø\ÙHœÙ[XÝŽ˜Ø\ÙH^\™XHŽHHXK˜]]Ñ›ØÝ\ÎØœ™XZÈØØ\ÙHš[YÈŽHLØœ™XZÈÙY˜][HL_]	‰™›ŠJ__\™]\›ˆ
-JKK™›YÜÉKLMÍÍÌŒMË[ØØ\ÙHŽšYŠ	‰™KœÝ]S›ÙHO[[
-]›Y[[Ú^™Y›ÜÈOOXI‰™›ŠJNÙ[Ù^ÚYŠ\[ÙˆHOHœÝš[™È‰‰™KœÝ]S›ÙOOO[[
-]›ÝÈ\œ›ÜŠÊMŠJNÚYŠI˜Ý\œ™[˜JJJ^ÚYŠYKœÝ]S›ÙKYK›Y[[Ú^™Y›ÜËO[[\™KOO[[
-\ÝÚ]Ú
-YÊ^ØØ\ÙHÎ˜Ø\ÙHN˜O[›Y[[Ú^™Y›Üß]ØYWOYKHHJ››ÙU˜[YOOO[ŸHOO[[	‰˜KœÝ\™\ÜÒY˜][Û•Ø\›š[™ÏOOHL›J››ÙU˜[YKŠJKZJJ_Y[ÙHP›
-
-K˜Ü™X]U^›ÙJJKØYWOYKKœÝ]S›ÙO]\™]\›ˆ
-JK[ØØ\ÙHLÎšYŠOYK›Y[[Ú^™YÝ]KOO[[›Y[[Ú^™YÝ]HOO[[	‰›Y[[Ú^™YÝ]K™ZY˜]YOO[[
-^ÚYŠS˜JJKHOO[[	‰˜K™ZY˜]YOO[[
-^ÚYŠOO[[
-^ÚYŠ[
-]›ÝÈ\œ›ÜŠÊÌN
-JNÚYŠYK›Y[[Ú^™YÝ]K[OO[[Û™ZY˜]Y›[[
-]›ÝÈ\œ›ÜŠÊÌMÊJNÛØYWOY_Y[ÙHØJ
-K
-K™›YÜÉŒLŽ
-OOOL	‰ŠK›Y[[Ú^™YÝ]O[[
-KK™›YÜßMÕ
-JKHL_Y[ÙHTÚ
-
-KOO[[	‰›Y[[Ú^™YÝ]HOO[[	‰Š›Y[[Ú^™YÝ]KšY˜][Û‘\œ›ÜœÏ[
-KHLÚYŠ[
-\™]\›ˆK™›YÜÉŒMÊ[ŠJKJNŠ[ŠJK[
-_ZYŠ[ŠJK
-K™›YÜÉŒLŽ
-HOOL
-\™]\›ˆK›[™\Ï[‹NÚYŠXHOO[[]OO[[	‰›Y[[Ú^™YÝ]HOO[[Š^ØOYK˜Ú[[[K˜[\›˜]HOO[[	‰˜K˜[\›˜]K›Y[[Ú^™YÝ]HOO[[	‰˜K˜[\›˜]K›Y[[Ú^™YÝ]K˜ØXÚTÛÛOO[[	‰ŠXK˜[\›˜]K›Y[[Ú^™YÝ]K˜ØXÚTÛÛœÛÛ
-NÝ˜\ˆO[[ØK›Y[[Ú^™YÝ]HOO[[	‰˜K›Y[[Ú^™YÝ]K˜ØXÚTÛÛOO[[	‰ŠOXK›Y[[Ú^™YÝ]K˜ØXÚTÛÛœÛÛ
-KHOO[	‰ŠK™›YÜßLŒ
-_\™]\›ˆˆOO]	‰›‰‰ŠK˜Ú[™›YÜßNNLŠK[
-KK\]T]Y]YJK
-JK[ØØ\ÙHœ™]\›ˆ	
-
-KOO[[	‰šJKœÝ]S›ÙK˜ÛÛZ[™\’[™›ÊK
-JK[ØØ\ÙHLœ™]\›ˆ›ŠK\JK
-JK[ØØ\ÙHNNšYŠÊ
-KYK›Y[[Ú^™YÝ]KOO[[
-\™]\›ˆ
-JK[ÚYŠOJK™›YÜÉŒLŽ
-HOOLO[œ™[™\š[™ËOOO[[
-ZYŠJTXJLJNÙ[Ù^ÚYŠÝOOLOO[[	‰Š™›YÜÉŒLŽ
-HOOL
-Y›ÜŠYK˜Ú[ÝOO[[Ê^ÚYŠO^
-
-KHOO[[
-^Ù›ÜŠK™›YÜßLLŽXJLJK]K\]T]Y]YKK\]T]Y]YO][
-K
-KKœÝX™YQ›YÜÏL[‹YK˜Ú[ÛˆOO[[ÊYÚ
-‹
-K[‹œÚX›[™ÎÜ™]\›ˆÊ˜Ý\œ™[	Œ_ŠKK˜Ú[]]œÚX›[™ß[Z[OO[[	‰–J
-O“[	‰ŠK™›YÜßLLŽOHLXJLJKK›[™\ÏMNMÌ
-_Y[Ù^ÚYŠXJZYŠ^
-JKOO[[
-^ÚYŠK™›YÜßLLŽOHL]\]T]Y]YKK\]T]Y]YO][
-K
-KXJL
-KZ[OO[[	‰›Z[[ÙOOOHšY[ˆ‰‰ˆ]K˜[\›˜]I‰ˆTÝ
-\™]\›ˆ
-JK[Y[ÙHŠ–J
-K[œ™[™\š[™ÔÝ\[YO“[	‰›ˆOOMLÍŽÌLL‰‰ŠK™›YÜßLLŽOHLXJLJKK›[™\ÏMNMÌ
-NÛš\Ð˜XÚÝØ\™ÏÊKœÚX›[™ÏYK˜Ú[K˜Ú[]JNŠ[›\ÝOO[[ÝœÚX›[™Ï]N™K˜Ú[]K›\Ý]J_\™]\›ˆZ[OO[[ÊO[Z[œ™[™\š[™ÏYKZ[YKœÚX›[™Ëœ™[™\š[™ÔÝ\[YOVJ
-KKœÚX›[™Ï[[V˜Ý\œ™[ÊOÝ	Œ_Ž	ŒJKJNŠ
-JK[
-NØØ\ÙHŒŽ˜Ø\ÙHŒÎœ™]\›ˆ[ŠJK[Ê
-KOYK›Y[[Ú^™YÝ]HOO[[OO[[Ý›Y[[Ú^™YÝ]HOO[[OOXI‰ŠK™›YÜßNNLŠN˜I‰ŠK™›YÜßNNLŠKOÊ‰LÍŽÌLLŠHOOL	‰ŠK™›YÜÉŒLŽ
-OOOL	‰Š
-JKKœÝX™YQ›YÜÉ‰‰ŠK™›YÜßNNLŠJN•
-JKYK\]T]Y]YKˆOO[[	‰[
-K‹œ™]žT]Y]YJK[[OO[[	‰›Y[[Ú^™YÝ]HOO[[	‰›Y[[Ú^™YÝ]K˜ØXÚTÛÛOO[[	‰Š]›Y[[Ú^™YÝ]K˜ØXÚTÛÛœÛÛ
-KO[[K›Y[[Ú^™YÝ]HOO[[	‰™K›Y[[Ú^™YÝ]K˜ØXÚTÛÛOO[[	‰ŠOYK›Y[[Ú^™YÝ]K˜ØXÚTÛÛœÛÛ
-KHOO[‰‰ŠK™›YÜßLŒ
-KOO[[	‰•ÊJK[ØØ\ÙHœ™]\›ˆ[[OO[[	‰Š]›Y[[Ú^™YÝ]K˜ØXÚJKK›Y[[Ú^™YÝ]K˜ØXÚHOO[‰‰ŠK™›YÜßLŒ
-K›Š
-K
-JK[ØØ\ÙHNœ™]\›ˆ[ØØ\ÙHÌœ™]\›ˆ[]›ÝÈ\œ›ÜŠÊMM‹KYÊJ_Y[˜Ý[Ûˆž
-J^ÜÝÚ]Ú
-›ÊJKKYÊ^ØØ\ÙHNœ™]\›ˆYK™›YÜË	MLÍÊK™›YÜÏ]	‹MMLÍßLŽJN›[ØØ\ÙHÎœ™]\›ˆ›Š
-K	
-
-KYK™›YÜË
-	MLÍŠHOOL	‰Š	ŒLŽ
-OOOLÊK™›YÜÏ]	‹MMLÍßLŽJN›[ØØ\ÙHŽ˜Ø\ÙHÎ˜Ø\ÙHNœ™]\›ˆ\ÊJK[ØØ\ÙHLÎšYŠ[ŠJKYK›Y[[Ú^™YÝ]KOO[[	‰™ZY˜]YOO[[
-^ÚYŠK˜[\›˜]OOO[[
-]›ÝÈ\œ›ÜŠÊÍ
-JNÓØJ
-_\™]\›ˆYK™›YÜË	MLÍÊK™›YÜÏ]	‹MMLÍßLŽJN›[ØØ\ÙHNNœ™]\›ˆÊ
-K[ØØ\ÙHœ™]\›ˆ	
-
-K[ØØ\ÙHLœ™]\›ˆ›ŠK\JK[ØØ\ÙHŒŽ˜Ø\ÙHŒÎœ™]\›ˆ[ŠJK[Ê
-KOO[[	‰•ÊJKYK™›YÜË	MLÍÊK™›YÜÏ]	‹MMLÍßLŽJN›[ØØ\ÙHœ™]\›ˆ›Š
-K[ØØ\ÙHNœ™]\›ˆ[ÙY˜][œ™]\›ˆ[_Y[˜Ý[Ûˆ
-J^ÜÝÚ]Ú
-›ÊJKKYÊ^ØØ\ÙHÎœ›Š
-K	
-
-NØœ™XZÎØØ\ÙHŽ˜Ø\ÙHÎ˜Ø\ÙHN•\ÊJNØœ™XZÎØØ\ÙH‰
-
-NØœ™XZÎØØ\ÙHLÎ[ŠJNØœ™XZÎØØ\ÙHNN•Ê
-NØœ™XZÎØØ\ÙHLœ›ŠK\JNØœ™XZÎØØ\ÙHŒŽ˜Ø\ÙHŒÎ[ŠJK[Ê
-KOO[[	‰•ÊJNØœ™XZÎØØ\ÙHœ›Š
-__Y[˜Ý[Ûˆ˜JJ^Ýž^Ý˜\ˆYK\]T]Y]YKO[ˆOO[[Û‹›\ÝY™™XÝ›[ÚYŠHOO[[
-^Ý˜\ˆXK›™^Û[ÙÞÚYŠ
-‹YÉ
-OOO]
-^ØO]›ÚYÝ˜\ˆO[‹˜Ü™X]KO[‹š[œÝØO]J
-KK™\Ý›ÞOX_[[‹›™^]Ú[JˆOO[
-__XØ]Ú
-Ê^ÝÝ
-KKœ™]\›‹Ê__Y[˜Ý[ÛˆÛŠKŠ^Ýž^Ý˜\ˆOYK\]T]Y]YKXHOO[[ØK›\ÝY™™XÝ›[ÚYŠOO[[
-^Ý˜\ˆO[›™^ØO]NÙÞÚYŠ
-KYÉ
-OOO]
-^Ý˜\ˆOXKš[œÝÏ[K™\Ý›ÞNÚYŠÈOO]›ÚY
-^ÛK™\Ý›ÞO]›ÚYYNÝ˜\ˆÏ[‹ÏYÎÝž^ÝÊ
-_XØ]Ú
-
-^ÝÝ
-Ë
-___XOXK›™^]Ú[JHOO]J__XØ]Ú
-
-^ÝÝ
-KKœ™]\›‹
-__Y[˜Ý[Ûˆ
-
-^Ý˜\ˆO]\]T]Y]YNÚYŠHOO[[
-^Ý˜\ˆ]œÝ]S›ÙNÝž^ÓÚ
-KŠ_XØ]Ú
-J^ÝÝ
-œ™]\›‹J___Y[˜Ý[Ûˆ™
-KŠ^Û‹œ›ÜÏ[ÚJ\K›Y[[Ú^™Y›ÜÊK‹œÝ]O]›Y[[Ú^™YÝ]NÝž^Û‹˜ÛÛ\Û™[Ú[[›[Ý[
-
-_XØ]Ú
-J^ÝÝ
-KJ__Y[˜Ý[Ûˆ˜JJ^Ýž^Ý˜\ˆ]œ™YŽÚYŠˆOO[[
-^ÜÝÚ]Ú
-YÊ^ØØ\ÙHŽ˜Ø\ÙHÎ˜Ø\ÙHN˜\ˆO]œÝ]S›ÙNØœ™XZÎØØ\ÙHÌ˜O]œÝ]S›ÙNØœ™XZÎÙY˜][˜O]œÝ]S›Ù_]\[ÙˆOH™[˜Ý[ÛˆÝœ™YÛX[\[ŠJN›‹˜Ý\œ™[X__XØ]Ú
-
-^ÝÝ
-K
-__Y[˜Ý[ÛˆÙJJ^Ý˜\ˆ]œ™Y‹O]œ™YÛX[\ÚYŠˆOO[[
-ZYŠ\[ÙˆOOH™[˜Ý[ÛˆŠ]ž^ØJ
-_XØ]Ú
-
-^ÝÝ
-K
-_Yš[˜[^Ýœ™YÛX[\[[]˜[\›˜]KO[[	‰Šœ™YÛX[\[[
-_Y[ÙHYŠ\[ÙˆOH™[˜Ý[ÛˆŠ]ž^ÛŠ[
-_XØ]Ú
-
-^ÝÝ
-K
-_Y[ÙH‹˜Ý\œ™[[[Y[˜Ý[ÛˆÙ
-
-^Ý˜\ˆO]\K]›Y[[Ú^™Y›ÜËO]œÝ]S›ÙNÝž^ÝœÝÚ]Ú
-J^ØØ\ÙH˜]ÛˆŽ˜Ø\ÙHš[œ]Ž˜Ø\ÙHœÙ[XÝŽ˜Ø\ÙH^\™XHŽ›‹˜]]Ñ›ØÝ\É‰˜K™›ØÝ\Ê
-NØœ™XZÈØØ\ÙHš[YÈŽ›‹œÜ˜ÏØKœÜ˜Ï[‹œÜ˜Î›‹œÜ˜ÔÙ]	‰ŠKœÜ˜ÜÙ][‹œÜ˜ÔÙ]
-__XØ]Ú
-
-^ÝÝ
-œ™]\›‹
-__Y[˜Ý[ÛˆJKŠ^Ýž^Ý˜\ˆO]œÝ]S›ÙNÞ]ŠK\K‹JKVØÙWOY_XØ]Ú
-
-^ÝÝ
-œ™]\›‹
-__Y[˜Ý[ÛˆY
-
-^Ü™]\›ˆYÏOOM_YÏOOLßYÏOOLŸYÏOOLÉ‰—ÛŠ\J_YÏOOMY[˜Ý[Ûˆ]J
-^Ý™›ÜŠÎÊ^Ù›ÜŠÝœÚX›[™ÏOO[[Ê^ÚYŠœ™]\›OO[[Y
-œ™]\›ŠJ\™]\›ˆ[Ý]œ™]\›ŸY›ÜŠœÚX›[™Ëœ™]\›]œ™]\›‹]œÚX›[™ÎÝYÈOOMI‰YÈOOM‰‰YÈOOLNÊ^ÚYŠYÏOOLÉ‰—ÛŠ\J_™›YÜÉŒŸ˜Ú[OO[[YÏOOM
-XÛÛ[YHÝ˜Ú[œ™]\›]]˜Ú[ZYŠJ™›YÜÉŒŠJ\™]\›ˆœÝ]S›Ù__Y[˜Ý[ÛˆJKŠ^Ý˜\ˆO]YÎÚYŠOOOM_OOOMŠ]]œÝ]S›ÙKOÊ‹››ÙU\OOONOÛ‹˜›ÙN›‹››ÙS˜[YOOOH’SÛ‹›ÝÛ™\‘ØÝ[Y[˜›ÙN›ŠKš[œÙ\™Y›Ü™JJNŠO[‹››ÙU\OOONOÛ‹˜›ÙN›‹››ÙS˜[YOOOH’SÛ‹›ÝÛ™\‘ØÝ[Y[˜›ÙN›‹K˜\[™Ú[
-
-K[‹—Ü™XXÝ›ÛÝÛÛZ[™\‹ˆO[[K›Û˜ÛXÚÈOO[[
-K›Û˜ÛXÚÏU›
-JNÙ[ÙHYŠHOOM	‰ŠOOOLÉ‰—ÛŠ\JI‰Š]œÝ]S›ÙKO[[
-K]˜Ú[OO[[
-JY›ÜŠJKŠK]œÚX›[™ÎÝOO[[Ê[JKŠK]œÚX›[™ßY[˜Ý[Ûˆ›
-KŠ^Ý˜\ˆO]YÎÚYŠOOOM_OOOMŠ]]œÝ]S›ÙKOÛ‹š[œÙ\™Y›Ü™JJN›‹˜\[™Ú[
-
-NÙ[ÙHYŠHOOM	‰ŠOOOLÉ‰—ÛŠ\JI‰Š]œÝ]S›ÙJK]˜Ú[OO[[
-JY›ÜŠ›
-KŠK]œÚX›[™ÎÝOO[[ÊZ›
-KŠK]œÚX›[™ßY[˜Ý[Ûˆ™
-
-^Ý˜\ˆO]œÝ]S›ÙK]›Y[[Ú^™Y›ÜÎÝž^Ù›ÜŠ˜\ˆO]\KYK˜]šX]\ÎÛ›[™ÝÊYKœ™[[Ý™P]šX]S›ÙJÌJNÙYJKKŠKVØYWO]VØÙWO[ŸXØ]Ú
-J^ÝÝ
-œ™]\›‹J__]˜\ˆHLKHLK]OHLK™]\[ÙˆÙXZÔÙ]OH™[˜Ý[ÛˆÕÙXZÔÙ]”Ù][[Ù[˜Ý[Ûˆž
-J^ÚYŠ]˜ÛÛZ[™\’[™›ËOV[\š
-
-KÊ
-J^ÚYŠœÙ[XÝ[Û”Ý\š[ˆ
-]˜\ˆ^ÜÝ\œÙ[XÝ[Û”Ý\[™œÙ[XÝ[Û‘[™NÙ[ÙHžÛJ]›ÝÛ™\‘ØÝ[Y[
-I‰›‹™Y˜][šY]ßÚ[™ÝÎÝ˜\ˆO[‹™Ù]Ù[XÝ[Û‰‰›‹™Ù]Ù[XÝ[ÛŠ
-NÚYŠI‰˜Kœ˜[™ÙPÛÝ[OOL
-^ÛXK˜[˜ÚÜ“›ÙNÝ˜\ˆXK˜[˜ÚÜ“Ù™œÙ]OXK™›ØÝ\Ó›ÙNØOXK™›ØÝ\ÓÙ™œÙ]Ýž^Û‹››ÙU\KK››ÙU\_XØ]ÚÛ[[Øœ™XZÈ]˜\ˆOLÏKLKÏKLKÏLL][[ÙN™›ÜŠÎÊ^Ù›ÜŠ˜\ˆŽÖOO[ŸOOL	‰–››ÙU\HOOLß
-Ï[JÛ
-KOO]_HOOL	‰–››ÙU\HOOLß
-Ï[JØJK››ÙU\OOOLÉ‰ŠJÏV››ÙU˜[YK›[™Ý
-K
-V™š\œÝÚ[
-HOO[[ÊTVSŽÙ›ÜŠÎÊ^ÚYŠOO]
-Xœ™XZÈNÚYŠOO[‰‰ŠÊÝÏOO[	‰ŠÏ[JKOO]I‰ŠÊÓOOXI‰ŠÏ[JK
-V›™^ÚX›[™ÊHOO[[
-Xœ™XZÎÖT‹Vœ\™[›Ù_VSŸ[YÏOOKL_ÏOOKLOÛ[žÜÝ\™Ë[™”ß_Y[ÙH[[[[ŸÜÝ\Œ[™Œ_Y[ÙH[[Ù›ÜŠÝO^Ù›ØÝ\ÙY[[NÙ[XÝ[Û”˜[™ÙN›ŸK[HLKYNÒOO[[ÊZYŠORYK˜Ú[
-KœÝX™YQ›YÜÉŒL
-HOOL	‰OO[[
-]œ™]\›YK]Ù[ÙH›ÜŠÒOO[[Ê^ÜÝÚ]Ú
-OROYK˜[\›˜]KYK™›YÜËKYÊ^ØØ\ÙH˜œ™XZÎØØ\ÙHLN˜Ø\ÙHMN˜œ™XZÎØØ\ÙHNšYŠ
-	ŒL
-HOOL	‰HOO[[
-^Ý]›ÚYYK]K›Y[[Ú^™Y›ÜËO]K›Y[[Ú^™YÝ]KO[‹œÝ]S›ÙNÝž^Ý˜\ˆÝ[ÚJ‹\K‹™[[Y[\OOO[‹\JNÝXK™Ù]Û˜\ÚÝ™Y›Ü™U\]JÝJKK—×Ü™XXÝ[\›˜[Û˜\ÚÝ™Y›Ü™U\]O]XØ]Ú
-
-^ÝÝ
-‹‹œ™]\›‹
-__Xœ™XZÎØØ\ÙHÎšYŠ
-	ŒL
-HOOL
-^ÚYŠYKœÝ]S›ÙK˜ÛÛZ[™\’[™›Ë]››ÙU\KOONJSJ
-NÙ[ÙHYŠOOLJ\ÝÚ]Ú
-››ÙS˜[YJ^ØØ\ÙH’PQŽ˜Ø\ÙH’SŽ˜Ø\ÙH“ÑHŽ“J
-NØœ™XZÎÙY˜][^ÛÛ[HˆŸ_Xœ™XZÎØØ\ÙHN˜Ø\ÙHŽ˜Ø\ÙHÎ˜Ø\ÙHŽ˜Ø\ÙH˜Ø\ÙHMÎ˜œ™XZÎÙY˜][šYŠ
-	ŒL
-HOOL
-]›ÝÈ\œ›ÜŠÊMŒÊJ_ZYŠYKœÚX›[™ËOO[[
-^Ýœ™]\›YKœ™]\›‹]Øœ™XZßRYKœ™]\›Ÿ_Y[˜Ý[ÛˆÙ
-KŠ^Ý˜\ˆO[‹™›YÜÎÜÝÚ]Ú
-‹YÊ^ØØ\ÙH˜Ø\ÙHLN˜Ø\ÙHMN”›ŠŠKI	‰‘˜JKŠNØœ™XZÎØØ\ÙHNšYŠ›ŠŠKI
-ZYŠ[‹œÝ]S›ÙKOOO[[
-]ž^Ý˜ÛÛ\Û™[Y[Ý[
-
-_XØ]Ú
-J^ÝÝ
-‹‹œ™]\›‹J_Y[Ù^Ý˜\ˆ[ÚJ‹\KK›Y[[Ú^™Y›ÜÊNÙOYK›Y[[Ú^™YÝ]NÝž^Ý˜ÛÛ\Û™[Y\]JK—×Ü™XXÝ[\›˜[Û˜\ÚÝ™Y›Ü™U\]J_XØ]Ú
-J^ÝÝ
-‹‹œ™]\›‹J__XI	‰”
-ŠKILL‰‰’˜J‹‹œ™]\›ŠNØœ™XZÎØØ\ÙHÎšYŠ›ŠŠKI	‰Š[‹\]T]Y]YKOO[[
-J^ÚYŠO[[‹˜Ú[OO[[
-\ÝÚ]Ú
-‹˜Ú[YÊ^ØØ\ÙHÎ˜Ø\ÙHN™O[‹˜Ú[œÝ]S›ÙNØœ™XZÎØØ\ÙHN™O[‹˜Ú[œÝ]S›Ù_]ž^ÓÚ
-J_XØ]Ú
-J^ÝÝ
-‹‹œ™]\›‹J__Xœ™XZÎØØ\ÙHÎ™OOO[[	‰˜I	‰‘™
-ŠNØØ\ÙHŽ˜Ø\ÙHN”›ŠŠKOOO[[	‰˜I	‰’Ù
-ŠKILL‰‰’˜J‹‹œ™]\›ŠNØœ™XZÎØØ\ÙHLŽ”›ŠŠNØœ™XZÎØØ\ÙHLÎ”›ŠŠKI	‰JŠKI	‰Š[‹›Y[[Ú^™YÝ]KOO[[	‰Š]™ZY˜]YOO[[	‰Š\Ý‹˜š[™
-[ŠK]ŠŠJJJNØœ™XZÎØØ\ÙHŒŽšYŠO[‹›Y[[Ú^™YÝ]HOO[[‹XJ^ÙOYHOO[[	‰™K›Y[[Ú^™YÝ]HOO[[ZŽÝ˜\ˆORÚXK
-YJI‰ˆ]OÓ›Š‹
-‹œÝX™YQ›YÜÉŽÍÌŠHOOL
-N”›ŠŠK[]_Xœ™XZÎØØ\ÙHÌ˜œ™XZÎÙY˜][”›ŠŠ__Y[˜Ý[Ûˆ	
-
-^Ý˜\ˆO]˜[\›˜]NÙHOO[[	‰Š˜[\›˜]O[[	
-JJK˜Ú[[[™[][ÛœÏ[[œÚX›[™Ï[[YÏOOMI‰ŠO]œÝ]S›ÙKHOO[[	‰•œŠJJKœÝ]S›ÙO[[œ™]\›[[™\[™[˜ÚY\Ï[[›Y[[Ú^™Y›ÜÏ[[›Y[[Ú^™YÝ]O[[œ[™[™Ô›ÜÏ[[œÝ]S›ÙO[[\]T]Y]YO[[]˜\ˆ][[OHLNÙ[˜Ý[ÛˆŠKŠ^Ù›ÜŠ[‹˜Ú[ÛˆOO[[ÊRY
-KŠK[‹œÚX›[™ßY[˜Ý[ÛˆY
-KŠ^ÚYŠYI‰\[ÙˆYK›ÛÛÛ[Z]šX™\•[›[Ý[OH™[˜Ý[ÛˆŠ]ž^ÞYK›ÛÛÛ[Z]šX™\•[›[Ý[
-ØKŠ_XØ]Úß\ÝÚ]Ú
-‹YÊ^ØØ\ÙHŽ’ÙJ‹JKŠKŠK‹›Y[[Ú^™YÝ]OÛ‹›Y[[Ú^™YÝ]K˜ÛÝ[KN›‹œÝ]S›ÙI‰Š[‹œÝ]S›ÙK‹œ\™[›ÙKœ™[[Ý™PÚ[
-ŠJNØœ™XZÎØØ\ÙHÎ’ÙJ‹JNÝ˜\ˆOU]YN×ÛŠ‹\JI‰Š][‹œÝ]S›ÙKOHLJKŠKŠKÜÊ‹œÝ]S›ÙJK]XKO[Øœ™XZÎØØ\ÙHN’ÙJ‹JNØØ\ÙHŽšYŠOU]YK][[ŠKŠK]XKO[]OO[[
-ZYŠJ]ž^Ê]››ÙU\OOONOÕ]˜›ÙN•]››ÙS˜[YOOOH’SÕ]›ÝÛ™\‘ØÝ[Y[˜›ÙN•]
-Kœ™[[Ý™PÚ[
-‹œÝ]S›ÙJ_XØ]Ú
-J^ÝÝ
-‹KJ_Y[ÙHž^Õ]œ™[[Ý™PÚ[
-‹œÝ]S›ÙJ_XØ]Ú
-J^ÝÝ
-‹KJ_Xœ™XZÎØØ\ÙHN•]OO[[	‰ŠOÊU]ÛJ››ÙU\OOONOÝ˜›ÙN››ÙS˜[YOOOH’SÝ›ÝÛ™\‘ØÝ[Y[˜›ÙN‹œÝ]S›ÙJKÊ
-JNšÛJ]‹œÝ]S›ÙJJNØœ™XZÎØØ\ÙH˜OU]YK][‹œÝ]S›ÙK˜ÛÛZ[™\’[™›ËOHLŠKŠK]XKO[Øœ™XZÎØØ\ÙH˜Ø\ÙHLN˜Ø\ÙHM˜Ø\ÙHMN’ÛŠ‹‹JKÛŠ‹JKŠKŠNØœ™XZÎØØ\ÙHN’
-ÙJ‹JKO[‹œÝ]S›ÙK\[ÙˆK˜ÛÛ\Û™[Ú[[›[Ý[OH™[˜Ý[Ûˆ‰‰–™
-‹KJJKŠKŠNØœ™XZÎØØ\ÙHŒN™ŠKŠNØœ™XZÎØØ\ÙHŒŽ’JOR
-_‹›Y[[Ú^™YÝ]HOO[[ŠKŠKXNØœ™XZÎÙY˜][™ŠKŠ__Y[˜Ý[ÛˆJJ^ÚYŠK›Y[[Ú^™YÝ]OOO[[	‰ŠYK˜[\›˜]KOO[[	‰Š]›Y[[Ú^™YÝ]KOO[[	‰Š]™ZY˜]YOO[[
-JJJ]ž^ÙÊ
-_XØ]Ú
-Š^ÝÝ
-KKœ™]\›‹Š__Y[˜Ý[ÛˆÞ
-
-^ÜÝÚ]Ú
-YÊ^ØØ\ÙHLÎ˜Ø\ÙHNN˜\ˆO]œÝ]S›ÙNÜ™]\›ˆOOO[[	‰ŠO]œÝ]S›ÙO[™]È™
-KNØØ\ÙHŒŽœ™]\›ˆ]œÝ]S›ÙKO]—Ü™]žPØXÚKOOO[[	‰ŠO]—Ü™]žPØXÚO[™]È™
-KNÙY˜][›ÝÈ\œ›ÜŠÊÍKYÊJ__Y[˜Ý[Ûˆ]JJ^Ý˜\ˆUÞ
-
-NÙK™›Ü‘XXÚ
-[˜Ý[ÛŠJ^Ý˜\ˆ[‹˜š[™
-[JNÛ‹š\ÊJ_
-‹˜Y
-JKK[Š
-J_J_Y[˜Ý[Ûˆ™JJ^Ý˜\ˆYK™[][ÛœÎÚYŠˆOO[[
-Y›ÜŠ˜\ˆOLØO‹›[™ÝØJÊÊ^Ý˜\ˆ[–ØWKO]OYKÏ[NÝ™›ÜŠÙÈOO[[Ê^ÜÝÚ]Ú
-ËYÊ^ØØ\ÙHÎšYŠÛŠË\JJ^Õ]YËœÝ]S›ÙKOHLNØœ™XZÈXœ™XZÎØØ\ÙHN•]YËœÝ]S›ÙKOHLNØœ™XZÈØØ\ÙHÎ˜Ø\ÙH•]YËœÝ]S›ÙK˜ÛÛZ[™\’[™›ËOHLØœ™XZÈYÏYËœ™]\›ŸZYŠ]OO[[
-]›ÝÈ\œ›ÜŠÊMŒ
-JNÒY
-KK
-K][[OHLKO[˜[\›˜]KHOO[[	‰ŠKœ™]\›[[
-Kœ™]\›[[ZYŠKœÝX™YQ›YÜÉŒLÎÎ
-Y›ÜŠOYK˜Ú[ÙHOO[[ÊY[JK
-KOYKœÚX›[™ß]˜\ˆO[[Ù[˜Ý[Ûˆ[JJ^Ý˜\ˆ]˜[\›˜]KO]™›YÜÎÜÝÚ]Ú
-YÊ^ØØ\ÙH˜Ø\ÙHLN˜Ø\ÙHM˜Ø\ÙHMN˜™JK
-KÙJ
-KI	‰ŠÛŠËœ™]\›ŠK˜JË
-KÛŠKœ™]\›ŠJNØœ™XZÎØØ\ÙHN˜™JK
-KÙJ
-KILL‰‰ŠOO[[ÙJ‹‹œ™]\›ŠJKI	‰š‰‰Š]\]T]Y]YKOO[[	‰ŠO]˜Ø[˜XÚÜËHOO[[	‰Š]œÚ\™YšY[Ø[˜XÚÜËœÚ\™YšY[Ø[˜XÚÜÏ[OO[[ØN›‹˜ÛÛ˜Ø]
-JJJJNØœ™XZÎØØ\ÙHŽ˜\ˆSNÚYŠ™JK
-KÙJ
-KILL‰‰ŠOO[[ÙJ‹‹œ™]\›ŠJKI
-^Ý˜\ˆO[ˆOO[[Û‹›Y[[Ú^™YÝ]N›[ÚYŠO]›Y[[Ú^™YÝ]KOO[[
-ZYŠOOO[[
-ZYŠœÝ]S›ÙOOO[[
-^ÝžØO]\K]›Y[[Ú^™Y›ÜË[›ÝÛ™\‘ØÝ[Y[ÙNœÝÚ]Ú
-J^ØØ\ÙH]HŽO[™Ù][[Y[ÐžUYÓ˜[YJ]HŠVÌK
-]_VØ˜W_VØYW_K›˜[Y\ÜXÙUT’OOOHš‹ËÝÝÝËÌË›Ü™ËÌŒÜÝ™ÈŸKš\Ð]šX]Jš][\›ÜŠJI‰ŠO[˜Ü™X]Q[[Y[
-JKšXYš[œÙ\™Y›Ü™JKœ]Y\žTÙ[XÝÜŠšXYˆ]HŠJJKYJKKŠKVØYWO]]
-JKO]NØœ™XZÈØØ\ÙH›[šÈŽ˜\ˆOQ›J›[šÈ‹š™Yˆ‹
-K™Ù]
-JÊ‹š™YŸˆŠJNÚYŠJ^Ù›ÜŠ˜\ˆÏLÙÏK›[™ÝÙÊÊÊZYŠO[VÙ×KK™Ù]]šX]Jš™YˆŠOOOJ‹š™YO[[‹š™YOOHˆÛ[›‹š™YŠI‰K™Ù]]šX]Jœ™[ŠOOOJ‹œ™[O[[Û[›‹œ™[
-I‰K™Ù]]šX]J]HŠOOOJ‹]OO[[Û[›‹]JI‰K™Ù]]šX]J˜Ü›ÜÜÛÜšYÚ[ˆŠOOOJ‹˜Ü›ÜÜÓÜšYÚ[O[[Û[›‹˜Ü›ÜÜÓÜšYÚ[ŠJ^ÛKœÜXÙJËJNØœ™XZÈ__]O[˜Ü™X]Q[[Y[
-JKYJKKŠKšXY˜\[™Ú[
-JNØœ™XZÎØØ\ÙH›Y]HŽšYŠOQ›J›Y]H‹˜ÛÛ[‹
-K™Ù]
-JÊ‹˜ÛÛ[ˆŠJJ^Ù›ÜŠÏLÙÏK›[™ÝÙÊÊÊZYŠO[VÙ×KK™Ù]]šX]J˜ÛÛ[ŠOOOJ‹˜ÛÛ[O[[Û[ˆˆŠÛ‹˜ÛÛ[
-I‰K™Ù]]šX]J›˜[YHŠOOOJ‹›˜[YOO[[Û[›‹›˜[YJI‰K™Ù]]šX]Jœ›Ü\HŠOOOJ‹œ›Ü\OO[[Û[›‹œ›Ü\JI‰K™Ù]]šX]JšY\]Z]ˆŠOOOJ‹š\]Z]O[[Û[›‹š\]Z]ŠI‰K™Ù]]šX]J˜Ú\œÙ]ŠOOOJ‹˜Ú\”Ù]O[[Û[›‹˜Ú\”Ù]
-J^ÛKœÜXÙJËJNØœ™XZÈ__]O[˜Ü™X]Q[[Y[
-JKYJKKŠKšXY˜\[™Ú[
-JNØœ™XZÎÙY˜][›ÝÈ\œ›ÜŠÊŽJJ_]VØYWO]]
-JKO]_]œÝ]S›ÙOX_Y[ÙH›J\KœÝ]S›ÙJNÙ[ÙHœÝ]S›ÙOT[JK›Y[[Ú^™Y›ÜÊNÙ[ÙHHOOXOÊOOO[[Û‹œÝ]S›ÙHOO[[	‰Š[‹œÝ]S›ÙK‹œ\™[›ÙKœ™[[Ý™PÚ[
-ŠJNK˜ÛÝ[KKOOO[[Ò›J\KœÝ]S›ÙJN”[JK›Y[[Ú^™Y›ÜÊJN˜OOO[[	‰œÝ]S›ÙHOO[[	‰J›Y[[Ú^™Y›ÜË‹›Y[[Ú^™Y›ÜÊ_Xœ™XZÎØØ\ÙHÎ˜™JK
-KÙJ
-KILL‰‰ŠOO[[ÙJ‹‹œ™]\›ŠJKˆOO[[	‰˜I	‰J›Y[[Ú^™Y›ÜË‹›Y[[Ú^™Y›ÜÊNØœ™XZÎØØ\ÙHNšYŠ™JK
-KÙJ
-KILL‰‰ŠOO[[ÙJ‹‹œ™]\›ŠJK™›YÜÉŒÌŠ^Û]œÝ]S›ÙNÝž^ÓZJˆŠ_XØ]Ú
-Š^ÝÝ
-œ™]\›‹Š__XI	‰œÝ]S›ÙHO[[	‰Š]›Y[[Ú^™Y›ÜËJˆOO[[Û‹›Y[[Ú^™Y›ÜÎ›
-JKIŒL	‰Š]OHL
-NØœ™XZÎØØ\ÙHŽšYŠ™JK
-KÙJ
-KI
-^ÚYŠœÝ]S›ÙOOO[[
-]›ÝÈ\œ›ÜŠÊMŒŠJNØO]›Y[[Ú^™Y›ÜË]œÝ]S›ÙNÝž^Û‹››ÙU˜[YOX_XØ]Ú
-Š^ÝÝ
-œ™]\›‹Š__Xœ™XZÎØØ\ÙHÎšYŠÛ[[SKOWÛ
-K˜ÛÛZ[™\’[™›ÊK™JK
-KO[ÙJ
-KI	‰›ˆOO[[	‰›‹›Y[[Ú^™YÝ]Kš\ÑZY˜]Y
-]ž^ÙÊK˜ÛÛZ[™\’[™›Ê_XØ]Ú
-Š^ÝÝ
-œ™]\›‹Š_Z]I‰Š]OHLK›J
-JNØœ™XZÎØØ\ÙH˜OSKOWÛ
-œÝ]S›ÙK˜ÛÛZ[™\’[™›ÊK™JK
-KÙJ
-KOXNØœ™XZÎØØ\ÙHLŽ˜™JK
-KÙJ
-NØœ™XZÎØØ\ÙHLÎ˜™JK
-KÙJ
-K˜Ú[™›YÜÉŽNL‰‰›Y[[Ú^™YÝ]HOO[[OJˆOO[[	‰›‹›Y[[Ú^™YÝ]HOO[[
-I‰ŠÝOVJ
-JKI	‰ŠO]\]T]Y]YKHOO[[	‰Š\]T]Y]YO[[]JJJJNØœ™XZÎØØ\ÙHŒŽ›]›Y[[Ú^™YÝ]HOO[[Ý˜\ˆÏ[ˆOO[[	‰›‹›Y[[Ú^™YÝ]HOO[[ÏZ‹RÚYŠ]ßSË™JK
-KS]ËÙJ
-KIŽNLŠ]™›ÜŠO]œÝ]S›ÙKK—Ýš\ÚXš[]O[ÙK—Ýš\ÚXš[]I‹LŽ™K—Ýš\ÚXš[]_K	‰ŠOO[[ßŸZJ
-JK[[O]ÎÊ^ÚYŠKYÏOOM_KYÏOOLŠ^ÚYŠOO[[
-^ÔÏ[YNÝž^ÚYŠOTËœÝ]S›ÙK
-[O]KœÝ[K\[ÙˆKœÙ]›Ü\OOH™[˜Ý[ÛˆÛKœÙ]›Ü\J™\Ü^H‹››Û™H‹š[\Ü[ŠN›K™\Ü^OH››Û™HŽÙ[Ù^ÙÏTËœÝ]S›ÙNÝ˜\ˆTË›Y[[Ú^™Y›ÜËœÝ[KVO[[	‰–š\ÓÝÛ”›Ü\J™\Ü^HŠOÖ™\Ü^N›[ÙËœÝ[K™\Ü^OTO[[\[ÙˆOH˜›ÛÛX[ˆÈˆŽŠˆŠÔŠKš[J
-__XØ]Ú
-Š^ÝÝ
-ËËœ™]\›‹Š___Y[ÙHYŠKYÏOOMŠ^ÚYŠOO[[
-^ÔÏYNÝž^ÔËœÝ]S›ÙK››ÙU˜[YO[ÈˆŽ”Ë›Y[[Ú^™Y›ÜßXØ]Ú
-Š^ÝÝ
-ËËœ™]\›‹Š___Y[ÙHYŠ
-KYÈOOLŒ‰‰™KYÈOOLŒßK›Y[[Ú^™YÝ]OOO[[OOO]
-I‰™K˜Ú[OO[[
-^ÙK˜Ú[œ™]\›YKOYK˜Ú[ØÛÛ[Y_ZYŠOOO]
-Xœ™XZÈÙ›ÜŠÙKœÚX›[™ÏOO[[Ê^ÚYŠKœ™]\›OO[[Kœ™]\›OO]
-Xœ™XZÈÛOOYI‰Š[[
-KOYKœ™]\›Ÿ[OOYI‰Š[[
-KKœÚX›[™Ëœ™]\›YKœ™]\›‹OYKœÚX›[™ßXI	‰ŠO]\]T]Y]YKHOO[[	‰ŠXKœ™]žT]Y]YKˆOO[[	‰ŠKœ™]žT]Y]YO[[]JŠJJJNØœ™XZÎØØ\ÙHNN˜™JK
-KÙJ
-KI	‰ŠO]\]T]Y]YKHOO[[	‰Š\]T]Y]YO[[]JJJJNØœ™XZÎØØ\ÙHÌ˜œ™XZÎØØ\ÙHŒN˜œ™XZÎÙY˜][˜™JK
-KÙJ
-__Y[˜Ý[ÛˆÙJ
-^Ý˜\ˆO]™›YÜÎÚYŠIŒŠ^Ýž^Ù›ÜŠ˜\ˆ‹O]œ™]\›ŽØHOO[[Ê^ÚYŠY
-JJ^ÛXNØœ™XZßXOXKœ™]\›ŸZYŠO[[
-]›ÝÈ\œ›ÜŠÊMŒ
-JNÜÝÚ]Ú
-‹YÊ^ØØ\ÙHÎ˜\ˆ[‹œÝ]S›ÙKOY]J
-NÚ›
-K
-NØœ™XZÎØØ\ÙHN˜\ˆO[‹œÝ]S›ÙNÛ‹™›YÜÉŒÌ‰‰ŠZJKˆŠK‹™›YÜÉKLÌÊNÝ˜\ˆÏY]J
-NÚ›
-ËJNØœ™XZÎØØ\ÙHÎ˜Ø\ÙH˜\ˆÏ[‹œÝ]S›ÙK˜ÛÛZ[™\’[™›ËÏY]J
-NÛJËÊNØœ™XZÎÙY˜][›ÝÈ\œ›ÜŠÊMŒJJ__XØ]Ú
-
-^ÝÝ
-œ™]\›‹
-_]™›YÜÉKLßYIM‰‰Š™›YÜÉKMMÊ_Y[˜Ý[Ûˆ›J
-^ÚYŠœÝX™YQ›YÜÉŒL
-Y›ÜŠ]˜Ú[ÝOO[[Ê^Ý˜\ˆO]Û›JJKKYÏOOMI‰™K™›YÜÉŒL	‰™KœÝ]S›ÙKœ™\Ù]
-
-K]œÚX›[™ß_Y[˜Ý[Ûˆ›ŠJ^ÚYŠKœÝX™YQ›YÜÉŽÍÌŠY›ÜŠOYK˜Ú[ÙHOO[[ÊUÙ
-K˜[\›˜]KJKOYKœÚX›[™ßY[˜Ý[ÛˆZJ
-^Ù›ÜŠ]˜Ú[ÝOO[[Ê^Ý˜\ˆO]ÜÝÚ]Ú
-KYÊ^ØØ\ÙH˜Ø\ÙHLN˜Ø\ÙHM˜Ø\ÙHMNÛŠKKœ™]\›ŠKZJJNØœ™XZÎØØ\ÙHN’ÙJKKœ™]\›ŠNÝ˜\ˆYKœÝ]S›ÙNÝ\[Ùˆ‹˜ÛÛ\Û™[Ú[[›[Ý[OH™[˜Ý[Ûˆ‰‰–™
-KKœ™]\›‹ŠKZJJNØœ™XZÎØØ\ÙHÎœÜÊKœÝ]S›ÙJNØØ\ÙHŽ˜Ø\ÙHN’ÙJKKœ™]\›ŠKZJJNØœ™XZÎØØ\ÙHŒŽ™K›Y[[Ú^™YÝ]OOO[[	‰ZJJNØœ™XZÎØØ\ÙHÌZJJNØœ™XZÎÙY˜][ZJJ_]]œÚX›[™ß_Y[˜Ý[Ûˆ›ŠKŠ^Ù›ÜŠ[‰‰ŠKœÝX™YQ›YÜÉŽÍÌŠHOOLOYK˜Ú[ÙHOO[[Ê^Ý˜\ˆOYK˜[\›˜]K]OYKO]K™›YÜÎÜÝÚ]Ú
-KYÊ^ØØ\ÙH˜Ø\ÙHLN˜Ø\ÙHMN“›ŠKŠK˜JJNØœ™XZÎØØ\ÙHNšYŠ›ŠKŠKO]KXKœÝ]S›ÙK\[Ùˆ˜ÛÛ\Û™[Y[Ý[OH™[˜Ý[ÛˆŠ]ž^Û˜ÛÛ\Û™[Y[Ý[
-
-_XØ]Ú
-Ê^ÝÝ
-KKœ™]\›‹Ê_ZYŠO]KXK\]T]Y]YKOO[[
-^Ý˜\ˆÏXKœÝ]S›ÙNÝž^Ý˜\ˆÏ[œÚ\™YšY[Ø[˜XÚÜÎÚYŠÈOO[[
-Y›ÜŠœÚ\™YšY[Ø[˜XÚÜÏ[[LÛË›[™ÝÛ
-ÊÊSš
-ÖÛKÊ_XØ]Ú
-Ê^ÝÝ
-KKœ™]\›‹Ê__[‰‰›I	‰”
-JK˜JKKœ™]\›ŠNØœ™XZÎØØ\ÙHÎ‘™
-JNØØ\ÙHŽ˜Ø\ÙHN“›ŠKŠK‰‰˜OOO[[	‰›I	‰’Ù
-JK˜JKKœ™]\›ŠNØœ™XZÎØØ\ÙHLŽ“›ŠKŠNØœ™XZÎØØ\ÙHLÎ“›ŠKŠK‰‰›I	‰JJNØœ™XZÎØØ\ÙHŒŽK›Y[[Ú^™YÝ]OOO[[	‰“›ŠKŠK˜JKKœ™]\›ŠNØœ™XZÎØØ\ÙHÌ˜œ™XZÎÙY˜][“›ŠKŠ_YOYKœÚX›[™ß_Y[˜Ý[ÛˆÝJJ^Ý˜\ˆ[[ÝOO[[	‰›Y[[Ú^™YÝ]HOO[[	‰›Y[[Ú^™YÝ]K˜ØXÚTÛÛOO[[	‰Š]›Y[[Ú^™YÝ]K˜ØXÚTÛÛœÛÛ
-K[[K›Y[[Ú^™YÝ]HOO[[	‰™K›Y[[Ú^™YÝ]K˜ØXÚTÛÛOO[[	‰ŠYK›Y[[Ú^™YÝ]K˜ØXÚTÛÛœÛÛ
-KOO[‰‰ŠO[[	‰œ™YÛÝ[
-ÊËˆO[[	‰•˜JŠJ_Y[˜Ý[ÛˆJJ^Ý[[K˜[\›˜]HOO[[	‰ŠYK˜[\›˜]K›Y[[Ú^™YÝ]K˜ØXÚJKOYK›Y[[Ú^™YÝ]K˜ØXÚKHOO]	‰ŠKœ™YÛÝ[
-ÊËO[[	‰•˜J
-J_Y[˜Ý[ÛˆYJK‹J^ÚYŠKœÝX™YQ›YÜÉŒLMŠY›ÜŠOYK˜Ú[ÙHOO[[ÊZ[JK‹JKOYKœÚX›[™ßY[˜Ý[Ûˆ[JK‹J^Ý˜\ˆYK™›YÜÎÜÝÚ]Ú
-KYÊ^ØØ\ÙH˜Ø\ÙHLN˜Ø\ÙHMN”YJK‹JK	ŒŒ	‰‘˜JKJNØœ™XZÎØØ\ÙHN”YJK‹JNØœ™XZÎØØ\ÙHÎ”YJK‹JK	ŒŒ	‰Š[[K˜[\›˜]HOO[[	‰ŠYK˜[\›˜]K›Y[[Ú^™YÝ]K˜ØXÚJKOYK›Y[[Ú^™YÝ]K˜ØXÚKHOO]	‰ŠKœ™YÛÝ[
-ÊËO[[	‰•˜J
-JJNØœ™XZÎØØ\ÙHLŽšYŠ	ŒŒ
-^ÔYJK‹JKYKœÝ]S›ÙNÝž^Ý˜\ˆOYK›Y[[Ú^™Y›ÜËO]KšYÏ]K›Û”ÜÝÛÛ[Z]Ý\[ÙˆÏOH™[˜Ý[Ûˆ‰‰™ÊKK˜[\›˜]OOO[[È›[Ý[Žˆ\]H‹œ\ÜÚ]™QY™™XÝ\˜][Û‹L
-_XØ]Ú
-Ê^ÝÝ
-KKœ™]\›‹Ê__Y[ÙHYJK‹JNØœ™XZÎØØ\ÙHLÎ”YJK‹JNØœ™XZÎØØ\ÙHŒÎ˜œ™XZÎØØ\ÙHŒŽOYKœÝ]S›ÙKOYK˜[\›˜]KK›Y[[Ú^™YÝ]HOO[[ÝK—Ýš\ÚXš[]IŒÔYJK‹JN•ØJJNK—Ýš\ÚXš[]IŒÔYJK‹JNŠK—Ýš\ÚXš[]_L‹JK‹K
-KœÝX™YQ›YÜÉŒLMŠHOOL
-JK	ŒŒ	‰œÝJKJNØœ™XZÎØØ\ÙH”YJK‹JK	ŒŒ	‰›JK˜[\›˜]KJNØœ™XZÎÙY˜][”YJK‹J__Y[˜Ý[ÛˆJK‹K
-^Ù›ÜŠ[	‰ŠKœÝX™YQ›YÜÉŒLMŠHOOLOYK˜Ú[ÙHOO[[Ê^Ý˜\ˆO]OYKÏ[‹ÏXKÏ[K™›YÜÎÜÝÚ]Ú
-KYÊ^ØØ\ÙH˜Ø\ÙHLN˜Ø\ÙHMN”JKKËË
-K˜JJNØœ™XZÎØØ\ÙHŒÎ˜œ™XZÎØØ\ÙHŒŽ˜\ˆ[KœÝ]S›ÙNÛK›Y[[Ú^™YÝ]HOO[[Ó—Ýš\ÚXš[]IŒÔJKKËË
-N•ØJKJNŠ—Ýš\ÚXš[]_L‹JKKËË
-JK	‰ÉŒŒ	‰œÝJK˜[\›˜]KJNØœ™XZÎØØ\ÙH”JKKËË
-K	‰ÉŒŒ	‰›JK˜[\›˜]KJNØœ™XZÎÙY˜][”JKKËË
-_YOYKœÚX›[™ß_Y[˜Ý[ÛˆØJJ^ÚYŠKœÝX™YQ›YÜÉŒLMŠY›ÜŠOYK˜Ú[ÙHOO[[Ê^Ý˜\ˆ]OYKXK™›YÜÎÜÝÚ]Ú
-KYÊ^ØØ\ÙHŒŽ•ØJ‹JK	ŒŒ	‰œÝJK˜[\›˜]KJNØœ™XZÎØØ\ÙH•ØJ‹JK	ŒŒ	‰›JK˜[\›˜]KJNØœ™XZÎÙY˜][•ØJ‹J_YOYKœÚX›[™ß_]˜\ˆ	ONNLŽÙ[˜Ý[ÛˆšJ
-^ÚYŠœÝX™YQ›YÜÉ‰JY›ÜŠ]˜Ú[ÝOO[[ÊX[J
-K]œÚX›[™ßY[˜Ý[Ûˆ[J
-^ÜÝÚ]Ú
-YÊ^ØØ\ÙHŽ–šJ
-K™›YÜÉ‰I‰›Y[[Ú^™YÝ]HOO[[	‰ŠK›Y[[Ú^™YÝ]K›Y[[Ú^™Y›ÜÊNØœ™XZÎØØ\ÙHN–šJ
-NØœ™XZÎØØ\ÙHÎ˜Ø\ÙH˜\ˆOSNÓOWÛ
-œÝ]S›ÙK˜ÛÛZ[™\’[™›ÊKšJ
-KOYNØœ™XZÎØØ\ÙHŒŽ›Y[[Ú^™YÝ]OOO[[	‰ŠO]˜[\›˜]KHOO[[	‰™K›Y[[Ú^™YÝ]HOO[[ÊOIK	OLMÍÍÌŒM‹šJ
-K	OYJN–šJ
-JNØœ™XZÎÙY˜][–šJ
-__Y[˜Ý[ÛˆÛJ
-^Ý˜\ˆO]˜[\›˜]NÚYŠHOO[[	‰ŠYK˜Ú[OO[[
-J^ÙK˜Ú[[[ÙÈO]œÚX›[™ËœÚX›[™Ï[[YNÝÚ[JOO[[
-__Y[˜Ý[ÛˆXJ
-^Ý˜\ˆO]™[][ÛœÎÚYŠ
-™›YÜÉŒMŠHOOL
-^ÚYŠHOO[[
-Y›ÜŠ˜\ˆLÛK›[™ÝÛŠÊÊ^Ý˜\ˆOYVÛ—NÒXK›JK
-_\ÛJ
-_ZYŠœÝX™YQ›YÜÉŒLMŠY›ÜŠ]˜Ú[ÝOO[[Ê[J
-K]œÚX›[™ßY[˜Ý[ÛˆJ
-^ÜÝÚ]Ú
-YÊ^ØØ\ÙH˜Ø\ÙHLN˜Ø\ÙHMN’XJ
-K™›YÜÉŒŒ	‰ÛŠKœ™]\›ŠNØœ™XZÎØØ\ÙHÎ’XJ
-NØœ™XZÎØØ\ÙHLŽ’XJ
-NØœ™XZÎØØ\ÙHŒŽ˜\ˆO]œÝ]S›ÙNÝ›Y[[Ú^™YÝ]HOO[[	‰™K—Ýš\ÚXš[]IŒ‰‰Šœ™]\›OO[[œ™]\›‹YÈOOLLÊOÊK—Ýš\ÚXš[]IKLË[
-
-JN’XJ
-NØœ™XZÎÙY˜][’XJ
-__Y[˜Ý[Ûˆ[
-
-^Ý˜\ˆO]™[][ÛœÎÚYŠ
-™›YÜÉŒMŠHOOL
-^ÚYŠHOO[[
-Y›ÜŠ˜\ˆLÛK›[™ÝÛŠÊÊ^Ý˜\ˆOYVÛ—NÒXK›JK
-_\ÛJ
-_Y›ÜŠ]˜Ú[ÝOO[[Ê^ÜÝÚ]Ú
-O]KYÊ^ØØ\ÙH˜Ø\ÙHLN˜Ø\ÙHMNÛŠKKœ™]\›ŠK[
-JNØœ™XZÎØØ\ÙHŒŽ›YKœÝ]S›ÙK‹—Ýš\ÚXš[]IŒ‰‰Š‹—Ýš\ÚXš[]IKLË[
-JJNØœ™XZÎÙY˜][‘[
-J_]]œÚX›[™ß_Y[˜Ý[Ûˆ›JJ^Ù›ÜŠÒOO[[Ê^Ý˜\ˆRÜÝÚ]Ú
-‹YÊ^ØØ\ÙH˜Ø\ÙHLN˜Ø\ÙHMNÛŠ‹JNØœ™XZÎØØ\ÙHŒÎ˜Ø\ÙHŒŽšYŠ‹›Y[[Ú^™YÝ]HOO[[	‰›‹›Y[[Ú^™YÝ]K˜ØXÚTÛÛOO[[
-^Ý˜\ˆO[‹›Y[[Ú^™YÝ]K˜ØXÚTÛÛœÛÛØHO[[	‰˜Kœ™YÛÝ[
-ÊßXœ™XZÎØØ\ÙH•˜J‹›Y[[Ú^™YÝ]K˜ØXÚJ_ZYŠO[‹˜Ú[HOO[[
-XKœ™]\›[‹XNÙ[ÙH™›ÜŠ]ÒOO[[Ê^ØORÝ˜\ˆXKœÚX›[™ËOXKœ™]\›ŽÚYŠ	
-JKOOO[Š^Ò[[Øœ™XZÈZYŠOO[[
-^Ûœ™]\›]K[Øœ™XZÈR]___]˜\ˆ	^ÙÙ]ØXÚQ›Ü•\N™[˜Ý[ÛŠ
-^Ý˜\ˆO\ÙJ
-KYK™]K™Ù]
-
-NÜ™]\›ˆOO]›ÚY	‰Š]
-
-KK™]KœÙ]
-ŠJKŸ_K^]\[ÙˆÙXZÓX\OH™[˜Ý[ÛˆÕÙXZÓX\“X\L[[][[L]LO[[ÛHLKÚOHLKOHLK[LÝL›LÚOLÝOL™OLZOLÏ[[YO[[]OHLKÝOL[LKÌ[[[[[OL›[[šO[[šOLOLO[[ÛO[[\ÏLO[[Ù[˜Ý[ÛˆYJ
-^ÚYŠ
-	ŒŠHOOL	‰OOL
-\™]\›ˆ	‹]ÚYŠ‹•OO[[
-^Ý˜\ˆWÚNÜ™]\›ˆOOLÝ˜J
-_\™]\›ˆ™Š
-_Y[˜Ý[Ûˆ[J
-^Þ™OOOL	‰Š™OJ	LÍŽÌLLŠOOOLÝØ™Š
-NLÍŽÌLLŠNÝ˜\ˆSÙK˜Ý\œ™[Ü™]\›ˆOO[[	‰Š™›YÜßLÌŠK™_Y[˜Ý[Ûˆ™JKŠ^ÊOO^	‰Š]OOLŸ]OONJ_˜Ø[˜Ù[[™[™ÐÛÛ[Z]OO[[
-I‰ŠÚJ
-K›Š™KLJJK˜JŠK
-
-	ŒŠOOOLOO^
-I‰ŠOO^	‰Š
-	ŒŠOOOL	‰ŠÚ_[ŠKÝOOM	‰›Š™KLJJK™J
-J_Y[˜Ý[ÛˆÛJKŠ^ÚYŠ
-	ŠHOOL
-]›ÝÈ\œ›ÜŠÊÌÊJNÝ˜\ˆOH[‰‰ŠIŒL
-OOOL	‰ŠI™^\™Y[™\ÊOOOLJJKXOÛŠJNž]JKL
-KOXNÙÞÚYŠOOL
-^ÒÚI‰ˆXI‰›ŠKLJNØœ™XZßY[Ù^ÚYŠ]˜Ý\œ™[˜[\›˜]KI‰ˆ]ŠŠJ^Û^]JKLJKOHLNØÛÛ[Y_ZYŠOOLŠ^ÚYŠOYK™\œ›Ü”™XÛÝ™\žQ\ØX›Y[™\ÉJ]˜\ˆOLÙ[ÙHO]œ[™[™Ó[™\É‹MLÍŽÌLLËO[HOOLÛN›ILÍŽÌLLÍLÍŽÌLLŽŒÚYŠHOOL
-^ÙO[NÝžÝ˜\ˆÏ]Û]ÎÝ˜\ˆÏYË˜Ý\œ™[›Y[[Ú^™YÝ]Kš\ÑZY˜]YÚYŠÉ‰ŠÚJËJK™›YÜßLMŠKO^]JËKLJKHOOLŠ^ÚYŠI‰ˆTÊ^ÙË™\œ›Ü”™XÛÝ™\žQ\ØX›Y[™\ß]KÚ_]KMØœ™XZÈ]O[YKYO[HOO[[	‰ŠYOOO[[ÛYO]N›YKœ\Ú˜\JYKJJ_[[_ZYŠOHLKOOLŠXÛÛ[Y__ZYŠOOLJ^ÕÚJ
-K›ŠKL
-NØœ™XZß]žÜÝÚ]Ú
-O]O[J^ØØ\ÙH˜Ø\ÙHN›ÝÈ\œ›ÜŠÊÍJJNØØ\ÙHšYŠ
-INM
-HOOYJXœ™XZÎØØ\ÙHŽ›ŠKK™KSÛŠNØœ™XZÈØØ\ÙHŽ›YO[[Øœ™XZÎØØ\ÙHÎ˜Ø\ÙHN˜œ™XZÎÙY˜][›ÝÈ\œ›ÜŠÊÌŽJJ_ZYŠ
-IŒŽLMMŒ
-OOOYI‰ŠXÝJÌÌVJ
-KL
-J^ÚYŠ›ŠKK™KSÛŠKÊKL
-HOOL
-Xœ™XZÈØK[Y[Ý][™OQÛJ›K˜š[™
-[K‹YK]KK™KÚKZKÛ‹K‹L
-K
-NØœ™XZÈY›JK‹YK]KK™KÚKZKÛ‹KL
-__Xœ™XZß]Ú[JL
-NÑ™J
-_Y[˜Ý[Ûˆ›JK‹KKKËËË‹Š^ÚYŠ[Y[Ý][™OKLKYKœÝX™YQ›YÜË
-	ŽNLŸ
-	ŒMÎM
-OOOLMÎM
-I‰ŠÜÏ^ÜÝ[\ÚY]Î›[ÛÝ[Œ[œÝ\Ü[™•ŸK[JJKWÝŠ
-KOO[[
-J^Ý˜Ø[˜Ù[[™[™ÐÛÛ[Z]V
-K˜š[™
-[KK‹KKËËK‹ŠJK›ŠKK]ÊNÜ™]\›Ÿ^JKK‹KKËÊ_Y[˜Ý[ÛˆŠ
-^Ù›ÜŠ˜\ˆO]ÎÊ^Ý˜\ˆYKYÎÚYŠ
-OOLOOLL_OOLMJI‰™K™›YÜÉŒMŒÎ	‰ŠYK\]T]Y]YKˆOO[[	‰Š[‹œÝÜ™\ËˆOO[[
-JJY›ÜŠ˜\ˆOLØO‹›[™ÝØJÊÊ^Ý˜\ˆ[–ØWKO[™Ù]Û˜\ÚÝÛ[˜[YNÝž^ÚYŠ^JJ
-K
-J\™]\›ˆL_XØ]ÚÜ™]\›ˆL__ZYŠYK˜Ú[KœÝX™YQ›YÜÉŒMŒÎ	‰›ˆOO[[
-[‹œ™]\›YKO[ŽÙ[Ù^ÚYŠOOO]
-Xœ™XZÎÙ›ÜŠÙKœÚX›[™ÏOO[[Ê^ÚYŠKœ™]\›OO[[Kœ™]\›OO]
-\™]\›ˆLÙOYKœ™]\›ŸYKœÚX›[™Ëœ™]\›YKœ™]\›‹OYKœÚX›[™ß_\™]\›ˆLY[˜Ý[Ûˆ›ŠK‹J^ÙI_›ÝKI_˜ÚKœÝ\Ü[™Y[™\ßYKœ[™ÙY[™\É_™KI‰ŠØ\›S[™\ßYJKO]™^\˜][Û•[Y\ÎÙ›ÜŠ˜\ˆYNÌÊ^Ý˜\ˆOLÌKYÙJ
-KOLONØVÝWOKLK	_›_[ˆOOL	‰•Š‹J_Y[˜Ý[ÛˆÛ
-
-^Ü™]\›Š	ŠOOOLÊœÊ
-KLJNˆLY[˜Ý[Ûˆ]J
-^ÚYŠ]OO[[
-^ÚYŠ]OOL
-]˜\ˆ^]œ™]\›ŽÙ[ÙH^]XZO[[›Ê
-KZO[[˜OL^]Ù›ÜŠÝOO[[ÊV
-˜[\›˜]K
-K]œ™]\›ŽÞ][[_Y[˜Ý[ÛˆÚJJ^Ý˜\ˆ][Y[Ý][™NÛˆOOKLI‰Š[Y[Ý][™OKLKŠŠJK]˜Ø[˜Ù[[™[™ÐÛÛ[Z]ˆOO[[	‰Š˜Ø[˜Ù[[™[™ÐÛÛ[Z][[Š
-JK]J
-K]][[›Š˜Ý\œ™[[
-KYK]LO[[ÛHLKÚO^JJKOHLKZO^™O[ÝOXÚO^›WÝLYO]Ï[[]OHLK
-IŽ
-HOOL	‰Š_YIŒÌŠNÝ˜\ˆO]™[[™ÛY[™\ÎÚYŠHOOL
-Y›ÜŠ]™[[™Û[Y[ËIYNÌNÊ^Ý˜\ˆLÌKYÙJJKOLOÙ_]ÛKI__\™]\›ˆ[YKœÊ
-KŸY[˜Ý[ÛˆJJ^Û][[‹’\OOOWØ_OOO\ÛÊO]Ú
-
-K]LÊN™OOOSZÊO]Ú
-
-K]M
-N‘]YOOOT™Î™HOO[[	‰\[ÙˆOOH›Øš™XÝ‰‰\[ÙˆK[OH™[˜Ý[ÛˆÍŽŒKOYK]OO[[	‰ŠÝLK›
-ÙJK˜Ý\œ™[
-JJ_Y[˜Ý[ÛˆJ
-^Ý˜\ˆ^‹’Ü™]\›ˆ‹’\OO[[ÜY[˜Ý[Ûˆ[J
-^Ý˜\ˆ^‹NÜ™]\›ˆ‹OIY[˜Ý[ÛˆJ
-^×ÝMÛŸ
-	NM
-HOO]	‰“ÙK˜Ý\œ™[OO[[
-ÚOHL
-K
-›‰ŒLÍŒMÍÌÊOOOL	‰ŠÚIŒLÍŒMÍÌÊOOOLOO[[›Š™KLJ_Y[˜Ý[Ûˆ]JKŠ^Ý˜\ˆOZÚLŽÝ˜\ˆYJ
-KO[[J
-NÊOO]OOYJI‰Š[[ÚJJJKOHLNÝ˜\ˆOWÝÝ™Èž^ÚYŠ]OOL	‰ž]OO[[
-^Ý˜\ˆÏ^]ÏUNÜÝÚ]Ú
-]
-^ØØ\ÙH›]J
-KOMŽØœ™XZÈØØ\ÙHÎ˜Ø\ÙHŽ˜Ø\ÙHN˜Ø\ÙHŽ“ÙK˜Ý\œ™[OO[[	‰ŠOHL
-NÝ˜\ˆÏQ]ÚYŠ]LO[[	JËËÊK‰‰’ÚJ^ÛOLØœ™XZÈXœ™XZÎÙY˜][ÏQ]]LO[[	JËËÊ__Y]Š
-KOWÝØœ™XZßXØ]Ú
-
-^ÚJ
-_]Ú[JL
-NÜ™]\›ˆI‰œÚ[Ý\Ü[™ÛÝ[\ŠÊËXZO[[XK‹’[‹O]K]OO[[	‰Š[[LœÊ
-JK_Y[˜Ý[Ûˆ]Š
-^Ù›ÜŠÞ]OO[[Ê\J]
-_Y[˜Ý[ÛˆŠJ^Ý˜\ˆZÚLŽÝ˜\ˆOYJ
-K[[J
-NÞOO]OOYOÊ[[[VJ
-JÍLÚJJJN’ÚO^JJNÝ™Èž^ÚYŠ]OOL	‰ž]OO[[
-^ÙO^]Ý˜\ˆOUNÙNœÝÚ]Ú
-]
-^ØØ\ÙHN‘]LO[[	JKKJNØœ™XZÎØØ\ÙHŽ˜Ø\ÙHNšYŠ
-JJ^Ñ]LO[[[JJNØœ™XZßYOY[˜Ý[ÛŠ
-^Ñ]OOL‰‰‘]OON_OO]
-]MÊK™J
-_KK[ŠKJNØœ™XZÈØØ\ÙHÎ‘]MÎØœ™XZÈØØ\ÙH‘]MNØœ™XZÈØØ\ÙHÎ‘
-JOÊ]LO[[[JJJNŠ]LO[[	JKKÊJNØœ™XZÎØØ\ÙHN˜\ˆO[[ÜÝÚ]Ú
-]YÊ^ØØ\ÙHŽ›O^]›Y[[Ú^™YÝ]NØØ\ÙHN˜Ø\ÙHÎ˜\ˆÏ^]ÚYŠ[_ÛJJJ^Ñ]LO[[Ý˜\ˆÏYËœÚX›[™ÎÚYŠÈOO[[
-^]TÎÙ[Ù^Ý˜\ˆÏYËœ™]\›ŽÝÈOO[[Ê]]ËÛ
-ÊJNž][[Xœ™XZÈ__Q]LO[[	JKKJNØœ™XZÎØØ\ÙHŽ‘]LO[[	JKKŠNØœ™XZÎØØ\ÙH›]J
-KÝMŽØœ™XZÈÙY˜][›ÝÈ\œ›ÜŠÊŒŠJ__Z]Š
-NØœ™XZßXØ]Ú
-
-^ÚJ
-_]Ú[JL
-NÜ™]\›ˆXZO[[‹’XK‹O[[‹]OO[[ÌŠ[[LœÊ
-KÝ
-_Y[˜Ý[Ûˆ]Š
-^Ù›ÜŠÞ]OO[[	‰ˆQL
-
-NÊ\J]
-_Y[˜Ý[ÛˆJ
-^Ý˜\ˆOVY
-˜[\›˜]K[ŠNÝ›Y[[Ú^™Y›ÜÏ]œ[™[™Ô›ÜËOOO[[ÝÛ
-
-Nž]Y_Y[˜Ý[Ûˆ[J
-^Ý˜\ˆO]YK˜[\›˜]NÜÝÚ]Ú
-KYÊ^ØØ\ÙHMN˜Ø\ÙH™OP™
-‹KKœ[™[™Ô›ÜËK\K›ÚY
-NØœ™XZÎØØ\ÙHLN™OP™
-‹KKœ[™[™Ô›ÜËK\Kœ™[™\‹Kœ™Y‹
-NØœ™XZÎØØ\ÙHN“›ÊJNÙY˜][–
-‹JKO^]YÚ
-K[ŠKOVY
-‹K[Š_]›Y[[Ú^™Y›ÜÏ]œ[™[™Ô›ÜËOOO[[ÝÛ
-
-Nž]Y_Y[˜Ý[Ûˆ	JK‹J^ÛXZO[[›ÊJKZO[[˜OLÝ˜\ˆYKœ™]\›ŽÝž^ÚYŠž
-K‹
-J^×ÝLK›
-ÙJ‹˜Ý\œ™[
-JK][[Ü™]\›Ÿ_XØ]Ú
-J^ÚYŠOO[[
-]›ÝÈ][N×ÝLK›
-ÙJ‹˜Ý\œ™[
-JK][[Ü™]\›ŸYK™›YÜÉŒÌÍŽÊÝOOOLOÝHL’Ú_
-	LÍŽÌLLŠHOOLÝHLNŠÛ]HL
-OOOLŸOOON_OOOLßOOOMŠI‰ŠOSÙK˜Ý\œ™[HOO[[	‰˜KYÏOOLLÉ‰ŠK™›YÜßLMŒÎ
-JJKÛJK
-JNÛ
-J_Y[˜Ý[ÛˆÛ
-
-^Ý˜\ˆO]ÙÞÚYŠ
-K™›YÜÉŒÌÍŽ
-HOOL
-^ÙÛJKÛŠNÜ™]\›Ÿ]YKœ™]\›ŽÝ˜\ˆT^
-K˜[\›˜]KK[ŠNÚYŠˆOO[[
-^Þ][ŽÜ™]\›ŸZYŠOYKœÚX›[™ËHOO[[
-^Þ]YNÜ™]\›Ÿ^]YO]]Ú[JHOO[[
-N×ÝOOL	‰ŠÝMJ_Y[˜Ý[ÛˆÛJJ^ÙÞÝ˜\ˆQž
-˜[\›˜]K
-NÚYŠˆOO[[
-^Û‹™›YÜÉLÌÍË][ŽÜ™]\›ŸZYŠ]œ™]\›‹ˆOO[[	‰Š‹™›YÜßLÌÍŽ‹œÝX™YQ›YÜÏL‹™[][ÛœÏ[[
-KYI‰Š]œÚX›[™ËOO[[
-J^Þ]]Ü™]\›Ÿ^]][Ÿ]Ú[JOO[[
-N×ÝM‹][[Y[˜Ý[ÛˆJK‹KKKËÊ^Ý˜Ø[˜Ù[[™[™ÐÛÛ[Z][[ÙÈ›
-
-NÝÚ[JHOOL
-NÚYŠ
-	ŠHOOL
-]›ÝÈ\œ›ÜŠÊÌÊJNÚYŠHOO[[
-^ÚYŠOOO]˜Ý\œ™[
-]›ÝÈ\œ›ÜŠÊMÍÊJNÚYŠOYK›[™\ßK˜Ú[[™\Ë_\ÛËŒ
-‹KKËÊKOO^	‰Š]^[[L
-KšOYK›]šO[‹O]KO[ÛOXK
-KœÝX™YQ›YÜÉŒLMŠHOOL
-K™›YÜÉŒLMŠHOOLÊ˜Ø[˜XÚÓ›ÙO[[˜Ø[˜XÚÔš[Üš]OLŠœË[˜Ý[ÛŠ
-^Ü™]\›ˆ[J
-K[JJNŠ˜Ø[˜XÚÓ›ÙO[[˜Ø[˜XÚÔš[Üš]OL
-KOJK™›YÜÉŒLÎÎ
-HOOL
-KœÝX™YQ›YÜÉŒLÎÎ
-HOOLJ^ØO^‹•‹•[[Q‹œ‹œL‹OZMÝž^Òž
-KŠ_Yš[˜[^Ú[K‹œ[‹•X__]OLK›J
-K›J
-KÛJ
-__Y[˜Ý[Ûˆ›J
-^ÚYŠOOOLJ^ÝOLÝ˜\ˆU›‹OQšKJK™›YÜÉŒLÎÎ
-HOOLÚYŠ
-KœÝX™YQ›YÜÉŒLÎÎ
-HOOLŠ^Û^‹•‹•[[Ý˜\ˆOQ‹œÑ‹œLŽÝ˜\ˆZÚMÝž^Ù[JK
-NÝ˜\ˆOPÝKO\š
-˜ÛÛZ[™\’[™›ÊKÏ]K™›ØÝ\ÙY[[KÏ]KœÙ[XÝ[Û”˜[™ÙNÚYŠHOOYÉ‰™É‰™Ë›ÝÛ™\‘ØÝ[Y[	‰›
-Ë›ÝÛ™\‘ØÝ[Y[™ØÝ[Y[[[Y[ÊJ^ÚYŠÈOO[[	‰ÊÊJ^Ý˜\ˆÏTËœÝ\TË™[™ÚYŠOO]›ÚY	‰Š]ÊKœÙ[XÝ[Û”Ý\š[ˆÊYËœÙ[XÝ[Û”Ý\]ËËœÙ[XÝ[Û‘[™SX]›Z[ŠË˜[YK›[™Ý
-NÙ[Ù^Ý˜\ˆYË›ÝÛ™\‘ØÝ[Y[ØÝ[Y[V	‰–™Y˜][šY]ßÚ[™ÝÎÚYŠ‹™Ù]Ù[XÝ[ÛŠ^Ý˜\ˆT‹™Ù]Ù[XÝ[ÛŠ
-KÝYË^ÛÛ[›[™ÝSX]›Z[ŠËœÝ\Ý
-KÝTË™[™OO]›ÚYÜ“X]›Z[ŠË™[™Ý
-NÈS‹™^[™	‰œÝ	‰ŠOPÝÝ\[JNÝ˜\ˆO\Ú
-Ë
-K\Ú
-ËÝ
-NÚYŠI‰š‰‰Š‹œ˜[™ÙPÛÝ[OOL_‹˜[˜ÚÜ“›ÙHOOSK››Ù_‹˜[˜ÚÜ“Ù™œÙ]OOSK›Ù™œÙ]‹™›ØÝ\Ó›ÙHOOZ‹››Ù_‹™›ØÝ\ÓÙ™œÙ]OOZ‹›Ù™œÙ]
-J^Ý˜\ˆV˜Ü™X]T˜[™ÙJ
-NÑœÙ]Ý\
-K››ÙKK›Ù™œÙ]
-K‹œ™[[Ý™P[˜[™Ù\Ê
-KÝÊ‹˜Y˜[™ÙJ
-K‹™^[™
-‹››ÙK‹›Ù™œÙ]
-JNŠœÙ][™
-‹››ÙK‹›Ù™œÙ]
-K‹˜Y˜[™ÙJ
-J____Y›ÜŠV×KYÎÓS‹œ\™[›ÙNÊS‹››ÙU\OOOLI‰–œ\Ú
-Ù[[Y[“‹Y“‹œØÜ›ÛYÜ“‹œØÜ›ÛÜJNÙ›ÜŠ\[ÙˆË™›ØÝ\ÏOH™[˜Ý[Ûˆ‰‰™Ë™›ØÝ\Ê
-KÏLÙÏ›[™ÝÙÊÊÊ^Ý˜\ˆOVÙ×NÖK™[[Y[œØÜ›ÛYVK›YK™[[Y[œØÜ›ÛÜVKÜ_V[HHQKÝOQO[[Yš[˜[^Ú[‹œXK‹•[Ÿ_]˜Ý\œ™[YKOLŸ_Y[˜Ý[Ûˆ›J
-^ÚYŠOOOLŠ^ÝOLÝ˜\ˆU›‹OQšKJK™›YÜÉŽÍÌŠHOOLÚYŠ
-KœÝX™YQ›YÜÉŽÍÌŠHOOLŠ^Û^‹•‹•[[Ý˜\ˆOQ‹œÑ‹œLŽÝ˜\ˆZÚMÝž^ÕÙ
-K˜[\›˜]KJ_Yš[˜[^Ú[‹œXK‹•[Ÿ_]OLß_Y[˜Ý[ÛˆÛJ
-^ÚYŠOOOMOOOLÊ^ÝOLL
-
-NÝ˜\ˆU›‹OQšKRšKO[ÛNÊKœÝX™YQ›YÜÉŒLMŠHOOL
-K™›YÜÉŒLMŠHOOLÝOMNŠOLšOU›[[Jœ[™[™Ó[™\ÊJNÝ˜\ˆ]œ[™[™Ó[™\ÎÚYŠOOL	‰Š[[[
-KœŠŠKOYKœÝ]S›ÙKYI‰\[ÙˆYK›ÛÛÛ[Z]šX™\”›ÛÝOH™[˜Ý[ÛˆŠ]ž^ÞYK›ÛÛÛ[Z]šX™\”›ÛÝ
-ØKK›ÚY
-K˜Ý\œ™[™›YÜÉŒLŽ
-OOOLLŽ
-_XØ]ÚßZYŠHOO[[
-^ÙO^‹•Q‹œ‹œL‹‹•[[Ýž^Ù›ÜŠ˜\ˆO]›Û”™XÛÝ™\˜X›Q\œ›Ü‹OLÛOK›[™ÝÛJÊÊ^Ý˜\ˆÏXVÛWNÝJË˜[YKØÛÛ\Û™[ÝXÚÎ™ËœÝXÚßJ__Yš[˜[^Þ‹•YK‹œ[_JšIŒÊHOOL	‰”›
-
-K™J
-K]œ[™[™Ó[™\Ë
-‰NML
-HOOL	‰Š	ŠHOOLÝOOYOÙ\ÊÊÎŠ\ÏLO]
-N™\ÏLœÊ
-__Y[˜Ý[ÛˆJJ^ÊœÛÛYØXÚS[™\ÉYJOOOL	‰ŠO]œÛÛYØXÚKHO[[	‰ŠœÛÛYØXÚO[[˜JJJJ_Y[˜Ý[Ûˆ›
-
-^Ü™]\›ˆ›J
-K›J
-KÛJ
-K[J
-_Y[˜Ý[Ûˆ[J
-^ÚYŠHOOMJ\™]\›ˆLNÝ˜\ˆU›‹OYNÙOLÝ˜\ˆ^œŠšJKO^‹•Q‹œÝž^Ñ‹œLÌ›ÌÌŽ›‹‹•[[ZKO[[Ý˜\ˆOU›‹ORšNÚYŠOLšOU›[[šOL
-	ŠHOOL
-]›ÝÈ\œ›ÜŠÊÌÌJJNÝ˜\ˆÏZÚYŠMJK˜Ý\œ™[
-K[JKK˜Ý\œ™[KŠKYËœÊLJKYI‰\[ÙˆYK›Û”ÜÝÛÛ[Z]šX™\”›ÛÝOH™[˜Ý[ÛˆŠ]ž^ÞYK›Û”ÜÝÛÛ[Z]šX™\”›ÛÝ
-ØKJ_XØ]Úß\™]\›ˆLYš[˜[^Ñ‹œ[‹•XKJJ__Y[˜Ý[Ûˆ›JKŠ^ÙOPÙJ‹JKOTÊœÝ]S›ÙKKŠKQ[ŠKŠKOO[[	‰Š˜JŠK™J
-J_Y[˜Ý[ÛˆÝ
-KŠ^ÚYŠYÏOOLÊZ›JŠNÙ[ÙH›ÜŠÙHOO[[Ê^ÚYŠKYÏOOLÊ^Ú›JKŠNØœ™XZßY[ÙHYŠKYÏOOLJ^Ý˜\ˆOYKœÝ]S›ÙNÚYŠ\[ÙˆK\K™Ù]\š]™YÝ]Qœ›ÛQ\œ›ÜOH™[˜Ý[ÛˆŸ\[ÙˆK˜ÛÛ\Û™[YØ]ÚOH™[˜Ý[Ûˆ‰‰Š[OO[[U[‹š\ÊJJJ^ÝPÙJ‹
-KPÙ
-ŠKOQ[ŠK‹ŠKHOO[[	‰ŠÙ
-‹KK
-K˜JKŠK™JJJNØœ™XZß_YOYKœ™]\›Ÿ_Y[˜Ý[ÛˆÝJKŠ^Ý˜\ˆO]œ[™ÐØXÚNÚYŠOOO[[
-^ØO]œ[™ÐØXÚO[™]È^Ý˜\ˆ[™]ÈÙ]ØKœÙ]
-K
-_Y[ÙHXK™Ù]
-JKOO]›ÚY	‰Š[™]ÈÙ]KœÙ]
-K
-JNÛš\ÊŠ_
-OHL˜Y
-ŠKX]‹˜š[™
-[KŠKK[Š
-J_Y[˜Ý[Ûˆ]ŠKŠ^Ý˜\ˆO]œ[™ÐØXÚNØHOO[[	‰˜K™[]JJKœ[™ÙY[™\ß]œÝ\Ü[™Y[™\É›‹Ø\›S[™\É_›‹OO]	‰Š	›ŠOOO[‰‰ŠÝOOMÝOOLÉ‰Š	ŒŽLMMŒ
-OOO]	‰ŒÌ–J
-KXÝOÊ	ŒŠOOOL	‰•ÚJ
-N›Ý_[‹ZOOO]	‰ŠZOL
-JK™J
-_Y[˜Ý[Ûˆ[JJ^ÙOOOL	‰ŠOTÙŠ
-JK^šJJKOO[[	‰Š˜JJK™J
-J_Y[˜Ý[ÛˆÝŠ
-^Ý˜\ˆO]›Y[[Ú^™YÝ]KLÙHOO[[	‰ŠYKœ™]žS[™JK[JŠ_Y[˜Ý[ÛˆŠJ^Ý˜\ˆLÜÝÚ]Ú
-YÊ^ØØ\ÙHLÎ˜\ˆO]œÝ]S›ÙK]›Y[[Ú^™YÝ]NÛOO[[	‰Š[œ™]žS[™JNØœ™XZÎØØ\ÙHNN˜O]œÝ]S›ÙNØœ™XZÎØØ\ÙHŒŽ˜O]œÝ]S›ÙK—Ü™]žPØXÚNØœ™XZÎÙY˜][›ÝÈ\œ›ÜŠÊÌM
-J_XHOO[[	‰˜K™[]JJK[JŠ_Y[˜Ý[ÛˆŠJ^Ü™]\›ˆÜŠJ_]˜\ˆ›[[ZO[[OHLKÛHLKOHLKšOLÙ[˜Ý[Ûˆ™J
-^ÝOORZI‰›™^OO[[	‰ŠZOOO[[Ó›RZO]’ZORZK›™^]
-KÛHL_
-OHL]Š
-J_Y[˜Ý[ÛˆœÊJ^ÚYŠ]I‰“Û
-^ÝOHLÙÈ›ÜŠ˜\ˆHLKOS›ØHOO[[Ê^ÚYŠOOL
-^Ý˜\ˆXKœ[™[™Ó[™\ÎÚYŠOOL
-]˜\ˆOLÙ[Ù^Ý˜\ˆOXKœÝ\Ü[™Y[™\ËÏXKœ[™ÙY[™\ÎÝOJOÌKYÙJŸ
-JÌJKLKI[	ŸŠIŸ™ÊKO]IŒŒLÌÍOÝIŒŒLÌÍ_NOÝ_ŽŒ]HOOL	‰ŠHLÛJKJJ_Y[ÙHO]OSÊKOOO^ÝNŒK˜Ø[˜Ù[[™[™ÐÛÛ[Z]OO[[K[Y[Ý][™HOOKLJK
-IŒÊOOOLJKJ_
-HLÛJKJJNØOXK›™^]Ú[JŠNÝOHL__Y[˜Ý[ÛˆÝŠ
-^Ó[J
-_Y[˜Ý[Ûˆ[J
-^ÓÛ^OHLNÝ˜\ˆLÙšHOOL	‰ŠÝŠ
-I‰ŠYšJKšOL
-NÙ›ÜŠ˜\ˆOVJ
-K[[OS›ØHOO[[Ê^Ý˜\ˆXK›™^OQJKJNÝOOOLÊK›™^[[OO[[Ó›[›‹›™^[OO[[	‰ŠZO[ŠJNŠXK
-OOL
-IŒÊHOOL
-I‰ŠÛHL
-JKO[[œÊ
-_Y[˜Ý[ÛˆJJ^Ù›ÜŠ˜\ˆ]œÝ\Ü[™Y[™\ËO]œ[™ÙY[™\Ë]™^\˜][Û•[Y\ËO]œ[™[™Ó[™\É‹MŒŽLMMŒNÌNÊ^Ý˜\ˆOLÌKYÙJJKÏLOKÏ[ÛWNÔÏOOKLOÊ
-É›ŠOOOL
-É˜JHOOL
-I‰ŠÛWOUL
-ËJJN”ÏYI‰Š™^\™Y[™\ßYÊKI_™ßZYŠO^]SÊOOYOÛŽŒ˜Ø[˜Ù[[™[™ÐÛÛ[Z]OO[[[Y[Ý][™HOOKLJKO]˜Ø[˜XÚÓ›ÙKOOLOOYI‰Š]OOLŸ]OONJ_˜Ø[˜Ù[[™[™ÐÛÛ[Z]OO[[
-\™]\›ˆHOO[[	‰˜HOO[[	‰”œŠJK˜Ø[˜XÚÓ›ÙO[[˜Ø[˜XÚÔš[Üš]OLÚYŠ
-‰ŒÊOOOLJŠJ^ÚYŠO[‰‹[‹OOO]˜Ø[˜XÚÔš[Üš]J\™]\›ˆNÜÝÚ]Ú
-HOO[[	‰”œŠJKœŠŠJ^ØØ\ÙHŽ˜Ø\ÙH›^ŽØœ™XZÎØØ\ÙHÌŽ›UœÎØœ™XZÎØØ\ÙHŽÍMMŽ›]™ŽØœ™XZÎÙY˜][›Uœß\™]\›ˆOPÛK˜š[™
-[
-K]ÜŠ‹JK˜Ø[˜XÚÔš[Üš]OYK˜Ø[˜XÚÓ›ÙO[‹_\™]\›ˆHOO[[	‰˜HOO[[	‰”œŠJK˜Ø[˜XÚÔš[Üš]OL‹˜Ø[˜XÚÓ›ÙO[[ŸY[˜Ý[ÛˆÛJJ^ÚYŠHOOL	‰HOOMJ\™]\›ˆ˜Ø[˜XÚÓ›ÙO[[˜Ø[˜XÚÔš[Üš]OL[Ý˜\ˆ]˜Ø[˜XÚÓ›ÙNÚYŠ›
-
-I‰˜Ø[˜XÚÓ›ÙHOO[Š\™]\›ˆ[Ý˜\ˆO]Ü™]\›ˆOSÊOO^ØNŒ˜Ø[˜Ù[[™[™ÐÛÛ[Z]OO[[[Y[Ý][™HOOKLJKOOOLÛ[ŠÛJKJKJJ
-JK˜Ø[˜XÚÓ›ÙHO[[	‰˜Ø[˜XÚÓ›ÙOOO[ÐÛK˜š[™
-[
-N›[
-_Y[˜Ý[ÛˆÛJJ^ÚYŠ›
-
-J\™]\›ˆ[ØÛJKL
-_Y[˜Ý[Ûˆ]Š
-^ÝŠ[˜Ý[ÛŠ
-^Ê	ŠHOOLÝÜŠÙ‹ÝŠN“[J
-_J_Y[˜Ý[ÛˆJ
-^Ü™]\›ˆšOOOL	‰ŠšOX™Š
-JKš_Y[˜Ý[Ûˆ›J
-^Ü™]\›ˆO[[\[ÙˆOHœÞ[X›ÛŸ\[ÙˆOH˜›ÛÛX[ˆÛ[\[ÙˆOH™[˜Ý[ÛˆÝœ\ÊˆŠÝ
-_Y[˜Ý[Ûˆ›JJ^Ý˜\ˆYK›ÝÛ™\‘ØÝ[Y[˜Ü™X]Q[[Y[
-š[œ]ŠNÜ™]\›ˆ‹›˜[YOYK›˜[YK‹˜[YOYK˜[YKšY	‰›‹œÙ]]šX]J™›Ü›H‹šY
-KKœ\™[›ÙKš[œÙ\™Y›Ü™J‹JK[™]È›Ü›Q]J
-K‹œ\™[›ÙKœ™[[Ý™PÚ[
-ŠKY[˜Ý[ÛˆÝŠK‹K
-^ÚYŠOOOHœÝX›Z]‰‰›‰‰›‹œÝ]S›ÙOOO[
-^Ý˜\ˆOT›J
-ØÙW_[
-K˜XÝ[ÛŠKOXKœÝX›Z]\ŽÛI‰ŠOJO[VØÙW_[
-OÔ›JK™›Ü›PXÝ[ÛŠN›K™Ù]]šX]J™›Ü›PXÝ[ÛˆŠKHOO[[	‰ŠOYKO[[
-JNÝ˜\ˆÏ[™]ÈÜÊ˜XÝ[Ûˆ‹˜XÝ[Ûˆ‹[K
-NÝœ\Ú
-Ù]™[™Ë\Ý[™\œÎ–ÞÚ[œÝ[˜ÙN›[\Ý[™\Ž™[˜Ý[ÛŠ
-^ÚYŠK™Y˜][™]™[Y
-^ÚYŠšHOOL
-^Ý˜\ˆÏ[OÓ›JJN›™]È›Ü›Q]J
-NÒÊ‹Ü[™[™ÎˆL]N”ËY]Ù››Y]ÙXÝ[ÛŽ_K[Ê__Y[ÙH\[ÙˆOOH™[˜Ý[Ûˆ‰‰ŠËœ™]™[Y˜][
-
-KÏ[OÓ›JJN›™]È›Ü›Q]J
-KÊ‹Ü[™[™ÎˆL]N”ËY]Ù››Y]ÙXÝ[ÛŽ_KKÊJ_KÝ\œ™[\™Ù]›W_J__Y›ÜŠ˜\ˆÝOLÔÝO[Ë›[™ÝÔÝJÊÊ^Ý˜\ˆOX[ÖÔÝWKUKÓÝÙ\Ø\ÙJ
-KUVÌKÕ\\Ø\ÙJ
-JÕKœÛXÙJJN×ÙJ‹›ÛˆŠÚŠ_WÙJÚ›Û[š[X][Û‘[™ŠKÙJš›Û[š[X][Û’]\˜][ÛˆŠKÙJ›Û[š[X][Û”Ý\ŠKÙJ™›ÛXÚÈ‹›Û‘ÝX›PÛXÚÈŠKÙJ™›ØÝ\Ú[ˆ‹›Û‘›ØÝ\ÈŠKÙJ™›ØÝ\ÛÝ]‹›Û›\ˆŠKÙJÞ›Û•˜[œÚ][Û”[ˆŠKÙJž›Û•˜[œÚ][Û”Ý\ŠKÙJž›Û•˜[œÚ][ÛØ[˜Ù[ŠKÙJ›Û•˜[œÚ][Û‘[™ŠKZJ›Û“[Ý\ÙQ[\ˆ‹È›[Ý\Ù[Ý]‹›[Ý\Ù[Ý™\ˆ—JKZJ›Û“[Ý\ÙSX]™H‹È›[Ý\Ù[Ý]‹›[Ý\Ù[Ý™\ˆ—JKZJ›Û”Ú[\‘[\ˆ‹ÈœÚ[\›Ý]‹œÚ[\›Ý™\ˆ—JKZJ›Û”Ú[\“X]™H‹ÈœÚ[\›Ý]‹œÚ[\›Ý™\ˆ—JK›Š›ÛÚ[™ÙH‹˜Ú[™ÙHÛXÚÈ›ØÝ\Ú[ˆ›ØÝ\ÛÝ][œ]Ù^YÝÛˆÙ^]\Ù[XÝ[Û˜Ú[™ÙH‹œÜ]
-ˆŠJK›Š›Û”Ù[XÝ‹™›ØÝ\ÛÝ]ÛÛ^Y[H˜YÙ[™›ØÝ\Ú[ˆÙ^YÝÛˆÙ^]\[Ý\ÙYÝÛˆ[Ý\Ù]\Ù[XÝ[Û˜Ú[™ÙH‹œÜ]
-ˆŠJK›Š›Û™Y›Ü™R[œ]‹È˜ÛÛ\ÜÚ][Û™[™‹šÙ^\™\ÜÈ‹^[œ]‹œ\ÝH—JK›Š›ÛÛÛ\ÜÚ][Û‘[™‹˜ÛÛ\ÜÚ][Û™[™›ØÝ\ÛÝ]Ù^YÝÛˆÙ^\™\ÜÈÙ^]\[Ý\ÙYÝÛˆ‹œÜ]
-ˆŠJK›Š›ÛÛÛ\ÜÚ][Û”Ý\‹˜ÛÛ\ÜÚ][ÛœÝ\›ØÝ\ÛÝ]Ù^YÝÛˆÙ^\™\ÜÈÙ^]\[Ý\ÙYÝÛˆ‹œÜ]
-ˆŠJK›Š›ÛÛÛ\ÜÚ][Û•\]H‹˜ÛÛ\ÜÚ][Û\]H›ØÝ\ÛÝ]Ù^YÝÛˆÙ^\™\ÜÈÙ^]\[Ý\ÙYÝÛˆ‹œÜ]
-ˆŠJNÝ˜\ˆ\ÏH˜X›ÜØ[œ^HØ[œ^]›ÝYÚ\˜][Û˜Ú[™ÙH[\YY[˜Üž\Y[™Y\œ›ÜˆØYY]HØYYY]Y]HØYÝ\]\ÙH^H^Z[™È›ÙÜ™\ÜÈ˜]XÚ[™ÙH™\Ú^™HÙYZÙYÙYZÚ[™ÈÝ[YÝ\Ü[™[Y]\]H›Û[YXÚ[™ÙHØZ][™È‹œÜ]
-ˆŠK[™]ÈÙ]
-˜™Y›Ü™]ÙÙÛHØ[˜Ù[ÛÜÙH[˜[YØYØÜ›ÛØÜ›Û[™ÙÙÛH‹œÜ]
-ˆŠK˜ÛÛ˜Ø]
-\ÊJNÙ[˜Ý[ÛˆÛJJ^ÙOJI
-HOOLÙ›ÜŠ˜\ˆLÛ›[™ÝÛŠÊÊ^Ý˜\ˆO]Û—KXK™]™[ØOXK›\Ý[™\œÎÝžÝ˜\ˆO]›ÚYÚYŠJY›ÜŠ˜\ˆOXK›[™ÝLNÌ[NÛKKJ^Ý˜\ˆÏXVÛWKÏYËš[œÝ[˜ÙKÏYË˜Ý\œ™[\™Ù]ÚYŠÏYË›\Ý[™\‹ÈOO]I‰›š\Ô›ÜYØ][Û”ÝÜY
-
-JXœ™XZÈÝOYË˜Ý\œ™[\™Ù]]ÎÝž^ÝJ
-_XØ]Ú
-
-^Ý›
-
-_[˜Ý\œ™[\™Ù][[OTßY[ÙH›ÜŠOLÛOK›[™ÝÛJÊÊ^ÚYŠÏXVÛWKÏYËš[œÝ[˜ÙKÏYË˜Ý\œ™[\™Ù]ÏYË›\Ý[™\‹ÈOO]I‰›š\Ô›ÜYØ][Û”ÝÜY
-
-JXœ™XZÈÝOYË˜Ý\œ™[\™Ù]]ÎÝž^ÝJ
-_XØ]Ú
-
-^Ý›
-
-_[˜Ý\œ™[\™Ù][[OTß___Y[˜Ý[ÛˆÝ
-J^Ý˜\ˆYVÕ\—NÛOO]›ÚY	‰ŠYVÕ\—O[™]ÈÙ]
-NÝ˜\ˆO]
-È—×ØX˜›HŽÛ‹š\ÊJ_
-›JK‹LJK‹˜Y
-JJ_Y[˜Ý[Ûˆ]JKŠ^Ý˜\ˆOLÙI‰Š_M
-K›J‹KJ_]˜\ˆ›H—Ü™XXÝ\Ý[š[™ÈŠÓX]œ˜[™ÛJ
-KÔÝš[™ÊÍŠKœÛXÙJŠNÙ[˜Ý[ÛˆJ
-^ÚYŠ]Þ›J^ÝÞ›OHLY‹™›Ü‘XXÚ
-[˜Ý[ÛŠŠ^ÛˆOOHœÙ[XÝ[Û˜Ú[™ÙH‰‰Š‹š\ÊŠ_]J‹LK
-K]J‹L
-J_JNÝ˜\ˆO]››ÙU\OOONOÝ›ÝÛ™\‘ØÝ[Y[ÙOOO[[VÞ›_
-VÞ›OHL]JœÙ[XÝ[Û˜Ú[™ÙH‹LKJJ__Y[˜Ý[Ûˆ›JK‹J^ÜÝÚ]Ú
-\
-JJ^ØØ\ÙHŽ˜\ˆRŽØœ™XZÎØØ\ÙH›ZÝŽØœ™XZÎÙY˜][›S_[[˜š[™
-[K‹
-K]›ÚYTŸHOOHÝXÚÝ\‰‰™HOOHÝXÚ[Ý™H‰‰™HOOHÚY[Ÿ
-HL
-KOÛOO]›ÚYÝ˜Y]™[\Ý[™\ŠK‹ØØ\\™NˆL\ÜÚ]™N›JN˜Y]™[\Ý[™\ŠK‹L
-N›OO]›ÚYÝ˜Y]™[\Ý[™\ŠK‹Ü\ÜÚ]™N›JN˜Y]™[\Ý[™\ŠK‹LJ_Y[˜Ý[Ûˆ]JK‹K
-^Ý˜\ˆOXNÚYŠ
-IŒJOOOL	‰ŠIŒŠOOOL	‰˜HOO[[
-]™›ÜŠÎÊ^ÚYŠOOO[[
-\™]\›ŽÝ˜\ˆOXKYÎÚYŠOOOLßOOOM
-^Ý˜\ˆÏXKœÝ]S›ÙK˜ÛÛZ[™\’[™›ÎÚYŠÏOO[
-Xœ™XZÎÚYŠOOOM
-Y›ÜŠOXKœ™]\›ŽÛHOO[[Ê^Ý˜\ˆÏ[KYÎÚYŠ
-ÏOOLßÏOOM
-I‰›KœÝ]S›ÙK˜ÛÛZ[™\’[™›ÏOO[
-\™]\›ŽÛO[Kœ™]\›ŸY›ÜŠÙÈOO[[Ê^ÚYŠOXšJÊKOOO[[
-\™]\›ŽÚYŠÏ[KYËÏOOM_ÏOOMŸÏOOLŸÏOOLÊ^ØO]O[NØÛÛ[YHYÏYËœ\™[›Ù__XOXKœ™]\›ŸRŠ[˜Ý[ÛŠ
-^Ý˜\ˆÏ]K\\ŠŠKV×NÝžÝ˜\ˆ[Z™Ù]
-
-NÚYŠˆOO]›ÚY
-^Ý˜\ˆRÜËÝ]ÜÝÚ]Ú
-
-^ØØ\ÙHšÙ^\™\ÜÈŽšYŠÊŠOOOL
-Xœ™XZÈØØ\ÙHšÙ^YÝÛˆŽ˜Ø\ÙHšÙ^]\Ž“\žØœ™XZÎØØ\ÙH™›ØÝ\Ú[ˆŽ˜ÝH™›ØÝ\È‹QœŽØœ™XZÎØØ\ÙH™›ØÝ\ÛÝ]Ž˜ÝH˜›\ˆ‹QœŽØœ™XZÎØØ\ÙH˜™Y›Ü™X›\ˆŽ˜Ø\ÙH˜Y\˜›\ˆŽ“QœŽØœ™XZÎØØ\ÙH˜ÛXÚÈŽšYŠ‹˜]ÛOOLŠXœ™XZÈØØ\ÙH˜]^ÛXÚÈŽ˜Ø\ÙH™›ÛXÚÈŽ˜Ø\ÙH›[Ý\ÙYÝÛˆŽ˜Ø\ÙH›[Ý\Ù[[Ý™HŽ˜Ø\ÙH›[Ý\Ù]\Ž˜Ø\ÙH›[Ý\Ù[Ý]Ž˜Ø\ÙH›[Ý\Ù[Ý™\ˆŽ˜Ø\ÙH˜ÛÛ^Y[HŽ“\YŽØœ™XZÎØØ\ÙH™˜YÈŽ˜Ø\ÙH™˜YÙ[™Ž˜Ø\ÙH™˜YÙ[\ˆŽ˜Ø\ÙH™˜YÙ^]Ž˜Ø\ÙH™˜YÛX]™HŽ˜Ø\ÙH™˜YÛÝ™\ˆŽ˜Ø\ÙH™˜YÜÝ\Ž˜Ø\ÙH™›ÜŽ“QŒØœ™XZÎØØ\ÙHÝXÚØ[˜Ù[Ž˜Ø\ÙHÝXÚ[™Ž˜Ø\ÙHÝXÚ[Ý™HŽ˜Ø\ÙHÝXÚÝ\Ž“XÞØœ™XZÎØØ\ÙHÚ˜Ø\ÙHš˜Ø\ÙH“IØœ™XZÎØØ\ÙH“ZØœ™XZÎØØ\ÙHœØÜ›ÛŽ˜Ø\ÙHœØÜ›Û[™Ž“RÌØœ™XZÎØØ\ÙHÚY[Ž“[^Øœ™XZÎØØ\ÙH˜ÛÜHŽ˜Ø\ÙH˜Ý]Ž˜Ø\ÙHœ\ÝHŽ“]Øœ™XZÎØØ\ÙH™ÛÝÚ[\˜Ø\\™HŽ˜Ø\ÙH›ÜÝÚ[\˜Ø\\™HŽ˜Ø\ÙHœÚ[\˜Ø[˜Ù[Ž˜Ø\ÙHœÚ[\™ÝÛˆŽ˜Ø\ÙHœÚ[\›[Ý™HŽ˜Ø\ÙHœÚ[\›Ý]Ž˜Ø\ÙHœÚ[\›Ý™\ˆŽ˜Ø\ÙHœÚ[\\Ž“TŽØœ™XZÎØØ\ÙHÙÙÛHŽ˜Ø\ÙH˜™Y›Ü™]ÙÙÛHŽ“^^]˜\ˆJI
-HOOLÝH\	‰ŠOOHœØÜ›ÛŸOOHœØÜ›Û[™ŠKO\ÔˆOO[[ÔŠÈØ\\™HŽ›[”ŽÜV×NÙ›ÜŠ˜\ˆ]ËÚˆOO[[Ê^Ý˜\ˆOZŽÚYŠVKœÝ]S›ÙKOVKYËHOOMI‰–HOOL‰‰–HOOLßOO[[OOO[[
-OUJ‹JKHO[[	‰œœ\Ú
-\Ê‹K
-JJKÝ
-Xœ™XZÎÚZ‹œ™]\›ŸL›[™Ý	‰Š[™]ÈŠ‹Ý[‹
-Kœ\Ú
-Ù]™[”‹\Ý[™\œÎœJJ__ZYŠ
-IÊOOOL
-^ÝžÚYŠ]OOH›[Ý\Ù[Ý™\ˆŸOOHœÚ[\›Ý™\ˆ‹]OOH›[Ý\Ù[Ý]ŸOOHœÚ[\›Ý]‹‰‰›ˆOOV\‰‰ŠÝ[‹œ™[]Y\™Ù]‹™œ›ÛQ[[Y[
-I‰ŠšJÝ
-_ÝÝšWJJXœ™XZÈÚYŠ
-ŸŠI‰ŠSÚ[™ÝÏOOSÓŠS›ÝÛ™\‘ØÝ[Y[
-OÔ‹™Y˜][šY]ß‹œ\™[Ú[™ÝÎÚ[™ÝËÊÝ[‹œ™[]Y\™Ù]‹Ñ[[Y[]ËÝXÝØšJÝ
-N›[ÝOO[[	‰ŠÝY
-Ý
-KXÝYËÝOOPÝOOMI‰œOOLÉ‰œOOMŠI‰ŠÝ[[
-JNŠ[[Ý]ÊKˆOOXÝ
-J^ÚYŠ\Y‹OH›Û“[Ý\ÙSX]™H‹OH›Û“[Ý\ÙQ[\ˆ‹H›[Ý\ÙH‹
-OOHœÚ[\›Ý]ŸOOHœÚ[\›Ý™\ˆŠI‰ŠT‹OH›Û”Ú[\“X]™H‹OH›Û”Ú[\‘[\ˆ‹HœÚ[\ˆŠKÝSO[[ÔŽ”ØJŠKXÝO[[ÔŽ”ØJÝ
-K[™]È
-KŠÈ›X]™H‹‹‹
-K‹\™Ù]PÝ‹œ™[]Y\™Ù]QO[[šJ
-OOO]É‰Š[™]È
-KŠÈ™[\ˆ‹Ý‹
-K\™Ù]Qœ™[]Y\™Ù]PÝO\
-KÝVK‰‰˜Ý
-YNžÙ›ÜŠS‹OXÝL\ÑÑ]J
-JZŠÊÎÙ›ÜŠLOSNÖNÖO]JJJQ
-ÊÎÙ›ÜŠÌ‹QÊ\]J
-K‹KNÙ›ÜŠÌZŽÊSO]JJKKNÙ›ÜŠÚ‹KNÊ^ÚYŠOOS_HOO[[	‰œOOSK˜[\›˜]JXœ™XZÈNÜ]J
-KO]JJ_\[[Y[ÙH[[ÓˆOO[[	‰•[J‹‹LJKÝOO[[	‰ÝOO[[	‰•[JÝÝL
-__]žÚYŠ]ÏÔØJÊNÚ[™ÝËT‹››ÙS˜[YI‰”‹››ÙS˜[YKÓÝÙ\Ø\ÙJ
-KOOHœÙ[XÝŸOOHš[œ]‰‰”‹\OOOH™š[HŠ]˜\ˆRYŽÙ[ÙHYŠÙŠŠJZYŠ
-]S^Ù[Ù^ÝZžÝ˜\ˆP^Y[ÙHT‹››ÙS˜[YKSŸ‹ÓÝÙ\Ø\ÙJ
-HOOHš[œ]Ÿ‹\HOOH˜ÚXÚØ›Þ‰‰”‹\HOOHœ˜Y[ÈÝÉ‰šÜŠË™[[Y[\JI‰ŠRYŠNQ^ÚYŠ	‰Š]
-ÊJJ^ÉŠ‹
-NØœ™XZÈ\	‰œ
-‹ÊKOOH™›ØÝ\ÛÝ]‰‰É‰”‹\OOOH›[X™\ˆ‰‰Ë›Y[[Ú^™Y›ÜË˜[YHO[[	‰’Š‹›[X™\ˆ‹‹˜[YJ_\ÝÚ]Ú
-]ÏÔØJÊNÚ[™ÝË
-^ØØ\ÙH™›ØÝ\Ú[ˆŽŠÙŠ
-_˜ÛÛ[Y]X›OOOHYHŠI‰ŠšO\[Ï]Ë˜O[[
-NØœ™XZÎØØ\ÙH™›ØÝ\ÛÝ]Ž”˜OY[ÏTšO[[Øœ™XZÎØØ\ÙH›[Ý\ÙYÝÛˆŽ››ÏHLØœ™XZÎØØ\ÙH˜ÛÛ^Y[HŽ˜Ø\ÙH›[Ý\Ù]\Ž˜Ø\ÙH™˜YÙ[™Ž››ÏHLKÚ
-‹
-NØœ™XZÎØØ\ÙHœÙ[XÝ[Û˜Ú[™ÙHŽšYŠÞ
-Xœ™XZÎØØ\ÙHšÙ^YÝÛˆŽ˜Ø\ÙHšÙ^]\Ž›Ú
-‹
-_]˜\ˆÝÚYŠÜŠ]žÜÝÚ]Ú
-
-^ØØ\ÙH˜ÛÛ\ÜÚ][ÛœÝ\Ž˜\ˆÝH›ÛÛÛ\ÜÚ][Û”Ý\ŽØœ™XZÈØØ\ÙH˜ÛÛ\ÜÚ][Û™[™Ž›ÝH›ÛÛÛ\ÜÚ][Û‘[™ŽØœ™XZÈØØ\ÙH˜ÛÛ\ÜÚ][Û\]HŽ›ÝH›ÛÛÛ\ÜÚ][Û•\]HŽØœ™XZÈ[Ý]›ÚYY[ÙHÚOÑ™ŠŠI‰ŠÝH›ÛÛÛ\ÜÚ][Û‘[™ŠNOOHšÙ^YÝÛˆ‰‰›‹šÙ^PÛÙOOOLŒŽI‰ŠÝH›ÛÛÛ\ÜÚ][Û”Ý\ŠNÛÝ	‰Š™‰‰›‹›ØØ[HOOHšÛÈ‰‰ŠÚ_ÝOOH›ÛÛÛ\ÜÚ][Û”Ý\ÛÝOOH›ÛÛÛ\ÜÚ][Û‘[™‰‰ÚI‰ŠÝZÙŠ
-JNŠÛSœH˜[YHš[ˆÛÔÛ‹˜[YN”Û‹^ÛÛ[ÚOHL
-JKU[
-ËÝ
-K›[™Ý	‰ŠÝ[™]ÈŠÝ[‹
-Kœ\Ú
-Ù]™[›Ý\Ý[™\œÎœJKÝÛÝ™]O\ÝŠÝR™ŠŠKÝOO[[	‰ŠÝ™]O\Ý
-JJJK
-Ý^Ýž
-ŠN˜ž
-ŠJI‰ŠÝU[
-Ë›Û™Y›Ü™R[œ]ŠKÝ›[™Ý	‰Š[™]ÈŠ›Û™Y›Ü™R[œ]‹˜™Y›Ü™Z[œ]‹[‹
-Kœ\Ú
-Ù]™[œ\Ý[™\œÎ›ÝJK™]O\Ý
-JKÝŠË‹
-_SÛJJ_J_Y[˜Ý[Ûˆ\ÊKŠ^Ü™]\›žÚ[œÝ[˜ÙN\Ý[™\Ž™KÝ\œ™[\™Ù]›Ÿ_Y[˜Ý[Ûˆ[
-J^Ù›ÜŠ˜\ˆYJÈØ\\™H‹OV×NÝOO[[Ê^Ý˜\ˆ]O[œÝ]S›ÙNÚYŠ[YËOOMI‰›OOL‰‰›OOLßOOO[[
-UJŠKO[[	‰˜K[œÚY
-\ÊJJKUJJKO[[	‰˜Kœ\Ú
-\ÊJJJKYÏOOLÊ\™]\›ˆNÝ]œ™]\›Ÿ\™]\›–×_Y[˜Ý[ÛˆJ
-^ÚYŠOO[[
-\™]\›ˆ[ÙÈ]œ™]\›ŽÝÚ[J	‰YÈOOMI‰YÈOOLÊNÜ™]\›ˆ[Y[˜Ý[Ûˆ[JK‹K
-^Ù›ÜŠ˜\ˆOYK—Ü™XXÝ˜[YKOV×NÛˆOO[[	‰›ˆOOXNÊ^Ý˜\ˆÏ[‹ÏYË˜[\›˜]KÏYËœÝ]S›ÙNÚYŠÏYËYËÈOO[[	‰”ÏOOXJXœ™XZÎÙÈOOMI‰™ÈOOL‰‰™ÈOOLßÏOO[[
-Ï]ËÊÏUJ‹JKÈO[[	‰›K[œÚY
-\Ê‹ËÊJJN›
-ÏUJ‹JKÈO[[	‰›Kœ\Ú
-\Ê‹ËÊJJJK[‹œ™]\›Ÿ[K›[™ÝOOL	‰œ\Ú
-Ù]™[™K\Ý[™\œÎ›_J_]˜\ˆ]K×—ËÙËK×LQ‘‘‘ÙÎÙ[˜Ý[Ûˆ›J
-^Ü™]\›Š\[ÙˆOHœÝš[™ÈÝˆˆŠÝ
-Kœ™\XÙJ]‹˜
-Kœ™\XÙJ‹ˆŠ_Y[˜Ý[Ûˆ›JJ^Ü™]\›ˆOU›JJK›J
-OOOY_Y[˜Ý[Ûˆ›
-
-^ßY[˜Ý[Ûˆ
-K‹KJ^ÜÝÚ]Ú
-Š^ØØ\ÙH˜Ú[™[ˆŽ\[ÙˆOOHœÝš[™ÈÙOOOH˜›ÙHŸOOOH^\™XH‰‰˜OOOHˆŸZJJNŠ\[ÙˆOOH›[X™\ˆŸ\[ÙˆOOH˜šYÚ[ŠI‰™HOOH˜›ÙH‰‰“ZJˆŠØJNØœ™XZÎØØ\ÙH˜Û\ÜÓ˜[YHŽ’Ê˜Û\ÜÈ‹JNØœ™XZÎØØ\ÙHX’[™^Ž’ÊXš[™^‹JNØœ™XZÎØØ\ÙH™\ˆŽ˜Ø\ÙHœ›ÛHŽ˜Ø\ÙHšY]Ð›ÞŽ˜Ø\ÙHÚYŽ˜Ø\ÙHšZYÚŽ’Ê‹JNØœ™XZÎØØ\ÙHœÝ[HŽ“ŠKJNØœ™XZÎØØ\ÙH™]HŽšYŠHOOH›Øš™XÝŠ^ÒÊ™]H‹JNØœ™XZßXØ\ÙHœÜ˜ÈŽ˜Ø\ÙHš™YˆŽšYŠOOOHˆ‰‰ŠHOOH˜HŸˆOOHš™YˆŠJ^Ýœ™[[Ý™P]šX]JŠNØœ™XZßZYŠOO[[\[ÙˆOOH™[˜Ý[ÛˆŸ\[ÙˆOOHœÞ[X›ÛŸ\[ÙˆOOH˜›ÛÛX[ˆŠ^Ýœ™[[Ý™P]šX]JŠNØœ™XZßXO\\ÊˆŠØJKœÙ]]šX]J‹JNØœ™XZÎØØ\ÙH˜XÝ[ÛˆŽ˜Ø\ÙH™›Ü›PXÝ[ÛˆŽšYŠ\[ÙˆOOH™[˜Ý[ÛˆŠ^ÝœÙ]]šX]J‹š˜]˜\ØÜš\›ÝÈ™]È\œ›ÜŠ	ÐH™XXÝ›Ü›HØ\È[™^XÝYHÝX›Z]YˆYˆ[ÝHØ[Y›Ü›KœÝX›Z]
-
-HX[X[KÛÛœÚY\ˆ\Ú[™È›Ü›Kœ™\]Y\ÝÝX›Z]
-
-H[œÝXYˆYˆ[ÝW	Ü™HžZ[™ÈÈ\ÙH]™[œÝÜ›ÜYØ][ÛŠ
-H[ˆHÝX›Z]]™[[™\‹ÛÛœÚY\ˆ[ÛÈØ[[™È]™[œ™]™[Y˜][
-
-K‰ÊHŠNØœ™XZßY[ÙH\[ÙˆOOH™[˜Ý[Ûˆ‰‰ŠOOH™›Ü›PXÝ[ÛˆÊHOOHš[œ]‰‰‘
-K›˜[YH‹›˜[YK[
-K
-K™›Ü›Q[˜Õ\H‹™›Ü›Q[˜Õ\K[
-K
-K™›Ü›SY]Ù‹™›Ü›SY]Ù[
-K
-K™›Ü›U\™Ù]‹™›Ü›U\™Ù][
-JNŠ
-K™[˜Õ\H‹™[˜Õ\K[
-K
-K›Y]Ù‹›Y]Ù[
-K
-K\™Ù]‹\™Ù][
-JJNÚYŠOO[[\[ÙˆOOHœÞ[X›ÛŸ\[ÙˆOOH˜›ÛÛX[ˆŠ^Ýœ™[[Ý™P]šX]JŠNØœ™XZßXO\\ÊˆŠØJKœÙ]]šX]J‹JNØœ™XZÎØØ\ÙH›ÛÛXÚÈŽ˜HO[[	‰Š›Û˜ÛXÚÏU›
-NØœ™XZÎØØ\ÙH›Û”ØÜ›ÛŽ˜HO[[	‰™Ý
-œØÜ›Û‹
-NØœ™XZÎØØ\ÙH›Û”ØÜ›Û[™Ž˜HO[[	‰™Ý
-œØÜ›Û[™‹
-NØœ™XZÎØØ\ÙH™[™Ù\›Ý\ÛTÙ][›™\’SŽšYŠHO[[
-^ÚYŠ\[ÙˆHOH›Øš™XÝŸJ—×Ú[š[ˆJJ]›ÝÈ\œ›ÜŠÊŒJJNÚYŠXK—×Ú[ˆO[[
-^ÚYŠ˜Ú[™[ˆO[[
-]›ÝÈ\œ›ÜŠÊŒ
-JNÝš[›™\’S[Ÿ_Xœ™XZÎØØ\ÙH›][\HŽ›][\OXI‰\[ÙˆHOH™[˜Ý[Ûˆ‰‰\[ÙˆHOHœÞ[X›ÛŽØœ™XZÎØØ\ÙH›]]YŽ›]]YXI‰\[ÙˆHOH™[˜Ý[Ûˆ‰‰\[ÙˆHOHœÞ[X›ÛŽØœ™XZÎØØ\ÙHœÝ\™\ÜÐÛÛ[Y]X›UØ\›š[™ÈŽ˜Ø\ÙHœÝ\™\ÜÒY˜][Û•Ø\›š[™ÈŽ˜Ø\ÙH™Y˜][˜[YHŽ˜Ø\ÙH™Y˜][ÚXÚÙYŽ˜Ø\ÙHš[›™\’SŽ˜Ø\ÙHœ™YˆŽ˜œ™XZÎØØ\ÙH˜]]Ñ›ØÝ\ÈŽ˜œ™XZÎØØ\ÙHž[šÒ™YˆŽšYŠOO[[\[ÙˆOOH™[˜Ý[ÛˆŸ\[ÙˆOOH˜›ÛÛX[ˆŸ\[ÙˆOOHœÞ[X›ÛŠ^Ýœ™[[Ý™P]šX]Jž[šÎš™YˆŠNØœ™XZß[\\ÊˆŠØJKœÙ]]šX]S”Êš‹ËÝÝÝËÌË›Ü™ËÌNNNKÞ[šÈ‹ž[šÎš™Yˆ‹ŠNØœ™XZÎØØ\ÙH˜ÛÛ[Y]X›HŽ˜Ø\ÙHœÜ[ÚXÚÈŽ˜Ø\ÙH™˜YÙØX›HŽ˜Ø\ÙH˜[YHŽ˜Ø\ÙH˜]]Ô™]™\œÙHŽ˜Ø\ÙH™^\›˜[™\ÛÝ\˜Ù\Ô™\]Z\™YŽ˜Ø\ÙH™›ØÝ\ØX›HŽ˜Ø\ÙHœ™\Ù\™P[HŽ˜HO[[	‰\[ÙˆHOH™[˜Ý[Ûˆ‰‰\[ÙˆHOHœÞ[X›ÛÝœÙ]]šX]J‹ˆŠØJNœ™[[Ý™P]šX]JŠNØœ™XZÎØØ\ÙHš[™\Ž˜Ø\ÙH˜[ÝÑ[ØÜ™Y[ˆŽ˜Ø\ÙH˜\Þ[˜ÈŽ˜Ø\ÙH˜]]Ô^HŽ˜Ø\ÙH˜ÛÛ›ÛÈŽ˜Ø\ÙH™Y˜][Ž˜Ø\ÙH™Y™\ˆŽ˜Ø\ÙH™\ØX›YŽ˜Ø\ÙH™\ØX›TXÝ\™R[”XÝ\™HŽ˜Ø\ÙH™\ØX›T™[[ÝT^X˜XÚÈŽ˜Ø\ÙH™›Ü›S›Õ˜[Y]HŽ˜Ø\ÙHšY[ˆŽ˜Ø\ÙH›ÛÜŽ˜Ø\ÙH››Ó[Ù[HŽ˜Ø\ÙH››Õ˜[Y]HŽ˜Ø\ÙH›Ü[ˆŽ˜Ø\ÙHœ^\Ò[›[™HŽ˜Ø\ÙHœ™XYÛ›HŽ˜Ø\ÙHœ™\]Z\™YŽ˜Ø\ÙHœ™]™\œÙYŽ˜Ø\ÙHœØÛÜYŽ˜Ø\ÙHœÙX[[\ÜÈŽ˜Ø\ÙHš][TØÛÜHŽ˜I‰\[ÙˆHOH™[˜Ý[Ûˆ‰‰\[ÙˆHOHœÞ[X›ÛÝœÙ]]šX]J‹ˆŠNœ™[[Ý™P]šX]JŠNØœ™XZÎØØ\ÙH˜Ø\\™HŽ˜Ø\ÙH™ÝÛ›ØYŽ˜OOOHLÝœÙ]]šX]J‹ˆŠN˜HOOHLI‰˜HO[[	‰\[ÙˆHOH™[˜Ý[Ûˆ‰‰\[ÙˆHOHœÞ[X›ÛÝœÙ]]šX]J‹JNœ™[[Ý™P]šX]JŠNØœ™XZÎØØ\ÙH˜ÛÛÈŽ˜Ø\ÙHœ›ÝÜÈŽ˜Ø\ÙHœÚ^™HŽ˜Ø\ÙHœÜ[ˆŽ˜HO[[	‰\[ÙˆHOH™[˜Ý[Ûˆ‰‰\[ÙˆHOHœÞ[X›Û‰‰ˆZ\Ó˜SŠJI‰ŒOXOÝœÙ]]šX]J‹JNœ™[[Ý™P]šX]JŠNØœ™XZÎØØ\ÙHœ›ÝÔÜ[ˆŽ˜Ø\ÙHœÝ\Ž˜OO[[\[ÙˆOOH™[˜Ý[ÛˆŸ\[ÙˆOOHœÞ[X›ÛŸ\Ó˜SŠJOÝœ™[[Ý™P]šX]JŠNœÙ]]šX]J‹JNØœ™XZÎØØ\ÙHœÜÝ™\ˆŽ™Ý
-˜™Y›Ü™]ÙÙÛH‹
-KÝ
-ÙÙÛH‹
-KÜÊœÜÝ™\ˆ‹JNØœ™XZÎØØ\ÙHž[šÐXÝX]HŽŠš‹ËÝÝÝËÌË›Ü™ËÌNNNKÞ[šÈ‹ž[šÎ˜XÝX]H‹JNØœ™XZÎØØ\ÙHž[šÐ\˜Ü›ÛHŽŠš‹ËÝÝÝËÌË›Ü™ËÌNNNKÞ[šÈ‹ž[šÎ˜\˜Ü›ÛH‹JNØœ™XZÎØØ\ÙHž[šÔ›ÛHŽŠš‹ËÝÝÝËÌË›Ü™ËÌNNNKÞ[šÈ‹ž[šÎœ›ÛH‹JNØœ™XZÎØØ\ÙHž[šÔÚÝÈŽŠš‹ËÝÝÝËÌË›Ü™ËÌNNNKÞ[šÈ‹ž[šÎœÚÝÈ‹JNØœ™XZÎØØ\ÙHž[šÕ]HŽŠš‹ËÝÝÝËÌË›Ü™ËÌNNNKÞ[šÈ‹ž[šÎ]H‹JNØœ™XZÎØØ\ÙHž[šÕ\HŽŠš‹ËÝÝÝËÌË›Ü™ËÌNNNKÞ[šÈ‹ž[šÎ\H‹JNØœ™XZÎØØ\ÙHž[˜\ÙHŽŠš‹ËÝÝÝËÌË›Ü™ËÖSÌNNNÛ˜[Y\ÜXÙH‹ž[˜˜\ÙH‹JNØœ™XZÎØØ\ÙHž[[™ÈŽŠš‹ËÝÝÝËÌË›Ü™ËÖSÌNNNÛ˜[Y\ÜXÙH‹ž[›[™È‹JNØœ™XZÎØØ\ÙHž[ÜXÙHŽŠš‹ËÝÝÝËÌË›Ü™ËÖSÌNNNÛ˜[Y\ÜXÙH‹ž[œÜXÙH‹JNØœ™XZÎØØ\ÙHš\ÈŽ‘ÜÊš\È‹JNØœ™XZÎØØ\ÙHš[›™\•^Ž˜Ø\ÙH^ÛÛ[Ž˜œ™XZÎÙY˜][ŠJ‹›[™Ý
-_–ÌHOOH›È‰‰›–ÌHOOH“ÈŸ–ÌWHOOH›ˆ‰‰›–ÌWHOOH“ˆŠI‰ŠT™Ù]
-Š_‹ÜÊ‹JJ__Y[˜Ý[Ûˆ]JK‹KJ^ÜÝÚ]Ú
-Š^ØØ\ÙHœÝ[HŽ“ŠKJNØœ™XZÎØØ\ÙH™[™Ù\›Ý\ÛTÙ][›™\’SŽšYŠHO[[
-^ÚYŠ\[ÙˆHOH›Øš™XÝŸJ—×Ú[š[ˆJJ]›ÝÈ\œ›ÜŠÊŒJJNÚYŠXK—×Ú[ˆO[[
-^ÚYŠ˜Ú[™[ˆO[[
-]›ÝÈ\œ›ÜŠÊŒ
-JNÝš[›™\’S[Ÿ_Xœ™XZÎØØ\ÙH˜Ú[™[ˆŽ\[ÙˆOOHœÝš[™ÈÓZJJNŠ\[ÙˆOOH›[X™\ˆŸ\[ÙˆOOH˜šYÚ[ŠI‰“ZJˆŠØJNØœ™XZÎØØ\ÙH›Û”ØÜ›ÛŽ˜HO[[	‰™Ý
-œØÜ›Û‹
-NØœ™XZÎØØ\ÙH›Û”ØÜ›Û[™Ž˜HO[[	‰™Ý
-œØÜ›Û[™‹
-NØœ™XZÎØØ\ÙH›ÛÛXÚÈŽ˜HO[[	‰Š›Û˜ÛXÚÏU›
-NØœ™XZÎØØ\ÙHœÝ\™\ÜÐÛÛ[Y]X›UØ\›š[™ÈŽ˜Ø\ÙHœÝ\™\ÜÒY˜][Û•Ø\›š[™ÈŽ˜Ø\ÙHš[›™\’SŽ˜Ø\ÙHœ™YˆŽ˜œ™XZÎØØ\ÙHš[›™\•^Ž˜Ø\ÙH^ÛÛ[Ž˜œ™XZÎÙY˜][šYŠQ‹š\ÓÝÛ”›Ü\JŠJ]žÚYŠ–ÌOOOH›È‰‰›–ÌWOOOH›ˆ‰‰Š[‹™[™ÕÚ]
-Ø\\™HŠKO[‹œÛXÙJ‹Û‹›[™ÝMÎ›ÚY
-KO]ØÙW_[O]HO[[ÝVÛ—N›[\[ÙˆOOH™[˜Ý[Ûˆ‰‰œ™[[Ý™Q]™[\Ý[™\ŠKK
-K\[ÙˆOOH™[˜Ý[ÛˆŠJ^Ý\[ÙˆHOH™[˜Ý[Ûˆ‰‰HOO[[	‰Šˆ[ˆÝÛ—O[[š\Ð]šX]JŠI‰œ™[[Ý™P]šX]JŠJK˜Y]™[\Ý[™\ŠKK
-NØœ™XZÈ[ˆ[ˆÝÛ—OXN˜OOOHLÝœÙ]]šX]J‹ˆŠN‘ÜÊ‹J___Y[˜Ý[ÛˆYJKŠ^ÜÝÚ]Ú
-J^ØØ\ÙH™]ˆŽ˜Ø\ÙHœÜ[ˆŽ˜Ø\ÙHœÝ™ÈŽ˜Ø\ÙHœ]Ž˜Ø\ÙH˜HŽ˜Ø\ÙH™ÈŽ˜Ø\ÙHœŽ˜Ø\ÙH›HŽ˜œ™XZÎØØ\ÙHš[YÈŽ™Ý
-™\œ›Üˆ‹
-KÝ
-›ØY‹
-NÝ˜\ˆOHLKHLKNÙ›ÜŠH[ˆŠZYŠ‹š\ÓÝÛ”›Ü\JJJ^Ý˜\ˆO[–ÝWNÚYŠHO[[
-\ÝÚ]Ú
-J^ØØ\ÙHœÜ˜ÈŽ˜OHLØœ™XZÎØØ\ÙHœÜ˜ÔÙ]Ž›HLØœ™XZÎØØ\ÙH˜Ú[™[ˆŽ˜Ø\ÙH™[™Ù\›Ý\ÛTÙ][›™\’SŽ›ÝÈ\œ›ÜŠÊLÍËJJNÙY˜][‘
-KKK‹[
-__[	‰‘
-KœÜ˜ÔÙ]‹‹œÜ˜ÔÙ]‹[
-KI‰‘
-KœÜ˜È‹‹œÜ˜Ë‹[
-NÜ™]\›ŽØØ\ÙHš[œ]Ž™Ý
-š[˜[Y‹
-NÝ˜\ˆÏ]O[O[[[Ï[[Ï[[Ù›ÜŠH[ˆŠZYŠ‹š\ÓÝÛ”›Ü\JJJ^Ý˜\ˆ[–ØWNÚYŠO[[
-\ÝÚ]Ú
-J^ØØ\ÙH›˜[YHŽ›SØœ™XZÎØØ\ÙH\HŽ›OSØœ™XZÎØØ\ÙH˜ÚXÚÙYŽ”ÏSØœ™XZÎØØ\ÙH™Y˜][ÚXÚÙYŽÏSØœ™XZÎØØ\ÙH˜[YHŽOSØœ™XZÎØØ\ÙH™Y˜][˜[YHŽ™ÏSØœ™XZÎØØ\ÙH˜Ú[™[ˆŽ˜Ø\ÙH™[™Ù\›Ý\ÛTÙ][›™\’SŽšYŠO[[
-]›ÝÈ\œ›ÜŠÊLÍËJJNØœ™XZÎÙY˜][‘
-KK‹[
-__UYŠKËËËKLJKÜÊ
-NÜ™]\›ŽØØ\ÙHœÙ[XÝŽ™Ý
-š[˜[Y‹
-KO[O]O[[Ù›ÜŠ[ˆŠZYŠ‹š\ÓÝÛ”›Ü\J
-I‰ŠÏ[–ÛKÈO[[
-J\ÝÚ]Ú
-
-^ØØ\ÙH˜[YHŽOYÎØœ™XZÎØØ\ÙH™Y˜][˜[YHŽ›OYÎØœ™XZÎØØ\ÙH›][\HŽ˜OYÎÙY˜][‘
-KË‹[
-_YO]K[K›][\OHHXKHO[[ÑZJHXKKLJN›ˆO[[	‰‘ZJHXK‹L
-NÜ™]\›ŽØØ\ÙH^\™XHŽ™Ý
-š[˜[Y‹
-KO[XO[[Ù›ÜŠH[ˆŠZYŠ‹š\ÓÝÛ”›Ü\JJI‰ŠÏ[–ÛWKÈO[[
-J\ÝÚ]Ú
-J^ØØ\ÙH˜[YHŽ˜OYÎØœ™XZÎØØ\ÙH™Y˜][˜[YHŽ›YÎØœ™XZÎØØ\ÙH˜Ú[™[ˆŽOYÎØœ™XZÎØØ\ÙH™[™Ù\›Ý\ÛTÙ][›™\’SŽšYŠÈO[[
-]›ÝÈ\œ›ÜŠÊLJJNØœ™XZÎÙY˜][‘
-KKË‹[
-_P™ŠKJKÜÊ
-NÜ™]\›ŽØØ\ÙH›Ü[ÛˆŽ™›ÜŠÈ[ˆŠ[‹š\ÓÝÛ”›Ü\JÊI‰ŠO[–Ô×KHO[[
-I‰ŠÏOOHœÙ[XÝYÝœÙ[XÝYXI‰\[ÙˆHOH™[˜Ý[Ûˆ‰‰\[ÙˆHOHœÞ[X›ÛŽ‘
-KËK‹[
-JNÜ™]\›ŽØØ\ÙH™X[ÙÈŽ™Ý
-˜™Y›Ü™]ÙÙÛH‹
-KÝ
-ÙÙÛH‹
-KÝ
-˜Ø[˜Ù[‹
-KÝ
-˜ÛÜÙH‹
-NØœ™XZÎØØ\ÙHšYœ˜[YHŽ˜Ø\ÙH›Øš™XÝŽ™Ý
-›ØY‹
-NØœ™XZÎØØ\ÙHšY[ÈŽ˜Ø\ÙH˜]Y[ÈŽ™›ÜŠOLØO\Ë›[™ÝØJÊÊYÝ
-\ÖØWK
-NØœ™XZÎØØ\ÙHš[XYÙHŽ™Ý
-™\œ›Üˆ‹
-KÝ
-›ØY‹
-NØœ™XZÎØØ\ÙH™]Z[ÈŽ™Ý
-ÙÙÛH‹
-NØœ™XZÎØØ\ÙH™[X™YŽ˜Ø\ÙHœÛÝ\˜ÙHŽ˜Ø\ÙH›[šÈŽ™Ý
-™\œ›Üˆ‹
-KÝ
-›ØY‹
-NØØ\ÙH˜\™XHŽ˜Ø\ÙH˜˜\ÙHŽ˜Ø\ÙH˜œˆŽ˜Ø\ÙH˜ÛÛŽ˜Ø\ÙHšˆŽ˜Ø\ÙHšÙ^YÙ[ˆŽ˜Ø\ÙH›Y]HŽ˜Ø\ÙHœ\˜[HŽ˜Ø\ÙH˜XÚÈŽ˜Ø\ÙHØœˆŽ˜Ø\ÙH›Y[Z][HŽ™›ÜŠÈ[ˆŠZYŠ‹š\ÓÝÛ”›Ü\JÊI‰ŠO[–Ý×KHO[[
-J\ÝÚ]Ú
-Ê^ØØ\ÙH˜Ú[™[ˆŽ˜Ø\ÙH™[™Ù\›Ý\ÛTÙ][›™\’SŽ›ÝÈ\œ›ÜŠÊLÍËJJNÙY˜][‘
-KËK‹[
-_\™]\›ŽÙY˜][šYŠÜŠJJ^Ù›ÜŠ[ˆŠ[‹š\ÓÝÛ”›Ü\J
-I‰ŠO[–ÓKHOO]›ÚY	‰“]JKK‹›ÚY
-JNÜ™]\›Ÿ_Y›ÜŠÈ[ˆŠ[‹š\ÓÝÛ”›Ü\JÊI‰ŠO[–Ù×KHO[[	‰‘
-KËK‹[
-J_Y[˜Ý[Ûˆ]ŠK‹J^ÜÝÚ]Ú
-J^ØØ\ÙH™]ˆŽ˜Ø\ÙHœÜ[ˆŽ˜Ø\ÙHœÝ™ÈŽ˜Ø\ÙHœ]Ž˜Ø\ÙH˜HŽ˜Ø\ÙH™ÈŽ˜Ø\ÙHœŽ˜Ø\ÙH›HŽ˜œ™XZÎØØ\ÙHš[œ]Ž˜\ˆ[[O[[O[[Ï[[Ï[[Ï[[[[Ù›ÜŠˆ[ˆŠ^Ý˜\ˆ[–Ó—NÚYŠ‹š\ÓÝÛ”›Ü\JŠI‰–O[[
-\ÝÚ]Ú
-Š^ØØ\ÙH˜ÚXÚÙYŽ˜œ™XZÎØØ\ÙH˜[YHŽ˜œ™XZÎØØ\ÙH™Y˜][˜[YHŽ”ÏVÙY˜][˜Kš\ÓÝÛ”›Ü\JŠ_
-K‹[K
-__Y›ÜŠ˜\ˆˆ[ˆJ^Ý˜\ˆXVÔ—NÚYŠ[–Ô—KKš\ÓÝÛ”›Ü\JŠI‰ŠˆO[[O[[
-J\ÝÚ]Ú
-Š^ØØ\ÙH\HŽOSŽØœ™XZÎØØ\ÙH›˜[YHŽ›SŽØœ™XZÎØØ\ÙH˜ÚXÚÙYŽÏSŽØœ™XZÎØØ\ÙH™Y˜][ÚXÚÙYŽ“SŽØœ™XZÎØØ\ÙH˜[YHŽ›OSŽØœ™XZÎØØ\ÙH™Y˜][˜[YHŽ™ÏSŽØœ™XZÎØØ\ÙH˜Ú[™[ˆŽ˜Ø\ÙH™[™Ù\›Ý\ÛTÙ][›™\’SŽšYŠˆO[[
-]›ÝÈ\œ›ÜŠÊLÍËJJNØœ™XZÎÙY˜][“ˆOOV	‰‘
-K‹‹K
-__QÜŠKËËËK
-NÜ™]\›ŽØØ\ÙHœÙ[XÝŽ“[OYÏT[[Ù›ÜŠH[ˆŠZYŠÏ[–ÝWK‹š\ÓÝÛ”›Ü\JJI‰”ÈO[[
-\ÝÚ]Ú
-J^ØØ\ÙH˜[YHŽ˜œ™XZÎØØ\ÙH›][\HŽ“TÎÙY˜][˜Kš\ÓÝÛ”›Ü\JJ_
-KK[KÊ_Y›ÜŠ[ˆJZYŠOXVÛKÏ[–ÛKKš\ÓÝÛ”›Ü\J
-I‰ŠHO[[ÈO[[
-J\ÝÚ]Ú
-
-^ØØ\ÙH˜[YHŽ”]NØœ™XZÎØØ\ÙH™Y˜][˜[YHŽ™Ï]NØœ™XZÎØØ\ÙH›][\HŽ›O]NÙY˜][HOOTÉ‰‘
-KKKÊ_YOYË[KOS‹ˆO[[ÑZJH[‹‹LJNˆHXHOHH[‰‰ŠHO[[ÑZJH[‹KL
-N‘ZJH[‹Ö×Nˆˆ‹LJJNÜ™]\›ŽØØ\ÙH^\™XHŽ“T[[Ù›ÜŠÈ[ˆŠZYŠ[–Ù×K‹š\ÓÝÛ”›Ü\JÊI‰›O[[	‰ˆXKš\ÓÝÛ”›Ü\JÊJ\ÝÚ]Ú
-Ê^ØØ\ÙH˜[YHŽ˜œ™XZÎØØ\ÙH˜Ú[™[ˆŽ˜œ™XZÎÙY˜][‘
-KË[K
-_Y›ÜŠH[ˆJZYŠXVÛWKO[–ÛWKKš\ÓÝÛ”›Ü\JJI‰ŠO[[HO[[
-J\ÝÚ]Ú
-J^ØØ\ÙH˜[YHŽ”[Øœ™XZÎØØ\ÙH™Y˜][˜[YHŽ“[Øœ™XZÎØØ\ÙH˜Ú[™[ˆŽ˜œ™XZÎØØ\ÙH™[™Ù\›Ý\ÛTÙ][›™\’SŽšYŠO[[
-]›ÝÈ\œ›ÜŠÊLJJNØœ™XZÎÙY˜][›OO]I‰‘
-KKKJ_U™Š‹ŠNÜ™]\›ŽØØ\ÙH›Ü[ÛˆŽ™›ÜŠ˜\ˆÝ[ˆŠT[–ØÝK‹š\ÓÝÛ”›Ü\JÝ
-I‰”ˆO[[	‰ˆXKš\ÓÝÛ”›Ü\JÝ
-I‰ŠÝOOHœÙ[XÝYÝœÙ[XÝYHLN‘
-KÝ[KŠJNÙ›ÜŠÈ[ˆJTXVÔ×K[–Ô×KKš\ÓÝÛ”›Ü\JÊI‰”ˆOOS‰‰ŠˆO[[ˆO[[
-I‰ŠÏOOHœÙ[XÝYÝœÙ[XÝYT‰‰\[ÙˆˆOH™[˜Ý[Ûˆ‰‰\[ÙˆˆOHœÞ[X›ÛŽ‘
-KË‹KŠJNÜ™]\›ŽØØ\ÙHš[YÈŽ˜Ø\ÙH›[šÈŽ˜Ø\ÙH˜\™XHŽ˜Ø\ÙH˜˜\ÙHŽ˜Ø\ÙH˜œˆŽ˜Ø\ÙH˜ÛÛŽ˜Ø\ÙH™[X™YŽ˜Ø\ÙHšˆŽ˜Ø\ÙHšÙ^YÙ[ˆŽ˜Ø\ÙH›Y]HŽ˜Ø\ÙHœ\˜[HŽ˜Ø\ÙHœÛÝ\˜ÙHŽ˜Ø\ÙH˜XÚÈŽ˜Ø\ÙHØœˆŽ˜Ø\ÙH›Y[Z][HŽ™›ÜŠ˜\ˆ[ˆŠT[–ÜK‹š\ÓÝÛ”›Ü\J
-I‰”ˆO[[	‰ˆXKš\ÓÝÛ”›Ü\J
-I‰‘
-K[KŠNÙ›ÜŠÈ[ˆJZYŠXVÝ×K[–Ý×KKš\ÓÝÛ”›Ü\JÊI‰”ˆOOS‰‰ŠˆO[[ˆO[[
-J\ÝÚ]Ú
-Ê^ØØ\ÙH˜Ú[™[ˆŽ˜Ø\ÙH™[™Ù\›Ý\ÛTÙ][›™\’SŽšYŠˆO[[
-]›ÝÈ\œ›ÜŠÊLÍËJJNØœ™XZÎÙY˜][‘
-KË‹KŠ_\™]\›ŽÙY˜][šYŠÜŠJJ^Ù›ÜŠ˜\ˆÝ[ˆŠT[–ÐÝK‹š\ÓÝÛ”›Ü\JÝ
-I‰”ˆOO]›ÚY	‰ˆXKš\ÓÝÛ”›Ü\JÝ
-I‰“]JKÝ›ÚYKŠNÙ›ÜŠ[ˆJTXVÓK[–ÓKXKš\ÓÝÛ”›Ü\J
-_OOSŸOO]›ÚY	‰“OO]›ÚY]JK‹KŠNÜ™]\›Ÿ_Y›ÜŠ˜\ˆH[ˆŠT[–ÓWK‹š\ÓÝÛ”›Ü\JJI‰”ˆO[[	‰ˆXKš\ÓÝÛ”›Ü\JJI‰‘
-KK[KŠNÙ›ÜŠ[ˆJTXVÖK[–ÖKXKš\ÓÝÛ”›Ü\J
-_OOSŸO[[	‰“O[[
-K‹KŠ_]˜\ˆO[[ÝO[[Ù[˜Ý[Ûˆ›
-
-^Ü™]\›ˆ››ÙU\OOONOÝ›ÝÛ™\‘ØÝ[Y[Y[˜Ý[ÛˆÛJ
-^ÜÝÚ]Ú
-
-^ØØ\ÙHš‹ËÝÝÝËÌË›Ü™ËÌŒÜÝ™ÈŽœ™]\›ˆNØØ\ÙHš‹ËÝÝÝËÌË›Ü™ËÌNNNÓX]ÓX]SŽœ™]\›ˆŽÙY˜][œ™]\›ˆ_Y[˜Ý[ÛˆJJ^ÚYŠOOL
-\ÝÚ]Ú
-J^ØØ\ÙHœÝ™ÈŽœ™]\›ˆNØØ\ÙH›X]Žœ™]\›ˆŽÙY˜][œ™]\›ˆ\™]\›ˆOOLI‰™OOOH™›Ü™ZYÛ“Øš™XÝÌY[˜Ý[ÛˆÝJJ^Ü™]\›ˆOOH^\™XHŸOOH››ÜØÜš\Ÿ\[ÙˆK˜Ú[™[OHœÝš[™ÈŸ\[ÙˆK˜Ú[™[OH›[X™\ˆŸ\[ÙˆK˜Ú[™[OH˜šYÚ[Ÿ\[ÙˆK™[™Ù\›Ý\ÛTÙ][›™\’SOH›Øš™XÝ‰‰™K™[™Ù\›Ý\ÛTÙ][›™\’SOO[[	‰™K™[™Ù\›Ý\ÛTÙ][›™\’S—×Ú[O[[]˜\ˆO[[Ù[˜Ý[ÛˆÝŠ
-^Ý˜\ˆ]Ú[™ÝË™]™[Ü™]\›ˆ	‰\OOOHœÜÝ]HÝOOTOÈLNŠO]L
-NŠO[[LJ_]˜\ˆÛO]\[ÙˆÙ][Y[Ý]OH™[˜Ý[ÛˆÜÙ][Y[Ý]›ÚY]\[ÙˆÛX\•[Y[Ý]OH™[˜Ý[ÛˆØÛX\•[Y[Ý]›ÚYO]\[Ùˆ›ÛZ\ÙOOH™[˜Ý[ÛˆÔ›ÛZ\ÙN›ÚY]\[Ùˆ]Y]YSZXÜ›Ý\ÚÏOH™[˜Ý[ÛˆÜ]Y]YSZXÜ›Ý\ÚÎ\[ÙˆOHÙ[˜Ý[ÛŠ
-^Ü™]\›ˆKœ™\ÛÛ™J[
-K[Š
-K˜Ø]Ú
-Š_N‘ÛNÙ[˜Ý[ÛˆŠ
-^ÜÙ][Y[Ý]
-[˜Ý[ÛŠ
-^Ý›ÝÈJ_Y[˜Ý[ÛˆÛŠ
-^Ü™]\›ˆOOHšXYŸY[˜Ý[ÛˆÛJJ^Ý˜\ˆYKOLLÙÞÝ˜\ˆO[‹›™^ÚX›[™ÎÚYŠœ™[[Ý™PÚ[
-ŠKI‰K››ÙU\OOON
-ZYŠ]K™]KOOH‹ÉŠ^ÚYŠI‰Ž˜J^ÛXNÝ˜\ˆO]›ÝÛ™\‘ØÝ[Y[ÚYŠ‰ŒI‰œÜÊK™ØÝ[Y[[[Y[
-K‰Œ‰‰œÜÊK˜›ÙJK‰
-Y›ÜŠ[KšXYÜÊŠKO[‹™š\œÝÚ[ÛNÊ^Ý˜\ˆÏ[K›™^ÚX›[™ËÏ[K››ÙS˜[YNÛVØ˜W_ÏOOH”ÐÔ’TŸÏOOH”ÕSHŸÏOOH“S’È‰‰›Kœ™[ÓÝÙ\Ø\ÙJ
-OOOHœÝ[\ÚY]Ÿ‹œ™[[Ý™PÚ[
-JKOYß_ZYŠOOL
-^Ýœ™[[Ý™PÚ[
-JKÊJNÜ™]\›Ÿ[K_Y[ÙHOOH‰ŸOOH‰ÈŸOOH‰HÛ
-ÊÎ˜O[‹˜Ú\ÛÙP]
-
-KMÙ[ÙHOLÛ]_]Ú[JŠNÙÊJ_Y[˜Ý[ÛˆJ
-^Ý˜\ˆO]™š\œÝÚ[Ù›ÜŠI‰™K››ÙU\OOOLL	‰ŠOYK›™^ÚX›[™ÊNÙNÊ^Ý˜\ˆYNÜÝÚ]Ú
-OYK›™^ÚX›[™Ë‹››ÙS˜[YJ^ØØ\ÙH’SŽ˜Ø\ÙH’PQŽ˜Ø\ÙH“ÑHŽ“JŠKœŠŠNØÛÛ[YNØØ\ÙH”ÐÔ’TŽ˜Ø\ÙH”ÕSHŽ˜ÛÛ[YNØØ\ÙH“S’ÈŽšYŠ‹œ™[ÓÝÙ\Ø\ÙJ
-OOOHœÝ[\ÚY]ŠXÛÛ[Y_]œ™[[Ý™PÚ[
-Š__Y[˜Ý[ÛˆÝŠK‹J^Ù›ÜŠÝ››ÙU\OOOLNÊ^Ý˜\ˆ[ŽÚYŠ››ÙS˜[YKÓÝÙ\Ø\ÙJ
-HOOYKÓÝÙ\Ø\ÙJ
-J^ÚYŠXI‰Š››ÙS˜[YHOOH’S”UŸ\HOOHšY[ˆŠJXœ™XZßY[ÙHYŠJ^ÚYŠ]Ø˜WJ\ÝÚ]Ú
-J^ØØ\ÙH›Y]HŽšYŠ]š\Ð]šX]Jš][\›ÜŠJXœ™XZÎÜ™]\›ˆØØ\ÙH›[šÈŽšYŠO]™Ù]]šX]Jœ™[ŠKOOOHœÝ[\ÚY]‰‰š\Ð]šX]J™]K\™XÙY[˜ÙHŠJXœ™XZÎÚYŠHOO[œ™[™Ù]]šX]Jš™YˆŠHOOJš™YO[[š™YOOHˆÛ[›š™YŠ_™Ù]]šX]J˜Ü›ÜÜÛÜšYÚ[ˆŠHOOJ˜Ü›ÜÜÓÜšYÚ[O[[Û[›˜Ü›ÜÜÓÜšYÚ[Š_™Ù]]šX]J]HŠHOOJ]OO[[Û[›]JJXœ™XZÎÜ™]\›ˆØØ\ÙHœÝ[HŽšYŠš\Ð]šX]J™]K\™XÙY[˜ÙHŠJXœ™XZÎÜ™]\›ˆØØ\ÙHœØÜš\ŽšYŠO]™Ù]]šX]JœÜ˜ÈŠK
-HOOJœÜ˜ÏO[[Û[›œÜ˜Ê_™Ù]]šX]J\HŠHOOJ\OO[[Û[›\J_™Ù]]šX]J˜Ü›ÜÜÛÜšYÚ[ˆŠHOOJ˜Ü›ÜÜÓÜšYÚ[O[[Û[›˜Ü›ÜÜÓÜšYÚ[ŠJI‰I‰š\Ð]šX]J˜\Þ[˜ÈŠI‰ˆ]š\Ð]šX]Jš][\›ÜŠJXœ™XZÎÜ™]\›ˆÙY˜][œ™]\›ˆ_Y[ÙHYŠOOOHš[œ]‰‰\OOOHšY[ˆŠ^Ý˜\ˆO[›˜[YOO[[Û[ˆˆŠÛ›˜[YNÚYŠ\OOOHšY[ˆ‰‰™Ù]]šX]J›˜[YHŠOOO]J\™]\›ˆY[ÙH™]\›ˆÚYŠQÙJ›™^ÚX›[™ÊKOO[[
-Xœ™XZß\™]\›ˆ[Y[˜Ý[ÛˆŠKŠ^ÚYŠOOOHˆŠ\™]\›ˆ[Ù›ÜŠÝ››ÙU\HOOLÎÊZYŠ
-››ÙU\HOOL_››ÙS˜[YHOOH’S”UŸ\HOOHšY[ˆŠI‰ˆ[Ÿ
-QÙJ›™^ÚX›[™ÊKOO[[
-J\™]\›ˆ[Ü™]\›ˆY[˜Ý[ÛˆÝJ
-^Ü™]\›ˆ™]OOOH‰HŸ™]OOOH‰È‰‰›ÝÛ™\‘ØÝ[Y[œ™XYTÝ]OOOH˜ÛÛ\]HŸY[˜Ý[Ûˆ]ŠJ^Ý˜\ˆ]›ÝÛ™\‘ØÝ[Y[ÚYŠ™]HOOH‰ÈŸ‹œ™XYTÝ]OOOH˜ÛÛ\]HŠYJ
-NÙ[Ù^Ý˜\ˆOY[˜Ý[ÛŠ
-^ÙJ
-K‹œ™[[Ý™Q]™[\Ý[™\Š‘ÓPÛÛ[ØYY‹J_NÛ‹˜Y]™[\Ý[™\Š‘ÓPÛÛ[ØYY‹JK—Ü™XXÝ™]žOX__Y[˜Ý[ÛˆÙJ
-^Ù›ÜŠÝO[[Ý]›™^ÚX›[™Ê^Ý˜\ˆO]››ÙU\NÚYŠOOOL_OOOLÊXœ™XZÎÚYŠOOON
-^ÚYŠO]™]KOOOH‰ŸOOOH‰HŸOOOH‰ÈŸOOOH‘ˆHŸOOOH‘ˆŠXœ™XZÎÚYŠOOOH‹ÉŠ\™]\›ˆ[_\™]\›ˆ]˜\ˆO[[Ù[˜Ý[Ûˆ[J
-^Ý]œ™]š[Ý\ÔÚX›[™ÎÙ›ÜŠ˜\ˆOLÝÊ^ÚYŠ››ÙU\OOON
-^Ý˜\ˆ]™]NÚYŠOOH‰ŸOOH‰HŸOOH‰ÈŠ^ÚYŠOOOL
-\™]\›ˆÙKK_Y[ÙHOOH‹É‰‰™JÊß]]œ™]š[Ý\ÔÚX›[™ß\™]\›ˆ[Y[˜Ý[Ûˆ[JKŠ^ÜÝÚ]Ú
-OP›
-ŠK
-^ØØ\ÙHš[ŽšYŠYK™ØÝ[Y[[[Y[]
-]›ÝÈ\œ›ÜŠÊLŠJNÜ™]\›ˆØØ\ÙHšXYŽšYŠYKšXY]
-]›ÝÈ\œ›ÜŠÊLÊJNÜ™]\›ˆØØ\ÙH˜›ÙHŽšYŠYK˜›ÙK]
-]›ÝÈ\œ›ÜŠÊM
-JNÜ™]\›ˆÙY˜][›ÝÈ\œ›ÜŠÊLJJ__Y[˜Ý[ÛˆÜÊ
-^Ù›ÜŠ˜\ˆO]˜]šX]\ÎÙK›[™ÝÊ]œ™[[Ý™P]šX]S›ÙJVÌJNÕœŠ
-_]˜\ˆYO[™]ÈX\O[™]ÈÙ]Ù[˜Ý[ÛˆÛ
-
-^Ü™]\›ˆ\[Ùˆ™Ù]›ÛÝ›ÙOOH™[˜Ý[ÛˆÝ™Ù]›ÛÝ›ÙJ
-N››ÙU\OOONOÝ›ÝÛ™\‘ØÝ[Y[]˜\ˆQ‹™Ñ‹™^ÙŽš‹Ž‘]‹“]‹Î‘‹Ý‹NÝ‹“‹Î”‹N“ÝŸNÙ[˜Ý[ÛˆŠ
-^Ý˜\ˆ\‹™Š
-KOPÛ
-
-NÜ™]\›ˆ_Y[˜Ý[Ûˆ]Š
-^Ý˜\ˆOTÚJ
-NÙHOO[[	‰™KYÏOOMI‰™K\OOOH™›Ü›HØÙ
-JNœ‹œŠ
-_]˜\ˆXO]\[ÙˆØÝ[Y[ˆHÛ[™ØÝ[Y[Ù[˜Ý[ÛˆJKŠ^Ý˜\ˆOYXNÚYŠI‰\[ÙˆOOHœÝš[™È‰‰™J^Ý˜\ˆQJJNÛIÛ[šÖÜ™[H‰ÊÝ
-ÉÈ—VÚ™YH‰ÊÛ
-ÉÈ—IË\[ÙˆOHœÝš[™È‰‰Š
-ÏIÖØÜ›ÜÜÛÜšYÚ[H‰ÊÛŠÉÈ—IÊKKš\Ê
-_
-K˜Y
-
-K^Ü™[Ü›ÜÜÓÜšYÚ[Ž›‹™YŽ™_KKœ]Y\žTÙ[XÝÜŠ
-OOO[[	‰ŠOXK˜Ü™X]Q[[Y[
-›[šÈŠKYJK›[šÈ‹
-K]
-JKKšXY˜\[™Ú[
-JJJ__Y[˜Ý[Ûˆ]Š
-^Ü‹‘
-
-KJ™œË\™Y™]Ú‹[
-_Y[˜Ý[ÛˆŠJ^Ü‹ÊJKJœ™XÛÛ›™XÝ‹J_Y[˜Ý[ÛˆÝŠKŠ^Ü‹“
-KŠNÝ˜\ˆOYXNÚYŠI‰	‰™J^Ý˜\ˆIÛ[šÖÜ™[Hœ™[ØY—VØ\ÏH‰ÊÑJJJÉÈ—IÎÙOOOHš[XYÙH‰‰›‰‰›‹š[XYÙTÜ˜ÔÙ]Ê
-ÏIÖÚ[XYÙ\Ü˜ÜÙ]H‰ÊÑJ‹š[XYÙTÜ˜ÔÙ]
-JÉÈ—IË\[Ùˆ‹š[XYÙTÚ^™\ÏOHœÝš[™È‰‰Š
-ÏIÖÚ[XYÙ\Ú^™\ÏH‰ÊÑJ‹š[XYÙTÚ^™\ÊJÉÈ—IÊJN›
-ÏIÖÚ™YH‰ÊÑJ
-JÉÈ—IÎÝ˜\ˆO[ÜÝÚ]Ú
-J^ØØ\ÙHœÝ[HŽO[˜J
-NØœ™XZÎØØ\ÙHœØÜš\ŽOZXJ
-_UYKš\ÊJ_
-]ŠÜ™[ˆœ™[ØY‹™YŽ™OOOHš[XYÙH‰‰›‰‰›‹š[XYÙTÜ˜ÔÙ]Ý›ÚY\Î™_KŠKYKœÙ]
-K
-KKœ]Y\žTÙ[XÝÜŠ
-HOO[[OOOHœÝ[H‰‰˜Kœ]Y\žTÙ[XÝÜŠÊJJ_OOOHœØÜš\‰‰˜Kœ]Y\žTÙ[XÝÜŠœÊJJ_
-OXK˜Ü™X]Q[[Y[
-›[šÈŠKYJK›[šÈ‹
-K]
-JKKšXY˜\[™Ú[
-JJJ__Y[˜Ý[ÛˆÝŠJ^Ü‹›JJNÝ˜\ˆYXNÚYŠ‰‰
-^Ý˜\ˆOYI‰\[ÙˆK˜\ÏOHœÝš[™ÈÙK˜\ÎˆœØÜš\‹IÛ[šÖÜ™[H›[Ù[\™[ØY—VØ\ÏH‰ÊÑJJJÉÈ—VÚ™YH‰ÊÑJ
-JÉÈ—IËO[ÜÝÚ]Ú
-J^ØØ\ÙH˜]Y[ÝÛÜšÛ]Ž˜Ø\ÙHœZ[ÛÜšÛ]Ž˜Ø\ÙHœÙ\šXÙ]ÛÜšÙ\ˆŽ˜Ø\ÙHœÚ\™YÛÜšÙ\ˆŽ˜Ø\ÙHÛÜšÙ\ˆŽ˜Ø\ÙHœØÜš\ŽOZXJ
-_ZYŠUYKš\ÊJI‰Š]ŠÜ™[ˆ›[Ù[\™[ØY‹™YŽKJKYKœÙ]
-K
-K‹œ]Y\žTÙ[XÝÜŠ
-OOO[[
-J^ÜÝÚ]Ú
-J^ØØ\ÙH˜]Y[ÝÛÜšÛ]Ž˜Ø\ÙHœZ[ÛÜšÛ]Ž˜Ø\ÙHœÙ\šXÙ]ÛÜšÙ\ˆŽ˜Ø\ÙHœÚ\™YÛÜšÙ\ˆŽ˜Ø\ÙHÛÜšÙ\ˆŽ˜Ø\ÙHœØÜš\ŽšYŠ‹œ]Y\žTÙ[XÝÜŠœÊJJJ\™]\›ŸXO[‹˜Ü™X]Q[[Y[
-›[šÈŠKYJK›[šÈ‹
-K]
-JK‹šXY˜\[™Ú[
-J___Y[˜Ý[ÛˆŠKŠ^Ü‹”ÊKŠNÝ˜\ˆOYXNÚYŠI‰
-^Ý˜\ˆUJJKšÚ\ÝX›TÝ[\ËO[˜J
-NÙOY_™Y˜][ŽÝ˜\ˆO[™Ù]
-JNÚYŠ[J^Ý˜\ˆÏ^ÛØY[™ÎŒ™[ØY›[NÚYŠOXKœ]Y\žTÙ[XÝÜŠÊJJJYË›ØY[™ÏMNÙ[Ù^Ý]ŠÜ™[ˆœÝ[\ÚY]‹™YŽ™]K\™XÙY[˜ÙHŽ™_KŠK
-UYK™Ù]
-JJI‰•]JŠNÝ˜\ˆÏ[OXK˜Ü™X]Q[[Y[
-›[šÈŠNÔ]
-ÊKYJË›[šÈ‹
-KË—Ü[™]È›ÛZ\ÙJ[˜Ý[ÛŠË
-^ÔË›Û›ØY]ËË›Û™\œ›ÜSJKË˜Y]™[\Ý[™\Š›ØY‹[˜Ý[ÛŠ
-^ÙË›ØY[™ßL_JKË˜Y]™[\Ý[™\Š™\œ›Üˆ‹[˜Ý[ÛŠ
-^ÙË›ØY[™ßLŸJKË›ØY[™ßM
-KKJ_[O^Ý\NˆœÝ[\ÚY]‹[œÝ[˜ÙN›KÛÝ[ŒKÝ]N™ßKœÙ]
-KJ___Y[˜Ý[ÛˆŠJ^Ü‹–
-JNÝ˜\ˆYXNÚYŠ‰‰
-^Ý˜\ˆOUJŠKšÚ\ÝX›TØÜš\ËZXJ
-KOXK™Ù]
-
-NÝ_
-O[‹œ]Y\žTÙ[XÝÜŠœÊ
-JK_
-]ŠÜÜ˜Î\Þ[˜ÎˆLKJK
-OUYK™Ù]
-
-JI‰•JJKO[‹˜Ü™X]Q[[Y[
-œØÜš\ŠK]
-JKYJK›[šÈ‹
-K‹šXY˜\[™Ú[
-JJKO^Ý\NˆœØÜš\‹[œÝ[˜ÙNKÛÝ[ŒKÝ]N›[KKœÙ]
-JJ__Y[˜Ý[ÛˆÝŠJ^Ü‹“JJNÝ˜\ˆYXNÚYŠ‰‰
-^Ý˜\ˆOUJŠKšÚ\ÝX›TØÜš\ËZXJ
-KOXK™Ù]
-
-NÝ_
-O[‹œ]Y\žTÙ[XÝÜŠœÊ
-JK_
-]ŠÜÜ˜Î\Þ[˜ÎˆL\Nˆ›[Ù[HŸKJK
-OUYK™Ù]
-
-JI‰•JJKO[‹˜Ü™X]Q[[Y[
-œØÜš\ŠK]
-JKYJK›[šÈ‹
-K‹šXY˜\[™Ú[
-JJKO^Ý\NˆœØÜš\‹[œÝ[˜ÙNKÛÝ[ŒKÝ]N›[KKœÙ]
-JJ__Y[˜Ý[Ûˆ›JK‹J^Ý˜\ˆJI˜Ý\œ™[
-O×Û
-
-N›[ÚYŠ[
-]›ÝÈ\œ›ÜŠÊŠJNÜÝÚ]Ú
-
-^ØØ\ÙH›Y]HŽ˜Ø\ÙH]HŽœ™]\›ˆ[ØØ\ÙHœÝ[HŽœ™]\›ˆ\[Ùˆ‹œ™XÙY[˜ÙOOHœÝš[™È‰‰\[Ùˆ‹š™YOHœÝš[™ÈÊO[˜J‹š™YŠKUJ
-KšÚ\ÝX›TÝ[\ËO[‹™Ù]
-JK_
-O^Ý\NˆœÝ[H‹[œÝ[˜ÙN›[ÛÝ[ŒÝ]N›[K‹œÙ]
-KJJKJNžÝ\Nˆ›ÚY‹[œÝ[˜ÙN›[ÛÝ[ŒÝ]N›[NØØ\ÙH›[šÈŽšYŠ‹œ™[OOHœÝ[\ÚY]‰‰\[Ùˆ‹š™YOHœÝš[™È‰‰\[Ùˆ‹œ™XÙY[˜ÙOOHœÝš[™ÈŠ^Ý[˜J‹š™YŠNÝ˜\ˆOUJ
-KšÚ\ÝX›TÝ[\ËO]K™Ù]
-
-NÚYŠ_
-[›ÝÛ™\‘ØÝ[Y[O^Ý\NˆœÝ[\ÚY]‹[œÝ[˜ÙN›[ÛÝ[ŒÝ]NžÛØY[™ÎŒ™[ØY›[_KKœÙ]
-JK
-O[œ]Y\žTÙ[XÝÜŠÊ
-JJI‰ˆ]K—Ü	‰ŠKš[œÝ[˜ÙO]KKœÝ]K›ØY[™ÏMJKYKš\Ê
-_
-^Ü™[ˆœ™[ØY‹\ÎˆœÝ[H‹™YŽ›‹š™Y‹Ü›ÜÜÓÜšYÚ[Ž›‹˜Ü›ÜÜÓÜšYÚ[‹[YÜš]N›‹š[YÜš]KYYXN›‹›YYXK™Y“[™Î›‹š™Y“[™Ë™Y™\œ™\”ÛXÞN›‹œ™Y™\œ™\”ÛXÞ_KYKœÙ]
-ŠK_Š‹KœÝ]JJJKI‰˜OOO[[
-]›ÝÈ\œ›ÜŠÊLŽˆŠJNÜ™]\›ˆ_ZYŠI‰˜HOO[[
-]›ÝÈ\œ›ÜŠÊLŽKˆŠJNÜ™]\›ˆ[ØØ\ÙHœØÜš\Žœ™]\›ˆO[‹˜\Þ[˜Ë[‹œÜ˜Ë\[ÙˆOHœÝš[™È‰‰™I‰\[ÙˆHOH™[˜Ý[Ûˆ‰‰\[ÙˆHOHœÞ[X›ÛÊOZXJŠKUJ
-KšÚ\ÝX›TØÜš\ËO[‹™Ù]
-JK_
-O^Ý\NˆœØÜš\‹[œÝ[˜ÙN›[ÛÝ[ŒÝ]N›[K‹œÙ]
-KJJKJNžÝ\Nˆ›ÚY‹[œÝ[˜ÙN›[ÛÝ[ŒÝ]N›[NÙY˜][›ÝÈ\œ›ÜŠÊ
-J__Y[˜Ý[Ûˆ˜J
-^Ü™]\›‰Ú™YH‰ÊÑJ
-JÉÈ‰ßY[˜Ý[ÛˆÊ
-^Ü™]\›‰Û[šÖÜ™[HœÝ[\ÚY]—VÉÊÝ
-È—HŸY[˜Ý[ÛˆÛJ
-^Ü™]\›ˆŠßKÈ™]K\™XÙY[˜ÙHŽœ™XÙY[˜ÙK™XÙY[˜ÙN›[J_Y[˜Ý[ÛˆŠK‹J^Ýœ]Y\žTÙ[XÝÜŠ	Û[šÖÜ™[Hœ™[ØY—VØ\ÏHœÝ[H—VÉÊÙJÈ—HŠOØK›ØY[™ÏLNŠO]˜Ü™X]Q[[Y[
-›[šÈŠKKœ™[ØYYKK˜Y]™[\Ý[™\Š›ØY‹[˜Ý[ÛŠ
-^Ü™]\›ˆK›ØY[™ßL_JKK˜Y]™[\Ý[™\Š™\œ›Üˆ‹[˜Ý[ÛŠ
-^Ü™]\›ˆK›ØY[™ßLŸJKYJK›[šÈ‹ŠK]
-JKšXY˜\[™Ú[
-JJ_Y[˜Ý[ÛˆXJ
-^Ü™]\›‰ÖÜÜ˜ÏH‰ÊÑJ
-JÉÈ—IßY[˜Ý[ÛˆœÊ
-^Ü™]\›ˆœØÜš\Ø\Þ[˜×HŠÝY[˜Ý[Ûˆ[JKŠ^ÚYŠK˜ÛÝ[
-ÊËKš[œÝ[˜ÙOOO[[
-\ÝÚ]Ú
-K\J^ØØ\ÙHœÝ[HŽ˜\ˆO]œ]Y\žTÙ[XÝÜŠ	ÜÝ[VÙ]KZ™YŸH‰ÊÑJ‹š™YŠJÉÈ—IÊNÚYŠJ\™]\›ˆKš[œÝ[˜ÙOXK]
-JKNÝ˜\ˆ]ŠßK‹È™]KZ™YˆŽ›‹š™Y‹™]K\™XÙY[˜ÙHŽ›‹œ™XÙY[˜ÙK™YŽ›[™XÙY[˜ÙN›[JNÜ™]\›ˆOJ›ÝÛ™\‘ØÝ[Y[
-K˜Ü™X]Q[[Y[
-œÝ[HŠK]
-JKYJKœÝ[H‹
-K
-K‹œ™XÙY[˜ÙK
-KKš[œÝ[˜ÙOXNØØ\ÙHœÝ[\ÚY]Ž›[˜J‹š™YŠNÝ˜\ˆO]œ]Y\žTÙ[XÝÜŠÊ
-JNÚYŠJ\™]\›ˆKœÝ]K›ØY[™ßMKš[œÝ[˜ÙO]K]
-JKNØORÛJŠK
-UYK™Ù]
-
-JI‰•]JK
-KOJ›ÝÛ™\‘ØÝ[Y[
-K˜Ü™X]Q[[Y[
-›[šÈŠK]
-JNÝ˜\ˆO]NÜ™]\›ˆK—Ü[™]È›ÛZ\ÙJ[˜Ý[ÛŠËÊ^ÛK›Û›ØYYËK›Û™\œ›ÜTßJKYJK›[šÈ‹JKKœÝ]K›ØY[™ßM
-K‹œ™XÙY[˜ÙK
-KKš[œÝ[˜ÙO]NØØ\ÙHœØÜš\Žœ™]\›ˆOZXJ‹œÜ˜ÊK
-]œ]Y\žTÙ[XÝÜŠœÊJJJOÊKš[œÝ[˜ÙO[]
-
-K
-NŠO[‹
-UYK™Ù]
-JJI‰ŠO]ŠßKŠKJK
-JK]›ÝÛ™\‘ØÝ[Y[]˜Ü™X]Q[[Y[
-œØÜš\ŠK]
-
-KYJ›[šÈ‹JKšXY˜\[™Ú[
-
-KKš[œÝ[˜ÙO[
-NØØ\ÙH›ÚYŽœ™]\›ˆ[ÙY˜][›ÝÈ\œ›ÜŠÊËK\JJ_Y[ÙHK\OOOHœÝ[\ÚY]‰‰ŠKœÝ]K›ØY[™É
-OOOL	‰ŠOYKš[œÝ[˜ÙKKœÝ]K›ØY[™ßM
-K‹œ™XÙY[˜ÙK
-JNÜ™]\›ˆKš[œÝ[˜Ù_Y[˜Ý[Ûˆ
-KŠ^Ù›ÜŠ˜\ˆO[‹œ]Y\žTÙ[XÝÜ[
-	Û[šÖÜ™[HœÝ[\ÚY]—VÙ]K\™XÙY[˜ÙWKÝ[VÙ]K\™XÙY[˜ÙWIÊKXK›[™ÝØVØK›[™ÝLWN›[O[OLÛOK›[™ÝÛJÊÊ^Ý˜\ˆÏXVÛWNÚYŠË™]\Ù]œ™XÙY[˜ÙOOOYJ]OYÎÙ[ÙHYŠHOO[
-Xœ™XZß]OÝKœ\™[›ÙKš[œÙ\™Y›Ü™JK›™^ÚX›[™ÊNŠO[‹››ÙU\OOONOÛ‹šXY›‹Kš[œÙ\™Y›Ü™JK™š\œÝÚ[
-J_Y[˜Ý[Ûˆ]JJ^Ý˜Ü›ÜÜÓÜšYÚ[O[[	‰Š˜Ü›ÜÜÓÜšYÚ[YK˜Ü›ÜÜÓÜšYÚ[ŠKœ™Y™\œ™\”ÛXÞOO[[	‰Šœ™Y™\œ™\”ÛXÞOYKœ™Y™\œ™\”ÛXÞJK]OO[[	‰Š]OYK]J_Y[˜Ý[ÛˆJJ^Ý˜Ü›ÜÜÓÜšYÚ[O[[	‰Š˜Ü›ÜÜÓÜšYÚ[YK˜Ü›ÜÜÓÜšYÚ[ŠKœ™Y™\œ™\”ÛXÞOO[[	‰Šœ™Y™\œ™\”ÛXÞOYKœ™Y™\œ™\”ÛXÞJKš[YÜš]OO[[	‰Šš[YÜš]OYKš[YÜš]J_]˜\ˆÛ[[Ù[˜Ý[Ûˆ›JKŠ^ÚYŠÛOO[[
-^Ý˜\ˆO[™]ÈX\QÛ[™]ÈX\ÛœÙ]
-‹J_Y[ÙHQÛO[™Ù]
-ŠK_
-O[™]ÈX\œÙ]
-‹JJNÚYŠKš\Ê
-J\™]\›ˆNÙ›ÜŠKœÙ]
-[
-K[‹™Ù][[Y[ÐžUYÓ˜[YJ
-KLÛ‹›[™ÝÛ
-ÊÊ^Ý˜\ˆO[–ÛNÚYŠJVØ˜W_VØYW_OOH›[šÈ‰‰K™Ù]]šX]Jœ™[ŠOOOHœÝ[\ÚY]ŠI‰K›˜[Y\ÜXÙUT’HOOHš‹ËÝÝÝËÌË›Ü™ËÌŒÜÝ™ÈŠ^Ý˜\ˆO]K™Ù]]šX]JJ_ˆŽÛO]
-ÛNÝ˜\ˆÏXK™Ù]
-JNÙÏÙËœ\Ú
-JN˜KœÙ]
-KÝWJ__\™]\›ˆ_Y[˜Ý[Ûˆ›JKŠ^Ý]›ÝÛ™\‘ØÝ[Y[šXYš[œÙ\™Y›Ü™J‹OOOH]HÝœ]Y\žTÙ[XÝÜŠšXYˆ]HŠN›[
-_Y[˜Ý[Ûˆ]ŠKŠ^ÚYŠOOL_Kš][T›ÜO[[
-\™]\›ˆLNÜÝÚ]Ú
-
-^ØØ\ÙH›Y]HŽ˜Ø\ÙH]HŽœ™]\›ˆLØØ\ÙHœÝ[HŽšYŠ\[ÙˆKœ™XÙY[˜ÙHOHœÝš[™ÈŸ\[ÙˆKš™YˆOHœÝš[™ÈŸKš™YOOHˆŠXœ™XZÎÜ™]\›ˆLØØ\ÙH›[šÈŽšYŠ\[ÙˆKœ™[OHœÝš[™ÈŸ\[ÙˆKš™YˆOHœÝš[™ÈŸKš™YOOHˆŸK›Û“ØYK›Û‘\œ›ÜŠXœ™XZÎÜ™]\›ˆKœ™[OOHœÝ[\ÚY]ÊYK™\ØX›Y\[ÙˆKœ™XÙY[˜ÙOOHœÝš[™È‰‰O[[
-NˆLØØ\ÙHœØÜš\ŽšYŠK˜\Þ[˜É‰\[ÙˆK˜\Þ[˜ÈOH™[˜Ý[Ûˆ‰‰\[ÙˆK˜\Þ[˜ÈOHœÞ[X›Û‰‰ˆYK›Û“ØY	‰ˆYK›Û‘\œ›Ü‰‰™KœÜ˜É‰\[ÙˆKœÜ˜ÏOHœÝš[™ÈŠ\™]\›ˆL\™]\›ˆL_Y[˜Ý[ÛˆÛJ
-^Ü™]\›ˆJ\OOOHœÝ[\ÚY]‰‰ŠœÝ]K›ØY[™ÉŒÊOOOL
-_]˜\ˆÜÏ[[Ù[˜Ý[ÛˆŠ
-^ßY[˜Ý[ÛˆŠKŠ^ÚYŠÜÏOO[[
-]›ÝÈ\œ›ÜŠÊÍJJNÝ˜\ˆO[ÜÎÚYŠK\OOOHœÝ[\ÚY]‰‰Š\[Ùˆ‹›YYXHOHœÝš[™ÈŸX]ÚYYXJ‹›YYXJK›X]Ú\ÈOOHLJI‰ŠKœÝ]K›ØY[™É
-OOOL
-^ÚYŠKš[œÝ[˜ÙOOO[[
-^Ý˜\ˆ[˜J‹š™YŠKO]œ]Y\žTÙ[XÝÜŠÊ
-JNÚYŠJ^Ý]K—ÜOO[[	‰\[ÙˆOH›Øš™XÝ‰‰\[Ùˆ[OH™[˜Ý[Ûˆ‰‰ŠK˜ÛÝ[
-ÊËOR˜š[™
-JK[ŠKJJKKœÝ]K›ØY[™ßMKš[œÝ[˜ÙO]K]
-JNÜ™]\›Ÿ]O]›ÝÛ™\‘ØÝ[Y[RÛJŠK
-UYK™Ù]
-
-JI‰•]J‹
-KO]K˜Ü™X]Q[[Y[
-›[šÈŠK]
-JNÝ˜\ˆO]NÛK—Ü[™]È›ÛZ\ÙJ[˜Ý[ÛŠËÊ^ÛK›Û›ØYYËK›Û™\œ›ÜTßJKYJK›[šÈ‹ŠKKš[œÝ[˜ÙO]_XKœÝ[\ÚY]ÏOO[[	‰ŠKœÝ[\ÚY]Ï[™]ÈX\
-KKœÝ[\ÚY]ËœÙ]
-K
-K
-YKœÝ]Kœ™[ØY
-I‰ŠKœÝ]K›ØY[™ÉŒÊOOOL	‰ŠK˜ÛÝ[
-ÊËOR˜š[™
-JK˜Y]™[\Ý[™\Š›ØY‹JK˜Y]™[\Ý[™\Š™\œ›Üˆ‹JJ__Y[˜Ý[ÛˆÝŠ
-^ÚYŠÜÏOO[[
-]›ÝÈ\œ›ÜŠÊÍJJNÝ˜\ˆ[ÜÎÜ™]\›ˆœÝ[\ÚY]É‰˜ÛÝ[OOL	‰JœÝ[\ÚY]ÊK˜ÛÝ[Ù[˜Ý[ÛŠJ^Ý˜\ˆ\Ù][Y[Ý]
-[˜Ý[ÛŠ
-^ÚYŠœÝ[\ÚY]É‰JœÝ[\ÚY]ÊK[œÝ\Ü[™
-^Ý˜\ˆO][œÝ\Ü[™Ý[œÝ\Ü[™[[J
-__K™M
-NÜ™]\›ˆ[œÝ\Ü[™YK[˜Ý[ÛŠ
-^Ý[œÝ\Ü[™[[ÛX\•[Y[Ý]
-Š__N›[Y[˜Ý[Ûˆ
-
-^ÚYŠ\Ë˜ÛÝ[KK\Ë˜ÛÝ[OOL
-^ÚYŠ\ËœÝ[\ÚY]ÊPJ\Ë\ËœÝ[\ÚY]ÊNÙ[ÙHYŠ\Ë[œÝ\Ü[™
-^Ý˜\ˆ]\Ë[œÝ\Ü[™Ý\Ë[œÝ\Ü[™[[
-
-___]˜\ˆÛ[[Ù[˜Ý[ÛˆJJ^ÝœÝ[\ÚY]Ï[[[œÝ\Ü[™OO[[	‰Š˜ÛÝ[
-ÊËÛ[™]ÈX\K™›Ü‘XXÚ
-‹
-KÛ[[˜Ø[
-
-J_Y[˜Ý[ÛˆŠJ^ÚYŠJKœÝ]K›ØY[™É
-J^Ý˜\ˆZÛ™Ù]
-
-NÚYŠŠ]˜\ˆO[‹™Ù]
-[
-NÙ[Ù^Û[™]ÈX\ÛœÙ]
-ŠNÙ›ÜŠ˜\ˆ]œ]Y\žTÙ[XÝÜ[
-›[šÖÙ]K\™XÙY[˜ÙWKÝ[VÙ]K\™XÙY[˜ÙWHŠKOLÝO›[™ÝÝJÊÊ^Ý˜\ˆO[ÝWNÊK››ÙS˜[YOOOH“S’ÈŸK™Ù]]šX]J›YYXHŠHOOH››Ý[ŠI‰Š‹œÙ]
-K™]\Ù]œ™XÙY[˜ÙKJKO[J_XI‰›‹œÙ]
-[J_[YKš[œÝ[˜ÙKO[™Ù]]šX]J™]K\™XÙY[˜ÙHŠKO[‹™Ù]
-J_KOOOXI‰›‹œÙ]
-[
-K‹œÙ]
-K
-K\Ë˜ÛÝ[
-ÊËOR˜š[™
-\ÊK˜Y]™[\Ý[™\Š›ØY‹JK˜Y]™[\Ý[™\Š™\œ›Üˆ‹JKOÝKœ\™[›ÙKš[œÙ\™Y›Ü™JK›™^ÚX›[™ÊNŠ]››ÙU\OOONOÝšXYš[œÙ\™Y›Ü™J™š\œÝÚ[
-JKKœÝ]K›ØY[™ßM_]˜\ˆ\Ï^É	\[ÙŽ—Ë›ÝšY\Ž›[ÛÛœÝ[Y\Ž›[ØÝ\œ™[˜[YN’‹ØÝ\œ™[˜[YLŽ’‹Ý™XYÛÝ[ŒNÙ[˜Ý[ÛˆÝŠK‹KKKÊ^Ý\ËYÏLK\Ë˜ÛÛZ[™\’[™›Ï]\Ëœ[™ÐØXÚO]\Ë˜Ý\œ™[]\Ëœ[™[™ÐÚ[™[[[\Ë[Y[Ý][™OKLK\Ë˜Ø[˜XÚÓ›ÙO]\Ë›™^]\Ëœ[™[™ÐÛÛ^]\Ë˜ÛÛ^]\Ë˜Ø[˜Ù[[™[™ÐÛÛ[Z][[\Ë˜Ø[˜XÚÔš[Üš]OL\Ë™^\˜][Û•[Y\ÏSœŠLJK\Ë™[[™ÛY[™\Ï]\ËœÚ[Ý\Ü[™ÛÝ[\]\Ë™\œ›Ü”™XÛÝ™\žQ\ØX›Y[™\Ï]\Ë™^\™Y[™\Ï]\ËØ\›S[™\Ï]\Ëœ[™ÙY[™\Ï]\ËœÝ\Ü[™Y[™\Ï]\Ëœ[™[™Ó[™\ÏL\Ë™[[™Û[Y[ÏSœŠ
-K\ËšY[•\]\ÏSœŠ[
-K\ËšY[YšY\”™Yš^XK\Ë›Û•[˜Ø]YÚ\œ›Ü[\Ë›ÛØ]YÚ\œ›Ü]K\Ë›Û”™XÛÝ™\˜X›Q\œ›Ü[K\ËœÛÛYØXÚO[[\ËœÛÛYØXÚS[™\ÏL\Ë™›Ü›TÝ]OYË\Ëš[˜ÛÛ\]U˜[œÚ][ÛœÏ[™]ÈX\Y[˜Ý[Ûˆ	JK‹KKKËËË
-^Ü™]\›ˆ[™]ÈÝŠK‹KËËË
-KOLKOOOHL	‰Š_L
-KO]™JË[[JK˜Ý\œ™[]KKœÝ]S›ÙO]OYÛÊ
-KKœ™YÛÝ[
-ÊËœÛÛYØXÚOYKKœ™YÛÝ[
-ÊËK›Y[[Ú^™YÝ]O^Ù[[Y[˜K\ÑZY˜]Y›‹ØXÚN™_KÛÊJKY[˜Ý[Ûˆ[J
-^Ü™]\›ˆÊUZK
-N•Z_Y[˜Ý[Ûˆ
-K‹KJ^ÛR[J
-KK˜ÛÛ^OO[[ØK˜ÛÛ^[˜Kœ[™[™ÐÛÛ^[OZ›ŠJKKœ^[ØY^Ù[[Y[›ŸKO]OOO]›ÚYÛ[KHOO[[	‰ŠK˜Ø[˜XÚÏ]JKQ[ŠKJKˆOO[[	‰Š™J‹JKØJ‹JJ_Y[˜Ý[Ûˆ\
-J^ÚYŠ]›Y[[Ú^™YÝ]KOO[[	‰™ZY˜]YOO[[
-^Ý˜\ˆ]œ™]žS[™NÝœ™]žS[™O[ˆOOL	‰›OÛŽ™__Y[˜Ý[ÛˆÝJJ^Ù\
-JK
-]˜[\›˜]JI‰™\
-J_Y[˜Ý[Ûˆœ
-
-^ÚYŠYÏOOLLÊ^Ý˜\ˆO^šJÌL
-NÙHOO[[	‰š™JKÌL
-KÝJÌL
-__]˜\ˆ[HLÙ[˜Ý[ÛˆŠK‹J^Ý˜\ˆ^‹•Þ‹•[[Ý˜\ˆOQ‹œÝž^Ñ‹œL‹JK‹J_Yš[˜[^Ñ‹œ]K‹•[_Y[˜Ý[ÛˆÝŠK‹J^Ý˜\ˆ^‹•Þ‹•[[Ý˜\ˆOQ‹œÝž^Ñ‹œNJK‹J_Yš[˜[^Ñ‹œ]K‹•[_Y[˜Ý[ÛˆJK‹J^ÚYŠ[
-^Ý˜\ˆQÝJJNÚYŠOO[[
-Q]JKK[ŠK\
-JNÙ[ÙHYŠ]ŠK‹JJXKœÝÜ›ÜYØ][ÛŠ
-NÙ[ÙHYŠ\
-JKI	‰‹LO]‹š[™^ÙŠ
-J^Ù›ÜŠÛOO[[Ê^Ý˜\ˆOTÚJ
-NÚYŠHOO[[
-\ÝÚ]Ú
-KYÊ^ØØ\ÙHÎšYŠO]KœÝ]S›ÙKK˜Ý\œ™[›Y[[Ú^™YÝ]Kš\ÑZY˜]Y
-^Ý˜\ˆOT[ŠKœ[™[™Ó[™\ÊNÚYŠHOOL
-^Ý˜\ˆÏ]NÙ›ÜŠËœ[™[™Ó[™\ßL‹Ë™[[™ÛY[™\ßLŽÛNÊ^Ý˜\ˆÏLOÌKYÙJJNÙË™[[™Û[Y[ÖÌW_TËI_”ßQ™JJK
-	ŠOOOL	‰Š[VJ
-JÍLœÊ
-J__Xœ™XZÎØØ\ÙHLÎ™Ï^šJKŠKÈOO[[	‰š™JËKŠKÛ
-
-KÝJKŠ_ZYŠOQÝJJKOOO[[	‰‘]JKK[ŠKOOO[
-Xœ™XZÎÛ]_[OO[[	‰˜KœÝÜ›ÜYØ][ÛŠ
-_Y[ÙH]JKK[Š__Y[˜Ý[ÛˆÝJ
-^Ü™]\›ˆ\\Š
-KJ
-_]˜\ˆ[[[Ù[˜Ý[ÛˆJ
-^ÚYŠ[[[XšJ
-KOO[[
-^Ý˜\ˆOY
-
-NÚYŠOOO[[
-][[Ù[Ù^Ý˜\ˆYKYÎÚYŠOOLLÊ^ÚYŠZ
-JKOO[[
-\™]\›ˆÝ[[Y[ÙHYŠOOLÊ^ÚYŠKœÝ]S›ÙK˜Ý\œ™[›Y[[Ú^™YÝ]Kš\ÑZY˜]Y
-\™]\›ˆKYÏOOLÏÙKœÝ]S›ÙK˜ÛÛZ[™\’[™›Î›[Ý[[Y[ÙHHOO]	‰Š[[
-__\™]\›ˆ[][Y[˜Ý[Ûˆ\
-
-^ÜÝÚ]Ú
-
-^ØØ\ÙH˜™Y›Ü™]ÙÙÛHŽ˜Ø\ÙH˜Ø[˜Ù[Ž˜Ø\ÙH˜ÛXÚÈŽ˜Ø\ÙH˜ÛÜÙHŽ˜Ø\ÙH˜ÛÛ^Y[HŽ˜Ø\ÙH˜ÛÜHŽ˜Ø\ÙH˜Ý]Ž˜Ø\ÙH˜]^ÛXÚÈŽ˜Ø\ÙH™›ÛXÚÈŽ˜Ø\ÙH™˜YÙ[™Ž˜Ø\ÙH™˜YÜÝ\Ž˜Ø\ÙH™›ÜŽ˜Ø\ÙH™›ØÝ\Ú[ˆŽ˜Ø\ÙH™›ØÝ\ÛÝ]Ž˜Ø\ÙHš[œ]Ž˜Ø\ÙHš[˜[YŽ˜Ø\ÙHšÙ^YÝÛˆŽ˜Ø\ÙHšÙ^\™\ÜÈŽ˜Ø\ÙHšÙ^]\Ž˜Ø\ÙH›[Ý\ÙYÝÛˆŽ˜Ø\ÙH›[Ý\Ù]\Ž˜Ø\ÙHœ\ÝHŽ˜Ø\ÙHœ]\ÙHŽ˜Ø\ÙHœ^HŽ˜Ø\ÙHœÚ[\˜Ø[˜Ù[Ž˜Ø\ÙHœÚ[\™ÝÛˆŽ˜Ø\ÙHœÚ[\\Ž˜Ø\ÙHœ˜]XÚ[™ÙHŽ˜Ø\ÙHœ™\Ù]Ž˜Ø\ÙHœ™\Ú^™HŽ˜Ø\ÙHœÙYZÙYŽ˜Ø\ÙHœÝX›Z]Ž˜Ø\ÙHÙÙÛHŽ˜Ø\ÙHÝXÚØ[˜Ù[Ž˜Ø\ÙHÝXÚ[™Ž˜Ø\ÙHÝXÚÝ\Ž˜Ø\ÙH›Û[YXÚ[™ÙHŽ˜Ø\ÙH˜Ú[™ÙHŽ˜Ø\ÙHœÙ[XÝ[Û˜Ú[™ÙHŽ˜Ø\ÙH^[œ]Ž˜Ø\ÙH˜ÛÛ\ÜÚ][ÛœÝ\Ž˜Ø\ÙH˜ÛÛ\ÜÚ][Û™[™Ž˜Ø\ÙH˜ÛÛ\ÜÚ][Û\]HŽ˜Ø\ÙH˜™Y›Ü™X›\ˆŽ˜Ø\ÙH˜Y\˜›\ˆŽ˜Ø\ÙH˜™Y›Ü™Z[œ]Ž˜Ø\ÙH˜›\ˆŽ˜Ø\ÙH™[ØÜ™Y[˜Ú[™ÙHŽ˜Ø\ÙH™›ØÝ\ÈŽ˜Ø\ÙHš\ÚÚ[™ÙHŽ˜Ø\ÙHœÜÝ]HŽ˜Ø\ÙHœÙ[XÝŽ˜Ø\ÙHœÙ[XÝÝ\Žœ™]\›ˆŽØØ\ÙH™˜YÈŽ˜Ø\ÙH™˜YÙ[\ˆŽ˜Ø\ÙH™˜YÙ^]Ž˜Ø\ÙH™˜YÛX]™HŽ˜Ø\ÙH™˜YÛÝ™\ˆŽ˜Ø\ÙH›[Ý\Ù[[Ý™HŽ˜Ø\ÙH›[Ý\Ù[Ý]Ž˜Ø\ÙH›[Ý\Ù[Ý™\ˆŽ˜Ø\ÙHœÚ[\›[Ý™HŽ˜Ø\ÙHœÚ[\›Ý]Ž˜Ø\ÙHœÚ[\›Ý™\ˆŽ˜Ø\ÙHœØÜ›ÛŽ˜Ø\ÙHÝXÚ[Ý™HŽ˜Ø\ÙHÚY[Ž˜Ø\ÙH›[Ý\ÙY[\ˆŽ˜Ø\ÙH›[Ý\Ù[X]™HŽ˜Ø\ÙHœÚ[\™[\ˆŽ˜Ø\ÙHœÚ[\›X]™HŽœ™]\›ˆØØ\ÙH›Y\ÜØYÙHŽœÝÚ]Ú
-
-
-J^ØØ\ÙHÙŽœ™]\›ˆŽØØ\ÙHŽœ™]\›ˆØØ\ÙHœÎ˜Ø\ÙHÌœ™]\›ˆÌŽØØ\ÙH™Žœ™]\›ˆŽÍMMŽÙY˜][œ™]\›ˆÌŸYY˜][œ™]\›ˆÌŸ_]˜\ˆÝOHLK[[Û[[[[ÜÏ[™]ÈX\œÏ[™]ÈX\ÛV×K]H›[Ý\ÙYÝÛˆ[Ý\Ù]\ÝXÚØ[˜Ù[ÝXÚ[™ÝXÚÝ\]^ÛXÚÈ›ÛXÚÈÚ[\˜Ø[˜Ù[Ú[\™ÝÛˆÚ[\\˜YÙ[™˜YÜÝ\›ÜÛÛ\ÜÚ][Û™[™ÛÛ\ÜÚ][ÛœÝ\Ù^YÝÛˆÙ^\™\ÜÈÙ^]\[œ]^[œ]ÛÜHÝ]\ÝHÛXÚÈÚ[™ÙHÛÛ^Y[H™\Ù]‹œÜ]
-ˆŠNÙ[˜Ý[Ûˆ\
-J^ÜÝÚ]Ú
-
-^ØØ\ÙH™›ØÝ\Ú[ˆŽ˜Ø\ÙH™›ØÝ\ÛÝ]Ž“[[Øœ™XZÎØØ\ÙH™˜YÙ[\ˆŽ˜Ø\ÙH™˜YÛX]™HŽ‘Û[[Øœ™XZÎØØ\ÙH›[Ý\Ù[Ý™\ˆŽ˜Ø\ÙH›[Ý\Ù[Ý]Ž’[[Øœ™XZÎØØ\ÙHœÚ[\›Ý™\ˆŽ˜Ø\ÙHœÚ[\›Ý]Ž˜ÜË™[]JKœÚ[\’Y
-NØœ™XZÎØØ\ÙH™ÛÝÚ[\˜Ø\\™HŽ˜Ø\ÙH›ÜÝÚ[\˜Ø\\™HŽ™œË™[]JKœÚ[\’Y
-__Y[˜Ý[ÛˆÊK‹KJ^Ü™]\›ˆOO[[›˜]]™Q]™[OO]OÊ^Ø›ØÚÙYÛŽ™KÛQ]™[˜[YN›‹]™[Þ\Ý[Q›YÜÎ˜K˜]]™Q]™[K\™Ù]ÛÛZ[™\œÎ–Û_KHOO[[	‰ŠOTÚJJKHOO[[	‰›œ
-JJK
-NŠ™]™[Þ\Ý[Q›YÜßXKO]\™Ù]ÛÛZ[™\œËOO[[	‰™Kš[™^ÙŠ
-OOOKLI‰™Kœ\Ú
-
-K
-_Y[˜Ý[Ûˆ]ŠK‹K
-^ÜÝÚ]Ú
-J^ØØ\ÙH™›ØÝ\Ú[ˆŽœ™]\›ˆZÊ‹K‹K
-KLØØ\ÙH™˜YÙ[\ˆŽœ™]\›ˆÛZÊÛ‹K‹K
-KLØØ\ÙH›[Ý\Ù[Ý™\ˆŽœ™]\›ˆZÊ‹K‹K
-KLØØ\ÙHœÚ[\›Ý™\ˆŽ˜\ˆO[œÚ[\’YÜ™]\›ˆÜËœÙ]
-KÊÜË™Ù]
-J_[K‹K
-JKLØØ\ÙH™ÛÝÚ[\˜Ø\\™HŽœ™]\›ˆO[œÚ[\’YœËœÙ]
-KÊœË™Ù]
-J_[K‹K
-JKL\™]\›ˆL_Y[˜Ý[ÛˆÜ
-
-^Ý˜\ˆOXšJ\™Ù]
-NÚYŠHOO[[
-^Ý˜\ˆY
-JNÚYŠˆOO[[
-^ÚYŠO[‹YËOOOLLÊ^ÚYŠOZ
-ŠKHOO[[
-^Ý˜›ØÚÙYÛYKŒ
-œš[Üš]K[˜Ý[ÛŠ
-^ÚYŠ‹YÏOOLLÊ^Ý˜\ˆOPYJ
-NØOSÜŠJNÝ˜\ˆ^šJ‹JNÛOO[[	‰š™J‹JKÝJ‹J__JNÜ™]\›Ÿ_Y[ÙHYŠOOOLÉ‰›‹œÝ]S›ÙK˜Ý\œ™[›Y[[Ú^™YÝ]Kš\ÑZY˜]Y
-^Ý˜›ØÚÙYÛ[‹YÏOOLÏÛ‹œÝ]S›ÙK˜ÛÛZ[™\’[™›Î›[Ü™]\›Ÿ__]˜›ØÚÙYÛ[[Y[˜Ý[Ûˆ
-
-^ÚYŠ˜›ØÚÙYÛˆOO[[
-\™]\›ˆLNÙ›ÜŠ˜\ˆO]\™Ù]ÛÛZ[™\œÎÌK›[™ÝÊ^Ý˜\ˆQÝJ›˜]]™Q]™[
-NÚYŠOO[[
-^Û]›˜]]™Q]™[Ý˜\ˆO[™]È‹˜ÛÛœÝXÝÜŠ‹\KŠNÖ\XK‹\™Ù]™\Ü]Ú]™[
-JK\[[Y[ÙH™]\›ˆOTÚJŠKHOO[[	‰›œ
-JK˜›ØÚÙYÛ[‹LNÙKœÚY
-
-_\™]\›ˆLY[˜Ý[Ûˆ
-KŠ^Ö
-
-I‰›‹™[]JJ_Y[˜Ý[ÛˆŠ
-^ÚÝOHLKˆOO[[	‰–
-ŠI‰Š[[
-KÛˆOO[[	‰–
-ÛŠI‰ŠÛ[[
-KˆOO[[	‰–
-ŠI‰Š[[
-KÜË™›Ü‘XXÚ
-
-KœË™›Ü‘XXÚ
-
-_Y[˜Ý[Ûˆ
-J^Ý˜›ØÚÙYÛOOYI‰Š˜›ØÚÙYÛ[[Ý_
-ÝOHLK[œÝX›WÜØÚY[PØ[˜XÚÊK[œÝX›WÓ›Ü›X[š[Üš]KŠJJ_]˜\ˆ›[[Ù[˜Ý[Ûˆœ
-
-^Ö›OO]	‰Š›]K[œÝX›WÜØÚY[PØ[˜XÚÊK[œÝX›WÓ›Ü›X[š[Üš]K[˜Ý[ÛŠ
-^Ö›OO]	‰Š›[[
-NÙ›ÜŠ˜\ˆOLÙO›[™ÝÙJÏLÊ^Ý˜\ˆ]ÙWKO]ÙJÌWK]ÙJÌ—NÚYŠ\[ÙˆHOH™[˜Ý[ÛˆŠ^ÚYŠJ_ŠOOO[[
-XÛÛ[YNØœ™XZß]˜\ˆOTÚJŠNÝHOO[[	‰ŠœÜXÙJKÊKKOLËÊKÜ[™[™ÎˆL]N›Y]Ù›‹›Y]ÙXÝ[ÛŽ˜_KK
-J__JJ_Y[˜Ý[ÛˆÊ
-^Ù[˜Ý[ÛˆJÊ^Ü™]\›ˆ
-Ë
-_SˆOO[[	‰”
-‹
-KÛˆOO[[	‰”
-Û‹
-KˆOO[[	‰”
-‹
-KÜË™›Ü‘XXÚ
-JKœË™›Ü‘XXÚ
-JNÙ›ÜŠ˜\ˆLÛÛ‹›[™ÝÛŠÊÊ^Ý˜\ˆOZÛ–Û—NØK˜›ØÚÙYÛOO]	‰ŠK˜›ØÚÙYÛ[[
-_Y›ÜŠÌÛ‹›[™Ý	‰ŠZÛ–ÌK‹˜›ØÚÙYÛOO[[
-NÊ\Ü
-ŠK‹˜›ØÚÙYÛOO[[	‰šÛ‹œÚY
-
-NÚYŠJ›ÝÛ™\‘ØÝ[Y[
-K‰	™XXÝ›Ü›T™\^KˆO[[
-Y›ÜŠOLØO‹›[™ÝØJÏLÊ^Ý˜\ˆ[–ØWKO[–ØJÌWKO[ØÙW_[ÚYŠ\[ÙˆOOH™[˜Ý[ÛˆŠ[_œ
-ŠNÙ[ÙHYŠJ^Ý˜\ˆÏ[[ÚYŠI‰Kš\Ð]šX]J™›Ü›PXÝ[ÛˆŠJ^ÚYŠ]KO]VØÙW_[
-YÏ[K™›Ü›PXÝ[ÛŽÙ[ÙHYŠJ
-HOO[[
-XÛÛ[Y_Y[ÙHÏ[K˜XÝ[ÛŽÝ\[ÙˆÏOH™[˜Ý[ÛˆÛ–ØJÌWOYÎŠ‹œÜXÙJKÊKKOLÊKœ
-Š___Y[˜Ý[Ûˆ]J
-^Ý\Ë—Ú[\›˜[›ÛÝ]RÛœ›ÝÝ\Kœ™[™\V]Kœ›ÝÝ\Kœ™[™\Y[˜Ý[ÛŠ
-^Ý˜\ˆO]\Ë—Ú[\›˜[›ÛÝÚYŠOOO[[
-]›ÝÈ\œ›ÜŠÊJJNÝ˜\ˆYK˜Ý\œ™[OPYJ
-NÝ
-‹KK[[
-_KÛœ›ÝÝ\K[›[Ý[V]Kœ›ÝÝ\K[›[Ý[Y[˜Ý[ÛŠ
-^Ý˜\ˆ]\Ë—Ú[\›˜[›ÛÝÚYŠOO[[
-^Ý\Ë—Ú[\›˜[›ÛÝ[[Ý˜\ˆO]˜ÛÛZ[™\’[™›ÎÝ
-˜Ý\œ™[‹[[[
-KÛ
-
-KVÝšWO[[_NÙ[˜Ý[ÛˆÛ
-
-^Ý\Ë—Ú[\›˜[›ÛÝ]RÛœ›ÝÝ\K[œÝX›WÜØÚY[RY˜][ÛY[˜Ý[ÛŠ
-^ÚYŠ
-^Ý˜\ˆOZ™Š
-NÝ^Ø›ØÚÙYÛŽ›[\™Ù]š[Üš]N™_NÙ›ÜŠ˜\ˆLÛÛ‹›[™Ý	‰™HOOL	‰™OÛ–Û—Kœš[Üš]NÛŠÊÊNÚÛ‹œÜXÙJ‹
-KOOL	‰œÜ
-
-__NÝ˜\ˆÜ\Ë™\œÚ[ÛŽÚYŠÜOOHŒNKŒKŒŠ]›ÝÈ\œ›ÜŠÊLËÜŒNKŒKŒŠJNÑ‹™š[™ÓS›ÙOY[˜Ý[ÛŠ
-^Ý˜\ˆO]—Ü™XXÝ[\›˜[ÎÚYŠOOO]›ÚY
-]›ÝÈ\[Ùˆœ™[™\OH™[˜Ý[ÛˆÑ\œ›ÜŠÊN
-JNŠSØš™XÝšÙ^\Ê
-Kš›Ú[Š‹ŠK\œ›ÜŠÊŽ
-JJNÜ™]\›ˆ^
-JK]OO[[Ü
-
-N›[]OO[[Û[œÝ]S›ÙKNÝ˜\ˆ^Ø[™U\NŒ™\œÚ[ÛŽˆŒNKŒKŒ‹™[™\™\”XÚØYÙS˜[YNˆœ™XXÝYÛH‹Ý\œ™[\Ü]Ú\”™YŽž‹™XÛÛ˜Ú[\•™\œÚ[ÛŽˆŒNKŒKŒŸNÚYŠ\[Ùˆ×Ô‘PPÕÑU•ÓÓ×ÑÓÐSÒÓÒ××ÏHŠ^Ý˜\ˆ[W×Ô‘PPÕÑU•ÓÓ×ÑÓÐSÒÓÒ××ÎÚYŠT[š\Ñ\ØX›Y	‰”[œÝ\ÜÑšX™\Š]ž^ÙØOT[š[š™XÝ
-ŠKYOT[XØ]Úß_\™]\›ˆË˜Ü™X]T›ÛÝY[˜Ý[ÛŠJ^ÚYŠXÊ
-J]›ÝÈ\œ›ÜŠÊŽNJJNÝ˜\ˆHLKOHˆ‹Z™OQYOSYÏ[[Ü™]\›ˆHO[[	‰ŠK[œÝX›WÜÝšXÝ[ÙOOOHL	‰ŠHL
-KKšY[YšY\”™Yš^OO]›ÚY	‰ŠOYKšY[YšY\”™Yš^
-KK›Û•[˜Ø]YÚ\œ›ÜˆOO]›ÚY	‰ŠYK›Û•[˜Ø]YÚ\œ›ÜŠKK›ÛØ]YÚ\œ›ÜˆOO]›ÚY	‰ŠOYK›ÛØ]YÚ\œ›ÜŠKK›Û”™XÛÝ™\˜X›Q\œ›ÜˆOO]›ÚY	‰ŠOYK›Û”™XÛÝ™\˜X›Q\œ›ÜŠKK[œÝX›WÝ˜[œÚ][ÛØ[˜XÚÜÈOO]›ÚY	‰ŠÏYK[œÝX›WÝ˜[œÚ][ÛØ[˜XÚÜÊJKOIJKLK[[‹KKKË[
-KÝšWOYK˜Ý\œ™[J
-K™]È]JJ_KËšY˜]T›ÛÝY[˜Ý[ÛŠKŠ^ÚYŠXÊ
-J]›ÝÈ\œ›ÜŠÊŽNJJNÝ˜\ˆOHLKHˆ‹OZ™OQYÏSYÏ[[Ï[[Ü™]\›ˆˆO[[	‰Š‹[œÝX›WÜÝšXÝ[ÙOOOHL	‰ŠOHL
-K‹šY[YšY\”™Yš^OO]›ÚY	‰Š[‹šY[YšY\”™Yš^
-K‹›Û•[˜Ø]YÚ\œ›ÜˆOO]›ÚY	‰ŠO[‹›Û•[˜Ø]YÚ\œ›ÜŠK‹›ÛØ]YÚ\œ›ÜˆOO]›ÚY	‰ŠO[‹›ÛØ]YÚ\œ›ÜŠK‹›Û”™XÛÝ™\˜X›Q\œ›ÜˆOO]›ÚY	‰ŠÏ[‹›Û”™XÛÝ™\˜X›Q\œ›ÜŠK‹[œÝX›WÝ˜[œÚ][ÛØ[˜XÚÜÈOO]›ÚY	‰ŠÏ[‹[œÝX›WÝ˜[œÚ][ÛØ[˜XÚÜÊK‹™›Ü›TÝ]HOO]›ÚY	‰ŠÏ[‹™›Ü›TÝ]JJKOIJKLKÏÛ[KKKËËÊKK˜ÛÛ^R[J[
-KYK˜Ý\œ™[OPYJ
-KOSÜŠJKZ›ŠJK˜Ø[˜XÚÏ[[[Š‹JKXKK˜Ý\œ™[›[™\Ï[‹˜JKŠK™JJKÝšWOYK˜Ý\œ™[J
-K™]ÈÛ
-J_KË™\œÚ[ÛHŒNKŒKŒ‹ß]˜\ˆÙ[˜Ý[ÛˆLJ
-^ÚYŠ
-\™]\›ˆK™^ÜÎÞLNÙ[˜Ý[ÛˆJ
-^ÚYŠJ\[Ùˆ×Ô‘PPÕÑU•ÓÓ×ÑÓÐSÒÓÒ××ÏˆHŸ\[Ùˆ×Ô‘PPÕÑU•ÓÓ×ÑÓÐSÒÓÒ××Ë˜ÚXÚÑÑHOH™[˜Ý[ÛˆŠJ]ž^××Ô‘PPÕÑU•ÓÓ×ÑÓÐSÒÓÒ××Ë˜ÚXÚÑÑJJ_XØ]Ú
-Ê^ØÛÛœÛÛK™\œ›ÜŠÊ__\™]\›ˆJ
-KK™^ÜÏ]J
-KK™^Üß]˜\ˆŒOYLJ
-KÏSÊ
-NØÛÛœÝØÏRË˜Ü™X]PÛÛ^
-ßJNÙ[˜Ý[ÛˆÊJ^ØÛÛœÝÏRË\ÙT™YŠ[
-NÜ™]\›ˆË˜Ý\œ™[OO[[	‰ŠË˜Ý\œ™[ZJ
-JKË˜Ý\œ™[XÛÛœÝLO]\[ÙˆÚ[™ÝÏH‹ØÏZLOÒË\ÙS^[Ý]Y™™XÝ’Ë\ÙQY™™XÝÜRË˜Ü™X]PÛÛ^
-[
-NÙ[˜Ý[ÛˆXÊKÊ^ÚKš[™^ÙŠÊOOOKLI‰šKœ\Ú
-Ê_Y[˜Ý[ÛˆÜŠKÊ^ØÛÛœÝZKš[™^ÙŠÊNÜ‹LI‰šKœÜXÙJ‹J_XÛÛœÝYOJKËŠOOœœÏÜÎœOÚNœŽÛ]J
-OOžßNØÛÛœÝ^ßKOZOO‹×‹OÊÎ—
-ÊÎ——
-ÊOß—
-ÊIÝK\Ý
-JKÞOZOO\[ÙˆOOH›Øš™XÝ‰‰šHOO[[^OZOO‹×Œ×‹—×JÉÝK\Ý
-JNÙ[˜Ý[Ûˆ^JJ^Û]ÎÜ™]\›Š
-OOŠÏOO]›ÚY	‰ŠÏZJ
-JKÊ_XÛÛœÝ™OZOOšKÜÏJ‹‹šJOOšKœ™YXÙJ
-ËŠOO›ÏOœŠÊÊJJK\ÏJKËŠOOžØÛÛœÝÏ\ËZNÜ™]\›ˆÏÊ‹ZJKÛÎŒ_NØÛ\ÜÈXÞØÛÛœÝXÝÜŠ
-^Ý\ËœÝXœØÜš\[ÛœÏV×_XY
-Ê^Ü™]\›ˆXÊ\ËœÝXœØÜš\[ÛœËÊK
-
-OO˜ÜŠ\ËœÝXœØÜš\[ÛœËÊ_[›ÝYžJË‹Ê^ØÛÛœÝÏ]\ËœÝXœØÜš\[ÛœË›[™ÝÚYŠÊZYŠÏOOLJ]\ËœÝXœØÜš\[ÛœÖÌJË‹ÊNÙ[ÙH›ÜŠ]LÙÎÙ
-ÊÊ^ØÛÛœÝ]\ËœÝXœØÜš\[ÛœÖÙNÚ	‰š
-Ë‹Ê__YÙ]Ú^™J
-^Ü™]\›ˆ\ËœÝXœØÜš\[ÛœË›[™ÝXÛX\Š
-^Ý\ËœÝXœØÜš\[ÛœË›[™ÝL_XÛÛœÝYOZOOšJŒYLË™OZOOšKÌYLËOJKÊOOœÏÚJŠYLËÜÊNŒOJKËŠOOŠ
-
-KLÊœŠÌÊœÊJšJÊÊœ‹MŠœÊJJšJÌÊœÊJšKLOLYKMËÌOLLŽÙ[˜Ý[ÛˆJKË‹ËÊ^Û]OLÙÈ\ÊÊ‹\ÊKÌ‹TJËÊKZKŒÜZœÏZÝÚ[JX]˜XœÊ
-O˜LI‰ŠÊÞOÌJNÜ™]\›ˆY[˜Ý[ÛˆœÊKË‹Ê^ÚYŠOOO\É‰œOO[Ê\™]\›ˆ™NØÛÛœÝÏYO›JKKŠNÜ™]\›ˆO™OOLOOLOÙ”JÊ
-KËÊ_XÛÛœÝžOZOOœÏOœÏKOÚJŠœÊKÌŽŠ‹ZJŠŠK\ÊJJKÌ‹ÞOZOOœÏOŒKZJK\ÊK^OTœÊŒÌËKLËŽKŽNJKÏRÞJ^JKžOVžJÊKžOZOOšOLOÌNŠJLŠOOËJ–ÊJN‹JŠ‹SX]œÝÊ‹LL
-ŠKLJJJKÏZOOŒKSX]œÚ[ŠX]˜XÛÜÊJJKÞORÞJÊK	OVžJÊKŒOTœÊ‹KJKÌOTœÊNJK^OTœÊ‹NJKLOZOO\œ˜^Kš\Ð\œ˜^JJI‰\[ÙˆVÌHOH›[X™\ˆ‹ÏZOO\œ˜^Kš\Ð\œ˜^JJI‰\[ÙˆVÌOOH›[X™\ˆ‹ÌO^Û[™X\Ž™KX\ÙR[ŽœŒKX\ÙR[“Ý]’^KX\ÙSÝ]›ÌKÚ\˜Ò[Ž”ËÚ\˜Ò[“Ý]‰KÚ\˜ÓÝ]•ÞK˜XÚÒ[Ž–Ë˜XÚÒ[“Ý]‘žK˜XÚÓÝ]”^K[XÚ\]N’ž_KŒOZOO\[ÙˆOOHœÝš[™È‹œZOOžÚYŠÊJJ^ÕŠK›[™ÝOOM
-NØÛÛœÝÜË‹Ë×OZNÜ™]\›ˆœÊË‹ËÊ_Y[ÙHYŠŒJJJ\™]\›ˆÌVÚWNÜ™]\›ˆ_K›VÈœÙ]\‹œ™XY‹œ™\ÛÛ™RÙ^Yœ˜[Y\È‹œ™U\]H‹\]H‹œ™T™[™\ˆ‹œ™[™\ˆ‹œÜÝ™[™\ˆ—NÙ[˜Ý[ÛˆJJ^Û]Ï[™]ÈÙ][™]ÈÙ]ÏHLKÏHLNØÛÛœÝ[™]ÈÙXZÔÙ]Û]^Ù[NŒ[Y\Ý[\Œ\Ô›ØÙ\ÜÚ[™ÎˆL_NÙ[˜Ý[ÛˆJ
-^Ùš\Ê
-I‰ŠœØÚY[J
-KJ
-JK
-
-_XÛÛœÝ^ÜØÚY[NŠHLKHLJOOžØÛÛœÝOX‰‰›ÏÜÎœŽÜ™]\›ˆ‰‰™˜Y
-
-KK˜Y
-
-KKØ[˜Ù[œOžÜ‹™[]J
-K™[]J
-_K›ØÙ\ÜÎœOžÚYŠ\Ê^ØÏHLÜ™]\›Ÿ[ÏHLØÛÛœÝ\ÎÜÏ\‹]‹Ë™›Ü‘XXÚ
-JKË˜ÛX\Š
-KÏHLKÉ‰ŠÏHLKœ›ØÙ\ÜÊ
-J__NÜ™]\›ˆXÛÛœÝOMÙ[˜Ý[ÛˆYÊKÊ^Û]HLKÏHLØÛÛœÝÏ^Ù[NŒ[Y\Ý[\Œ\Ô›ØÙ\ÜÚ[™ÎˆL_KJ
-OOœHLQ›œ™YXÙJ
-ËÊOOŠÖÚ×OZJ
-KÊKßJKÜÙ]\žK™XYž™\ÛÛ™RÙ^Yœ˜[Y\Îœ™U\]N‹\]N˜‹™T™[™\Ž•™[™\Ž•KÜÝ™[™\ŽßOZJ
-OOžØÛÛœÝÏT‹\ÙSX[X[[Z[™ËÏWÏØË[Y\Ý[\œ\™›Ü›X[˜ÙK››ÝÊ
-NÜHLKß
-Ë™[O[ÏÌYLËÍŒ“X]›X^
-X]›Z[ŠËXË[Y\Ý[\JKJJKË[Y\Ý[\ZËËš\Ô›ØÙ\ÜÚ[™ÏHLKœ›ØÙ\ÜÊÊKœ›ØÙ\ÜÊÊKœ›ØÙ\ÜÊÊK‹œ›ØÙ\ÜÊÊK‹œ›ØÙ\ÜÊÊKœ›ØÙ\ÜÊÊKKœ›ØÙ\ÜÊÊKËœ›ØÙ\ÜÊÊKËš\Ô›ØÙ\ÜÚ[™ÏHLK‰‰œÉ‰ŠÏHLKJ
-J_KJ
-OOžÜHLÏHLËš\Ô›ØÙ\ÜÚ[™ßJ
-_NÜ™]\›žÜØÚY[N‘›œ™YXÙJ
-ËÊOOžØÛÛœÝZÚ×NÜ™]\›ˆÖÚ×OJ]HLKOHLJOOŠŸŠ
-K‹œØÚY[J]JJKßKßJKØ[˜Ù[—ÏOžÙ›ÜŠ]ÏLÚÏ››[™ÝÚÊÊÊZÑ›Ú×WK˜Ø[˜Ù[
-Ê_KÝ]N˜ËÝ\Îš_XÛÛœÝÜØÚY[N“Ø[˜Ù[–›‹Ý]N›™KÝ\Î‘_OYYÊ\[Ùˆ™\]Y\Ý[š[X][Û‘œ˜[YOHÜ™\]Y\Ý[š[X][Û‘œ˜[YN™KL
-NÛ]\ŽÙ[˜Ý[ÛˆLJ
-^Ù\]›ÚYXÛÛœÝÙO^Û›ÝÎŠ
-OOŠ\OO]›ÚY	‰›ÙKœÙ]
-™Kš\Ô›ØÙ\ÜÚ[™ß‹\ÙSX[X[[Z[™ÏÛ™K[Y\Ý[\œ\™›Ü›X[˜ÙK››ÝÊ
-JK\ŠKÙ]šOOžÙ\ZK]Y]YSZXÜ›Ý\ÚÊLJ__K™ÏZOOœÏO\[ÙˆÏOHœÝš[™È‰‰œËœÝ\ÕÚ]
-JKYÏ[™Ê‹KHŠKO[™Ê˜\ŠKHŠK˜ÏZOOœJJOÞLK\Ý
-KœÜ]
-‹ÊˆŠVÌKš[J
-JNˆLKLOKÝ˜\—
-KJÎ–×ËWJ×ÊŸ×ËWJ×Ê‹
-Î—Ê–×ŠJ×_Ê—
-
-Î–×ŠJ_
-×ŠJJ—
-JJ—
-JJ×ÊŠW
-IÚ]NÙ[˜Ý[Ûˆœ
-J^Ü™]\›ˆ\[ÙˆHOHœÝš[™ÈÈLNšKœÜ]
-‹ÊˆŠVÌKš[˜ÛY\Ê˜\ŠKHŠ_XÛÛœÝO^Ý\ÝšOO\[ÙˆOOH›[X™\ˆ‹\œÙNœ\œÙQ›Ø]˜[œÙ›Ü›NšOOš_K\Ï^Ë‹‹™K˜[œÙ›Ü›NšOO’YJKJ_K›^Ë‹‹™KY˜][Œ_KœÏZOO“X]œ›Ý[™
-JŒYMJKÌYMKØÏKËOÊÎ—
-ÊÎ——
-ÊOß—
-ÊKÙÝNÙ[˜Ý[ÛˆÌJJ^Ü™]\›ˆOO[[XÛÛœÝOK×ŠÎˆÖ×KY—^ÌË_
-Îœ™ØŸÛ
-XO×
-
-Î‹OÖ×—JÉOÖË×JÊ^ÌŸKOÖ×—JÉO×ÊŠÎ–Ë×WÊŠOÊÎ——
-ÊÎ——
-ÊOß—
-ÊOÉO×
-JIÚ]KXÏJKÊOOœOˆHJ\[ÙˆOHœÝš[™È‰‰žK\Ý
-ŠI‰œ‹œÝ\ÕÚ]
-J_É‰ˆYÌJŠI‰“Øš™XÝœ›ÝÝ\Kš\ÓÝÛ”›Ü\K˜Ø[
-‹ÊJKYÏJKËŠOO›ÏOžÚYŠ\[ÙˆÈOHœÝš[™ÈŠ\™]\›ˆÎØÛÛœÝØËWO[Ë›X]Ú
-ØÊNÜ™]\›žÖÚWNœ\œÙQ›Ø]
-ÊKÜ×Nœ\œÙQ›Ø]
-
-KÜ—Nœ\œÙQ›Ø]
-
-K[NžHOO]›ÚYÜ\œÙQ›Ø]
-JNŒ__KŒOZOO’YJMKJKO^Ë‹‹™K˜[œÙ›Ü›NšOO“X]œ›Ý[™
-ŒJJJ_KZO^Ý\Ý”XÊœ™Øˆ‹œ™YŠK\œÙN˜YÊœ™Y‹™Ü™Y[ˆ‹˜›YHŠK˜[œÙ›Ü›NŠÜ™YšKÜ™Y[ŽœË›YNœ‹[N›ÏL_JOOˆœ™Ø˜JŠÒK˜[œÙ›Ü›JJJÈ‹ŠÒK˜[œÙ›Ü›JÊJÈ‹ŠÒK˜[œÙ›Ü›JŠJÈ‹ŠÝœÊ\Ë˜[œÙ›Ü›JÊJJÈŠHŸNÙ[˜Ý[ÛˆŒJJ^Û]ÏHˆ‹Hˆ‹ÏHˆ‹ÏHˆŽÜ™]\›ˆK›[™ÝOÊÏZKœÝXœÝš[™ÊKÊKZKœÝXœÝš[™ÊËJKÏZKœÝXœÝš[™ÊKÊKÏZKœÝXœÝš[™ÊËJJNŠÏZKœÝXœÝš[™ÊKŠKZKœÝXœÝš[™Ê‹ÊKÏZKœÝXœÝš[™ÊË
-KÏZKœÝXœÝš[™ÊJKÊÏ\ËŠÏ\‹ÊÏ[ËÊÏXÊKÜ™Yœ\œÙR[
-ËMŠKÜ™Y[Žœ\œÙR[
-‹MŠK›YNœ\œÙR[
-ËMŠK[N˜ÏÜ\œÙR[
-ËMŠKÌMNŒ__XÛÛœÝÏ^Ý\Ý”XÊˆÈŠK\œÙN˜ŒK˜[œÙ›Ü›N›ZK˜[œÙ›Ü›_KœÏZOOŠÝ\ÝœÏO\[ÙˆÏOHœÝš[™È‰‰œË™[™ÕÚ]
-JI‰œËœÜ]
-ˆŠK›[™ÝOOLK\œÙNœ\œÙQ›Ø]˜[œÙ›Ü›NœÏO˜	ÜßIÚ_XJKÛSœÊ™YÈŠK	OSœÊ‰HŠK]SœÊœŠKÌOSœÊšŠKOSœÊÈŠKÜ^Ë‹‹‰K\œÙNšOO‰Kœ\œÙJJKÌL˜[œÙ›Ü›NšOO‰K˜[œÙ›Ü›JJŒL
-_KO^Ý\Ý”XÊšÛ‹šYHŠK\œÙN˜YÊšYH‹œØ]\˜][Ûˆ‹›YÚ™\ÜÈŠK˜[œÙ›Ü›NŠÚYNšKØ]\˜][ÛŽœËYÚ™\ÜÎœ‹[N›ÏL_JOOˆšÛJŠÓX]œ›Ý[™
-JJÈ‹ŠÉK˜[œÙ›Ü›JœÊÊJJÈ‹ŠÉK˜[œÙ›Ü›JœÊŠJJÈ‹ŠÝœÊ\Ë˜[œÙ›Ü›JÊJJÈŠHŸK]^Ý\ÝšOO›ZK\Ý
-J_Ë\Ý
-J_K\Ý
-JK\œÙNšOO›ZK\Ý
-JOÛZKœ\œÙJJN›K\Ý
-JOÛKœ\œÙJJNšËœ\œÙJJK˜[œÙ›Ü›NšOO\[ÙˆOOHœÝš[™ÈÚNšKš\ÓÝÛ”›Ü\Jœ™YŠOÛZK˜[œÙ›Ü›JJN›K˜[œÙ›Ü›JJKÙ][š[X]X›S›Û™NšOOžØÛÛœÝÏ\]œ\œÙJJNÜ™]\›ˆË˜[OL]˜[œÙ›Ü›JÊ__KLOKÊÎˆÖ×KY—^ÌË_
-Îœ™ØŸÛ
-XO×
-
-Î‹OÖ×—JÉOÖË×JÊ^ÌŸKOÖ×—JÉO×ÊŠÎ–Ë×WÊŠOÊÎ——
-ÊÎ——
-ÊOß—
-ÊOÉO×
-JKÙÚ]NÙ[˜Ý[ÛˆŒJJ^Ü™]\›ˆ\Ó˜SŠJI‰\[ÙˆOOHœÝš[™È‰‰ŠK›X]Ú
-ØÊOË›[™Ý
-JÊK›X]Ú
-LJOË›[™Ý
-OŒXÛÛœÝÙÏH›[X™\ˆ‹ÏH˜ÛÛÜˆ‹LOH˜\ˆ‹LOH˜\Š‹H‰ßH‹OKÝ˜\—Ê—
-Ê‹KJÎ–×ËWJ×ÊŸ×ËWJ×Ê‹
-Î—Ê–×ŠJ×_Ê—
-
-Î–×ŠJ_
-×ŠJJ—
-JJ—
-JJ×ÊŠW
-_Ö×KY—^ÌË_
-Îœ™ØŸÛ
-XO×
-
-Î‹OÖ×—JÉOÖË×JÊ^ÌŸKOÖ×—JÉO×ÊŠÎ–Ë×WÊŠOÊÎ——
-ÊÎ——
-ÊOß—
-ÊOÉO×
-_OÊÎ—
-ÊÎ——
-ÊOß—
-ÊKÙÚ]NÙ[˜Ý[Ûˆ˜JJ^ØÛÛœÝÏZKÔÝš[™Ê
-KV×KÏ^ØÛÛÜŽ–×K[X™\Ž–×K˜\Ž–×_KÏV×NÛ]LØÛÛœÝO\Ëœ™\XÙJKOŠ]\Ý
-
-OÊË˜ÛÛÜ‹œ\Ú
-
-KËœ\Ú
-ÊK‹œ\Ú
-]œ\œÙJ
-JJNžœÝ\ÕÚ]
-LJOÊË˜\‹œ\Ú
-
-KËœ\Ú
-LJK‹œ\Ú
-
-JNŠË›[X™\‹œ\Ú
-
-KËœ\Ú
-ÙÊK‹œ\Ú
-\œÙQ›Ø]
-
-JJK
-ÊÙ
-JKœÜ]
-
-NÜ™]\›žÝ˜[Y\Îœ‹Ü]žK[™^\Î›Ë\\Î˜ß_Y[˜Ý[ÛˆÌJJ^Ü™]\›ˆ˜JJK˜[Y\ßY[˜Ý[Ûˆ™ÊÜÜ]šK\\ÎœßJ^ØÛÛœÝZK›[™ÝÜ™]\›ˆÏOžÛ]ÏHˆŽÙ›ÜŠ]LÙŽÙ
-ÊÊZYŠÊÏZVÙKÖÙHOO]›ÚY
-^ØÛÛœÝ\ÖÙNÚOO\ÙÏØÊÏ]œÊÖÙJNšOO[ÏØÊÏ\]˜[œÙ›Ü›JÖÙJN˜ÊÏ[ÖÙ_\™]\›ˆß_Y[˜Ý[ÛˆÌJJ^Ü™]\›ˆ™Ê˜JJJ_XÛÛœÝŒOZOO\[ÙˆOOH›[X™\ˆÌœ]\Ý
-JOÜ]™Ù][š[X]X›S›Û™JJNšKŒOJKÊOO\[ÙˆOOH›[X™\ˆÜÏËš[J
-K™[™ÕÚ]
-‹ÈŠOÚNŒ”ŒJJNÙ[˜Ý[ÛˆÌJJ^ØÛÛœÝÏY˜JJNÜ™]\›ˆ™ÊÊJË˜[Y\Ë›X\
-
-ËÊOO“ŒJËËœÜ]Ø×JJJ_XÛÛœÝYO^Ý\ÝšŒK\œÙNÌKÜ™X]U˜[œÙ›Ü›Y\ŽÌKÙ][š[X]X›S›Û™N“Ì_NÙ[˜Ý[ÛˆÝJKËŠ^Ü™]\›ˆ	‰ŠŠÏLJKŒI‰Š‹OLJKKÍÚJÊËZJJŠœŽœKÌÜÎœ‹ÌÏÚJÊËZJJŠ‹ÌË\ŠJŽš_Y[˜Ý[ÛˆŒJÚYNšKØ]\˜][ÛŽœËYÚ™\ÜÎœ‹[N›ßJ^ÚKÏLÍŒËÏLL‹ÏLLÛ]ÏLLLÚYŠ\ÊXÏYZ\ŽÙ[Ù^ØÛÛœÝO\OÜŠŠJÜÊNœŠÜË\ŠœËLŠœ‹^NØÏUÝJKJÌKÌÊKUÝJKJKUÝJKKLKÌÊ_\™]\›žÜ™Y“X]œ›Ý[™
-ÊŒMJKÜ™Y[Ž“X]œ›Ý[™
-
-ŒMJK›YN“X]œ›Ý[™
-
-ŒMJK[N›ß_Y[˜Ý[ÛˆœŠKÊ^Ü™]\›ˆOœŒÜÎš_XÛÛœÝJKËŠOOšJÊËZJJœ‹	OJKËŠOOžØÛÛœÝÏZJšKÏ\ŠŠÊœË[ÊJÛÎÜ™]\›ˆÏÌ“X]œÜ\
-Ê_KLOVÚËZKWKŒOZOO•LK™š[™
-ÏOœË\Ý
-JJNÙ[˜Ý[Ûˆ\
-J^ØÛÛœÝÏUŒJJNÚYŠ\Ê\™]\›ˆLNÛ]\Ëœ\œÙJJNÜ™]\›ˆÏOO[I‰Š^ŒJŠJKŸXÛÛœÝœJKÊOOžØÛÛœÝP\
-JKÏP\
-ÊNÚYŠ\Ÿ[Ê\™]\›ˆœŠKÊNØÛÛœÝÏ^Ë‹‹œŸNÜ™]\›ˆOŠËœ™YIJ‹œ™YËœ™Y
-KË™Ü™Y[IJ‹™Ü™Y[‹Ë™Ü™Y[‹
-KË˜›YOIJ‹˜›YKË˜›YK
-KË˜[OT
-‹˜[KË˜[K
-KZK˜[œÙ›Ü›JÊJ_KÏ[™]ÈÙ]
-È››Û™H‹šY[ˆ—JNÙ[˜Ý[ÛˆŒJKÊ^Ü™]\›ˆËš\ÊJOÜOœLÚNœÎœOœLOÜÎš_Y[˜Ý[ÛˆÌJKÊ^Ü™]\›ˆO”
-KËŠ_Y[˜Ý[Ûˆ˜ÊJ^Ü™]\›ˆ\[ÙˆOOH›[X™\ˆ×ÌN\[ÙˆOOHœÝš[™ÈÖ˜ÊJOÙœŽœ]\Ý
-JOÚœ’N\œ˜^Kš\Ð\œ˜^JJOÛÙÎ\[ÙˆOOH›Øš™XÝÜ]\Ý
-JOÚœ“N™œŸY[˜Ý[ÛˆÙÊKÊ^ØÛÛœÝVË‹‹šWKÏ\‹›[™ÝÏZK›X\
-
-
-OO‘˜Ê
-JÖÚJJNÜ™]\›ˆOžÙ›ÜŠ]LÚÎÚ
-ÊÊ\–ÚOXÖÚJ
-NÜ™]\›ˆŸ_Y[˜Ý[ÛˆJKÊ^ØÛÛœÝ^Ë‹‹šK‹‹œßKÏ^ßNÙ›ÜŠÛÛœÝÈ[ˆŠZVØ×HOO]›ÚY	‰œÖØ×HOO]›ÚY	‰ŠÖØ×OQ˜ÊVØ×JJVØ×KÖØ×JJNÜ™]\›ˆÏOžÙ›ÜŠÛÛœÝ[ˆÊ\–ÙO[ÖÙJÊNÜ™]\›ˆŸ_Y[˜Ý[ÛˆÌJKÊ^ØÛÛœÝV×KÏ^ØÛÛÜŽŒ˜\ŽŒ[X™\ŽŒNÙ›ÜŠ]ÏLØÏË˜[Y\Ë›[™ÝØÊÊÊ^ØÛÛœÝ\Ë\\ÖØ×KZKš[™^\ÖÙVÛÖÙWKOZK˜[Y\ÖÚOÏÌÜ–Ø×O^KÖÙJÊß\™]\›ˆŸXÛÛœÝOJKÊOOžØÛÛœÝ\YK˜Ü™X]U˜[œÙ›Ü›Y\ŠÊKÏY˜JJKÏY˜JÊNÜ™]\›ˆËš[™^\Ë˜\‹›[™ÝOOXËš[™^\Ë˜\‹›[™Ý	‰›Ëš[™^\Ë˜ÛÛÜ‹›[™ÝOOXËš[™^\Ë˜ÛÛÜ‹›[™Ý	‰›Ëš[™^\Ë›[X™\‹›[™ÝXËš[™^\Ë›[X™\‹›[™ÝÙËš\ÊJI‰ˆXË˜[Y\Ë›[™ÝËš\ÊÊI‰ˆ[Ë˜[Y\Ë›[™ÝÐŒJKÊNÜÊÙÊÌJËÊKË˜[Y\ÊKŠN™œŠKÊ_NÙ[˜Ý[ÛˆYÊKËŠ^Ü™]\›ˆ\[ÙˆOOH›[X™\ˆ‰‰\[ÙˆÏOH›[X™\ˆ‰‰\[ÙˆOH›[X™\ˆÔ
-KËŠN‘˜ÊJJKÊ_XÛÛœÝÌOZOOžØÛÛœÝÏJÝ[Y\Ý[\œŸJOOšJŠNÜ™]\›žÜÝ\ŠHL
-OO“\]JËŠKÝÜŠ
-OO–›ŠÊK›ÝÎŠ
-OO›™Kš\Ô›ØÙ\ÜÚ[™ÏÛ™K[Y\Ý[\›ÙK››ÝÊ
-__KÙÏJKËLL
-OOžÛ]ÏHˆŽØÛÛœÝÏSX]›X^
-X]œ›Ý[™
-ËÜŠKŠNÙ›ÜŠ]LÙÎÙ
-ÊÊ[ÊÏSX]œ›Ý[™
-JÊËLJJJŒYM
-KÌYM
-È‹ŽÜ™]\›˜[™X\Š	ÛËœÝXœÝš[™ÊË›[™ÝLŠ_JXKL™MÙ[˜Ý[Ûˆ˜ÊJ^Û]ÏLØÛÛœÝMLÛ]ÏZK›™^
-ÊNÙ›ÜŠÈ[Ë™Û™I‰œÏŽÊ\ÊÏ\‹ÏZK›™^
-ÊNÜ™]\›ˆÏZÌKÌœßY[˜Ý[ÛˆLJKÏLLŠ^ØÛÛœÝÏ\ŠË‹‹šKÙ^Yœ˜[Y\Î–Ì×_JKÏSX]›Z[Š˜ÊÊKŠNÜ™]\›žÝ\NˆšÙ^Yœ˜[Y\È‹X\ÙN™O›Ë›™^
-Ê™
-K˜[YKÜË\˜][ÛŽ•™JÊ__XÛÛœÝ^ÜÝY™›™\ÜÎŒL[\[™ÎŒLX\ÜÎŒK™[ØÚ]NŒ\˜][ÛŽŽ›Ý[˜ÙN‹ŒËš\ÝX[\˜][ÛŽ‹ŒË™\ÝÜYYžÙÜ˜[[\Ž‹ŒKY˜][ŒŸK™\Ý[NžÙÜ˜[[\Ž‹ŒKY˜][‹_KZ[‘\˜][ÛŽ‹ŒKX^\˜][ÛŽŒLZ[‘[\[™Î‹ŒKX^[\[™ÎŒ_NÙ[˜Ý[ÛˆXÊKÊ^Ü™]\›ˆJ“X]œÜ\
-K\ÊœÊ_XÛÛœÝLOLLŽÙ[˜Ý[ÛˆJKËŠ^Û]Ï\ŽÙ›ÜŠ]ÏLNØÏLNØÊÊÊ[Ï[ËZJÊKÜÊÊNÜ™]\›ˆßXÛÛœÝ]OKŒNÙ[˜Ý[ÛˆJÙ\˜][ÛŽšOS™\˜][Û‹›Ý[˜ÙNœÏS˜›Ý[˜ÙK™[ØÚ]NœS™[ØÚ]KX\ÜÎ›ÏS›X\ÜßJ^Û]ËLK\ÎÚRYJ›Z[‘[\[™Ë›X^[\[™Ë
-KORYJ›Z[‘\˜][Û‹›X^\˜][Û‹™JJJKOÊÏ\OžØÛÛœÝ\
-š]ŠšK]‹\‹O[XÊ
-KÏSX]™^
-XŠNÜ™]\›ˆ]KUÕJßK\OžØÛÛœÝ\
-š
-šKXŠœŠÜ‹OSX]œÝÊŠJ“X]œÝÊŠJšKÏSX]™^
-XŠK[XÊX]œÝÊŠK
-NÜ™]\›ŠXÊ
-JÒ]OŒËLNŒJJŠ
-UJJÊKÒJNŠÏ\OžØÛÛœÝSX]™^
-\
-šJKJ\ŠJšJÌNÜ™]\›‹R]JÝŠ˜ŸK\OžØÛÛœÝSX]™^
-\
-šJKJ‹\
-JŠJšJNÜ™]\›ˆŠ˜ŸJNØÛÛœÝOMKÚKVJËJNÚYŠOQYJJK\Ó˜SŠ
-J\™]\›žÜÝY™›™\ÜÎ“œÝY™›™\ÜË[\[™Î“™[\[™Ë\˜][ÛŽš_NÞØÛÛœÝSX]œÝÊŠJ›ÎÜ™]\›žÜÝY™›™\ÜÎœ[\[™Îš
-ŒŠ“X]œÜ\
-Êœ
-K\˜][ÛŽš___XÛÛœÝŒOVÈ™\˜][Ûˆ‹˜›Ý[˜ÙH—KÌOVÈœÝY™›™\ÜÈ‹™[\[™È‹›X\ÜÈ—NÙ[˜Ý[Ûˆ\
-KÊ^Ü™]\›ˆËœÛÛYJOšVÜ—HOO]›ÚY
-_Y[˜Ý[ÛˆLJJ^Û]Ï^Ý™[ØÚ]N“™[ØÚ]KÝY™›™\ÜÎ“œÝY™›™\ÜË[\[™Î“™[\[™ËX\ÜÎ“›X\ÜË\Ô™\ÛÛ™Yœ›ÛQ\˜][ÛŽˆLK‹‹š_NÚYŠQ\
-KÌJI‰‘\
-KŒJJZYŠË™[ØÚ]OLKš\ÝX[\˜][ÛŠ^ØÛÛœÝZKš\ÝX[\˜][Û‹ÏLŠ“X]”KÊŠŒKŒŠKÏ[Ê›ËLŠ’YJŒKKKJK˜›Ý[˜Ù_
-JJ“X]œÜ\
-ÊNÜÏ^Ë‹‹œËX\ÜÎ“›X\ÜËÝY™›™\ÜÎ˜Ë[\[™Î™_Y[Ù^ØÛÛœÝTJË‹‹šK™[ØÚ]NŒJNÜÏ^Ë‹‹œË‹‹œ‹X\ÜÎ“›X\ÜßKËš\Ô™\ÛÛ™Yœ›ÛQ\˜][ÛHL\™]\›ˆßY[˜Ý[ÛˆŠOSš\ÝX[\˜][Û‹ÏS˜›Ý[˜ÙJ^ØÛÛœÝ]\[ÙˆHOH›Øš™XÝÞÝš\ÝX[\˜][ÛŽšKÙ^Yœ˜[Y\Î–ÌWK›Ý[˜ÙNœßNšNÛ]Ü™\ÝÜYY›Ë™\Ý[N˜ßO\ŽØÛÛœÝ\‹šÙ^Yœ˜[Y\ÖÌK\‹šÙ^Yœ˜[Y\ÖÜ‹šÙ^Yœ˜[Y\Ë›[™ÝLWKO^ÙÛ™NˆLK˜[YN™KÜÝY™›™\ÜÎž[\[™ÎœX\ÜÎ‹\˜][ÛŽ˜‹™[ØÚ]N•\Ô™\ÛÛ™Yœ›ÛQ\˜][ÛŽ•_OTLJË‹‹œ‹™[ØÚ]N‹U™J‹™[ØÚ]_
-_JKÏU\ÊŠ“X]œÜ\
-
-ŠJKZYÏU™JX]œÜ\
-ÝŠJKOSX]˜XœÊŠONÛß
-Ï\OÓœ™\ÝÜYY™Ü˜[[\Ž“œ™\ÝÜYY™Y˜][
-Kß
-Ï\OÓœ™\Ý[K™Ü˜[[\Ž“œ™\Ý[K™Y˜][
-NÛ]ËË‹]NÚYŠJV[XÊË
-KJÊÒ
-‘Ê•ŠKÖ‹ÏZ]OžØÛÛœÝ]SX]™^
-R
-‘Êš]
-NÜ™]\›ˆ]]
-Š
-“X]œÚ[ŠŠš]
-JÕŠ“X]˜ÛÜÊŠš]
-J_K]R
-‘Ê›
-ÕŠ–‹OR
-‘Ê•‹[
-–‹ÏZ]O“X]™^
-R
-‘Êš]
-JŠ]
-“X]œÚ[ŠŠš]
-JÔJ“X]˜ÛÜÊŠš]
-JNÙ[ÙHYŠOOLJ^×Ï]]OšSX]™^
-QÊ]
-JŠŠÊÊÑÊ•ŠJ]
-NØÛÛœÝ]PÊÑÊ•ŽÚÏ]]O“X]™^
-QÊ]
-JŠÊš]
-]PÊ_Y[Ù^ØÛÛœÝ]QÊ“X]œÜ\
-
-’LJN×ÏSÝOžØÛÛœÝ]SX]™^
-R
-‘Ê“Ý
-KSX]›Z[Š]
-“ÝÌ
-NÜ™]\›ˆP]
-Š
-ÊÒ
-‘Ê•ŠJ“X]œÚ[š
-ŠJÚ]
-•Š“X]˜ÛÜÚ
-ŠJKÚ]NØÛÛœÝ]JÊÒ
-‘Ê•ŠKÚ]R
-‘Ê]UŠš]R
-‘Ê•‹]]
-š]ÚÏSÝOžØÛÛœÝ]SX]™^
-R
-‘Ê“Ý
-KSX]›Z[Š]
-“ÝÌ
-NÜ™]\›ˆ]
-Š
-“X]œÚ[š
-ŠJÖ
-“X]˜ÛÜÚ
-ŠJ__XÛÛœÝ^ØØ[Ý[]Y\˜][ÛŽ•I‰˜Ÿ[™[ØÚ]Nš]O‘YJÊ]
-JK™^š]OžÚYŠUI‰’J^ØÛÛœÝSX]™^
-R
-‘Êš]
-KSX]œÚ[ŠŠš]
-KÝSX]˜ÛÜÊŠš]
-K]ZZ
-Š
-–
-ÕŠ“Ý
-KQYJ
-Š]
-–
-ÔJ“Ý
-JNÜ™]\›ˆK™Û™OSX]˜XœÊŠO[É‰“X]˜XœÊP]
-OXËK˜[YO^K™Û™OÚ]_XÛÛœÝ]WÊ]
-NÚYŠJ^K™Û™OZ]XŽÙ[Ù^ØÛÛœÝQYJÊ]
-JNÞK™Û™OSX]˜XœÊ
-O[É‰“X]˜XœÊ]]
-OXß\™]\›ˆK˜[YO^K™Û™OÚ]_KÔÝš[™ÎŠ
-OOžØÛÛœÝ]SX]›Z[Š˜Ê
-KŠK]XÙÊO››™^
-]
-š
-K˜[YK]Ì
-NÜ™]\›ˆ]
-È›\ÈŠÝ]KÕ˜[œÚ][ÛŽŠ
-OOžß_NÜ™]\›ˆY‹˜\UÓÜ[ÛœÏZOOžØÛÛœÝÏVLJKLŠNÜ™]\›ˆK™X\ÙO\Ë™X\ÙKK™\˜][ÛQYJË™\˜][ÛŠKK\OHšÙ^Yœ˜[Y\È‹_NØÛÛœÝŒOMNÙ[˜Ý[Ûˆ™ÊKËŠ^ØÛÛœÝÏSX]›X^
-ËQŒK
-NÜ™]\›ˆJ‹ZJÊKË[Ê_Y[˜Ý[ÛˆÊÚÙ^Yœ˜[Y\ÎšK™[ØÚ]NœÏLÝÙ\ŽœKŽ[YPÛÛœÝ[›ÏLÌK›Ý[˜ÙQ[\[™Î˜ÏLL›Ý[˜ÙTÝY™›™\ÜÎ™ML[ÙYžU\™Ù]šZ[ŽžKX^ž™\Ý[NœKK™\ÝÜYYŸJ^ØÛÛœÝZVÌK^ÙÛ™NˆLK˜[YN˜ŸKOTOOžHOO]›ÚY	‰”O_OO]›ÚY	‰”OžÏTOOžOOO]›ÚYÞžOO]›ÚYX]˜XœÊKTJOX]˜XœÊTJOÞNžÛ]\ŠœÎØÛÛœÝXŠÒÏZOO]›ÚYÕŽš
-ŠNÑÈOOU‰‰ŠQËXŠNØÛÛœÝOTOO‹R
-“X]™^
-TKÛÊKÏTOO‘ÊÜJJKÏTOOžØÛÛœÝ\JJK]WÊJNÕ™Û™OSX]˜XœÊ
-O\˜[YOU™Û™OÑÎš]NÛ]‹ØÛÛœÝ]TOOžÕJ˜[YJI‰ŠTKYŠÚÙ^Yœ˜[Y\Î–Õ˜[YKÊ˜[YJWK™[ØÚ]N™™ÊËK˜[YJK[\[™Î˜ËÝY™›™\ÜÎ™™\Ý[Nœ™\ÝÜYYŸJJ_NÜ™]\›ˆ]
-
-KØØ[Ý[]Y\˜][ÛŽ›[™^”OOžÛ]HLNÜ™]\›ˆ[	‰–OO]›ÚY	‰ŠHLÊJK]
-JJKˆOO]›ÚY	‰”OVÛ›™^
-KVŠNŠ[	‰šÊJK
-___Y[˜Ý[ÛˆŒJKËŠ^ØÛÛœÝÏV×KÏ\Ÿ‹›Z^YËZK›[™ÝLNÙ›ÜŠ]LÚÚ
-ÊÊ^Û]OXÊVÚKVÚ
-ÌWJNÚYŠÊ^ØÛÛœÝP\œ˜^Kš\Ð\œ˜^JÊOÜÖÚ_™NœÎÞO]ÜÊJ_[Ëœ\Ú
-J_\™]\›ˆßY[˜Ý[ÛˆÌJKËØÛ[\œHLX\ÙN›ËZ^\Ž˜ßO^ßJ^ØÛÛœÝZK›[™ÝÚYŠŠOO\Ë›[™Ý
-KOOLJ\™]\›Š
-OOœÖÌNÚYŠOOL‰‰œÖÌOOO\ÖÌWJ\™]\›Š
-OOœÖÌWNØÛÛœÝZVÌOOOZVÌWNÚVÌOšVÙLWI‰ŠOVË‹‹šWKœ™]™\œÙJ
-KÏVË‹‹œ×Kœ™]™\œÙJ
-JNØÛÛœÝORŒJËËÊK^K›[™Ý]OžÚYŠ	‰VÌJ\™]\›ˆÖÌNÛ]LÚYŠŒJY›ÜŠØK›[™ÝL‰‰ˆJVØŠÌWJNØŠÊÊNØÛÛœÝQ\ÊVØ—KVØŠÌWKŠNÜ™]\›ˆVØ—J
-_NÜ™]\›ˆÝOœ
-YJVÌKVÙLWKŠJNœY[˜Ý[Ûˆ	JKÊ^ØÛÛœÝZVÚK›[™ÝLWNÙ›ÜŠ]ÏLNÛÏ\ÎÛÊÊÊ^ØÛÛœÝÏQ\ÊËÊNÚKœ\Ú
-
-‹KÊJ__Y[˜Ý[ÛˆLJJ^ØÛÛœÝÏVÌNÜ™]\›ˆ	JËK›[™ÝLJKßY[˜Ý[ÛˆŠKÊ^Ü™]\›ˆK›X\
-OœŠœÊ_Y[˜Ý[ÛˆXŠKÊ^Ü™]\›ˆK›X\
-
-
-OOœß^JKœÜXÙJK›[™ÝLJ_Y[˜Ý[ÛˆœÊÙ\˜][ÛŽšOLÌÙ^Yœ˜[Y\ÎœË[Y\Îœ‹X\ÙN›ÏH™X\ÙR[“Ý]ŸJ^ØÛÛœÝÏ]LJÊOÛË›X\
-œ
-Nœ
-ÊK^ÙÛ™NˆLK˜[YNœÖÌ_K]Š‰‰œ‹›[™ÝOO\Ë›[™ÝÜŽ’LJÊKJKOUÌJËÙX\ÙN\œ˜^Kš\Ð\œ˜^JÊOØÎ™XŠËÊ_JNÜ™]\›žØØ[Ý[]Y\˜][ÛŽšK™^žOŠ˜[YO^J
-K™Û™O^ZK
-__XÛÛœÝ˜ZOOšHOO[[Ù[˜Ý[Ûˆ\ŠKÜ™\X]œË™\X]\NœH›ÛÜŸKËÏLJ^ØÛÛœÝZK™š[\Š˜ŠKOXÏÉ‰œˆOOH›ÛÜ‰‰œÉLOOLOÌ™›[™ÝLNÜ™]\›ˆ^_ÏOO]›ÚYÙÞWN›ßXÛÛœÝX^ÙXØ^NœË[™\XNœËÙY[Ž˜œËÙ^Yœ˜[Y\Î˜œËÜš[™Î™ŸNÙ[˜Ý[ÛˆÊJ^Ý\[ÙˆK\OOHœÝš[™È‰‰ŠK\OZX–ÚK\WJ_XÛ\ÜÈØÞØÛÛœÝXÝÜŠ
-^Ý\Ë\]Qš[š\ÚY
-
-_YÙ]š[š\ÚY
-
-^Ü™]\›ˆ\Ë—Ùš[š\ÚY]\]Qš[š\ÚY
-
-^Ý\Ë—Ùš[š\ÚY[™]È›ÛZ\ÙJÏOžÝ\Ëœ™\ÛÛ™O\ßJ_[›ÝYžQš[š\ÚY
-
-^Ý\Ëœ™\ÛÛ™J
-_][ŠËŠ^Ü™]\›ˆ\Ë™š[š\ÚY[ŠËŠ__XÛÛœÝXZOOšKÌLØÛ\ÜÈ\ˆ^[™ÈØÞØÛÛœÝXÝÜŠÊ^ÜÝ\\Š
-K\ËœÝ]OHšYH‹\ËœÝ\[YO[[\Ëš\ÔÝÜYHLK\Ë˜Ý\œ™[[YOL\ËšÛ[YO[[\Ëœ^X˜XÚÔÜYYLK\Ë™[^TÝ]O^ÙÛ™NˆLK˜[YN›ÚYK\ËœÝÜJ
-OOžØÛÛœÝÛ[Ý[Û•˜[YNœŸO]\Ë›Ü[ÛœÎÜ‰‰œ‹\]Y]OO[ÙK››ÝÊ
-I‰\ËXÚÊÙK››ÝÊ
-JK\Ëš\ÔÝÜYHL\ËœÝ]HOOHšYH‰‰Š\ËX\™ÝÛŠ
-K\Ë›Ü[ÛœË›Û”ÝÜËŠ
-J_K\Ë›Ü[ÛœÏ\Ë\Ëš[š][š[X][ÛŠ
-K\Ëœ^J
-KË˜]]Ü^OOOHLI‰\Ëœ]\ÙJ
-_Z[š][š[X][ÛŠ
-^ØÛÛœÝÛÜ[ÛœÎœßO]\ÎÚÊÊNØÛÛœÝÝ\NœXœË™\X]›ÏL™\X][^N˜ÏL™\X]\N™™[ØÚ]NšLO\ÎÛ]ÚÙ^Yœ˜[Y\Îž_O\ÎØÛÛœÝ\ŸœÎÞOOXœÉ‰\[ÙˆVÌHOH›[X™\ˆ‰‰Š\Ë›Z^Ù^Yœ˜[Y\Ï]ÜÊX‹YÊVÌKVÌWJJKOVÌLJNØÛÛœÝ^
-Ë‹‹œËÙ^Yœ˜[Y\Îž_JNÙOOH›Z\œ›Üˆ‰‰Š\Ë›Z\œ›Ü™YÙ[™\˜]Ü^
-Ë‹‹œËÙ^Yœ˜[Y\Î–Ë‹‹žWKœ™]™\œÙJ
-K™[ØÚ]N‹ZJJK˜Ø[Ý[]Y\˜][ÛOO[[	‰Š˜Ø[Ý[]Y\˜][ÛR˜Ê
-JNØÛÛœÝØØ[Ý[]Y\˜][ÛŽŸO\Ý\Ë˜Ø[Ý[]Y\˜][Û]‹\Ëœ™\ÛÛ™Y\˜][Û]ŠØË\ËÝ[\˜][Û]\Ëœ™\ÛÛ™Y\˜][ÛŠŠÊÌJKXË\Ë™Ù[™\˜]Ü\]\]U[YJÊ^ØÛÛœÝSX]œ›Ý[™
-Ë]\ËœÝ\[YJJ\Ëœ^X˜XÚÔÜYYÝ\ËšÛ[YHOO[[Ý\Ë˜Ý\œ™[[YO]\ËšÛ[YN\Ë˜Ý\œ™[[YO\Ÿ]XÚÊËHLJ^ØÛÛœÝÙÙ[™\˜]ÜŽ›ËÝ[\˜][ÛŽ˜ËZ^Ù^Yœ˜[Y\Î™Z\œ›Ü™YÙ[™\˜]ÜŽš™\ÛÛ™Y\˜][ÛŽžKØ[Ý[]Y\˜][ÛŽžO]\ÎÚYŠ\ËœÝ\[YOOO[[
-\™]\›ˆË›™^
-
-NØÛÛœÝÙ[^NœLÙ^Yœ˜[Y\Î‹™\X]˜‹™\X]\N•™\X][^N•K\NËÛ•\]N’š[˜[Ù^Yœ˜[YN•ŸO]\Ë›Ü[ÛœÎÝ\ËœÜYYŒÝ\ËœÝ\[YOSX]›Z[Š\ËœÝ\[YKÊN\ËœÜYY	‰Š\ËœÝ\[YOSX]›Z[ŠËXËÝ\ËœÜYY\ËœÝ\[YJJKÝ\Ë˜Ý\œ™[[YO\Î\Ë\]U[YJÊNØÛÛœÝÏ]\Ë˜Ý\œ™[[YK\
-Š\Ëœ^X˜XÚÔÜYYLÌN‹LJKO]\Ëœ^X˜XÚÔÜYYLÑÏ‘Ï˜ÎÝ\Ë˜Ý\œ™[[YOSX]›X^
-Ë
-K\ËœÝ]OOOH™š[š\ÚY‰‰\ËšÛ[YOOO[[	‰Š\Ë˜Ý\œ™[[YOXÊNÛ]Ï]\Ë˜Ý\œ™[[YKÏ[ÎÚYŠŠ^ØÛÛœÝOSX]›Z[Š\Ë˜Ý\œ™[[YKÊKÞNÛ]SX]™›ÛÜŠJK]TILNÈZ]	‰”OLI‰Š]LJK]OOLI‰›KKSX]›Z[ŠŠÌJK	L‰‰ŠOOHœ™]™\œÙHÊ]LKZ]I‰Š]OUKÞJJN•OOH›Z\œ›Üˆ‰‰ŠÏZ
-JKÏRYJK]
-Jž_[]ŽÜOÊ\Ë™[^TÝ]K˜[YO]–ÌK]\Ë™[^TÝ]JN–ZË›™^
-ÊK	‰ˆ\I‰Š‹˜[YOY
-‹˜[YJJNÛ]ÙÛ™N›OVŽÈ\I‰žOO[[	‰Š]\Ëœ^X˜XÚÔÜYYLÝ\Ë˜Ý\œ™[[YOXÎ\Ë˜Ý\œ™[[YOL
-NØÛÛœÝ]]\ËšÛ[YOOO[[	‰Š\ËœÝ]OOOH™š[š\ÚYŸ\ËœÝ]OOOHœ[›š[™È‰‰›
-NÜ™]\›ˆ]	‰ÈOO\É‰Š‹˜[YOP\Š‹\Ë›Ü[ÛœË‹\ËœÜYY
-JK	‰’
-‹˜[YJK]	‰\Ë™š[š\Ú
-
-KŸ][ŠËŠ^Ü™]\›ˆ\Ë™š[š\ÚY[ŠËŠ_YÙ]\˜][ÛŠ
-^Ü™]\›ˆ™J\Ë˜Ø[Ý[]Y\˜][ÛŠ_YÙ]]\˜][Û‘\˜][ÛŠ
-^ØÛÛœÝÙ[^NœÏLO]\Ë›Ü[ÛœßßNÜ™]\›ˆ\Ë™\˜][ÛŠÕ™JÊ_YÙ][YJ
-^Ü™]\›ˆ™J\Ë˜Ý\œ™[[YJ_\Ù][YJÊ^ÜÏQYJÊK\Ë˜Ý\œ™[[YO\Ë\ËœÝ\[YOOO[[\ËšÛ[YHOO[[\Ëœ^X˜XÚÔÜYYOOLÝ\ËšÛ[YO\Î\Ë™š]™\‰‰Š\ËœÝ\[YO]\Ë™š]™\‹››ÝÊ
-K\ËÝ\Ëœ^X˜XÚÔÜYY
-K\Ë™š]™\Ý\Ë™š]™\‹œÝ\
-LJNŠ\ËœÝ\[YOL\ËœÝ]OHœ]\ÙY‹\ËšÛ[YO\Ë\ËXÚÊÊJ_YÙ]Ù[™\˜]Ü•™[ØÚ]J
-^ØÛÛœÝÏ]\Ë˜Ý\œ™[[YNÚYŠÏL
-\™]\›ˆ\Ë›Ü[ÛœË™[ØÚ]_ÚYŠ\Ë™Ù[™\˜]Ü‹™[ØÚ]J\™]\›ˆ\Ë™Ù[™\˜]Ü‹™[ØÚ]JÊNØÛÛœÝ]\Ë™Ù[™\˜]Ü‹›™^
-ÊK˜[YNÜ™]\›ˆ™ÊÏO\Ë™Ù[™\˜]Ü‹›™^
-ÊK˜[YKËŠ_YÙ]ÜYY
-
-^Ü™]\›ˆ\Ëœ^X˜XÚÔÜYY\Ù]ÜYY
-Ê^ØÛÛœÝ]\Ëœ^X˜XÚÔÜYYOO\ÎÜ‰‰\Ë™š]™\‰‰\Ë\]U[YJÙK››ÝÊ
-JK\Ëœ^X˜XÚÔÜYY\Ë‰‰\Ë™š]™\‰‰Š\Ë[YOU™J\Ë˜Ý\œ™[[YJJ_\^J
-^ÚYŠ\Ëš\ÔÝÜY
-\™]\›ŽØÛÛœÝÙš]™\ŽœÏZÌKÝ\[YNœŸO]\Ë›Ü[ÛœÎÝ\Ë™š]™\Ÿ
-\Ë™š]™\\ÊÏO\ËXÚÊÊJJK\Ë›Ü[ÛœË›Û”^OËŠ
-NØÛÛœÝÏ]\Ë™š]™\‹››ÝÊ
-NÝ\ËœÝ]OOOH™š[š\ÚYÊ\Ë\]Qš[š\ÚY
-
-K\ËœÝ\[YO[ÊN\ËšÛ[YHOO[[Ý\ËœÝ\[YO[Ë]\ËšÛ[YN\ËœÝ\[Y_
-\ËœÝ\[YO\ÏÛÊK\ËœÝ]OOOH™š[š\ÚY‰‰\ËœÜYY	‰Š\ËœÝ\[YJÏ]\Ë˜Ø[Ý[]Y\˜][ÛŠK\ËšÛ[YO[[\ËœÝ]OHœ[›š[™È‹\Ë™š]™\‹œÝ\
-
-_\]\ÙJ
-^Ý\ËœÝ]OHœ]\ÙY‹\Ë\]U[YJÙK››ÝÊ
-JK\ËšÛ[YO]\Ë˜Ý\œ™[[Y_XÛÛ\]J
-^Ý\ËœÝ]HOOHœ[›š[™È‰‰\Ëœ^J
-K\ËœÝ]OH™š[š\ÚY‹\ËšÛ[YO[[Yš[š\Ú
-
-^Ý\Ë››ÝYžQš[š\ÚY
-
-K\ËX\™ÝÛŠ
-K\ËœÝ]OH™š[š\ÚY‹\Ë›Ü[ÛœË›ÛÛÛ\]OËŠ
-_XØ[˜Ù[
-
-^Ý\ËšÛ[YO[[\ËœÝ\[YOL\ËXÚÊ
-K\ËX\™ÝÛŠ
-K\Ë›Ü[ÛœË›ÛØ[˜Ù[ËŠ
-_]X\™ÝÛŠ
-^Ý\ËœÝ]OHšYH‹\ËœÝÜš]™\Š
-K\ËœÝ\[YO]\ËšÛ[YO[[\ÝÜš]™\Š
-^Ý\Ë™š]™\‰‰Š\Ë™š]™\‹œÝÜ
-
-K\Ë™š]™\]›ÚY
-_\Ø[\JÊ^Ü™]\›ˆ\ËœÝ\[YOL\ËXÚÊËL
-_X]XÚ[Y[[™JÊ^Ü™]\›ˆ\Ë›Ü[ÛœË˜[ÝÑ›][‰‰Š\Ë›Ü[ÛœË\OHšÙ^Yœ˜[Y\È‹\Ë›Ü[ÛœË™X\ÙOH›[™X\ˆ‹\Ëš[š][š[X][ÛŠ
-JK\Ë™š]™\ËœÝÜ
-
-KË›ØœÙ\™J\Ê__Y[˜Ý[ÛˆØŠJ^Ù›ÜŠ]ÏLNÜÏK›[™ÝÜÊÊÊZVÜ×OÏÊVÜ×OZVÜËLWJ_XÛÛœÝOZOOšJŒNÓX]”KXÏZOOžØÛÛœÝÏ\JX]˜][ŒŠVÌWKVÌJJNÜ™]\›ˆØÊÊ_K^ÞNK˜[œÛ]V˜[œÛ]VNKØØ[VŒØØ[VNŒËØØ[NšOOŠX]˜XœÊVÌJJÓX]˜XœÊVÌ×JJKÌ‹›Ý]NžXË›Ý]VŽžXËÚÙ]ÖšOOœJX]˜][ŠVÌWJJKÚÙ]ÖNšOOœJX]˜][ŠVÌ—JJKÚÙ]ÎšOOŠX]˜XœÊVÌWJJÓX]˜XœÊVÌ—JJKÌŸKØÏZOOŠOZILÍŒO	‰ŠJÏLÍŒ
-KJK\^XËZOO“X]œÜ\
-VÌJšVÌJÚVÌWJšVÌWJKÜZOO“X]œÜ\
-VÍJšVÍJÚVÍWJšVÍWJK˜^ÞŒL‹NŒLËŽŒM˜[œÛ]VŒL‹˜[œÛ]VNŒLË˜[œÛ]VŽŒMØØ[V‘ØØ[VNÜØØ[NšOOŠ
-JJÐÜ
-JJKÌ‹›Ý]VšOO™ØÊJX]˜][ŒŠVÍ—KVÍWJJJK›Ý]VNšOO™ØÊJX]˜][ŒŠZVÌ—KVÌJJJK›Ý]VŽ“\›Ý]N“\ÚÙ]ÖšOOœJX]˜][ŠVÍJJKÚÙ]ÖNšOOœJX]˜][ŠVÌWJJKÚÙ]ÎšOOŠX]˜XœÊVÌWJJÓX]˜XœÊVÍJJKÌŸNÙ[˜Ý[ÛˆÊJ^Ü™]\›ˆKš[˜ÛY\ÊœØØ[HŠOÌNŒY[˜Ý[Ûˆ˜ÊKÊ^ÚYŠZ_OOOH››Û™HŠ\™]\›ˆÊÊNØÛÛœÝZK›X]Ú
-×›X]š^Ù
-
-ËW™WËJÊW
-IÝJNÛ]ËÎÚYŠŠ[Ï\˜‹Ï\ŽÙ[Ù^ØÛÛœÝOZK›X]Ú
-×›X]š^
-
-ËW™WËJÊW
-IÝJNÛÏ[‹Ï^_ZYŠXÊ\™]\›ˆÊÊNØÛÛœÝ[ÖÜ×KXÖÌWKœÜ]
-‹ŠK›X\
-XŠNÜ™]\›ˆ\[ÙˆOH™[˜Ý[ÛˆÙ
-
-NšÙ_XÛÛœÝØJKÊOOžØÛÛœÝÝ˜[œÙ›Ü›NœH››Û™HŸOYÙ]ÛÛ\]YÝ[JJNÜ™]\›ˆ˜Ê‹Ê_NÙ[˜Ý[ÛˆXŠJ^Ü™]\›ˆ\œÙQ›Ø]
-Kš[J
-J_XÛÛœÝXOVÈ˜[œÙ›Ü›T\œÜXÝ]™H‹ž‹žH‹žˆ‹˜[œÛ]V‹˜[œÛ]VH‹˜[œÛ]Vˆ‹œØØ[H‹œØØ[V‹œØØ[VH‹œ›Ý]H‹œ›Ý]V‹œ›Ý]VH‹œ›Ý]Vˆ‹œÚÙ]È‹œÚÙ]Ö‹œÚÙ]ÖH—KO[™]ÈÙ]
-Ë‹‹›XKœ]›Ý][Ûˆ—JKÜZOOšOOOY_OOOY]Ø[™]ÈÙ]
-Èž‹žH‹žˆ—JK˜[XK™š[\ŠOOˆXØ‹š\ÊJJNÙ[˜Ý[ÛˆŠJ^ØÛÛœÝÏV×NÜ™]\›ˆ˜‹™›Ü‘XXÚ
-OžØÛÛœÝÏZK™Ù]˜[YJŠNÛÈOO]›ÚY	‰ŠËœ\Ú
-Ü‹Ë™Ù]
-
-WJKËœÙ]
-‹œÝ\ÕÚ]
-œØØ[HŠOÌNŒ
-J_JKßXÛÛœÝ[^ÝÚYŠÞš_KÜY[™ÓYœÏHŒ‹Y[™ÔšYÚœHŒ‹›ÞÚ^š[™Î›ßJOOžØÛÛœÝÏZK›X^ZK›Z[ŽÜ™]\›ˆÏOOH˜›Ü™\‹X›ÞØÎ˜Ë\\œÙQ›Ø]
-ÊK\\œÙQ›Ø]
-Š_KZYÚŠÞNš_KÜY[™ÕÜœÏHŒ‹Y[™Ð›ÝÛNœHŒ‹›ÞÚ^š[™Î›ßJOOžØÛÛœÝÏZK›X^ZK›Z[ŽÜ™]\›ˆÏOOH˜›Ü™\‹X›ÞØÎ˜Ë\\œÙQ›Ø]
-ÊK\\œÙQ›Ø]
-Š_KÜŠKÝÜœßJOOœ\œÙQ›Ø]
-ÊKYŠKÛYœßJOOœ\œÙQ›Ø]
-ÊK›ÝÛNŠÞNš_KÝÜœßJOOœ\œÙQ›Ø]
-ÊJÊK›X^ZK›Z[ŠKšYÚŠÞš_KÛYœßJOOœ\œÙQ›Ø]
-ÊJÊK›X^ZK›Z[ŠKŠKÝ˜[œÙ›Ü›NœßJOO˜ÊËžŠKNŠKÝ˜[œÙ›Ü›NœßJOO˜ÊËžHŠ_NÜ[‹˜[œÛ]V\[‹žÜ[‹˜[œÛ]VO\[‹žNØÛÛœÝZO[™]ÈÙ]Û]˜ÏHLKØÏHLKÏHLNÙ[˜Ý[ÛˆÊ
-^ÚYŠØÊ^ØÛÛœÝOP\œ˜^K™œ›ÛJZJK™š[\ŠÏO›Ë›™YYÓYX\Ý\™[Y[
-KÏ[™]ÈÙ]
-K›X\
-ÏO›Ë™[[Y[
-JK[™]ÈX\ÜË™›Ü‘XXÚ
-ÏOžØÛÛœÝÏZŠÊNØË›[™Ý	‰Š‹œÙ]
-ËÊKËœ™[™\Š
-J_JKK™›Ü‘XXÚ
-ÏO›Ë›YX\Ý\™R[š]X[Ý]J
-JKË™›Ü‘XXÚ
-ÏOžÛËœ™[™\Š
-NØÛÛœÝÏ\‹™Ù]
-ÊNØÉ‰˜Ë™›Ü‘XXÚ
-
-ÙJOOžÛË™Ù]˜[YJ
-OËœÙ]
-
-_J_JKK™›Ü‘XXÚ
-ÏO›Ë›YX\Ý\™Q[™Ý]J
-JKK™›Ü‘XXÚ
-ÏOžÛËœÝ\Ü[™YØÜ›ÛHOO]›ÚY	‰Ú[™ÝËœØÜ›ÛÊËœÝ\Ü[™YØÜ›ÛJ_J_TØÏHLK˜ÏHLKZK™›Ü‘XXÚ
-OOšK˜ÛÛ\]JÊJKZK˜ÛX\Š
-_Y[˜Ý[ÛˆYÊ
-^ÞZK™›Ü‘XXÚ
-OOžÚKœ™XYÙ^Yœ˜[Y\Ê
-KK›™YYÓYX\Ý\™[Y[	‰ŠØÏHL
-_J_Y[˜Ý[ÛˆŠ
-^ÕÏHLYÊ
-KÊ
-KÏHL_XÛ\ÜÈ	ÞØÛÛœÝXÝÜŠË‹ËËHLJ^Ý\ËœÝ]OHœ[™[™È‹\Ëš\Ð\Þ[˜ÏHLK\Ë›™YYÓYX\Ý\™[Y[HLK\Ë[œ™\ÛÛ™YÙ^Yœ˜[Y\ÏVË‹‹œ×K\Ë›ÛÛÛ\]O\‹\Ë›˜[YO[Ë\Ë›[Ý[Û•˜[YOXË\Ë™[[Y[Y\Ëš\Ð\Þ[˜ÏZ\ØÚY[T™\ÛÛ™J
-^Ý\ËœÝ]OHœØÚY[Y‹\Ëš\Ð\Þ[˜ÏÊZK˜Y
-\ÊK˜ß
-˜ÏHLœ™XY
-YÊKœ™\ÛÛ™RÙ^Yœ˜[Y\ÊÊJJNŠ\Ëœ™XYÙ^Yœ˜[Y\Ê
-K\Ë˜ÛÛ\]J
-J_\™XYÙ^Yœ˜[Y\Ê
-^ØÛÛœÝÝ[œ™\ÛÛ™YÙ^Yœ˜[Y\ÎœË˜[YNœ‹[[Y[›Ë[Ý[Û•˜[YN˜ßO]\ÎÚYŠÖÌOOO[[
-^ØÛÛœÝXÏË™Ù]
-
-K\ÖÜË›[™ÝLWNÚYŠOO]›ÚY
-\ÖÌOYÙ[ÙHYŠÉ‰œŠ^ØÛÛœÝO[Ëœ™XY˜[YJ‹
-NÞHO[[	‰ŠÖÌO^J_\ÖÌOOO]›ÚY	‰ŠÖÌOZ
-KÉ‰™OO]›ÚY	‰˜ËœÙ]
-ÖÌJ_\ØŠÊ_\Ù]š[˜[Ù^Yœ˜[YJ
-^ß[YX\Ý\™R[š]X[Ý]J
-^ß\™[™\‘[™Ý[\Ê
-^ß[YX\Ý\™Q[™Ý]J
-^ßXÛÛ\]JÏHLJ^Ý\ËœÝ]OH˜ÛÛ\]H‹\Ë›ÛÛÛ\]J\Ë[œ™\ÛÛ™YÙ^Yœ˜[Y\Ë\Ë™š[˜[Ù^Yœ˜[YKÊKZK™[]J\Ê_XØ[˜Ù[
-
-^Ý\ËœÝ]OOOHœØÚY[Y‰‰ŠZK™[]J\ÊK\ËœÝ]OHœ[™[™ÈŠ_\™\Ý[YJ
-^Ý\ËœÝ]OOOHœ[™[™È‰‰\ËœØÚY[T™\ÛÛ™J
-__XÛÛœÝXZOOšKœÝ\ÕÚ]
-‹KHŠNÙ[˜Ý[ÛˆÊKËŠ^ÛXŠÊOÚKœÝ[KœÙ]›Ü\JËŠNšKœÝ[VÜ×O\ŸXÛÛœÝ^ßNÙ[˜Ý[ÛˆYÊKÊ^ØÛÛœÝ\^JJNÜ™]\›Š
-OOœ–Ü×OÏÜŠ
-_XÛÛœÝX^YÊ
-
-OOÚ[™ÝË”ØÜ›Û[Y[[™HOO]›ÚYœØÜ›Û[Y[[™HŠKÙÏ^YÊ
-
-OOžÝž^ÙØÝ[Y[˜Ü™X]Q[[Y[
-™]ˆŠK˜[š[X]JÛÜXÚ]NŒKÙX\Ú[™Îˆ›[™X\ŠJHŸJ_XØ]ÚÜ™]\›ˆL_\™]\›ˆLK›[™X\‘X\Ú[™ÈŠKÜÏJÚKË‹×JOO˜ÝXšXËX™^šY\Š	Ú_K	ÜßK	ÜŸK	ÛßJXœ^Û[™X\Žˆ›[™X\ˆ‹X\ÙNˆ™X\ÙH‹X\ÙR[Žˆ™X\ÙKZ[ˆ‹X\ÙSÝ]ˆ™X\ÙK[Ý]‹X\ÙR[“Ý]ˆ™X\ÙKZ[‹[Ý]‹Ú\˜Ò[Ž™ÜÊÌKMKWJKÚ\˜ÓÝ]™ÜÊËMKKWJK˜XÚÒ[Ž™ÜÊËŒÌKŒK‹KNWJK˜XÚÓÝ]™ÜÊËŒÌËKLËŽKŽNWJ_NÙ[˜Ý[ÛˆÊKÊ^ÚYŠJ\™]\›ˆ\[ÙˆOOH™[˜Ý[ÛˆÙÙÊ
-OØÙÊKÊNˆ™X\ÙK[Ý]ŽÊJOÙÜÊJN\œ˜^Kš\Ð\œ˜^JJOÚK›X\
-OžÊ‹Ê_œ™X\ÙSÝ]
-N”œÚW_Y[˜Ý[ÛˆØŠKË‹Ù[^N›ÏL\˜][ÛŽ˜ÏLÌ™\X]™L™\X]\NšH›ÛÜ‹X\ÙNžOH™X\ÙSÝ]‹[Y\ÎžO^ßK]›ÚY
-^ØÛÛœÝ^ÖÜ×NœŸNÞ	‰Š‹›Ù™œÙ]^
-NØÛÛœÝ^ÊKÊNÐ\œ˜^Kš\Ð\œ˜^JŠI‰Š‹™X\Ú[™ÏXŠNØÛÛœÝ^Ù[^N›Ë\˜][ÛŽ˜ËX\Ú[™Î\œ˜^Kš\Ð\œ˜^JŠOÈ›[™X\ˆŽ˜‹š[ˆ˜›Ý‹]\˜][ÛœÎ™
-ÌK\™XÝ[ÛŽšOOHœ™]™\œÙHÈ˜[\›˜]HŽˆ››Ü›X[ŸNÜ™]\›ˆ	‰ŠœÙ]YÑ[[Y[\
-KK˜[š[X]J‹
-_Y[˜Ý[Ûˆ™ÊJ^Ü™]\›ˆ\[ÙˆOOH™[˜Ý[Ûˆ‰‰ˆ˜\UÓÜ[ÛœÈš[ˆ_Y[˜Ý[ÛˆŠÝ\NšK‹‹œßJ^Ü™]\›ˆ™ÊJI‰™ÙÊ
-OÚK˜\UÓÜ[ÛœÊÊNŠË™\˜][ÛÏÊË™\˜][ÛLÌ
-KË™X\ÙOÏÊË™X\ÙOH™X\ÙSÝ]ŠKÊ_XÛ\ÜÈ™È^[™ÈØÞØÛÛœÝXÝÜŠÊ^ÚYŠÝ\\Š
-K\Ë™š[š\ÚY[YO[[\Ëš\ÔÝÜYHLK\Ë›X[X[Ý\[YO[[\Ê\™]\›ŽØÛÛœÝÙ[[Y[œ‹˜[YN›ËÙ^Yœ˜[Y\Î˜ËÙ]YÑ[[Y[™[ÝÑ›][ŽšHLKš[˜[Ù^Yœ˜[YNžKÛÛÛ\]NžO\ÎÝ\Ëš\ÔÙ]YÑ[[Y[HHY\Ë˜[ÝÑ›][Z\Ë›Ü[ÛœÏ\ËŠ\[ÙˆË\HOHœÝš[™ÈŠNØÛÛœÝ^ŠÊNÝ\Ë˜[š[X][ÛYØŠ‹ËË
-K˜]]Ü^OOOHLI‰\Ë˜[š[X][Û‹œ]\ÙJ
-K\Ë˜[š[X][Û‹›Û™š[š\ÚJ
-OOžÚYŠ\Ë™š[š\ÚY[YO]\Ë[YKY
-^ØÛÛœÝP\ŠË\Ë›Ü[ÛœËK\ËœÜYY
-NÝ\Ë\]S[Ý[Û•˜[YI‰\Ë\]S[Ý[Û•˜[YJŠKÊ‹ËŠK\Ë˜[š[X][Û‹˜Ø[˜Ù[
-
-_^ËŠ
-K\Ë››ÝYžQš[š\ÚY
-
-__\^J
-^Ý\Ëš\ÔÝÜY
-\Ë›X[X[Ý\[YO[[\Ë˜[š[X][Û‹œ^J
-K\ËœÝ]OOOH™š[š\ÚY‰‰\Ë\]Qš[š\ÚY
-
-J_\]\ÙJ
-^Ý\Ë˜[š[X][Û‹œ]\ÙJ
-_XÛÛ\]J
-^Ý\Ë˜[š[X][Û‹™š[š\ÚËŠ
-_XØ[˜Ù[
-
-^Ýž^Ý\Ë˜[š[X][Û‹˜Ø[˜Ù[
-
-_XØ]Úß_\ÝÜ
-
-^ÚYŠ\Ëš\ÔÝÜY
-\™]\›ŽÝ\Ëš\ÔÝÜYHLØÛÛœÝÜÝ]NœßO]\ÎÜÏOOHšYHŸÏOOH™š[š\ÚYŸ
-\Ë\]S[Ý[Û•˜[YOÝ\Ë\]S[Ý[Û•˜[YJ
-N\Ë˜ÛÛ[Z]Ý[\Ê
-K\Ëš\ÔÙ]YÑ[[Y[\Ë˜Ø[˜Ù[
-
-J_XÛÛ[Z]Ý[\Ê
-^ØÛÛœÝÏ]\Ë›Ü[ÛœÏË™[[Y[È]\Ëš\ÔÙ]YÑ[[Y[	‰œÏËš\ÐÛÛ›™XÝY	‰\Ë˜[š[X][Û‹˜ÛÛ[Z]Ý[\ÏËŠ
-_YÙ]\˜][ÛŠ
-^ØÛÛœÝÏ]\Ë˜[š[X][Û‹™Y™™XÝË™Ù]ÛÛ\]Y[Z[™ÏËŠ
-K™\˜][ÛŸÜ™]\›ˆ™J[X™\ŠÊJ_YÙ]]\˜][Û‘\˜][ÛŠ
-^ØÛÛœÝÙ[^NœÏLO]\Ë›Ü[ÛœßßNÜ™]\›ˆ\Ë™\˜][ÛŠÕ™JÊ_YÙ][YJ
-^Ü™]\›ˆ™J[X™\Š\Ë˜[š[X][Û‹˜Ý\œ™[[YJ_
-_\Ù][YJÊ^ØÛÛœÝ]\Ë™š[š\ÚY[YHOO[[Ý\Ë›X[X[Ý\[YO[[\Ë™š[š\ÚY[YO[[\Ë˜[š[X][Û‹˜Ý\œ™[[YOQYJÊK‰‰\Ë˜[š[X][Û‹œ]\ÙJ
-_YÙ]ÜYY
-
-^Ü™]\›ˆ\Ë˜[š[X][Û‹œ^X˜XÚÔ˜]_\Ù]ÜYY
-Ê^ÜÏ	‰Š\Ë™š[š\ÚY[YO[[
-K\Ë˜[š[X][Û‹œ^X˜XÚÔ˜]O\ßYÙ]Ý]J
-^Ü™]\›ˆ\Ë™š[š\ÚY[YHOO[[È™š[š\ÚYŽ\Ë˜[š[X][Û‹œ^TÝ]_YÙ]Ý\[YJ
-^Ü™]\›ˆ\Ë›X[X[Ý\[YOÏÓ[X™\Š\Ë˜[š[X][Û‹œÝ\[YJ_\Ù]Ý\[YJÊ^Ý\Ë›X[X[Ý\[YO]\Ë˜[š[X][Û‹œÝ\[YO\ßX]XÚ[Y[[™JÝ[Y[[™NœË˜[™ÙTÝ\œ‹˜[™ÙQ[™›ËØœÙ\™N˜ßJ^Ü™]\›ˆ\Ë˜[ÝÑ›][‰‰\Ë˜[š[X][Û‹™Y™™XÝË\]U[Z[™ÊÙX\Ú[™Îˆ›[™X\ˆŸJK\Ë˜[š[X][Û‹›Û™š[š\Ú[[É‰žXŠ
-OÊ\Ë˜[š[X][Û‹[Y[[™O\Ë‰‰Š\Ë˜[š[X][Û‹œ˜[™ÙTÝ\\ŠKÉ‰Š\Ë˜[š[X][Û‹œ˜[™ÙQ[™[ÊK™JN˜Ê\Ê__XÛÛœÝÙÏ^Ø[XÚ\]N’žK˜XÚÒ[“Ý]‘žKÚ\˜Ò[“Ý]‰_NÙ[˜Ý[Ûˆ˜ŠJ^Ü™]\›ˆH[ˆÙßY[˜Ý[Ûˆ˜ŠJ^Ý\[ÙˆK™X\ÙOOHœÝš[™È‰‰˜ŠK™X\ÙJI‰ŠK™X\ÙOTÙÖÚK™X\ÙWJ_XÛÛœÝÏLLØÛ\ÜÈØˆ^[™È™ÞØÛÛœÝXÝÜŠÊ^Ø˜ŠÊKÊÊKÝ\\ŠÊKËœÝ\[YHOO]›ÚY	‰œË˜]]Ü^HOOHLI‰Š\ËœÝ\[YO\ËœÝ\[YJK\Ë›Ü[ÛœÏ\ß]\]S[Ý[Û•˜[YJÊ^ØÛÛœÝÛ[Ý[Û•˜[YNœ‹Û•\]N›ËÛÛÛ\]N˜Ë[[Y[™‹‹šO]\Ë›Ü[ÛœÎÚYŠ\Š\™]\›ŽÚYŠÈOO]›ÚY
-^Ü‹œÙ]
-ÊNÜ™]\›ŸXÛÛœÝO[™]È\ŠË‹‹š]]Ü^NˆL_JKSX]›X^
-ËÙK››ÝÊ
-K]\ËœÝ\[YJKRYJË]ÊK^KœØ[\J
-K˜[YKÛ˜[YN˜ŸO]\Ë›Ü[ÛœÎÙ	‰˜‰‰œÊ‹ŠK‹œÙ]Ú]™[ØÚ]JKœØ[\JX]›X^
-\
-JK˜[YK‹
-KKœÝÜ
-
-__XÛÛœÝœJKÊOOœÏOOHž’[™^ÈLNˆHJ\[ÙˆOOH›[X™\ˆŸ\œ˜^Kš\Ð\œ˜^JJ_\[ÙˆOOHœÝš[™È‰‰ŠYK\Ý
-J_OOOHŒŠI‰ˆZKœÝ\ÕÚ]
-\›
-ŠJNÙ[˜Ý[ÛˆŠJ^ØÛÛœÝÏZVÌNÚYŠK›[™ÝOOLJ\™]\›ˆLÙ›ÜŠ]LÜK›[™ÝÜŠÊÊZYŠVÜ—HOO\Ê\™]\›ˆLY[˜Ý[ÛˆXŠKË‹Ê^ØÛÛœÝÏZVÌNÚYŠÏOO[[
-\™]\›ˆLNÚYŠÏOOH™\Ü^HŸÏOOHš\ÚXš[]HŠ\™]\›ˆLØÛÛœÝZVÚK›[™ÝLWKSœ
-ËÊKOSœ
-ÊNÜ™]\›ˆZ^OÈLN•ŠJ_
-OOHœÜš[™ÈŸ™ÊŠJI‰›ßY[˜Ý[ÛˆXÊJ^ÚK™\˜][ÛLK\OHšÙ^Yœ˜[Y\ÈŸXÛÛœÝÏ[™]ÈÙ]
-È›ÜXÚ]H‹˜Û\]‹™š[\ˆ‹˜[œÙ›Ü›H‹˜˜XÚÙÜ›Ý[™ÛÛÜˆ—JK˜K×ŠÎ›ÚÛÚÚÛXŸXŸÚÛÛÜŸÛÛÜ‹[Z^YÚY\šÊW
-ÎÙ[˜Ý[ÛˆXŠJ^Ù›ÜŠ]ÏLÜÏK›[™ÝÜÊÊÊZYŠ\[ÙˆVÜ×OOHœÝš[™È‰‰š˜‹\Ý
-VÜ×JJ\™]\›ˆLÜ™]\›ˆL_XÛÛœÝX[™]ÈÙ]
-È˜ÛÛÜˆ‹˜˜XÚÙÜ›Ý[™ÛÛÜˆ‹›Ý][™PÛÛÜˆ‹™š[‹œÝ›ÚÙH‹˜›Ü™\ÛÛÜˆ‹˜›Ü™\•ÜÛÛÜˆ‹˜›Ü™\”šYÚÛÛÜˆ‹˜›Ü™\›ÝÛPÛÛÜˆ‹˜›Ü™\“YÛÛÜˆ—JK\^J
-
-OO“Øš™XÝš\ÓÝÛ”›Ü\K˜Ø[
-[[Y[œ›ÝÝ\K˜[š[X]HŠJNÙ[˜Ý[ÛˆØŠJ^ØÛÛœÝÛ[Ý[Û•˜[YNœË˜[YNœ‹™\X][^N›Ë™\X]\N˜Ë[\[™Î™\NšÙ^Yœ˜[Y\Îž_OZK\ÏË›ÝÛ™\Ë˜Ý\œ™[ÚYŠJ[œÝ[˜Ù[ÙˆS[[Y[
-I‰ˆJ[œÝ[˜Ù[ÙˆÕ‘Ñ[[Y[
-J\™]\›ˆLNØÛÛœÝÛÛ•\]Nœ˜[œÙ›Ü›U[\]NŸO\Ë›ÝÛ™\‹™Ù]›ÜÊ
-NÜ™]\›ˆŠ
-I‰œ‰‰ŠËš\ÊŠ_X‹š\ÊŠI‰‘XŠJJI‰ŠˆOOH˜[œÙ›Ü›HŸ]ŠI‰ˆ\	‰ˆ[É‰˜ÈOOH›Z\œ›Üˆ‰‰™OOL	‰šOOHš[™\XHŸXÛÛœÝØMØÛ\ÜÈ˜ˆ^[™ÈØÞØÛÛœÝXÝÜŠØ]]Ü^NœÏHL[^NœL\N›ÏHšÙ^Yœ˜[Y\È‹™\X]˜ÏL™\X][^N™L™\X]\NšH›ÛÜ‹Ù^Yœ˜[Y\ÎžK˜[YNž[Ý[Û•˜[YNœ[[Y[‹‹‹˜ŸJ^ÜÝ\\Š
-K\ËœÝÜJ
-OOžÝ\Ë—Ø[š[X][Û‰‰Š\Ë—Ø[š[X][Û‹œÝÜ
-
-K\ËœÝÜ[Y[[™OËŠ
-JK\ËšÙ^Yœ˜[YT™\ÛÛ™\Ë˜Ø[˜Ù[
-
-_K\Ë˜Ü™X]Y][ÙK››ÝÊ
-NØÛÛœÝ^Ø]]Ü^NœË[^Nœ‹\N›Ë™\X]˜Ë™\X][^N™™\X]\Nš˜[YNž[Ý[Û•˜[YNœ[[Y[‹‹‹˜ŸKO]Ë’Ù^Yœ˜[YT™\ÛÛ™\Ÿ	ÎÝ\ËšÙ^Yœ˜[YT™\ÛÛ™\[™]ÈJK
-ËŠOO\Ë›Û’Ù^Yœ˜[Y\Ô™\ÛÛ™Y
-ËUŠKŠK\ËšÙ^Yœ˜[YT™\ÛÛ™\ËœØÚY[T™\ÛÛ™J
-_[Û’Ù^Yœ˜[Y\Ô™\ÛÛ™Y
-Ë‹ËÊ^Ý\ËšÙ^Yœ˜[YT™\ÛÛ™\]›ÚYØÛÛœÝÛ˜[YN™\Nš™[ØÚ]NžK[^Nž\Ò[™Ù™ŽœÛ•\]NŸO[ÎÝ\Ëœ™\ÛÛ™Y][ÙK››ÝÊ
-NÛ]HLÐXŠËJ_
-HLK
-‹š[œÝ[[š[X][Ûœß^
-I‰ËŠ\ŠËËŠJKÖÌO\ÖÜË›[™ÝLWKXÊÊKËœ™\X]L
-NØÛÛœÝO^ÜÝ\[YN˜ÏÝ\Ëœ™\ÛÛ™Y]Ý\Ëœ™\ÛÛ™Y]]\Ë˜Ü™X]Y]ØÝ\Ëœ™\ÛÛ™Y]\Ë˜Ü™X]Y]\Ë˜Ü™X]Y]›ÚYš[˜[Ù^Yœ˜[YNœ‹‹‹›ËÙ^Yœ˜[Y\ÎœßKÏX‰‰ˆ\	‰ØŠJKUK›[Ý[Û•˜[YOË›ÝÛ™\Ë˜Ý\œ™[Û]ŽÚYŠÊ]ž^Õ[™]ÈØŠË‹‹•K[[Y[’J_XØ]ÚÕ[™]È\ŠJ_Y[ÙH[™]È\ŠJNÕ‹™š[š\ÚY[Š
-
-OOžÝ\Ë››ÝYžQš[š\ÚY
-
-_JK˜Ø]Ú
-™JK\Ëœ[™[™Õ[Y[[™I‰Š\ËœÝÜ[Y[[™OU‹˜]XÚ[Y[[™J\Ëœ[™[™Õ[Y[[™JK\Ëœ[™[™Õ[Y[[™O]›ÚY
-K\Ë—Ø[š[X][ÛUŸYÙ]š[š\ÚY
-
-^Ü™]\›ˆ\Ë—Ø[š[X][ÛÝ\Ë˜[š[X][Û‹™š[š\ÚY\Ë—Ùš[š\ÚY][ŠËŠ^Ü™]\›ˆ\Ë™š[š\ÚY™š[˜[JÊK[Š
-
-OOžßJ_YÙ][š[X][ÛŠ
-^Ü™]\›ˆ\Ë—Ø[š[X][ÛŸ
-\ËšÙ^Yœ˜[YT™\ÛÛ™\Ëœ™\Ý[YJ
-KŠ
-JK\Ë—Ø[š[X][ÛŸYÙ]\˜][ÛŠ
-^Ü™]\›ˆ\Ë˜[š[X][Û‹™\˜][ÛŸYÙ]]\˜][Û‘\˜][ÛŠ
-^Ü™]\›ˆ\Ë˜[š[X][Û‹š]\˜][Û‘\˜][ÛŸYÙ][YJ
-^Ü™]\›ˆ\Ë˜[š[X][Û‹[Y_\Ù][YJÊ^Ý\Ë˜[š[X][Û‹[YO\ßYÙ]ÜYY
-
-^Ü™]\›ˆ\Ë˜[š[X][Û‹œÜYYYÙ]Ý]J
-^Ü™]\›ˆ\Ë˜[š[X][Û‹œÝ]_\Ù]ÜYY
-Ê^Ý\Ë˜[š[X][Û‹œÜYY\ßYÙ]Ý\[YJ
-^Ü™]\›ˆ\Ë˜[š[X][Û‹œÝ\[Y_X]XÚ[Y[[™JÊ^Ü™]\›ˆ\Ë—Ø[š[X][ÛÝ\ËœÝÜ[Y[[™O]\Ë˜[š[X][Û‹˜]XÚ[Y[[™JÊN\Ëœ[™[™Õ[Y[[™O\Ë
-
-OO\ËœÝÜ
-
-_\^J
-^Ý\Ë˜[š[X][Û‹œ^J
-_\]\ÙJ
-^Ý\Ë˜[š[X][Û‹œ]\ÙJ
-_XÛÛ\]J
-^Ý\Ë˜[š[X][Û‹˜ÛÛ\]J
-_XØ[˜Ù[
-
-^Ý\Ë—Ø[š[X][Û‰‰\Ë˜[š[X][Û‹˜Ø[˜Ù[
-
-K\ËšÙ^Yœ˜[YT™\ÛÛ™\Ë˜Ø[˜Ù[
-
-__Y[˜Ý[ÛˆYÊKË‹ÏLÏLJ^ØÛÛœÝP\œ˜^K™œ›ÛJJKœÛÜ
-
-ŠOOœœÛÜ›ÙTÜÚ][ÛŠŠJKš[™^ÙŠÊKZKœÚ^™KOJLJJ›ÎÜ™]\›ˆ\[ÙˆOH™[˜Ý[ÛˆÜŠ
-N˜ÏOOLOÙ
-›ÎžKY
-›ßXÛÛœÝÜLÌ˜ZOOˆZ\Ó˜SŠ\œÙQ›Ø]
-JJNØÛ\ÜÈØžØÛÛœÝXÝÜŠË^ßJ^Ý\Ë˜Ø[•˜XÚÕ™[ØÚ]O[[\Ë™]™[Ï^ßK\Ë\]P[™›ÝYžO[ÏOžØÛÛœÝÏ[ÙK››ÝÊ
-NÚYŠ\Ë\]Y]OOXÉ‰\ËœÙ]™]‘œ˜[YU˜[YJ
-K\Ëœ™]]\Ë˜Ý\œ™[\ËœÙ]Ý\œ™[
-ÊK\Ë˜Ý\œ™[OO]\Ëœ™]‰‰Š\Ë™]™[Ë˜Ú[™ÙOË››ÝYžJ\Ë˜Ý\œ™[
-K\Ë™\[™[ÊJY›ÜŠÛÛœÝÙˆ\Ë™\[™[ÊY™\J
-_K\Ëš\Ð[š[X]YHLK\ËœÙ]Ý\œ™[
-ÊK\Ë›ÝÛ™\\‹›ÝÛ™\Ÿ\Ù]Ý\œ™[
-Ê^Ý\Ë˜Ý\œ™[\Ë\Ë\]Y][ÙK››ÝÊ
-K\Ë˜Ø[•˜XÚÕ™[ØÚ]OOO[[	‰œÈOO]›ÚY	‰Š\Ë˜Ø[•˜XÚÕ™[ØÚ]OS˜Š\Ë˜Ý\œ™[
-J_\Ù]™]‘œ˜[YU˜[YJÏ]\Ë˜Ý\œ™[
-^Ý\Ëœ™]‘œ˜[YU˜[YO\Ë\Ëœ™]•\]Y]]\Ë\]Y][ÛÚ[™ÙJÊ^Ü™]\›ˆ\Ë›ÛŠ˜Ú[™ÙH‹Ê_[ÛŠËŠ^Ý\Ë™]™[ÖÜ×_
-\Ë™]™[ÖÜ×O[™]ÈXÊNØÛÛœÝÏ]\Ë™]™[ÖÜ×K˜Y
-ŠNÜ™]\›ˆÏOOH˜Ú[™ÙHÊ
-OOžÛÊ
-Kœ™XY
-
-
-OOžÝ\Ë™]™[Ë˜Ú[™ÙK™Ù]Ú^™J
-_\ËœÝÜ
-
-_J_N›ßXÛX\“\Ý[™\œÊ
-^Ù›ÜŠÛÛœÝÈ[ˆ\Ë™]™[Ê]\Ë™]™[ÖÜ×K˜ÛX\Š
-_X]XÚ
-ËŠ^Ý\Ëœ\ÜÚ]™QY™™XÝ\Ë\ËœÝÜ\ÜÚ]™QY™™XÝ\Ÿ\Ù]
-Ê^Ý\Ëœ\ÜÚ]™QY™™XÝÝ\Ëœ\ÜÚ]™QY™™XÝ
-Ë\Ë\]P[™›ÝYžJN\Ë\]P[™›ÝYžJÊ_\Ù]Ú]™[ØÚ]JË‹Ê^Ý\ËœÙ]
-ŠK\Ëœ™]]›ÚY\Ëœ™]‘œ˜[YU˜[YO\Ë\Ëœ™]•\]Y]]\Ë\]Y][ßZ[\
-ËHL
-^Ý\Ë\]P[™›ÝYžJÊK\Ëœ™]\Ë\Ëœ™]•\]Y]]\Ëœ™]‘œ˜[YU˜[YO]›ÚY‰‰\ËœÝÜ
-
-K\ËœÝÜ\ÜÚ]™QY™™XÝ	‰\ËœÝÜ\ÜÚ]™QY™™XÝ
-
-_Y\J
-^Ý\Ë™]™[Ë˜Ú[™ÙOË››ÝYžJ\Ë˜Ý\œ™[
-_XY\[™[
-Ê^Ý\Ë™\[™[ß
-\Ë™\[™[Ï[™]ÈÙ]
-K\Ë™\[™[Ë˜Y
-Ê_\™[[Ý™Q\[™[
-Ê^Ý\Ë™\[™[É‰\Ë™\[™[Ë™[]JÊ_YÙ]
-
-^Ü™]\›ˆ\Ë˜Ý\œ™[YÙ]™]š[Ý\Ê
-^Ü™]\›ˆ\Ëœ™]ŸYÙ]™[ØÚ]J
-^ØÛÛœÝÏ[ÙK››ÝÊ
-NÚYŠ]\Ë˜Ø[•˜XÚÕ™[ØÚ]_\Ëœ™]‘œ˜[YU˜[YOOO]›ÚYË]\Ë\]Y]“Ü
-\™]\›ˆØÛÛœÝSX]›Z[Š\Ë\]Y]]\Ëœ™]•\]Y]Ü
-NÜ™]\›ˆJ\œÙQ›Ø]
-\Ë˜Ý\œ™[
-K\\œÙQ›Ø]
-\Ëœ™]‘œ˜[YU˜[YJKŠ_\Ý\
-Ê^Ü™]\›ˆ\ËœÝÜ
-
-K™]È›ÛZ\ÙJOžÝ\Ëš\Ð[š[X]YHL\Ë˜[š[X][Û\ÊŠK\Ë™]™[Ë˜[š[X][Û”Ý\	‰\Ë™]™[Ë˜[š[X][Û”Ý\››ÝYžJ
-_JK[Š
-
-OOžÝ\Ë™]™[Ë˜[š[X][ÛÛÛ\]I‰\Ë™]™[Ë˜[š[X][ÛÛÛ\]K››ÝYžJ
-K\Ë˜ÛX\[š[X][ÛŠ
-_J_\ÝÜ
-
-^Ý\Ë˜[š[X][Û‰‰Š\Ë˜[š[X][Û‹œÝÜ
-
-K\Ë™]™[Ë˜[š[X][ÛØ[˜Ù[	‰\Ë™]™[Ë˜[š[X][ÛØ[˜Ù[››ÝYžJ
-JK\Ë˜ÛX\[š[X][ÛŠ
-_Z\Ð[š[X][™Ê
-^Ü™]\›ˆH]\Ë˜[š[X][ÛŸXÛX\[š[X][ÛŠ
-^Ù[]H\Ë˜[š[X][ÛŸY\Ý›ÞJ
-^Ý\Ë™\[™[ÏË˜ÛX\Š
-K\Ë™]™[Ë™\Ý›ÞOË››ÝYžJ
-K\Ë˜ÛX\“\Ý[™\œÊ
-K\ËœÝÜ
-
-K\ËœÝÜ\ÜÚ]™QY™™XÝ	‰\ËœÝÜ\ÜÚ]™QY™™XÝ
-
-__Y[˜Ý[ÛˆJKÊ^Ü™]\›ˆ™]ÈØŠKÊ_Y[˜Ý[Ûˆ™ÊKÊ^ÚYŠOËš[š\š]	‰œÊ^ØÛÛœÝÚ[š\š]œ‹‹‹›ßOZNÜ™]\›žË‹‹œË‹‹›ß_\™]\›ˆ_Y[˜Ý[ÛˆXÊKÊ^ØÛÛœÝZOË–Ü×OÏÚOË™Y˜][ÏÚNÜ™]\›ˆˆOOZOÚ™Ê‹JNœŸXÛÛœÝ˜^Ý\NˆœÜš[™È‹ÝY™›™\ÜÎL[\[™ÎŒK™\ÝÜYYŒLKXZOOŠÝ\NˆœÜš[™È‹ÝY™›™\ÜÎML[\[™ÎšOOOLÌŠ“X]œÜ\
-ML
-NŒÌ™\ÝÜYYŒLJK˜^Ý\NˆšÙ^Yœ˜[Y\È‹\˜][ÛŽ‹ŽK˜^Ý\NˆšÙ^Yœ˜[Y\È‹X\ÙN–ËŒKŒKŒÍKWK\˜][ÛŽ‹ŒßKØJKÚÙ^Yœ˜[Y\ÎœßJOOœË›[™ÝŒÕ˜ŽœKš\ÊJOÚKœÝ\ÕÚ]
-œØØ[HŠOÕXŠÖÌWJNž˜Ž˜‹[™]ÈÙ]
-ÈÚ[ˆ‹™[^H‹™[^PÚ[™[ˆ‹œÝYÙÙ\Ú[™[ˆ‹œÝYÙÙ\‘\™XÝ[Ûˆ‹œ™\X]‹œ™\X]\H‹œ™\X][^H‹™œ›ÛH‹™[\ÙY—JNÙ[˜Ý[ÛˆØŠJ^Ù›ÜŠÛÛœÝÈ[ˆJZYŠS‹š\ÊÊJ\™]\›ˆLÜ™]\›ˆL_XÛÛœÝJKË‹Ï^ßKË
-OOšOžØÛÛœÝORXÊËJ_ßK^K™[^_Ë™[^_Û]Ù[\ÙYœLO[ÎÜ\QYJ
-NØÛÛœÝ^ÚÙ^Yœ˜[Y\Î\œ˜^Kš\Ð\œ˜^JŠOÜŽ–Û[—KX\ÙNˆ™X\ÙSÝ]‹™[ØÚ]NœË™Ù]™[ØÚ]J
-K‹‹žK[^N‹\Û•\]N•OžÜËœÙ]
-
-KK›Û•\]I‰žK›Û•\]J
-_KÛÛÛ\]NŠ
-OOžÚ
-
-KK›ÛÛÛ\]I‰žK›ÛÛÛ\]J
-_K˜[YNšK[Ý[Û•˜[YNœË[[Y[™Ý›ÚY˜ßNÑØŠJ_Øš™XÝ˜\ÜÚYÛŠ‹ØŠKŠJK‹™\˜][Û‰‰Š‹™\˜][ÛQYJ‹™\˜][ÛŠJK‹œ™\X][^I‰Š‹œ™\X][^OQYJ‹œ™\X][^JJK‹™œ›ÛHOO]›ÚY	‰Š‹šÙ^Yœ˜[Y\ÖÌO]‹™œ›ÛJNÛ]HLNÚYŠ
-‹\OOOHL_‹™\˜][ÛOOL	‰ˆ]‹œ™\X][^JI‰ŠXÊŠK‹™[^OOOL	‰ŠHL
-JK
-‹š[œÝ[[š[X][Ûœß‹œÚÚ\[š[X][ÛœßÏËœÚÝ[ÚÚ\[š[X][ÛœßKœÚÚ\[š[X][ÛœÊI‰ŠHLXÊŠK‹™[^OL
-K‹˜[ÝÑ›][H^K\I‰ˆ^K™X\ÙK‰‰ˆY	‰œË™Ù]
-
-HOO]›ÚY
-^ØÛÛœÝP\Š‹šÙ^Yœ˜[Y\ËJNÚYŠOO]›ÚY
-^Ó\]J
-
-OOžÝ‹›Û•\]J
-K‹›ÛÛÛ\]J
-_JNÜ™]\›Ÿ_\™]\›ˆKš\ÔÞ[˜ÏÛ™]È\ŠŠN›™]È˜ŠŠ_KK×˜\—
-KJÎŠ×ËWJÊ_
-×ËWJÊKÊØK^KV—
-
-IHË‹WJÊJW
-KÝNÙ[˜Ý[ÛˆØŠJ^ØÛÛœÝÏR‹™^XÊJNÚYŠ\Ê\™]\›–ËNØÛÛœÝË‹Ë×O\ÎÜ™]\›–ØKIÜÏÛßX×_Y[˜Ý[ÛˆYÊKËLJ^ØÛÛœÝÛË×OZØŠJNÚYŠ[Ê\™]\›ŽØÛÛœÝ]Ú[™ÝË™Ù]ÛÛ\]YÝ[JÊK™Ù]›Ü\U˜[YJÊNÚYŠ
-^ØÛÛœÝYš[J
-NÜ™]\›ˆJ
-OÜ\œÙQ›Ø]
-
-Nš\™]\›ˆ˜ÊÊOÑYÊËËŠÌJN˜ßY[˜Ý[Ûˆœ
-J^ØÛÛœÝÏVÞßKßWNÜ™]\›ˆOË˜[Y\Ë™›Ü‘XXÚ
-
-‹ÊOOžÜÖÌVÛ×O\‹™Ù]
-
-KÖÌWVÛ×O\‹™Ù]™[ØÚ]J
-_JKßY[˜Ý[ÛˆYŠKË‹Ê^ÚYŠ\[ÙˆÏOH™[˜Ý[ÛˆŠ^ØÛÛœÝØËO^œ
-ÊNÜÏ\ÊˆOO]›ÚYÜŽšK˜Ý\ÝÛKË
-_ZYŠ\[ÙˆÏOHœÝš[™È‰‰ŠÏZK˜\šX[É‰šK˜\šX[ÖÜ×JK\[ÙˆÏOH™[˜Ý[ÛˆŠ^ØÛÛœÝØËO^œ
-ÊNÜÏ\ÊˆOO]›ÚYÜŽšK˜Ý\ÝÛKË
-_\™]\›ˆßY[˜Ý[ÛˆÚJKËŠ^ØÛÛœÝÏZK™Ù]›ÜÊ
-NÜ™]\›ˆYŠËËˆOO]›ÚYÜŽ›Ë˜Ý\ÝÛKJ_XÛÛœÝYÏ[™]ÈÙ]
-ÈÚY‹šZYÚ‹Ü‹›Y‹œšYÚ‹˜›ÝÛH‹‹‹›XWJK˜ÏZOO\œ˜^Kš\Ð\œ˜^JJNÙ[˜Ý[ÛˆXŠKËŠ^ÚKš\Õ˜[YJÊOÚK™Ù]˜[YJÊKœÙ]
-ŠNšK˜Y˜[YJËJŠJ_Y[˜Ý[ÛˆXŠJ^Ü™]\›ˆ˜ÊJOÚVÚK›[™ÝLW_š_Y[˜Ý[ÛˆŠKÊ^ØÛÛœÝYÚJKÊNÛ]Ý˜[œÚ][Û‘[™›Ï^ßK˜[œÚ][ÛŽ˜Ï^ßK‹‹™O\ŸßNÙ^Ë‹‹™‹‹›ßNÙ›ÜŠÛÛœÝ[ˆ
-^ØÛÛœÝO\XŠÚJNÖXŠKJ__XÛÛœÝYOZOOˆHJI‰šK™Ù]™[ØÚ]JNÙ[˜Ý[ÛˆŠJ^Ü™]\›ˆHJYJJI‰šK˜Y
-_Y[˜Ý[ÛˆXÊKÊ^ØÛÛœÝZK™Ù]˜[YJÚ[Ú[™ÙHŠNÚYŠŠŠJ\™]\›ˆ‹˜Y
-ÊNÚYŠ\‰‰”‹•Ú[Ú[™ÙJ^ØÛÛœÝÏ[™]È‹•Ú[Ú[™ÙJ˜]]ÈŠNÚK˜Y˜[YJÚ[Ú[™ÙH‹ÊKË˜Y
-Ê__Y[˜Ý[Ûˆ™ŠJ^Ü™]\›ˆKœ™\XÙJÊÐKV—JKÙËÏO˜IÜËÓÝÙ\Ø\ÙJ
-_X
-_XÛÛœÝ˜H™œ˜[Y\\X\’Y‹ÏH™]KHŠÛ™Š˜ŠNÙ[˜Ý[ÛˆÙÊJ^Ü™]\›ˆKœ›ÜÖÑ×_Y[˜Ý[ÛˆØŠÜ›ÝXÝYÙ^\ÎšK™YYÐ[š[X][™ÎœßKŠ^ØÛÛœÝÏZKš\ÓÝÛ”›Ü\JŠI‰œÖÜ—HOOHLÜ™]\›ˆÖÜ—OHLKßY[˜Ý[ÛˆÙÊKËÙ[^NœL˜[œÚ][Û“Ý™\œšYN›Ë\N˜ßO^ßJ^Û]Ý˜[œÚ][ÛŽ™˜[œÚ][Û‘[™š‹‹ž_O\ÎØÛÛœÝZK™Ù]Y˜][˜[œÚ][ÛŠ
-NÙYÚ™Ê
-NžØÛÛœÝYËœ™YXÙS[Ý[Û‹YËœÚÚ\[š[X][ÛœÎÛÉ‰Š[ÊNØÛÛœÝV×KXÉ‰šK˜[š[X][Û”Ý]I‰šK˜[š[X][Û”Ý]K™Ù]Ý]J
-VØ×KOYËœ]ÕI‰•K˜[š[X]Uš\ÝX[[[Y[
-KK‹ŠNÙ›ÜŠÛÛœÝÈ[ˆJ^ØÛÛœÝZK™Ù]˜[YJËK›]\Ý˜[Y\ÖÐ×OÏÛ[
-K^VÐ×NÚYŠOO]›ÚY	‰’ØŠÊJXÛÛ[YNØÛÛœÝÏ^Ù[^Nœ‹‹‹’XÊßKÊ_NÝ‰‰ŠËœÚÚ\[š[X][ÛœÏHL
-NØÛÛœÝOR™Ù]
-
-NÚYŠHOO]›ÚY	‰ˆRš\Ð[š[X][™Ê
-I‰ˆP\œ˜^Kš\Ð\œ˜^JŠI‰•OO\I‰ˆQË™[ØÚ]J^Ó\]J
-
-OO’œÙ]
-ŠJNØÛÛ[Y_[]ÏHLNÚYŠÚ[™ÝË“[Ý[Û’[™Ù™[š[X][ÛŠ^ØÛÛœÝPÙÊJNÚYŠ
-^ØÛÛœÝ]]Ú[™ÝË“[Ý[Û’[™Ù™[š[X][ÛŠË
-NØ]OO[[	‰ŠËœÝ\[YOX]ÏHL
-__QXÊKÊNØÛÛœÝÏ\ÏÚKœÚÝ[™YXÙS[Ý[ÛŽÒœÝ\
-ŠË‹É‰“YËš\ÊÊOÞÝ\NˆL_N‘ËKÊJNØÛÛœÝR˜[š[X][ÛŽÖ‰‰˜‹œ\Ú
-Š_ZYŠ
-^ØÛÛœÝÏJ
-OO“\]J
-
-OOžÚ	‰–ŠK
-_JNØ‹›[™ÝÔ›ÛZ\ÙK˜[
-ŠK[ŠÊNÊ
-_\™]\›ˆŸY[˜Ý[ÛˆXÊKË^ßJ^ØÛÛœÝÏYÚJKË‹\OOOH™^]ÚKœ™\Ù[˜ÙPÛÛ^Ë˜Ý\ÝÛN›ÚY
-NÛ]Ý˜[œÚ][ÛŽ˜ÏZK™Ù]Y˜][˜[œÚ][ÛŠ
-_ß_O[ßßNÜ‹˜[œÚ][Û“Ý™\œšYI‰ŠÏ\‹˜[œÚ][Û“Ý™\œšYJNØÛÛœÝ[ÏÊ
-OO”›ÛZ\ÙK˜[
-ÙÊKËŠJNŠ
-OO”›ÛZ\ÙKœ™\ÛÛ™J
-KZK˜\šX[Ú[™[‰‰šK˜\šX[Ú[™[‹œÚ^™OÊL
-OOžØÛÛœÝÙ[^PÚ[™[ŽœLÝYÙÙ\Ú[™[Ž‹ÝYÙÙ\‘\™XÝ[ÛŽ˜ŸOXÎÜ™]\›ˆXŠKË‹‹Š_NŠ
-OO”›ÛZ\ÙKœ™\ÛÛ™J
-KÝÚ[Žž_OXÎÚYŠJ^ØÛÛœÝÞO^OOOH˜™Y›Ü™PÚ[™[ˆÖÙN–ÚNÜ™]\›ˆ
-
-K[Š
-
-OOœ
-
-J_Y[ÙH™]\›ˆ›ÛZ\ÙK˜[
-Ù
-
-K
-‹™[^JWJ_Y[˜Ý[ÛˆXŠKËLÏLÏLLK
-^ØÛÛœÝOV×NÙ›ÜŠÛÛœÝÙˆK˜\šX[Ú[™[Š^››ÝYžJ[š[X][Û”Ý\‹ÊKKœ\Ú
-XÊËË‹‹š[^NœŠÊ\[ÙˆÏOH™[˜Ý[ÛˆÌ›ÊJÐYÊK˜\šX[Ú[™[‹ËË
-_JK[Š
-
-OOž››ÝYžJ[š[X][ÛÛÛ\]H‹ÊJJNÜ™]\›ˆ›ÛZ\ÙK˜[
-J_Y[˜Ý[Ûˆ˜ŠKË^ßJ^ÚK››ÝYžJ[š[X][Û”Ý\‹ÊNÛ]ÎÚYŠ\œ˜^Kš\Ð\œ˜^JÊJ^ØÛÛœÝÏ\Ë›X\
-O“XÊKŠJNÛÏT›ÛZ\ÙK˜[
-Ê_Y[ÙHYŠ\[ÙˆÏOHœÝš[™ÈŠ[ÏSXÊKËŠNÙ[Ù^ØÛÛœÝÏ]\[ÙˆÏOH™[˜Ý[ÛˆÙÚJKË‹˜Ý\ÝÛJNœÎÛÏT›ÛZ\ÙK˜[
-ÙÊKËŠJ_\™]\›ˆË[Š
-
-OOžÚK››ÝYžJ[š[X][ÛÛÛ\]H‹Ê_J_XÛÛœÝ˜^Ý\ÝšOOšOOOH˜]]È‹\œÙNšOOš_K™ÏZOOœÏOœË\Ý
-JK™ÏVÙK]	KÛ‹KÌK˜—K\ZOO“™Ë™š[™
-™ÊJJNÙ[˜Ý[ÛˆØŠJ^Ü™]\›ˆ\[ÙˆOOH›[X™\ˆÚOOOLšHOO[[ÚOOOH››Û™HŸOOOHŒŸ^JJNˆLXÛÛœÝ	[™]ÈÙ]
-È˜œšYÚ™\ÜÈ‹˜ÛÛ˜\Ý‹œØ]\˜]H‹›ÜXÚ]H—JNÙ[˜Ý[ÛˆXŠJ^ØÛÛœÝÜË—OZKœÛXÙJLJKœÜ]
-ŠŠNÚYŠÏOOH™›Ü\ÚYÝÈŠ\™]\›ˆNØÛÛœÝÛ×O\‹›X]Ú
-ØÊ_×NÚYŠ[Ê\™]\›ˆNØÛÛœÝÏ\‹œ™\XÙJËˆŠNÛ]I‹š\ÊÊOÌNŒÜ™]\›ˆÈOO\‰‰Š
-LL
-KÊÈŠŠÙ
-ØÊÈŠHŸXÛÛœÝÏK×ŠØK^‹WJŠW
-Š×
-KÙÝKÏ^Ë‹‹œYKÙ][š[X]X›S›Û™NšOOžØÛÛœÝÏZK›X]Ú
-ÊNÜ™]\›ˆÏÜË›X\
-XŠKš›Ú[ŠˆŠNš__KØÏ^Ë‹‹œYKÙ][š[X]X›S›Û™NšOOžØÛÛœÝÏ\YKœ\œÙJJNÜ™]\›ˆYK˜Ü™X]U˜[œÙ›Ü›Y\ŠJJË›X\
-ÏO\[ÙˆÏOH›[X™\ˆÌ\[ÙˆÏOH›Øš™XÝÞË‹‹›Ë[NŒ_N›ÊJ__Kœ^Ë‹‹™K˜[œÙ›Ü›N“X]œ›Ý[™KTÏ^Ü›Ý]N™Û‹]›Ý][ÛŽ™Û‹›Ý]V™Û‹›Ý]VN™Û‹›Ý]VŽ™Û‹ØØ[N’›ØØ[V’›ØØ[VN’›ØØ[VŽ’›ÚÙ]Î™Û‹ÚÙ]Ö™Û‹ÚÙ]ÖN™Û‹\Ý[˜ÙN™]˜[œÛ]V™]˜[œÛ]VN™]˜[œÛ]VŽ™]™]N™]Ž™]\œÜXÝ]™N™]˜[œÙ›Ü›T\œÜXÝ]™N™]ÜXÚ]N“\ËÜšYÚ[–”ÜÜšYÚ[–N”ÜÜšYÚ[–Ž™]K^Ø›Ü™\•ÚY™]›Ü™\•ÜÚY™]›Ü™\”šYÚÚY™]›Ü™\›ÝÛUÚY™]›Ü™\“YÚY™]›Ü™\”˜Y]\Î™]›Ü™\•ÜY˜Y]\Î™]›Ü™\•ÜšYÚ˜Y]\Î™]›Ü™\›ÝÛTšYÚ˜Y]\Î™]›Ü™\›ÝÛSY˜Y]\Î™]ÚY™]X^ÚY™]ZYÚ™]X^ZYÚ™]Ü™]šYÚ™]›ÝÛN™]Y™][œÙ]™][œÙ]›ØÚÎ™][œÙ]›ØÚÔÝ\™][œÙ]›ØÚÑ[™™][œÙ][›[™N™][œÙ][›[™TÝ\™][œÙ][›[™Q[™™]Y[™Î™]Y[™ÕÜ™]Y[™ÔšYÚ™]Y[™Ð›ÝÛN™]Y[™ÓY™]Y[™Ð›ØÚÎ™]Y[™Ð›ØÚÔÝ\™]Y[™Ð›ØÚÑ[™™]Y[™Ò[›[™N™]Y[™Ò[›[™TÝ\™]Y[™Ò[›[™Q[™™]X\™Ú[Ž™]X\™Ú[•Ü™]X\™Ú[”šYÚ™]X\™Ú[›ÝÛN™]X\™Ú[“Y™]X\™Ú[›ØÚÎ™]X\™Ú[›ØÚÔÝ\™]X\™Ú[›ØÚÑ[™™]X\™Ú[’[›[™N™]X\™Ú[’[›[™TÝ\™]X\™Ú[’[›[™Q[™™]›ÛÚ^™N™]˜XÚÙÜ›Ý[™ÜÚ][Û–™]˜XÚÙÜ›Ý[™ÜÚ][Û–N™]‹‹™TË’[™^•œš[ÜXÚ]N“\ËÝ›ÚÙSÜXÚ]N“\Ë[SØÝ]™\Î•œK”Ï^Ë‹‹œ‹ÛÛÜŽœ]˜XÚÙÜ›Ý[™ÛÛÜŽœ]Ý][™PÛÛÜŽœ]š[œ]Ý›ÚÙNœ]›Ü™\ÛÛÜŽœ]›Ü™\•ÜÛÛÜŽœ]›Ü™\”šYÚÛÛÜŽœ]›Ü™\›ÝÛPÛÛÜŽœ]›Ü™\“YÛÛÜŽœ]š[\Ž‘ËÙXšÚ]š[\Ž‘ËX\ÚÎØËÙXšÚ]X\ÚÎØßKÙÏZOO›”ÖÚWKTÏ[™]ÈÙ]
-ÑËØ×JNÙ[˜Ý[Ûˆ™ÊKÊ^Û]SÙÊJNÜ™]\›ˆTËš\ÊŠ_
-\YJK‹™Ù][š[X]X›S›Û™OÜ‹™Ù][š[X]X›S›Û™JÊN›ÚYXÛÛœÝTÏ[™]ÈÙ]
-È˜]]È‹››Û™H‹Œ—JNÙ[˜Ý[ÛˆÔÊKËŠ^Û]ÏLÎÙ›ÜŠÛÏK›[™Ý	‰ˆXÎÊ^ØÛÛœÝZVÛ×NÝ\[ÙˆOHœÝš[™È‰‰ˆXTËš\Ê
-I‰™˜J
-K˜[Y\Ë›[™Ý	‰ŠÏZVÛ×JKÊÊßZYŠÉ‰œŠY›ÜŠÛÛœÝÙˆÊZVÙO^™Ê‹Ê_XÛ\ÜÈÈ^[™È	ÞØÛÛœÝXÝÜŠË‹ËË
-^ÜÝ\\ŠË‹ËËL
-_\™XYÙ^Yœ˜[Y\Ê
-^ØÛÛœÝÝ[œ™\ÛÛ™YÙ^Yœ˜[Y\ÎœË[[Y[œ‹˜[YN›ßO]\ÎÚYŠ\Ÿ\‹˜Ý\œ™[
-\™]\›ŽÜÝ\\‹œ™XYÙ^Yœ˜[Y\Ê
-NÙ›ÜŠ]LÝË›[™ÝÝŠÊÊ^Û]\ÖÝ—NÚYŠ\[ÙˆOHœÝš[™È‰‰ŠX‹š[J
-K˜ÊŠJJ^ØÛÛœÝQYÊ‹‹˜Ý\œ™[
-NÕOO]›ÚY	‰ŠÖÝ—OU
-KOO\Ë›[™ÝLI‰Š\Ë™š[˜[Ù^Yœ˜[YOXŠ__ZYŠ\Ëœ™\ÛÛ™S›Û™RÙ^Yœ˜[Y\Ê
-KSYËš\ÊÊ_Ë›[™ÝOOLŠ\™]\›ŽØÛÛœÝØËO\ËU\
-ÊKOU\
-
-KXœ
-ÊKXœ
-
-NÚYŠOO\	‰œ[–Û×J^Ý\Ë›™YYÓYX\Ý\™[Y[HLÜ™]\›ŸZYŠOO^JZYŠÜ
-
-I‰Ü
-JJY›ÜŠ]LÝË›[™ÝÝŠÊÊ^ØÛÛœÝ\ÖÝ—NÝ\[ÙˆOHœÝš[™È‰‰ŠÖÝ—O\\œÙQ›Ø]
-ŠJ_Y[ÙH[–Û×I‰Š\Ë›™YYÓYX\Ý\™[Y[HL
-_\™\ÛÛ™S›Û™RÙ^Yœ˜[Y\Ê
-^ØÛÛœÝÝ[œ™\ÛÛ™YÙ^Yœ˜[Y\ÎœË˜[YNœŸO]\ËÏV×NÙ›ÜŠ]ÏLØÏË›[™ÝØÊÊÊJÖØ×OOO[[ØŠÖØ×JJI‰›Ëœ\Ú
-ÊNÛË›[™Ý	‰œÔÊËËŠ_[YX\Ý\™R[š]X[Ý]J
-^ØÛÛœÝÙ[[Y[œË[œ™\ÛÛ™YÙ^Yœ˜[Y\Îœ‹˜[YN›ßO]\ÎÚYŠ\ß\Ë˜Ý\œ™[
-\™]\›ŽÛÏOOHšZYÚ‰‰Š\ËœÝ\Ü[™YØÜ›ÛO]Ú[™ÝËœYÙVSÙ™œÙ]
-K\Ë›YX\Ý\™YÜšYÚ[\[–Û×JË›YX\Ý\™UšY]ÜÜ›Þ
-
-KÚ[™ÝË™Ù]ÛÛ\]YÝ[JË˜Ý\œ™[
-JK–ÌO]\Ë›YX\Ý\™YÜšYÚ[ŽØÛÛœÝÏ\–Ü‹›[™ÝLWNØÈOO]›ÚY	‰œË™Ù]˜[YJËÊKš[\
-ËLJ_[YX\Ý\™Q[™Ý]J
-^ØÛÛœÝÙ[[Y[œË˜[YNœ‹[œ™\ÛÛ™YÙ^Yœ˜[Y\Î›ßO]\ÎÚYŠ\ß\Ë˜Ý\œ™[
-\™]\›ŽØÛÛœÝÏ\Ë™Ù]˜[YJŠNØÉ‰˜Ëš[\
-\Ë›YX\Ý\™YÜšYÚ[‹LJNØÛÛœÝ[Ë›[™ÝLK[ÖÙNÛÖÙO\[–Ü—JË›YX\Ý\™UšY]ÜÜ›Þ
-
-KÚ[™ÝË™Ù]ÛÛ\]YÝ[JË˜Ý\œ™[
-JKOO[[	‰\Ë™š[˜[Ù^Yœ˜[YOOO]›ÚY	‰Š\Ë™š[˜[Ù^Yœ˜[YOZ
-K\Ëœ™[[Ý™Y˜[œÙ›Ü›\ÏË›[™Ý	‰\Ëœ™[[Ý™Y˜[œÙ›Ü›\Ë™›Ü‘XXÚ
-
-ÞKJOOžÜË™Ù]˜[YJJKœÙ]
-
-_JK\Ëœ™\ÛÛ™S›Û™RÙ^Yœ˜[Y\Ê
-__XÛÛœÝYVÈ˜›Ü™\•ÜY˜Y]\È‹˜›Ü™\•ÜšYÚ˜Y]\È‹˜›Ü™\›ÝÛTšYÚ˜Y]\È‹˜›Ü™\›ÝÛSY˜Y]\È—NÙ[˜Ý[ÛˆYÊKËŠ^ÚYŠOO[[
-\™]\›–×NÚYŠH[œÝ[˜Ù[Ùˆ]™[\™Ù]
-\™]\›–ÚWNÚYŠ\[ÙˆOOHœÝš[™ÈŠ^Û]ÏYØÝ[Y[ØÛÛœÝÏ\Ë–ÚWOÏÛËœ]Y\žTÙ[XÝÜ[
-JNÜ™]\›ˆÏÐ\œ˜^K™œ›ÛJÊN–×_\™]\›ˆ\œ˜^K™œ›ÛJJK™š[\ŠÏO›ÈO[[
-_XÛÛœÝØÏJKÊOOœÉ‰\[ÙˆOOH›[X™\ˆÜË˜[œÙ›Ü›JJNšNÙ[˜Ý[ÛˆœŠJ^Ü™]\›ˆÞJJI‰ˆ›Ù™œÙ]ZYÚš[ˆI‰ˆJ›ÝÛ™\”Õ‘Ñ[[Y[š[ˆJ_XÛÛœÝÜØÚY[NœÙŸOYYÊ]Y]YSZXÜ›Ý\ÚËLJKÙO^ÞˆLKNˆL_NÙ[˜Ý[Ûˆ™Ê
-^Ü™]\›ˆÙKžÙKž_Y[˜Ý[Ûˆ”ÊJ^Ü™]\›ˆOOOHžŸOOOHžHÚÙVÚWOÛ[ŠÙVÚWOHL
-
-OOžÚÙVÚWOHL_JNšÙKžÙKžOÛ[ŠÙKžZÙKžOHL
-
-OOžÚÙKžZÙKžOHL_J_Y[˜Ý[Ûˆ™ÊKÊ^ØÛÛœÝUYÊJKÏ[™]ÈX›ÜÛÛ›Û\‹Ï^Ü\ÜÚ]™NˆL‹‹œËÚYÛ˜[›ËœÚYÛ˜[NÜ™]\›–Ü‹Ë
-
-OO›Ë˜X›Ü
-
-W_Y[˜Ý[ÛˆÔÊJ^Ü™]\›ˆJKœÚ[\•\OOOHÝXÚŸ™Ê
-J_Y[˜Ý[ÛˆTÊKË^ßJ^ØÛÛœÝÛËËOP™ÊKŠNÜ™]\›ˆË™›Ü‘XXÚ
-OžÛ]OHLKHLKØÛÛœÝJ
-OOžÚœ™[[Ý™Q]™[\Ý[™\ŠœÚ[\›X]™H‹Ê_KUOžÜ	‰Š
-ŠK]›ÚY
-KŠ
-_KUOžÞOHLKÚ[™ÝËœ™[[Ý™Q]™[\Ý[™\ŠœÚ[\\‹
-KÚ[™ÝËœ™[[Ý™Q]™[\Ý[™\ŠœÚ[\˜Ø[˜Ù[‹
-K	‰ŠHLKŠŠJ_KOJ
-OOžÞOHLÚ[™ÝË˜Y]™[\Ý[™\ŠœÚ[\\‹ÊKÚ[™ÝË˜Y]™[\Ý[™\ŠœÚ[\˜Ø[˜Ù[‹Ê_KÏUOžÚYŠ‹œÚ[\•\HOOHÝXÚŠ^ÚYŠJ^ÞHLÜ™]\›ŸXŠŠ__KUOžÚYŠ[ÔÊŠJ\™]\›ŽÞHLNØÛÛœÝÏ\ÊŠNÝ\[ÙˆÏOH™[˜Ý[Ûˆ‰‰ŠQË˜Y]™[\Ý[™\ŠœÚ[\›X]™H‹ËÊJ_NÚ˜Y]™[\Ý[™\ŠœÚ[\™[\ˆ‹ÊK˜Y]™[\Ý[™\ŠœÚ[\™ÝÛˆ‹KÊ_JKXÛÛœÝÙÏJKÊOOœÏÚOOO\ÏÈL—ÙÊKËœ\™[[[Y[
-NˆLKZOOšKœÚ[\•\OOOH›[Ý\ÙHÝ\[ÙˆK˜]ÛˆOH›[X™\ˆŸK˜]ÛLšKš\Ôš[X\žHOOHLKÔÏ[™]ÈÙ]
-È•UÓˆ‹’S”U‹”ÑSPÕ‹•VT‘PH‹H—JNÙ[˜Ý[Ûˆ”ÊJ^Ü™]\›ˆÔËš\ÊKYÓ˜[YJ_Kš\ÐÛÛ[Y]X›OOOHLXÛÛœÝÏ[™]ÈÙ]
-È’S”U‹”ÑSPÕ‹•VT‘PH—JNÙ[˜Ý[ÛˆÊJ^Ü™]\›ˆËš\ÊKYÓ˜[YJ_Kš\ÐÛÛ[Y]X›OOOHLXÛÛœÝ\[™]ÈÙXZÔÙ]Ù[˜Ý[Ûˆœ
-J^Ü™]\›ˆÏOžÜËšÙ^OOOH‘[\ˆ‰‰šJÊ__Y[˜Ý[ÛˆXÊKÊ^ÚK™\Ü]Ú]™[
-™]ÈÚ[\‘]™[
-œÚ[\ˆŠÜËÚ\Ôš[X\žNˆLX˜›\ÎˆLJJ_XÛÛœÝTÏJKÊOOžØÛÛœÝZK˜Ý\œ™[\™Ù]ÚYŠ\Š\™]\›ŽØÛÛœÝÏPœ
-
-
-OOžÚYŠ\‹š\ÊŠJ\™]\›ŽÙXÊ‹™ÝÛˆŠNØÛÛœÝÏPœ
-
-
-OOžÙXÊ‹\Š_JKJ
-OO™XÊ‹˜Ø[˜Ù[ŠNÜ‹˜Y]™[\Ý[™\ŠšÙ^]\‹ËÊK‹˜Y]™[\Ý[™\Š˜›\ˆ‹Ê_JNÜ‹˜Y]™[\Ý[™\ŠšÙ^YÝÛˆ‹ËÊK‹˜Y]™[\Ý[™\Š˜›\ˆ‹
-
-OOœ‹œ™[[Ý™Q]™[\Ý[™\ŠšÙ^YÝÛˆ‹ÊKÊ_NÙ[˜Ý[ÛˆÜ
-J^Ü™]\›ˆŠJI‰ˆU™Ê
-_XÛÛœÝ[™]ÈÙXZÔÙ]Ù[˜Ý[ÛˆÊKË^ßJ^ØÛÛœÝÛËËOP™ÊKŠK^OOžØÛÛœÝ^K˜Ý\œ™[\™Ù]ÚYŠWÜ
-J_š\ÊJJ\™]\›ŽÚ\‹˜Y
-
-K‹œÝÜ›ÜYØ][Û‰‰“˜Y
-JNØÛÛœÝ\ÊJK^Ë‹‹˜ËØ\\™NˆLKJË
-OOžÝÚ[™ÝËœ™[[Ý™Q]™[\Ý[™\ŠœÚ[\\‹ŠKÚ[™ÝËœ™[[Ý™Q]™[\Ý[™\ŠœÚ[\˜Ø[˜Ù[‹KŠK\‹š\Ê
-I‰š\‹™[]J
-KÜ
-ÊI‰\[ÙˆOH™[˜Ý[Ûˆ‰‰œ
-ËÜÝXØÙ\ÜÎ’J_KPÏOžØŠËOO]Ú[™ÝßOOYØÝ[Y[‹\ÙQÛØ˜[\™Ù]ÙÊË\™Ù]
-J_KOPÏOžØŠËLJ_NÝÚ[™ÝË˜Y]™[\Ý[™\ŠœÚ[\\‹ŠKÚ[™ÝË˜Y]™[\Ý[™\ŠœÚ[\˜Ø[˜Ù[‹KŠ_NÜ™]\›ˆË™›Ü‘XXÚ
-OOžÊ‹\ÙQÛØ˜[\™Ù]ÝÚ[™ÝÎžJK˜Y]™[\Ý[™\ŠœÚ[\™ÝÛˆ‹ÊKœŠJI‰ŠK˜Y]™[\Ý[™\Š™›ØÝ\È‹O›TÊÊJKY”ÊJI‰ˆ^Kš\Ð]šX]JXš[™^ŠI‰ŠKX’[™^L
-J_JKY[˜Ý[Ûˆ™ŠJ^Ü™]\›ˆÞJJI‰ˆ›ÝÛ™\”Õ‘Ñ[[Y[š[ˆ_XÛÛœÝ\[™]ÈÙXZÓX\Û]ÜŽØÛÛœÝÏJKËŠOOŠËÊOO˜É‰˜ÖÌOØÖÌVÚJÈ”Ú^™H—Nœ™ŠÊI‰ˆ™Ù]›Þš[ˆÏÛË™Ù]›Þ
-
-VÜ×N›ÖÜ—KTÏSÊš[›[™H‹ÚY‹›Ù™œÙ]ÚYŠKÔÏSÊ˜›ØÚÈ‹šZYÚ‹›Ù™œÙ]ZYÚŠNÙ[˜Ý[ÛˆÊÝ\™Ù]šK›Ü™\›ÞÚ^™NœßJ^Ø\‹™Ù]
-JOË™›Ü‘XXÚ
-OžÜŠKÙÙ]ÚY
-
-^Ü™]\›ˆTÊKÊ_KÙ]ZYÚ
-
-^Ü™]\›ˆÔÊKÊ__J_J_Y[˜Ý[Ûˆ”ÊJ^ÚK™›Ü‘XXÚ
-Ê_Y[˜Ý[Ûˆ”Ê
-^Ý\[Ùˆ™\Ú^™SØœÙ\™\ˆHŸ
-Ü[™]È™\Ú^™SØœÙ\™\Š”ÊJ_Y[˜Ý[ÛˆÔÊKÊ^ÜÜŸ”Ê
-NØÛÛœÝUYÊJNÜ™]\›ˆ‹™›Ü‘XXÚ
-ÏOžÛ]ÏX\‹™Ù]
-ÊNØß
-Ï[™]ÈÙ]\‹œÙ]
-ËÊJKË˜Y
-ÊKÜË›ØœÙ\™JÊ_JK
-
-OOžÜ‹™›Ü‘XXÚ
-ÏOžØÛÛœÝÏX\‹™Ù]
-ÊNØÏË™[]JÊKÏËœÚ^™_ÜË[›ØœÙ\™JÊ_J__XÛÛœÝ[™]ÈÙ]Û]˜NÙ[˜Ý[ÛˆÊ
-^Ü˜OJ
-OOžØÛÛœÝO^ÙÙ]ÚY
-
-^Ü™]\›ˆÚ[™ÝËš[›™\•ÚYKÙ]ZYÚ
-
-^Ü™]\›ˆÚ[™ÝËš[›™\’ZYÚ_NÛ‹™›Ü‘XXÚ
-ÏOœÊJJ_KÚ[™ÝË˜Y]™[\Ý[™\Šœ™\Ú^™H‹˜J_Y[˜Ý[ÛˆTÊJ^Ü™]\›ˆ‹˜Y
-JK˜_Ê
-K
-
-OOžÛ‹™[]JJK[‹œÚ^™I‰\[Ùˆ˜OOH™[˜Ý[Ûˆ‰‰ŠÚ[™ÝËœ™[[Ý™Q]™[\Ý[™\Šœ™\Ú^™H‹˜JK˜O]›ÚY
-__Y[˜Ý[ÛˆÜ
-KÊ^Ü™]\›ˆ\[ÙˆOOH™[˜Ý[ÛˆÐTÊJN”ÔÊKÊ_Y[˜Ý[Ûˆ”ÊJ^Ü™]\›ˆ™ŠJI‰šKYÓ˜[YOOOHœÝ™ÈŸXÛÛœÝTÏVË‹‹“™Ë]YWKTÏZOO‘TË™š[™
-™ÊJJKJ
-OOŠÝ˜[œÛ]NŒØØ[NŒKÜšYÚ[ŽŒÜšYÚ[”Ú[ŒJKØOJ
-OOŠÞ’
-
-KN’
-
-_JKÜJ
-OOŠÛZ[ŽŒX^ŒJKÝJ
-OOŠÞšÜ
-
-KNšÜ
-
-_JKÏ[™]ÈÙXZÓX\Ù[˜Ý[ÛˆœŠJ^Ü™]\›ˆHOO[[	‰\[ÙˆOOH›Øš™XÝ‰‰\[ÙˆKœÝ\OH™[˜Ý[ÛˆŸY[˜Ý[ÛˆÊJ^Ü™]\›ˆ\[ÙˆOOHœÝš[™ÈŸ\œ˜^Kš\Ð\œ˜^JJ_XÛÛœÝÙVÈ˜[š[X]H‹Ú[R[•šY]È‹Ú[Q›ØÝ\È‹Ú[RÝ™\ˆ‹Ú[U\‹Ú[Q˜YÈ‹™^]—KYVÈš[š]X[‹‹‹›Ù—NÙ[˜Ý[Ûˆ\ŠJ^Ü™]\›ˆœŠK˜[š[X]J_Y‹œÛÛYJÏO‘ÊVÜ×JJ_Y[˜Ý[ÛˆÙÊJ^Ü™]\›ˆHJ\ŠJ_K˜\šX[Ê_Y[˜Ý[ÛˆÔÊKËŠ^Ù›ÜŠÛÛœÝÈ[ˆÊ^ØÛÛœÝÏ\ÖÛ×K\–Û×NÚYŠYJÊJZK˜Y˜[YJËÊNÙ[ÙHYŠYJ
-JZK˜Y˜[YJËJËÛÝÛ™\Žš_JJNÙ[ÙHYŠOOXÊZYŠKš\Õ˜[YJÊJ^ØÛÛœÝZK™Ù]˜[YJÊNÚ›]™TÝ[OOOHLÚš[\
-ÊNšš\Ð[š[X]YœÙ]
-Ê_Y[Ù^ØÛÛœÝZK™Ù]Ý]XÕ˜[YJÊNÚK˜Y˜[YJËJOO]›ÚYÚ˜ËÛÝÛ™\Žš_JJ__Y›ÜŠÛÛœÝÈ[ˆŠ\ÖÛ×OOO]›ÚY	‰šKœ™[[Ý™U˜[YJÊNÜ™]\›ˆßXÛÛœÝ˜Ï^ØÝ\œ™[›[KÏ^ØÝ\œ™[ˆL_KÔÏ]\[ÙˆÚ[™ÝÏHŽÙ[˜Ý[Ûˆ”Ê
-^ÚYŠË˜Ý\œ™[HLH]ÔÊZYŠÚ[™ÝË›X]ÚYYXJ^ØÛÛœÝO]Ú[™ÝË›X]ÚYYXJŠ™Y™\œË\™YXÙY[[Ý[ÛŠHŠKÏJ
-OO”˜Ë˜Ý\œ™[ZK›X]Ú\ÎÚK˜Y]™[\Ý[™\Š˜Ú[™ÙH‹ÊKÊ
-_Y[ÙH˜Ë˜Ý\œ™[HL_XÛÛœÝ\VÈ[š[X][Û”Ý\‹[š[X][ÛÛÛ\]H‹•\]H‹™Y›Ü™S^[Ý]YX\Ý\™H‹“^[Ý]YX\Ý\™H‹“^[Ý][š[X][Û”Ý\‹“^[Ý][š[X][ÛÛÛ\]H—NÛ]\^ßNÙ[˜Ý[ÛˆÙÊJ^Þ\Z_Y[˜Ý[Ûˆ”Ê
-^Ü™]\›ˆ\ŸXÛ\ÜÈÔÞÜØÜ˜\S[Ý[Û•˜[Y\Ñœ›ÛT›ÜÊË‹Ê^Ü™]\›žß_XÛÛœÝXÝÜŠÜ\™[œË›ÜÎœ‹™\Ù[˜ÙPÛÛ^›Ë™YXÙY[Ý[ÛÛÛ™šYÎ˜ËÚÚ\[š[X][ÛœÎ™›ØÚÒ[š]X[[š[X][ÛŽšš\ÝX[Ý]Nž_K^ßJ^Ý\Ë˜Ý\œ™[[[\Ë˜Ú[™[[™]ÈÙ]\Ëš\Õ˜\šX[›ÙOHLK\Ëš\ÐÛÛ›Û[™Õ˜\šX[ÏHLK\ËœÚÝ[™YXÙS[Ý[Û[[\ËœÚÝ[ÚÚ\[š[X][ÛœÏHLK\Ë˜[Y\Ï[™]ÈX\\Ë’Ù^Yœ˜[YT™\ÛÛ™\IË\Ë™™X]\™\Ï^ßK\Ë˜[YTÝXœØÜš\[ÛœÏ[™]ÈX\\Ëœ™]“[Ý[Û•˜[Y\Ï^ßK\Ëš\Ð™Y[“[Ý[YHLK\Ë™]™[Ï^ßK\Ëœ›Ü]™[ÝXœØÜš\[ÛœÏ^ßK\Ë››ÝYžU\]OJ
-OO\Ë››ÝYžJ•\]H‹\Ë›]\Ý˜[Y\ÊK\Ëœ™[™\J
-OOžÝ\Ë˜Ý\œ™[	‰Š\ËšYÙÙ\Z[
-
-K\Ëœ™[™\’[œÝ[˜ÙJ\Ë˜Ý\œ™[\Ëœ™[™\”Ý]K\Ëœ›ÜËœÝ[K\Ëœ›Ú™XÝ[ÛŠJ_K\Ëœ™[™\”ØÚY[Y]L\ËœØÚY[T™[™\J
-OOžØÛÛœÝO[ÙK››ÝÊ
-NÝ\Ëœ™[™\”ØÚY[Y]I‰Š\Ëœ™[™\”ØÚY[Y]UKœ™[™\Š\Ëœ™[™\‹LKL
-J_NØÛÛœÝÛ]\Ý˜[Y\Îœ™[™\”Ý]NŸO^NÝ\Ë›]\Ý˜[Y\Ï\\Ë˜˜\ÙU\™Ù]^Ë‹‹œK\Ëš[š]X[˜[Y\Ï\‹š[š]X[ÞË‹‹œNžßK\Ëœ™[™\”Ý]O]‹\Ëœ\™[\Ë\Ëœ›ÜÏ\‹\Ëœ™\Ù[˜ÙPÛÛ^[Ë\Ë™\\ÏÜË™\
-ÌNŒ\Ëœ™YXÙY[Ý[ÛÛÛ™šYÏXË\ËœÚÚ\[š[X][ÛœÐÛÛ™šYÏY\Ë›Ü[ÛœÏ^\Ë˜›ØÚÒ[š]X[[š[X][ÛHHZ\Ëš\ÐÛÛ›Û[™Õ˜\šX[ÏQ\ŠŠK\Ëš\Õ˜\šX[›ÙOQÙÊŠK\Ëš\Õ˜\šX[›ÙI‰Š\Ë˜\šX[Ú[™[[™]ÈÙ]
-K\Ë›X[X[P[š[X]SÛ“[Ý[HHJÉ‰œË˜Ý\œ™[
-NØÛÛœÝÝÚ[Ú[™ÙN˜‹‹‹•O]\ËœØÜ˜\S[Ý[Û•˜[Y\Ñœ›ÛT›ÜÊ‹ßK\ÊNÙ›ÜŠÛÛœÝH[ˆ
-^ØÛÛœÝÏUÕWNÜÕWHOO]›ÚY	‰šYJÊI‰ËœÙ]
-ÕWJ__[[Ý[
-Ê^ÚYŠ\Ëš\Ð™Y[“[Ý[Y
-Y›ÜŠÛÛœÝˆ[ˆ\Ëš[š]X[˜[Y\Ê]\Ë˜[Y\Ë™Ù]
-ŠOËš[\
-\Ëš[š]X[˜[Y\ÖÜ—JK\Ë›]\Ý˜[Y\ÖÜ—O]\Ëš[š]X[˜[Y\ÖÜ—NÝ\Ë˜Ý\œ™[\ËËœÙ]
-Ë\ÊK\Ëœ›Ú™XÝ[Û‰‰ˆ]\Ëœ›Ú™XÝ[Û‹š[œÝ[˜ÙI‰\Ëœ›Ú™XÝ[Û‹›[Ý[
-ÊK\Ëœ\™[	‰\Ëš\Õ˜\šX[›ÙI‰ˆ]\Ëš\ÐÛÛ›Û[™Õ˜\šX[É‰Š\Ëœ™[[Ý™Qœ›ÛU˜\šX[™YO]\Ëœ\™[˜Y˜\šX[Ú[
-\ÊJK\Ë˜[Y\Ë™›Ü‘XXÚ
-
-‹ÊOO\Ë˜š[™Ó[Ý[Û•˜[YJËŠJK\Ëœ™YXÙY[Ý[ÛÛÛ™šYÏOOH›™]™\ˆÝ\ËœÚÝ[™YXÙS[Ý[ÛHLN\Ëœ™YXÙY[Ý[ÛÛÛ™šYÏOOH˜[Ø^\ÈÝ\ËœÚÝ[™YXÙS[Ý[ÛHLŠË˜Ý\œ™[”Ê
-K\ËœÚÝ[™YXÙS[Ý[ÛT˜Ë˜Ý\œ™[
-K\ËœÚÝ[ÚÚ\[š[X][ÛœÏ]\ËœÚÚ\[š[X][ÛœÐÛÛ™šYÏÏÈLK\Ëœ\™[Ë˜YÚ[
-\ÊK\Ë\]J\Ëœ›ÜË\Ëœ™\Ù[˜ÙPÛÛ^
-K\Ëš\Ð™Y[“[Ý[YHL][›[Ý[
-
-^Ý\Ëœ›Ú™XÝ[Û‰‰\Ëœ›Ú™XÝ[Û‹[›[Ý[
-
-K›Š\Ë››ÝYžU\]JK›Š\Ëœ™[™\ŠK\Ë˜[YTÝXœØÜš\[ÛœË™›Ü‘XXÚ
-ÏOœÊ
-JK\Ë˜[YTÝXœØÜš\[ÛœË˜ÛX\Š
-K\Ëœ™[[Ý™Qœ›ÛU˜\šX[™YI‰\Ëœ™[[Ý™Qœ›ÛU˜\šX[™YJ
-K\Ëœ\™[Ëœ™[[Ý™PÚ[
-\ÊNÙ›ÜŠÛÛœÝÈ[ˆ\Ë™]™[Ê]\Ë™]™[ÖÜ×K˜ÛX\Š
-NÙ›ÜŠÛÛœÝÈ[ˆ\Ë™™X]\™\Ê^ØÛÛœÝ]\Ë™™X]\™\ÖÜ×NÜ‰‰Š‹[›[Ý[
-
-K‹š\Ó[Ý[YHLJ_]\Ë˜Ý\œ™[[[XYÚ[
-Ê^Ý\Ë˜Ú[™[‹˜Y
-ÊK\Ë™[\š[™ÐÚ[™[ÏÊ\Ë™[\š[™ÐÚ[™[[™]ÈÙ]
-K\Ë™[\š[™ÐÚ[™[‹˜Y
-Ê_\™[[Ý™PÚ[
-Ê^Ý\Ë˜Ú[™[‹™[]JÊK\Ë™[\š[™ÐÚ[™[‰‰\Ë™[\š[™ÐÚ[™[‹™[]JÊ_Xš[™Ó[Ý[Û•˜[YJËŠ^ÚYŠ\Ë˜[YTÝXœØÜš\[ÛœËš\ÊÊI‰\Ë˜[YTÝXœØÜš\[ÛœË™Ù]
-ÊJ
-K‹˜XØÙ[\˜]I‰•Ëš\ÊÊI‰\Ë˜Ý\œ™[[œÝ[˜Ù[ÙˆS[[Y[
-^ØÛÛœÝÙ˜XÝÜžNšÙ^Yœ˜[Y\ÎžK[Y\ÎžX\ÙNœ\˜][ÛŽŸO\‹˜XØÙ[\˜]K[™]È™ÊÙ[[Y[\Ë˜Ý\œ™[˜[YNœËÙ^Yœ˜[Y\ÎžK[Y\ÎžX\ÙNœ\˜][ÛŽ‘YJŠ_JKZ
-ŠNÝ\Ë˜[YTÝXœØÜš\[ÛœËœÙ]
-Ë
-
-OOžÕ
-
-K‹˜Ø[˜Ù[
-
-_JNÜ™]\›ŸXÛÛœÝÏ\Kš\ÊÊNÛÉ‰\Ë›Ûš[™˜[œÙ›Ü›I‰\Ë›Ûš[™˜[œÙ›Ü›J
-NØÛÛœÝÏ\‹›ÛŠ˜Ú[™ÙH‹OžÝ\Ë›]\Ý˜[Y\ÖÜ×OZ\Ëœ›ÜË›Û•\]I‰“œ™T™[™\Š\Ë››ÝYžU\]JKÉ‰\Ëœ›Ú™XÝ[Û‰‰Š\Ëœ›Ú™XÝ[Û‹š\Õ˜[œÙ›Ü›Q\OHL
-K\ËœØÚY[T™[™\Š
-_JNÛ]Ý\[ÙˆÚ[™ÝÏH‰‰Ú[™ÝË“[Ý[ÛÚXÚÐ\X\”Þ[˜É‰Š]Ú[™ÝË“[Ý[ÛÚXÚÐ\X\”Þ[˜Ê\ËËŠJK\Ë˜[YTÝXœØÜš\[ÛœËœÙ]
-Ë
-
-OOžØÊ
-K	‰™
-
-_J_\ÛÜ›ÙTÜÚ][ÛŠÊ^Ü™]\›ˆ]\Ë˜Ý\œ™[]\ËœÛÜ[œÝ[˜ÙS›ÙTÜÚ][ÛŸ\Ë\HOO\Ë\OÌ\ËœÛÜ[œÝ[˜ÙS›ÙTÜÚ][ÛŠ\Ë˜Ý\œ™[Ë˜Ý\œ™[
-_]\]Q™X]\™\Ê
-^Û]ÏH˜[š[X][ÛˆŽÙ›ÜŠÈ[ˆ\Š^ØÛÛœÝ^\–Ü×NÚYŠ\ŠXÛÛ[YNØÛÛœÝÚ\Ñ[˜X›Y›Ë™X]\™N˜ßO\ŽÚYŠ]\Ë™™X]\™\ÖÜ×I‰˜É‰›Ê\Ëœ›ÜÊI‰Š\Ë™™X]\™\ÖÜ×O[™]ÈÊ\ÊJK\Ë™™X]\™\ÖÜ×J^ØÛÛœÝ]\Ë™™X]\™\ÖÜ×NÙš\Ó[Ý[YÙ\]J
-NŠ›[Ý[
-
-Kš\Ó[Ý[YHL
-___]šYÙÙ\Z[
-
-^Ý\Ë˜Z[
-\Ëœ™[™\”Ý]K\Ë›]\Ý˜[Y\Ë\Ëœ›ÜÊ_[YX\Ý\™UšY]ÜÜ›Þ
-
-^Ü™]\›ˆ\Ë˜Ý\œ™[Ý\Ë›YX\Ý\™R[œÝ[˜ÙUšY]ÜÜ›Þ
-\Ë˜Ý\œ™[\Ëœ›ÜÊN’Ý
-
-_YÙ]Ý]XÕ˜[YJÊ^Ü™]\›ˆ\Ë›]\Ý˜[Y\ÖÜ×_\Ù]Ý]XÕ˜[YJËŠ^Ý\Ë›]\Ý˜[Y\ÖÜ×O\Ÿ]\]JËŠ^ÊË˜[œÙ›Ü›U[\]_\Ëœ›ÜË˜[œÙ›Ü›U[\]JI‰\ËœØÚY[T™[™\Š
-K\Ëœ™]”›ÜÏ]\Ëœ›ÜË\Ëœ›ÜÏ\Ë\Ëœ™]”™\Ù[˜ÙPÛÛ^]\Ëœ™\Ù[˜ÙPÛÛ^\Ëœ™\Ù[˜ÙPÛÛ^\ŽÙ›ÜŠ]ÏLÛÏ\›[™ÝÛÊÊÊ^ØÛÛœÝÏV\Û×NÝ\Ëœ›Ü]™[ÝXœØÜš\[ÛœÖØ×I‰Š\Ëœ›Ü]™[ÝXœØÜš\[ÛœÖØ×J
-K[]H\Ëœ›Ü]™[ÝXœØÜš\[ÛœÖØ×JNØÛÛœÝH›ÛˆŠØË\ÖÙNÚ	‰Š\Ëœ›Ü]™[ÝXœØÜš\[ÛœÖØ×O]\Ë›ÛŠË
-J_]\Ëœ™]“[Ý[Û•˜[Y\ÏPÔÊ\Ë\ËœØÜ˜\S[Ý[Û•˜[Y\Ñœ›ÛT›ÜÊË\Ëœ™]”›ÜßßK\ÊK\Ëœ™]“[Ý[Û•˜[Y\ÊK\Ëš[™PÚ[[Ý[Û•˜[YI‰\Ëš[™PÚ[[Ý[Û•˜[YJ
-_YÙ]›ÜÊ
-^Ü™]\›ˆ\Ëœ›ÜßYÙ]˜\šX[
-Ê^Ü™]\›ˆ\Ëœ›ÜË˜\šX[ÏÝ\Ëœ›ÜË˜\šX[ÖÜ×N›ÚYYÙ]Y˜][˜[œÚ][ÛŠ
-^Ü™]\›ˆ\Ëœ›ÜË˜[œÚ][ÛŸYÙ]˜[œÙ›Ü›TYÙTÚ[
-
-^Ü™]\›ˆ\Ëœ›ÜË˜[œÙ›Ü›TYÙTÚ[YÙ]ÛÜÙ\Ý˜\šX[›ÙJ
-^Ü™]\›ˆ\Ëš\Õ˜\šX[›ÙOÝ\Î\Ëœ\™[Ý\Ëœ\™[™Ù]ÛÜÙ\Ý˜\šX[›ÙJ
-N›ÚYXY˜\šX[Ú[
-Ê^ØÛÛœÝ]\Ë™Ù]ÛÜÙ\Ý˜\šX[›ÙJ
-NÚYŠŠ\™]\›ˆ‹˜\šX[Ú[™[‰‰œ‹˜\šX[Ú[™[‹˜Y
-ÊK
-
-OOœ‹˜\šX[Ú[™[‹™[]JÊ_XY˜[YJËŠ^ØÛÛœÝÏ]\Ë˜[Y\Ë™Ù]
-ÊNÜˆOO[É‰ŠÉ‰\Ëœ™[[Ý™U˜[YJÊK\Ë˜š[™Ó[Ý[Û•˜[YJËŠK\Ë˜[Y\ËœÙ]
-ËŠK\Ë›]\Ý˜[Y\ÖÜ×O\‹™Ù]
-
-J_\™[[Ý™U˜[YJÊ^Ý\Ë˜[Y\Ë™[]JÊNØÛÛœÝ]\Ë˜[YTÝXœØÜš\[ÛœË™Ù]
-ÊNÜ‰‰ŠŠ
-K\Ë˜[YTÝXœØÜš\[ÛœË™[]JÊJK[]H\Ë›]\Ý˜[Y\ÖÜ×K\Ëœ™[[Ý™U˜[YQœ›ÛT™[™\”Ý]JË\Ëœ™[™\”Ý]J_Z\Õ˜[YJÊ^Ü™]\›ˆ\Ë˜[Y\Ëš\ÊÊ_YÙ]˜[YJËŠ^ÚYŠ\Ëœ›ÜË˜[Y\É‰\Ëœ›ÜË˜[Y\ÖÜ×J\™]\›ˆ\Ëœ›ÜË˜[Y\ÖÜ×NÛ]Ï]\Ë˜[Y\Ë™Ù]
-ÊNÜ™]\›ˆÏOO]›ÚY	‰œˆOO]›ÚY	‰ŠÏZJOO[[Ý›ÚYœ‹ÛÝÛ™\Ž\ßJK\Ë˜Y˜[YJËÊJKß\™XY˜[YJËŠ^Û]Ï]\Ë›]\Ý˜[Y\ÖÜ×HOO]›ÚY]\Ë˜Ý\œ™[Ý\Ë›]\Ý˜[Y\ÖÜ×N\Ë™Ù]˜\ÙU\™Ù]œ›ÛT›ÜÊ\Ëœ›ÜËÊOÏÝ\Ëœ™XY˜[YQœ›ÛR[œÝ[˜ÙJ\Ë˜Ý\œ™[Ë\Ë›Ü[ÛœÊNÜ™]\›ˆÈO[[	‰Š\[ÙˆÏOHœÝš[™È‰‰ŠJÊ_^JÊJOÛÏ\\œÙQ›Ø]
-ÊNˆSTÊÊI‰œYK\Ý
-ŠI‰ŠÏ^™ÊËŠJK\ËœÙ]˜\ÙU\™Ù]
-ËYJÊOÛË™Ù]
-
-N›ÊJKYJÊOÛË™Ù]
-
-N›ß\Ù]˜\ÙU\™Ù]
-ËŠ^Ý\Ë˜˜\ÙU\™Ù]Ü×O\ŸYÙ]˜\ÙU\™Ù]
-Ê^ØÛÛœÝÚ[š]X[œŸO]\Ëœ›ÜÎÛ]ÎÚYŠ\[ÙˆOHœÝš[™ÈŸ\[ÙˆOH›Øš™XÝŠ^ØÛÛœÝYYŠ\Ëœ›ÜË‹\Ëœ™\Ù[˜ÙPÛÛ^Ë˜Ý\ÝÛJNÙ	‰ŠÏYÜ×J_ZYŠ‰‰›ÈOO]›ÚY
-\™]\›ˆÎØÛÛœÝÏ]\Ë™Ù]˜\ÙU\™Ù]œ›ÛT›ÜÊ\Ëœ›ÜËÊNÜ™]\›ˆÈOO]›ÚY	‰ˆZYJÊOØÎ\Ëš[š]X[˜[Y\ÖÜ×HOO]›ÚY	‰›ÏOO]›ÚYÝ›ÚY\Ë˜˜\ÙU\™Ù]Ü×_[ÛŠËŠ^Ü™]\›ˆ\Ë™]™[ÖÜ×_
-\Ë™]™[ÖÜ×O[™]ÈXÊK\Ë™]™[ÖÜ×K˜Y
-Š_[›ÝYžJË‹‹œŠ^Ý\Ë™]™[ÖÜ×I‰\Ë™]™[ÖÜ×K››ÝYžJ‹‹œŠ_\ØÚY[T™[™\“ZXÜ›Ý\ÚÊ
-^ÜÙ‹œ™[™\Š\Ëœ™[™\Š__XÛ\ÜÈYÈ^[™ÈÔÞØÛÛœÝXÝÜŠ
-^ÜÝ\\Š‹‹˜\™Ý[Y[ÊK\Ë’Ù^Yœ˜[YT™\ÛÛ™\[ß\ÛÜ[œÝ[˜ÙS›ÙTÜÚ][ÛŠËŠ^Ü™]\›ˆË˜ÛÛ\\™QØÝ[Y[ÜÚ][ÛŠŠIŒÌN‹L_YÙ]˜\ÙU\™Ù]œ›ÛT›ÜÊËŠ^ØÛÛœÝÏ\ËœÝ[NÜ™]\›ˆÏÛÖÜ—N›ÚY\™[[Ý™U˜[YQœ›ÛT™[™\”Ý]JËÝ˜\œÎœ‹Ý[N›ßJ^Ù[]H–Ü×K[]HÖÜ×_Z[™PÚ[[Ý[Û•˜[YJ
-^Ý\Ë˜Ú[ÝXœØÜš\[Û‰‰Š\Ë˜Ú[ÝXœØÜš\[ÛŠ
-K[]H\Ë˜Ú[ÝXœØÜš\[ÛŠNØÛÛœÝØÚ[™[ŽœßO]\Ëœ›ÜÎÚYJÊI‰Š\Ë˜Ú[ÝXœØÜš\[Û\Ë›ÛŠ˜Ú[™ÙH‹OžÝ\Ë˜Ý\œ™[	‰Š\Ë˜Ý\œ™[^ÛÛ[X	ÜŸX
-_JJ__XÛ\ÜÈÛžØÛÛœÝXÝÜŠÊ^Ý\Ëš\Ó[Ý[YHLK\Ë››ÙO\ß]\]J
-^ß_Y[˜Ý[ÛˆYÊÝÜšKYœËšYÚœ‹›ÝÛN›ßJ^Ü™]\›žÞžÛZ[ŽœËX^œŸKNžÛZ[ŽšKX^›ß__Y[˜Ý[Ûˆ”ÊÞšKNœßJ^Ü™]\›žÝÜœË›Z[‹šYÚšK›X^›ÝÛNœË›X^YšK›Z[Ÿ_Y[˜Ý[ÛˆTÊKÊ^ÚYŠ\Ê\™]\›ˆNØÛÛœÝ\ÊÞšK›YNšKÜJKÏ\ÊÞšKœšYÚNšK˜›ÝÛ_JNÜ™]\›žÝÜœ‹žKYœ‹ž›ÝÛN›ËžKšYÚ›Ëž_Y[˜Ý[Ûˆ˜ÊJ^Ü™]\›ˆOOO]›ÚYOOOL_Y[˜Ý[Ûˆ˜ÊÜØØ[NšKØØ[VœËØØ[VNœŸJ^Ü™]\›ˆ[˜ÊJ_[˜ÊÊ_[˜ÊŠ_Y[˜Ý[ÛˆJJ^Ü™]\›ˆ˜ÊJ_ÊJ_KžŸKœ›Ý]_Kœ›Ý]VKœ›Ý]V_KœÚÙ]ÖKœÚÙ]Ö_Y[˜Ý[ÛˆÊJ^Ü™]\›ˆ\
-Kž
-_\
-KžJ_Y[˜Ý[Ûˆ\
-J^Ü™]\›ˆI‰šHOOHŒ	HŸY[˜Ý[ÛˆÜŠKËŠ^ØÛÛœÝÏZK\‹Ï\Ê›ÎÜ™]\›ˆŠØßY[˜Ý[Ûˆ
-KË‹ËÊ^Ü™]\›ˆÈOO]›ÚY	‰ŠOYÜŠKËÊJKÜŠK‹ÊJÜßY[˜Ý[ÛˆØÊKÏLLKËÊ^ÚK›Z[V
-K›Z[‹Ë‹ËÊKK›X^V
-K›X^Ë‹ËÊ_Y[˜Ý[ÛˆÊKÞœËNœŸJ^ÓØÊKžË˜[œÛ]KËœØØ[KË›ÜšYÚ[”Ú[
-KØÊKžK‹˜[œÛ]K‹œØØ[K‹›ÜšYÚ[”Ú[
-_XÛÛœÝKŽNNNNNNNNNNNKœLKŒNÙ[˜Ý[Ûˆ”ÊKË‹ÏHLJ^ØÛÛœÝÏ\‹›[™ÝÚYŠXÊ\™]\›ŽÜËž\ËžOLNÛ]Ù›ÜŠ]OLÞOÎÞJÊÊ^Ù\–ÞWKYœ›Ú™XÝ[Û‘[NØÛÛœÝÝš\ÝX[[[Y[žOY›Ü[ÛœÎÞ	‰žœ›ÜËœÝ[I‰žœ›ÜËœÝ[K™\Ü^OOOH˜ÛÛ[ÈŸ
-É‰™›Ü[ÛœË›^[Ý]ØÜ›Û	‰™œØÜ›Û	‰™OOYœ›ÛÝ	‰ŠÙJKžYœØÜ›Û›Ù™œÙ]ž
-KÙJKžKYœØÜ›Û›Ù™œÙ]žJJK	‰ŠËž
-ZžœØØ[KËžJZžKœØØ[KÊK
-JKÉ‰™J›]\Ý˜[Y\ÊI‰œœŠK›]\Ý˜[Y\Ë›^[Ý]Ë›^[Ý]›Þ
-J_\Ëžœ	‰œËž”	‰ŠËžLJKËžOœ	‰œËžO”	‰ŠËžOLJ_Y[˜Ý[ÛˆÙJKÊ^ÚK›Z[ŠÏ\ËK›X^
-Ï\ßY[˜Ý[ÛˆÜ
-KË‹ËÏKJ^ØÛÛœÝT
-K›Z[‹K›X^ÊNÓØÊKË‹Ê_Y[˜Ý[Ûˆ\
-KÊ^Ü™]\›ˆ\[ÙˆOOHœÝš[™ÈÜ\œÙQ›Ø]
-JKÌL
-ŠË›X^\Ë›Z[ŠNš_Y[˜Ý[ÛˆœŠKËŠ^ØÛÛœÝÏ\ÏÚNÒÜ
-Kž\
-ËžËž
-KËœØØ[VËœØØ[KË›ÜšYÚ[–
-KÜ
-KžK\
-ËžKËžJKËœØØ[VKËœØØ[KË›ÜšYÚ[–J_Y[˜Ý[Ûˆ™ÊKÊ^Ü™]\›ˆYÊTÊK™Ù]›Ý[™[™ÐÛY[™XÝ
-
-KÊJ_Y[˜Ý[Ûˆ”ÊKËŠ^ØÛÛœÝÏV™ÊKŠKÜØÜ›Û˜ßO\ÎÜ™]\›ˆÉ‰ŠÙJËžË›Ù™œÙ]ž
-KÙJËžKË›Ù™œÙ]žJJKßXÛÛœÝÔÏ^Þˆ˜[œÛ]V‹Nˆ˜[œÛ]VH‹Žˆ˜[œÛ]Vˆ‹˜[œÙ›Ü›T\œÜXÝ]™Nˆœ\œÜXÝ]™HŸKÏ[XK›[™ÝÙ[˜Ý[ÛˆÔÊKËŠ^Û]ÏHˆ‹ÏHLÙ›ÜŠ]LÚÎÚ
-ÊÊ^ØÛÛœÝO[XVÚKZVÞWNÚYŠOO]›ÚY
-XÛÛ[YNÛ]HLÚYŠ\[ÙˆOH›[X™\ˆŠ\^OOJKœÝ\ÕÚ]
-œØØ[HŠOÌNŒ
-NÙ[Ù^ØÛÛœÝ\\œÙQ›Ø]
-
-NÜ^KœÝ\ÕÚ]
-œØØ[HŠOÝOOLNOOLZYŠ\Š^ØÛÛœÝ]ØÊ–ÞWJNÚYŠ\
-^ØÏHLNØÛÛœÝWÔÖÞW_NÛÊÏX	ØŸJ	ÝŸJH\‰‰ŠÖÞWO]Š__XÛÛœÝZKœ]›Ý][ÛŽÜ™]\›ˆ	‰ŠÏHLKÊÏX›Ý]J	ÝØÊ‹œ]›Ý][ÛŠ_JH
-KÏ[Ëš[J
-KÛÏ\ŠËÏÈˆŽ›ÊN˜É‰ŠÏH››Û™HŠKßY[˜Ý[ÛˆÙŠKËŠ^ØÛÛœÝÜÝ[N›Ë˜\œÎ˜Ë˜[œÙ›Ü›SÜšYÚ[Ž™OZNÛ]HLKOHLNÙ›ÜŠÛÛœÝ[ˆÊ^ØÛÛœÝ\ÖÞNÚYŠKš\Ê
-J^ÚHLØÛÛ[Y_Y[ÙHYŠYÊ
-J^ØÖÞO\ØÛÛ[Y_Y[Ù^ØÛÛœÝ]ØÊ–ÞJNÞœÝ\ÕÚ]
-›ÜšYÚ[ˆŠOÊOHLÞO]ŠN›ÖÞO]Ÿ_ZYŠË˜[œÙ›Ü›_
-ÛË˜[œÙ›Ü›OQÔÊËK˜[œÙ›Ü›KŠN›Ë˜[œÙ›Ü›I‰ŠË˜[œÙ›Ü›OH››Û™HŠJKJ^ØÛÛœÝÛÜšYÚ[–žHL	H‹ÜšYÚ[–NœHL	H‹ÜšYÚ[–ŽLOYÛË˜[œÙ›Ü›SÜšYÚ[X	ÞH	ÜH	ÝŸX_Y[˜Ý[ÛˆÙÊKÜÝ[NœË˜\œÎœŸKËÊ^ØÛÛœÝZKœÝ[NÛ]Ù›ÜŠ[ˆÊYÚO\ÖÚNØÏË˜\T›Ú™XÝ[Û”Ý[\ÊÊNÙ›ÜŠ[ˆŠYœÙ]›Ü\J–ÚJ_Y[˜Ý[Ûˆœ
-KÊ^Ü™]\›ˆË›X^OO\Ë›Z[ÌšKÊË›X^\Ë›Z[ŠJŒLXÛÛœÝ\Ï^ØÛÜœ™XÝŠKÊOOžÚYŠ\Ë\™Ù]
-\™]\›ˆNÚYŠ\[ÙˆOOHœÝš[™ÈŠZYŠ]\Ý
-JJZO\\œÙQ›Ø]
-JNÙ[ÙH™]\›ˆNØÛÛœÝQœ
-KË\™Ù]ž
-KÏQœ
-KË\™Ù]žJNÜ™]\›˜	ÜŸIH	ÛßIX_KÏ^ØÛÜœ™XÝŠKÝ™YTØØ[NœË›Ú™XÝ[Û‘[NœŸJOOžØÛÛœÝÏZKÏ\YKœ\œÙJJNÚYŠË›[™ÝJ\™]\›ˆÎØÛÛœÝ\YK˜Ü™X]U˜[œÙ›Ü›Y\ŠJK]\[ÙˆÖÌHOH›[X™\ˆÌNŒO\‹žœØØ[JœËž\‹žKœØØ[JœËžNØÖÌ
-ÚKÏ^KÖÌJÚKÏ^ØÛÛœÝT
-KJNÜ™]\›ˆ\[ÙˆÖÌŠÚOOH›[X™\ˆ‰‰ŠÖÌŠÚKÏ\
-K\[ÙˆÖÌÊÚOOH›[X™\ˆ‰‰ŠÖÌÊÚKÏ\
-K
-Ê__K˜Ï^Ø›Ü™\”˜Y]\ÎžË‹‹ž\Ë\UÎ–Ë‹‹˜Y—_K›Ü™\•ÜY˜Y]\Îž\Ë›Ü™\•ÜšYÚ˜Y]\Îž\Ë›Ü™\›ÝÛSY˜Y]\Îž\Ë›Ü™\›ÝÛTšYÚ˜Y]\Îž\Ë›ÞÚYÝÎ’ßNÙ[˜Ý[ÛˆYÊKÛ^[Ý]œË^[Ý]YœŸJ^Ü™]\›ˆKš\ÊJ_KœÝ\ÕÚ]
-›ÜšYÚ[ˆŠ_
-ßˆOO]›ÚY
-I‰ŠH^˜ÖÚW_OOOH›ÜXÚ]HŠ_Y[˜Ý[Ûˆ™ŠKËŠ^ØÛÛœÝÏZKœÝ[KÏ\ÏËœÝ[K^ßNÚYŠ[Ê\™]\›ˆÙ›ÜŠÛÛœÝ[ˆÊJYJÖÚJ_É‰šYJÖÚJ_YÊJ_Ë™Ù]˜[YJ
-OË›]™TÝ[HOO]›ÚY
-I‰ŠÚO[ÖÚJNÜ™]\›ˆY[˜Ý[ÛˆÔÊJ^Ü™]\›ˆÚ[™ÝË™Ù]ÛÛ\]YÝ[JJ_XÛ\ÜÈTÈ^[™ÈYÞØÛÛœÝXÝÜŠ
-^ÜÝ\\Š‹‹˜\™Ý[Y[ÊK\Ë\OHš[‹\Ëœ™[™\’[œÝ[˜ÙORÙß[[Ý[
-Ê^ÕŠH\ËœÝ[JKÝ\\‹›[Ý[
-Ê_\™XY˜[YQœ›ÛR[œÝ[˜ÙJËŠ^ÚYŠKš\ÊŠJ\™]\›ˆ\Ëœ›Ú™XÝ[ÛËš\Ô›Ú™XÝ[™ÏÞÊŠN›ØŠËŠNÞØÛÛœÝÏZÔÊÊKÏJYÊŠOÛË™Ù]›Ü\U˜[YJŠN›ÖÜ—J_Ü™]\›ˆ\[ÙˆÏOHœÝš[™ÈØËš[J
-N˜ß_[YX\Ý\™R[œÝ[˜ÙUšY]ÜÜ›Þ
-ËÝ˜[œÙ›Ü›TYÙTÚ[œŸJ^Ü™]\›ˆ™ÊËŠ_XZ[
-Ë‹Ê^ØÙŠË‹Ë˜[œÙ›Ü›U[\]J_\ØÜ˜\S[Ý[Û•˜[Y\Ñœ›ÛT›ÜÊË‹Ê^Ü™]\›ˆ™ŠË‹Ê__XÛÛœÝTÏ^ÛÙ™œÙ]ˆœÝ›ÚÙKY\ÚÙ™œÙ]‹\œ˜^NˆœÝ›ÚÙKY\Ú\œ˜^HŸKÏ^ÛÙ™œÙ]ˆœÝ›ÚÙQ\ÚÙ™œÙ]‹\œ˜^NˆœÝ›ÚÙQ\Ú\œ˜^HŸNÙ[˜Ý[ÛˆÊKËLKÏLÏHL
-^ÚKœ][™ÝLNØÛÛœÝXÏÜTÎ–ÎÚVÙ›Ù™œÙ]OX	Ë[ßXVÙ˜\œ˜^WOX	ÜßH	ÜŸXXÛÛœÝ”ÏVÈ›Ù™œÙ]\Ý[˜ÙH‹›Ù™œÙ]]‹›Ù™œÙ]›Ý]H‹›Ù™œÙ][˜ÚÜˆ—NÙ[˜Ý[Ûˆ™ÊKØ]–œË]–Nœ‹]”ØØ[N›Ë][™Ý˜Ë]ÜXÚ[™Î™LK]Ù™œÙ]šL‹‹ž_KŠ^ÚYŠÙŠKK
-K
-^ÚKœÝ[KšY]Ð›Þ	‰ŠK˜]œËšY]Ð›ÞZKœÝ[KšY]Ð›Þ
-NÜ™]\›ŸZK˜]œÏZKœÝ[KKœÝ[O^ßNØÛÛœÝØ]œÎ˜‹Ý[N•OZNØ‹˜[œÙ›Ü›I‰Š˜[œÙ›Ü›OX‹˜[œÙ›Ü›K[]H‹˜[œÙ›Ü›JK
-˜[œÙ›Ü›_‹˜[œÙ›Ü›SÜšYÚ[ŠI‰Š˜[œÙ›Ü›SÜšYÚ[X‹˜[œÙ›Ü›SÜšYÚ[ÏÈL	HL	H‹[]H‹˜[œÙ›Ü›SÜšYÚ[ŠK˜[œÙ›Ü›I‰Š˜[œÙ›Ü›P›Þ]Ë˜[œÙ›Ü›P›ÞÏÈ™š[X›Þ‹[]H‹˜[œÙ›Ü›P›Þ
-NÙ›ÜŠÛÛœÝHÙˆ”ÊX–ÕWHOO]›ÚY	‰ŠÕWOX–ÕWK[]H–ÕWJNÜÈOO]›ÚY	‰Š‹ž\ÊKˆOO]›ÚY	‰Š‹žO\ŠKÈOO]›ÚY	‰Š‹œØØ[O[ÊKÈOO]›ÚY	‰”Ê‹ËLJ_XÛÛœÝ™Ï[™]ÈÙ]
-È˜˜\ÙQœ™\]Y[˜ÞH‹™Y™\ÙPÛÛœÝ[‹šÙ\›™[X]š^‹šÙ\›™[[š][™Ý‹šÙ^TÜ[™\È‹šÙ^U[Y\È‹›[Z][™ÐÛÛ™P[™ÛH‹›X\šÙ\’ZYÚ‹›X\šÙ\•ÚY‹›[SØÝ]™\È‹\™Ù]‹\™Ù]H‹œÝ\™˜XÙTØØ[H‹œÜXÝ[\ÛÛœÝ[‹œÜXÝ[\‘^Û™[‹œÝ]šX][Ûˆ‹X›U˜[Y\È‹šY]Ð›Þ‹™Ü˜YY[˜[œÙ›Ü›H‹œ][™Ý‹œÝ\Ù™œÙ]‹^[™Ý‹›[™ÝY\Ý—JKÙÏZOO\[ÙˆOOHœÝš[™È‰‰šKÓÝÙ\Ø\ÙJ
-OOOHœÝ™ÈŽÙ[˜Ý[ÛˆÔÊKË‹Ê^ÒÙÊKË›ÚYÊNÙ›ÜŠÛÛœÝÈ[ˆË˜]œÊZKœÙ]]šX]J™Ëš\ÊÊOØÎ›™ŠÊKË˜]œÖØ×J_Y[˜Ý[Ûˆ	ÊKËŠ^ØÛÛœÝÏY™ŠKËŠNÙ›ÜŠÛÛœÝÈ[ˆJZYŠYJVØ×J_YJÖØ×JJ^ØÛÛœÝ[XKš[™^ÙŠÊHOOKLOÈ˜]ˆŠØË˜Ú\]
-
-KÕ\\Ø\ÙJ
-JØËœÝXœÝš[™ÊJN˜ÎÛÖÙOZVØ×_\™]\›ˆßXÛ\ÜÈTÈ^[™ÈYÞØÛÛœÝXÝÜŠ
-^ÜÝ\\Š‹‹˜\™Ý[Y[ÊK\Ë\OHœÝ™È‹\Ëš\ÔÕ‘ÕYÏHLK\Ë›YX\Ý\™R[œÝ[˜ÙUšY]ÜÜ›ÞRÝYÙ]˜\ÙU\™Ù]œ›ÛT›ÜÊËŠ^Ü™]\›ˆÖÜ—_\™XY˜[YQœ›ÛR[œÝ[˜ÙJËŠ^ÚYŠKš\ÊŠJ^ØÛÛœÝÏSÙÊŠNÜ™]\›ˆÉ‰›Ë™Y˜][\™]\›ˆR™Ëš\ÊŠOÜŽ›™ŠŠKË™Ù]]šX]JŠ_\ØÜ˜\S[Ý[Û•˜[Y\Ñœ›ÛT›ÜÊË‹Ê^Ü™]\›ˆ	ÊË‹Ê_XZ[
-Ë‹Ê^Ñ™ÊË‹\Ëš\ÔÕ‘ÕYËË˜[œÙ›Ü›U[\]KËœÝ[J_\™[™\’[œÝ[˜ÙJË‹ËÊ^ÒÔÊË‹ËÊ_[[Ý[
-Ê^Ý\Ëš\ÔÕ‘ÕYÏUÙÊËYÓ˜[YJKÝ\\‹›[Ý[
-Ê__XÛÛœÝ”Ï]Y‹›[™ÝÙ[˜Ý[ÛˆYÊJ^ÚYŠZJ\™]\›ŽÚYŠZKš\ÐÛÛ›Û[™Õ˜\šX[Ê^ØÛÛœÝZKœ\™[ÒYÊKœ\™[
-_ßNžßNÜ™]\›ˆKœ›ÜËš[š]X[OO]›ÚY	‰Š‹š[š]X[ZKœ›ÜËš[š]X[
-KŸXÛÛœÝÏ^ßNÙ›ÜŠ]LÜ”ÎÜŠÊÊ^ØÛÛœÝÏ]Y–Ü—KÏZKœ›ÜÖÛ×NÊÊÊ_ÏOOHLJI‰ŠÖÛ×OXÊ_\™]\›ˆßY[˜Ý[Ûˆ
-KÊ^ÚYŠP\œ˜^Kš\Ð\œ˜^JÊJ\™]\›ˆLNØÛÛœÝ\Ë›[™ÝÚYŠˆOOZK›[™Ý
-\™]\›ˆLNÙ›ÜŠ]ÏLÛÏŽÛÊÊÊZYŠÖÛ×HOOZVÛ×J\™]\›ˆLNÜ™]\›ˆLXÛÛœÝ”ÏVË‹‹›Ù—Kœ™]™\œÙJ
-KÔÏ[Ù‹›[™ÝÙ[˜Ý[Ûˆ	ÊJ^Ü™]\›ˆÏO”›ÛZ\ÙK˜[
-Ë›X\
-
-Ø[š[X][ÛŽœ‹Ü[ÛœÎ›ßJOO‘˜ŠK‹ÊJJ_Y[˜Ý[ÛˆTÊJ^Û]ÏIÊJKRœ
-
-KÏHLÏHLNØÛÛœÝ\OŠ‹ŠOOžØÛÛœÝYÚJK‹OOH™^]ÚKœ™\Ù[˜ÙPÛÛ^Ë˜Ý\ÝÛN›ÚY
-NÚYŠ
-^ØÛÛœÝÝ˜[œÚ][ÛŽ•K˜[œÚ][Û‘[™Ë‹‹’OUÝ^Ë‹‹‹‹‹’‹‹ß_\™]\›ˆŸNÙ[˜Ý[Ûˆ
-
-^ÜÏ\
-J_Y[˜Ý[ÛˆJ
-^ØÛÛœÝÜ›ÜÎŸOZKRYÊKœ\™[
-_ßKV×KO[™]ÈÙ]Û]Ï^ßKLKÌÙ›ÜŠ]ÏLÑÏÔÎÑÊÊÊ^ØÛÛœÝOR”ÖÑ×KÏ\–ÜWKÏ]–ÜWHOO]›ÚYÝ–ÜWN˜–ÜWKQÊÊK\OOO\×Ëš\ÐXÝ]™N›[ÛOOHLI‰ŠQÊNÛ]]ZÏOOX–ÜWI‰šÈOO]–ÜWI‰–ŽÚYŠ]	‰ŠßÊI‰šK›X[X[P[š[X]SÛ“[Ý[	‰Š]HLJKËœ›ÝXÝYÙ^\Ï^Ë‹‹ßKWËš\ÐXÝ]™I‰›OO[[ZÉ‰ˆWËœ™]”›ÜœŠÊ_\[ÙˆÏOH˜›ÛÛX[ˆŠXÛÛ[YNÚYŠOOOH™^]‰‰—Ëš\ÐXÝ]™I‰›OOHL
-^×Ëœ™]”™\ÛÛ™Y˜[Y\É‰ŠÏ^Ë‹‹Ë‹‹—Ëœ™]”™\ÛÛ™Y˜[Y\ßJNØÛÛ[Y_XÛÛœÝO]ŠËœ™]”›ÜÊNÛ]T_OOO\	‰—Ëš\ÐXÝ]™I‰ˆX]	‰–ŸÏ’	‰–‹]HLNØÛÛœÝ]P\œ˜^Kš\Ð\œ˜^JÊOÚÎ–Ú×NÛ]]]œ™YXÙJ
-JKßJNÛOOHLI‰Š^ßJNØÛÛœÝÜ™]”™\ÛÛ™Y˜[Y\Î–^ß_OWËÝ^Ë‹‹–‹‹šK]ROžÛHLKš\ÊŠI‰Š]HLK™[]JŠJKË›™YYÐ[š[X][™ÖÒ—OHLØÛÛœÝZK™Ù]˜[YJŠNÙ	‰Š›]™TÝ[OHLJ_NÙ›ÜŠÛÛœÝˆ[ˆÝ
-^ØÛÛœÝZÒ—KOVÒ—NÚYŠËš\ÓÝÛ”›Ü\JŠJXÛÛ[YNÛ]HLNÚ˜Ê
-I‰š˜ÊJOÔH]
-J_N”YOOPKÙO[[Ð]
-ŠN•K˜Y
-ŠN™OO]›ÚY	‰•Kš\ÊŠOÐ]
-ŠN—Ëœ›ÝXÝYÙ^\ÖÒ—OHLWËœ™]”›ÜZËËœ™]”™\ÛÛ™Y˜[Y\ÏZËš\ÐXÝ]™I‰ŠÏ^Ë‹‹Ë‹‹šJK
-ßÊI‰šK˜›ØÚÒ[š]X[[š[X][Û‰‰ŠHLJNØÛÛœÝX]	‰”NÛ	‰Š^Ÿ]
-I‰•œ\Ú
-‹‹]›X\
-OžØÛÛœÝ^Ý\Nœ_NÚYŠ\[ÙˆOHœÝš[™È‰‰ŠßÊI‰ˆ^‰‰šK›X[X[P[š[X]SÛ“[Ý[	‰šKœ\™[
-^ØÛÛœÝÜ\™[_OZKYÚJKŠNÚYŠK™[\š[™ÐÚ[™[‰‰”
-^ØÛÛœÝÙ[^PÚ[™[Ž•ßOT˜[œÚ][ÛŸßNÙ™[^OPYÊK™[\š[™ÐÚ[™[‹KÊ__\™]\›žØ[š[X][ÛŽ’‹Ü[ÛœÎ™_JJ_ZYŠKœÚ^™J^ØÛÛœÝÏ^ßNÚYŠ\[Ùˆ‹š[š]X[OH˜›ÛÛX[ˆŠ^ØÛÛœÝOYÚJK\œ˜^Kš\Ð\œ˜^J‹š[š]X[
-OÝ‹š[š]X[ÌN‹š[š]X[
-NÜI‰œK˜[œÚ][Û‰‰ŠË˜[œÚ][Û\K˜[œÚ][ÛŠ_UK™›Ü‘XXÚ
-OOžØÛÛœÝÏZK™Ù]˜\ÙU\™Ù]
-JKÏZK™Ù]˜[YJJNÚÉ‰ŠË›]™TÝ[OHL
-KÖÜWOWÏÏÛ[JKœ\Ú
-Ø[š[X][ÛŽ‘ßJ_[]HHU›[™ÝÜ™]\›ˆÉ‰Š‹š[š]X[OOHL_‹š[š]X[OO]‹˜[š[X]JI‰ˆZK›X[X[P[š[X]SÛ“[Ý[	‰ŠHLJKÏHLKÏHLKÜÊ
-N”›ÛZ\ÙKœ™\ÛÛ™J
-_Y[˜Ý[Ûˆ
-Š^ÚYŠ–ÜKš\ÐXÝ]™OOO]Š\™]\›ˆ›ÛZ\ÙKœ™\ÛÛ™J
-NÚK˜\šX[Ú[™[Ë™›Ü‘XXÚ
-O•˜[š[X][Û”Ý]OËœÙ]XÝ]™JŠJK–ÜKš\ÐXÝ]™O]ŽØÛÛœÝ^J
-NÙ›ÜŠÛÛœÝ[ˆŠ\–ÕKœ›ÝXÝYÙ^\Ï^ßNÜ™]\›ˆŸ\™]\›žØ[š[X]PÚ[™Ù\ÎžKÙ]XÝ]™NžÙ][š[X]Q[˜Ý[ÛŽšÙ]Ý]NŠ
-OOœ‹™\Ù]Š
-OOžÜRœ
-
-KÏHL__Y[˜Ý[ÛˆŠKÊ^Ü™]\›ˆ\[ÙˆÏOHœÝš[™ÈÜÈOOZN\œ˜^Kš\Ð\œ˜^JÊOÈ]
-ËJNˆL_Y[˜Ý[ÛˆJOHLJ^Ü™]\›žÚ\ÐXÝ]™NšK›ÝXÝYÙ^\ÎžßK™YYÐ[š[X][™ÎžßK™]”™\ÛÛ™Y˜[Y\Îžß__Y[˜Ý[Ûˆœ
-
-^Ü™]\›žØ[š[X]NšJL
-KÚ[R[•šY]ÎšJ
-KÚ[RÝ™\ŽšJ
-KÚ[U\šJ
-KÚ[Q˜YÎšJ
-KÚ[Q›ØÝ\ÎšJ
-K^]šJ
-__Y[˜Ý[ÛˆXÊKÊ^ÚK›Z[\Ë›Z[‹K›X^\Ë›X^Y[˜Ý[ÛˆJKÊ^ÕXÊKžËž
-KXÊKžKËžJ_Y[˜Ý[ÛˆÜ
-KÊ^ÚK˜[œÛ]O\Ë˜[œÛ]KKœØØ[O\ËœØØ[KK›ÜšYÚ[”Ú[\Ë›ÜšYÚ[”Ú[K›ÜšYÚ[\Ë›ÜšYÚ[ŸXÛÛœÝLLYKMLLKYLŒLJÙLŒKŒKLL[ŒLL
-ÛŒÙ[˜Ý[ÛˆYJJ^Ü™]\›ˆK›X^ZK›Z[ŸY[˜Ý[ÛˆÌŠKËŠ^Ü™]\›ˆX]˜XœÊK\ÊO\ŸY[˜Ý[Ûˆ	
-KË‹ÏKJ^ÚK›ÜšYÚ[[ËK›ÜšYÚ[”Ú[T
-Ë›Z[‹Ë›X^K›ÜšYÚ[ŠKKœØØ[O]YJŠKÝYJÊKK˜[œÛ]OT
-‹›Z[‹‹›X^K›ÜšYÚ[ŠKZK›ÜšYÚ[”Ú[
-KœØØ[OYL‰‰šKœØØ[O[ŒŸ\Ó˜SŠKœØØ[JJI‰ŠKœØØ[OLJK
-K˜[œÛ]OZL‰‰šK˜[œÛ]OXLŸ\Ó˜SŠK˜[œÛ]JJI‰ŠK˜[œÛ]OL
-_Y[˜Ý[ÛˆÜÊKË‹Ê^É
-KžËž‹žÏÛË›ÜšYÚ[–›ÚY
-K	
-KžKËžK‹žKÏÛË›ÜšYÚ[–N›ÚY
-_Y[˜Ý[Ûˆ\
-KË‹ÏL
-^ØÛÛœÝÏ[ÏÔ
-‹›Z[‹‹›X^ÊNœ‹›Z[ŽÚK›Z[XÊÜË›Z[‹K›X^ZK›Z[ŠÝYJÊ_Y[˜Ý[ÛˆŠKË‹Ê^Ò\
-KžËž‹žÏËž
-K\
-KžKËžK‹žKÏËžJ_Y[˜Ý[ÛˆJKË‹ÏL
-^ØÛÛœÝÏ[ÏÔ
-‹›Z[‹‹›X^ÊNœ‹›Z[ŽÚK›Z[\Ë›Z[‹XËK›X^ZK›Z[ŠÝYJÊ_Y[˜Ý[ÛˆŠKË‹Ê^ÝJKžËž‹žÏËž
-KJKžKËžK‹žKÏËžJ_Y[˜Ý[Ûˆ^JKË‹ËÊ^Ü™]\›ˆKO\ËOYÜŠKKÜ‹ÊKÈOO]›ÚY	‰ŠOYÜŠKKØËÊJK_Y[˜Ý[ÛˆŒŠKÏLLKÏKKËZKZJ^ÚYŠ	K\Ý
-ÊI‰ŠÏ\\œÙQ›Ø]
-ÊKÏT
-›Z[‹›X^ËÌL
-KZ›Z[ŠK\[ÙˆÈOH›[X™\ˆŠ\™]\›ŽÛ]OT
-›Z[‹›X^ÊNÚOOOY	‰ŠKO\ÊKK›Z[Y^JK›Z[‹Ë‹KÊKK›X^Y^JK›X^Ë‹KÊ_Y[˜Ý[ÛˆžJKËÜ‹Ë×K
-^ÜŒŠKÖÜ—KÖÛ×KÖØ×KËœØØ[K
-_XÛÛœÝÌVÈž‹œØØ[V‹›ÜšYÚ[–—KLVÈžH‹œØØ[VH‹›ÜšYÚ[–H—NÙ[˜Ý[Ûˆ^JKË‹Ê^ÛžJKžËÌ‹Ü‹ž›ÚYÏÛËž›ÚY
-KžJKžKËL‹Ü‹žN›ÚYÏÛËžN›ÚY
-_Y[˜Ý[Ûˆ^JJ^Ü™]\›ˆK˜[œÛ]OOOL	‰šKœØØ[OOOL_Y[˜Ý[ÛˆL
-J^Ü™]\›ˆ^JKž
-I‰˜^JKžJ_Y[˜Ý[ÛˆÞJKÊ^Ü™]\›ˆK›Z[OO\Ë›Z[‰‰šK›X^OO\Ë›X^Y[˜Ý[ÛˆÌŠKÊ^Ü™]\›ˆÞJKžËž
-I‰œÞJKžKËžJ_Y[˜Ý[ÛˆJKÊ^Ü™]\›ˆX]œ›Ý[™
-K›Z[ŠOOOSX]œ›Ý[™
-Ë›Z[ŠI‰“X]œ›Ý[™
-K›X^
-OOOSX]œ›Ý[™
-Ë›X^
-_Y[˜Ý[ÛˆL
-KÊ^Ü™]\›ˆJKžËž
-I‰›JKžKËžJ_Y[˜Ý[ÛˆžJJ^Ü™]\›ˆYJKž
-KÝYJKžJ_Y[˜Ý[ÛˆÞJKÊ^Ü™]\›ˆK˜[œÛ]OOO\Ë˜[œÛ]I‰šKœØØ[OOO\ËœØØ[I‰šK›ÜšYÚ[”Ú[OO\Ë›ÜšYÚ[”Ú[Y[˜Ý[Ûˆ™JJ^Ü™]\›–ÚJžŠKJžHŠW_Y[˜Ý[ÛˆŒŠKËŠ^Û]ÏHˆŽØÛÛœÝÏZKž˜[œÛ]KÜËžZKžK˜[œÛ]KÜËžK\ËžŸÚYŠ
-ß
-I‰ŠÏX˜[œÛ]LÙ
-	Øß\	Ù\	Ú\
-H
-K
-ËžOOL_ËžHOOLJI‰ŠÊÏXØØ[J	ÌKÜËžK	ÌKÜËž_JH
-KŠ^ØÛÛœÝÝ˜[œÙ›Ü›T\œÜXÝ]™Nœ›Ý]N‹]›Ý][ÛŽ˜‹›Ý]V•›Ý]VN•KÚÙ]ÖËÚÙ]ÖN’O\ŽÜ	‰ŠÏX\œÜXÝ]™J	Ü\
-H	ÛßX
-K‰‰ŠÊÏX›Ý]J	ÝŸYYÊH
-K‰‰ŠÊÏX›Ý]J	ØŸYYÊH
-K	‰ŠÊÏX›Ý]V
-	ÕYYÊH
-KI‰ŠÊÏX›Ý]VJ	Õ_YYÊH
-KÉ‰ŠÊÏXÚÙ]Ö
-	ÐßYYÊH
-K	‰ŠÊÏXÚÙ]ÖJ	ÒYYÊH
-_XÛÛœÝOZKžœØØ[JœËžZKžKœØØ[JœËžNÜ™]\›ŠHOOL_OOLJI‰ŠÊÏXØØ[J	Þ_K	ÞJX
-Kß››Û™HŸXÛÛœÝXY‹›[™Ý^OZOO\[ÙˆOOHœÝš[™ÈÜ\œÙQ›Ø]
-JNšKÞOZOO\[ÙˆOOH›[X™\ˆŸ]\Ý
-JNÙ[˜Ý[ÛˆŠKË‹ËË
-^ØÏÊK›ÜXÚ]OT
-‹›ÜXÚ]OÏÌKLŠÊJKK›ÜXÚ]Q^]T
-Ë›ÜXÚ]OÏÌKŠÊJJN™	‰ŠK›ÜXÚ]OT
-Ë›ÜXÚ]OÏÌK‹›ÜXÚ]OÏÌKÊJNÙ›ÜŠ]LÚŽÚ
-ÊÊ^ØÛÛœÝOXY–ÚNÛ]YžJËJKYžJ‹JNÚYŠOO]›ÚY	‰œOO]›ÚY
-XÛÛ[YNÞ
-L
-K
-L
-KOOLOOLÞJ
-OOOXÞJ
-OÊVÞWOSX]›X^
-
-^J
-K^J
-KÊK
-K
-	K\Ý
-
-_	K\Ý
-
-JI‰ŠVÞWJÏH‰HŠJNšVÞWO\JËœ›Ý]_‹œ›Ý]JI‰ŠKœ›Ý]OT
-Ëœ›Ý]_‹œ›Ý]_ÊJ_Y[˜Ý[ÛˆžJKÊ^Ü™]\›ˆVÜ×HOO]›ÚYÚVÜ×NšK˜›Ü™\”˜Y]\ßXÛÛœÝL\Ì
-KÞJK\Ì
-KŽMK™JNÙ[˜Ý[ÛˆÌ
-KËŠ^Ü™]\›ˆÏO›ÏOÌ›ÏœÏÌNœŠ\ÊKËÊJ_Y[˜Ý[ÛˆLŠKËŠ^ØÛÛœÝÏZYJJOÚNšJJNÜ™]\›ˆËœÝ\
-Šˆ‹ËËŠJKË˜[š[X][ÛŸY[˜Ý[ÛˆÜÊKË‹Ï^Ü\ÜÚ]™NˆLJ^Ü™]\›ˆK˜Y]™[\Ý[™\ŠË‹ÊK
-
-OOšKœ™[[Ý™Q]™[\Ý[™\ŠË‹Ê_XÛÛœÝÌJKÊOOšK™\\Ë™\ØÛ\ÜÈžØÛÛœÝXÝÜŠ
-^Ý\Ë˜Ú[™[V×K\Ëš\Ñ\OHL_XY
-Ê^ÖXÊ\Ë˜Ú[™[‹ÊK\Ëš\Ñ\OHL\™[[Ý™JÊ^ØÜŠ\Ë˜Ú[™[‹ÊK\Ëš\Ñ\OHLY›Ü‘XXÚ
-Ê^Ý\Ëš\Ñ\I‰\Ë˜Ú[™[‹œÛÜ
-ÌŠK\Ëš\Ñ\OHLK\Ë˜Ú[™[‹™›Ü‘XXÚ
-Ê__Y[˜Ý[ÛˆŒŠKÊ^ØÛÛœÝ[ÙK››ÝÊ
-KÏJÝ[Y\Ý[\˜ßJOOžØÛÛœÝXË\ŽÙ\É‰Š›ŠÊKJ\ÊJ_NÜ™]\›ˆœÙ]\
-ËL
-K
-
-OO–›ŠÊ_Y[˜Ý[ÛˆÜŠJ^Ü™]\›ˆYJJOÚK™Ù]
-
-Nš_XÛ\ÜÈŒžØÛÛœÝXÝÜŠ
-^Ý\Ë›Y[X™\œÏV×_XY
-Ê^ÖXÊ\Ë›Y[X™\œËÊNÙ›ÜŠ]]\Ë›Y[X™\œË›[™ÝLNÜLÜ‹KJ^ØÛÛœÝÏ]\Ë›Y[X™\œÖÜ—NÚYŠÏOO\ßÏOO]\Ë›XYÏOO]\Ëœ™]“XY
-XÛÛ[YNØÛÛœÝÏ[Ëš[œÝ[˜ÙNÊXßËš\ÐÛÛ›™XÝYOOHLJI‰ˆ[ËœÛ˜\ÚÝ	‰ŠÜŠ\Ë›Y[X™\œËÊKË[›[Ý[
-
-J_\ËœØÚY[T™[™\Š
-_\™[[Ý™JÊ^ÚYŠÜŠ\Ë›Y[X™\œËÊKÏOO]\Ëœ™]“XY	‰Š\Ëœ™]“XY]›ÚY
-KÏOO]\Ë›XY
-^ØÛÛœÝ]\Ë›Y[X™\œÖÝ\Ë›Y[X™\œË›[™ÝLWNÜ‰‰\Ëœ›Û[ÝJŠ__\™[YØ]JÊ^Ù›ÜŠ]]\Ë›Y[X™\œËš[™^ÙŠÊKLNÜLÜ‹KJ^ØÛÛœÝÏ]\Ë›Y[X™\œÖÜ—NÚYŠËš\Ô™\Ù[OOHLI‰›Ëš[œÝ[˜ÙOËš\ÐÛÛ›™XÝYOOHLJ\™]\›ˆ\Ëœ›Û[ÝJÊKL\™]\›ˆL_\›Û[ÝJËŠ^ØÛÛœÝÏ]\Ë›XYÚYŠÈOO[É‰Š\Ëœ™]“XY[Ë\Ë›XY\ËËœÚÝÊ
-KÊJ^ÛË\]TÛ˜\ÚÝ
-
-KËœØÚY[T™[™\Š
-NØÛÛœÝÛ^[Ý]\[™[˜ÞN˜ßO[Ë›Ü[ÛœËÛ^[Ý]\[™[˜ÞN™O\Ë›Ü[ÛœÎÊÏOO]›ÚYÈOOY
-I‰ŠËœ™\Ý[YQœ›ÛO[Ë‰‰ŠËœ™\Ù\™SÜXÚ]OHL
-KËœÛ˜\ÚÝ	‰ŠËœÛ˜\ÚÝ[ËœÛ˜\ÚÝËœÛ˜\ÚÝ›]\Ý˜[Y\Ï[Ë˜[š[X][Û•˜[Y\ßË›]\Ý˜[Y\ÊKËœ›ÛÝËš\Õ\][™É‰ŠËš\Ó^[Ý]\OHL
-JKË›Ü[ÛœË˜Ü›ÜÜÙ˜YOOOHLI‰›ËšYJ
-__Y^][š[X][ÛÛÛ\]J
-^Ý\Ë›Y[X™\œË™›Ü‘XXÚ
-ÏOžÜË›Ü[ÛœË›Û‘^]ÛÛ\]OËŠ
-KËœ™\Ý[Z[™Ñœ›ÛOË›Ü[ÛœË›Û‘^]ÛÛ\]OËŠ
-_J_\ØÚY[T™[™\Š
-^Ý\Ë›Y[X™\œË™›Ü‘XXÚ
-ÏOœËš[œÝ[˜ÙI‰œËœØÚY[T™[™\ŠLJJ_\™[[Ý™SXYÛ˜\ÚÝ
-
-^Ý\Ë›XYËœÛ˜\ÚÝ	‰Š\Ë›XYœÛ˜\ÚÝ]›ÚY
-__XÛÛœÝ\^Ú\Ð[š[X]YÚ[˜ÙT™\Ú^™NˆL\Ñ]™\•\]YˆL_KXÏVÈˆ‹–‹–H‹–ˆ—KÌLYLÎÛ]LÙ[˜Ý[ÛˆXÊKË‹Ê^ØÛÛœÝÛ]\Ý˜[Y\Î˜ßO\ÎØÖÚWI‰Š–ÚWOXÖÚWKËœÙ]Ý]XÕ˜[YJK
-KÉ‰ŠÖÚWOL
-J_Y[˜Ý[Ûˆ
-J^ÚYŠKš\ÐÚXÚÙYÜ[Z\ÙY\X\HLKœ›ÛÝOOZJ\™]\›ŽØÛÛœÝÝš\ÝX[[[Y[œßOZK›Ü[ÛœÎÚYŠ\Ê\™]\›ŽØÛÛœÝPÙÊÊNÚYŠÚ[™ÝË“[Ý[Û’\ÓÜ[Z\ÙY[š[X][ÛŠ‹˜[œÙ›Ü›HŠJ^ØÛÛœÝÛ^[Ý]˜Ë^[Ý]Y™OZK›Ü[ÛœÎÝÚ[™ÝË“[Ý[ÛØ[˜Ù[Ü[Z\ÙY[š[X][ÛŠ‹˜[œÙ›Ü›H‹Jß
-J_XÛÛœÝÜ\™[›ßOZNÛÉ‰ˆ[Ëš\ÐÚXÚÙYÜ[Z\ÙY\X\‰‰›
-Ê_Y[˜Ý[ÛˆŒ
-Ø]XÚ™\Ú^™S\Ý[™\ŽšKY˜][\™[œËYX\Ý\™TØÜ›Ûœ‹ÚXÚÒ\ÔØÜ›Û›ÛÝ›Ë™\Ù]˜[œÙ›Ü›N˜ßJ^Ü™]\›ˆÛ\ÜÞØÛÛœÝXÝÜŠ^ßKO\ÏËŠ
-J^Ý\ËšYUŠÊË\Ë˜[š[X][Û’YL\Ë˜[š[X][ÛÛÛ[Z]YL\Ë˜Ú[™[[™]ÈÙ]\Ë›Ü[ÛœÏ^ßK\Ëš\Õ™YP[š[X][™ÏHLK\Ëš\Ð[š[X][Û›ØÚÙYHLK\Ëš\Ó^[Ý]\OHLK\Ëš\Ô›Ú™XÝ[Û‘\OHLK\Ëš\ÔÚ\™Y›Ú™XÝ[Û‘\OHLK\Ëš\Õ˜[œÙ›Ü›Q\OHLK\Ë\]SX[X[P›ØÚÙYHLK\Ë\]P›ØÚÙYžT™\Ú^™OHLK\Ëš\Õ\][™ÏHLK\Ëš\ÔÕ‘ÏHLK\Ë›™YYÔ™\Ù]HLK\ËœÚÝ[™\Ù]˜[œÙ›Ü›OHLK\Ëš\ÐÚXÚÙYÜ[Z\ÙY\X\HLK\Ë™YTØØ[O^ÞŒKNŒ_K\Ë™]™[[™\œÏ[™]ÈX\\Ëš\Õ™YP[š[X]YHLK\Ë›^[Ý]™\œÚ[ÛL\Ë\]TØÚY[YHLK\ËœØÚY[U\]OJ
-OO\Ë\]J
-K\Ëœ›Ú™XÝ[Û•\]TØÚY[YHLK\Ë˜ÚXÚÕ\]Q˜Z[YJ
-OOžÝ\Ëš\Õ\][™É‰Š\Ëš\Õ\][™ÏHLK\Ë˜ÛX\[Û˜\ÚÝÊ
-J_K\Ë\]T›Ú™XÝ[ÛJ
-OOžÝ\Ëœ›Ú™XÝ[Û•\]TØÚY[YHLK\Ë››Ù\Ë™›Ü‘XXÚ
-LŠK\Ë››Ù\Ë™›Ü‘XXÚ
-ŒŠK\Ë››Ù\Ë™›Ü‘XXÚ
-ÌŠK\Ë››Ù\Ë™›Ü‘XXÚ
-LŠ_K\Ëœ™\ÛÛ™Y™[]]™U\™Ù]]L\Ë›[šÙY\™[™\œÚ[ÛL\Ëš\Ô›Ú™XÝYHLK\Ëš\Õš\ÚX›OHL\Ë˜[š[X][Û”›ÙÜ™\ÜÏL\ËœÚ\™Y›Ù\Ï[™]ÈX\\Ë›]\Ý˜[Y\ÏZ\Ëœ›ÛÝ^OÞKœ›ÛÝN\Ë\Ëœ]^OÖË‹‹žKœ]WN–×K\Ëœ\™[^K\Ë™\^OÞK™\
-ÌNŒÙ›ÜŠ]LÞ\Ëœ]›[™ÝÞ
-ÊÊ]\Ëœ]ÞKœÚÝ[™\Ù]˜[œÙ›Ü›OHLÝ\Ëœ›ÛÝOO]\É‰Š\Ë››Ù\Ï[™]ÈŠ_XY]™[\Ý[™\ŠJ^Ü™]\›ˆ\Ë™]™[[™\œËš\Ê
-_\Ë™]™[[™\œËœÙ]
-™]ÈXÊK\Ë™]™[[™\œË™Ù]
-
-K˜Y
-J_[›ÝYžS\Ý[™\œÊ‹‹žJ^ØÛÛœÝ]\Ë™]™[[™\œË™Ù]
-
-NÞ	‰ž››ÝYžJ‹‹žJ_Z\Ó\Ý[™\œÊ
-^Ü™]\›ˆ\Ë™]™[[™\œËš\Ê
-_[[Ý[
-
-^ÚYŠ\Ëš[œÝ[˜ÙJ\™]\›ŽÝ\Ëš\ÔÕ‘Ï\™Š
-I‰ˆZ”Ê
-K\Ëš[œÝ[˜ÙOZØÛÛœÝÛ^[Ý]YžK^[Ý]žš\ÝX[[[Y[œO]\Ë›Ü[ÛœÎÚYŠ	‰ˆ\˜Ý\œ™[	‰œ›[Ý[
-
-K\Ëœ›ÛÝ››Ù\Ë˜Y
-\ÊK\Ëœ\™[	‰\Ëœ\™[˜Ú[™[‹˜Y
-\ÊK\Ëœ›ÛÝš\Õ™YP[š[X]Y	‰ŠJI‰Š\Ëš\Ó^[Ý]\OHL
-KJ^Û]‹LØÛÛœÝJ
-OO\Ëœ›ÛÝ\]P›ØÚÙYžT™\Ú^™OHLNÓœ™XY
-
-
-OOžØ]Ú[™ÝËš[›™\•ÚYJKJ
-
-OOžØÛÛœÝO]Ú[™ÝËš[›™\•ÚYÕHOOX‰‰ŠUK\Ëœ›ÛÝ\]P›ØÚÙYžT™\Ú^™OHL‰‰Š
-K]ŒŠL
-K\‹š\Ð[š[X]YÚ[˜ÙT™\Ú^™I‰Š\‹š\Ð[š[X]YÚ[˜ÙT™\Ú^™OHLK\Ë››Ù\Ë™›Ü‘XXÚ
-^JJJ_J_^I‰\Ëœ›ÛÝœ™YÚ\Ý\”Ú\™Y›ÙJK\ÊK\Ë›Ü[ÛœË˜[š[X]HOOHLI‰œ	‰Š_
-I‰\Ë˜Y]™[\Ý[™\Š™Y\]H‹
-Ù[N‹\Ó^[Ý]Ú[™ÙY˜‹\Ô™[]]™S^[Ý]Ú[™ÙY•^[Ý]•_JOOžÚYŠ\Ëš\Õ™YP[š[X][Û›ØÚÙY
-
-J^Ý\Ë\™Ù]]›ÚY\Ëœ™[]]™U\™Ù]]›ÚYÜ™]\›ŸXÛÛœÝÏ]\Ë›Ü[ÛœË˜[œÚ][ÛŸ™Ù]Y˜][˜[œÚ][ÛŠ
-_Ì‹ÛÛ“^[Ý][š[X][Û”Ý\’Û“^[Ý][š[X][ÛÛÛ\]N•ŸO\™Ù]›ÜÊ
-KÏH]\Ë\™Ù]^[Ý]XL
-\Ë\™Ù]^[Ý]JKOHX‰‰•ÚYŠ\Ë›Ü[ÛœË›^[Ý]›ÛÝ\Ëœ™\Ý[YQœ›Û__‰‰Šß]\Ë˜Ý\œ™[[š[X][ÛŠJ^Ý\Ëœ™\Ý[YQœ›ÛI‰Š\Ëœ™\Ý[Z[™Ñœ›ÛO]\Ëœ™\Ý[YQœ›ÛK\Ëœ™\Ý[Z[™Ñœ›ÛKœ™\Ý[Z[™Ñœ›ÛO]›ÚY
-NØÛÛœÝÏ^Ë‹‹’XÊË›^[Ý]ŠKÛ”^N’ÛÛÛ\]N•ŸNÊœÚÝ[™YXÙS[Ý[ÛŸ\Ë›Ü[ÛœË›^[Ý]›ÛÝ
-I‰ŠË™[^OLË\OHLJK\ËœÝ\[š[X][ÛŠÊK\ËœÙ][š[X][Û“ÜšYÚ[Š‹KËœ]
-_Y[ÙHŸ^J\ÊK\Ëš\ÓXY
-
-I‰\Ë›Ü[ÛœË›Û‘^]ÛÛ\]I‰\Ë›Ü[ÛœË›Û‘^]ÛÛ\]J
-NÝ\Ë\™Ù]^[Ý]U_J_][›[Ý[
-
-^Ý\Ë›Ü[ÛœË›^[Ý]Y	‰\ËÚ[\]J
-K\Ëœ›ÛÝ››Ù\Ëœ™[[Ý™J\ÊNØÛÛœÝ]\Ë™Ù]ÝXÚÊ
-NÚ	‰šœ™[[Ý™J\ÊK\Ëœ\™[	‰\Ëœ\™[˜Ú[™[‹™[]J\ÊK\Ëš[œÝ[˜ÙO]›ÚY\Ë™]™[[™\œË˜ÛX\Š
-K›Š\Ë\]T›Ú™XÝ[ÛŠ_X›ØÚÕ\]J
-^Ý\Ë\]SX[X[P›ØÚÙYHL][˜›ØÚÕ\]J
-^Ý\Ë\]SX[X[P›ØÚÙYHL_Z\Õ\]P›ØÚÙY
-
-^Ü™]\›ˆ\Ë\]SX[X[P›ØÚÙY\Ë\]P›ØÚÙYžT™\Ú^™_Z\Õ™YP[š[X][Û›ØÚÙY
-
-^Ü™]\›ˆ\Ëš\Ð[š[X][Û›ØÚÙY\Ëœ\™[	‰\Ëœ\™[š\Õ™YP[š[X][Û›ØÚÙY
-
-_L_\Ý\\]J
-^Ý\Ëš\Õ\]P›ØÚÙY
-
-_
-\Ëš\Õ\][™ÏHL\Ë››Ù\É‰\Ë››Ù\Ë™›Ü‘XXÚ
-ŒŠK\Ë˜[š[X][Û’Y
-ÊÊ_YÙ]˜[œÙ›Ü›U[\]J
-^ØÛÛœÝÝš\ÝX[[[Y[šO]\Ë›Ü[ÛœÎÜ™]\›ˆ	‰š™Ù]›ÜÊ
-K˜[œÙ›Ü›U[\]_]Ú[\]JHL
-^ÚYŠ\Ëœ›ÛÝš\Õ™YP[š[X]YHL\Ëœ›ÛÝš\Õ\]P›ØÚÙY
-
-J^Ý\Ë›Ü[ÛœË›Û‘^]ÛÛ\]I‰\Ë›Ü[ÛœË›Û‘^]ÛÛ\]J
-NÜ™]\›ŸZYŠÚ[™ÝË“[Ý[ÛØ[˜Ù[Ü[Z\ÙY[š[X][Û‰‰ˆ]\Ëš\ÐÚXÚÙYÜ[Z\ÙY\X\‰‰›
-\ÊK]\Ëœ›ÛÝš\Õ\][™É‰\Ëœ›ÛÝœÝ\\]J
-K\Ëš\Ó^[Ý]\J\™]\›ŽÝ\Ëš\Ó^[Ý]\OHLÙ›ÜŠ]LÝ\Ëœ]›[™ÝÝŠÊÊ^ØÛÛœÝ]\Ëœ]Ý—NØ‹œÚÝ[™\Ù]˜[œÙ›Ü›OHL
-\[Ùˆ‹›]\Ý˜[Y\ËžOHœÝš[™ÈŸ\[Ùˆ‹›]\Ý˜[Y\ËžOOHœÝš[™ÈŠI‰Š‹š\Ó^[Ý]\OHL
-K‹\]TØÜ›Û
-œÛ˜\ÚÝŠK‹›Ü[ÛœË›^[Ý]›ÛÝ	‰˜‹Ú[\]JLJ_XÛÛœÝÛ^[Ý]YžK^[Ý]žO]\Ë›Ü[ÛœÎÚYŠOOO]›ÚY	‰ˆ^
-\™]\›ŽØÛÛœÝ]\Ë™Ù]˜[œÙ›Ü›U[\]J
-NÝ\Ëœ™]•˜[œÙ›Ü›U[\]U˜[YO\Ü
-\Ë›]\Ý˜[Y\ËˆŠN›ÚY\Ë\]TÛ˜\ÚÝ
-
-K	‰\Ë››ÝYžS\Ý[™\œÊÚ[\]HŠ_]\]J
-^ÚYŠ\Ë\]TØÚY[YHLK\Ëš\Õ\]P›ØÚÙY
-
-J^ØÛÛœÝ]\Ë\]P›ØÚÙYžT™\Ú^™NÝ\Ë[˜›ØÚÕ\]J
-K\Ë\]P›ØÚÙYžT™\Ú^™OHLK\Ë˜ÛX\[Û˜\ÚÝÊ
-K	‰\Ë››Ù\Ë™›Ü‘XXÚ
-ÌŠK\Ë››Ù\Ë™›Ü‘XXÚ
-JNÜ™]\›ŸZYŠ\Ë˜[š[X][Û’Y]\Ë˜[š[X][ÛÛÛ[Z]Y
-^Ý\Ë››Ù\Ë™›Ü‘XXÚ
-JNÜ™]\›Ÿ]\Ë˜[š[X][ÛÛÛ[Z]Y]\Ë˜[š[X][Û’Y\Ëš\Õ\][™ÏÊ\Ëš\Õ\][™ÏHLK\Ë››Ù\Ë™›Ü‘XXÚ
-ÌŠK\Ë››Ù\Ë™›Ü‘XXÚ
-ŒŠK\Ë››Ù\Ë™›Ü‘XXÚ
-LŠK\Ë››Ù\Ë™›Ü‘XXÚ
-ŒŠJN\Ë››Ù\Ë™›Ü‘XXÚ
-JK\Ë˜ÛX\[Û˜\ÚÝÊ
-NØÛÛœÝO[ÙK››ÝÊ
-NÛ™K™[ORYJYLËÍŒK[™K[Y\Ý[\
-K™K[Y\Ý[\^K™Kš\Ô›ØÙ\ÜÚ[™ÏHLK\]Kœ›ØÙ\ÜÊ™JKKœ™T™[™\‹œ›ØÙ\ÜÊ™JKKœ™[™\‹œ›ØÙ\ÜÊ™JK™Kš\Ô›ØÙ\ÜÚ[™ÏHL_YY\]J
-^Ý\Ë\]TØÚY[Y
-\Ë\]TØÚY[YHLÙ‹œ™XY
-\ËœØÚY[U\]JJ_XÛX\[Û˜\ÚÝÊ
-^Ý\Ë››Ù\Ë™›Ü‘XXÚ
-ŠK\ËœÚ\™Y›Ù\Ë™›Ü‘XXÚ
-LŠ_\ØÚY[U\]T›Ú™XÝ[ÛŠ
-^Ý\Ëœ›Ú™XÝ[Û•\]TØÚY[Y
-\Ëœ›Ú™XÝ[Û•\]TØÚY[YHLœ™T™[™\Š\Ë\]T›Ú™XÝ[Û‹LKL
-J_\ØÚY[PÚXÚÐY\•[›[Ý[
-
-^ÓœÜÝ™[™\Š
-
-OOžÝ\Ëš\Ó^[Ý]\OÝ\Ëœ›ÛÝ™Y\]J
-N\Ëœ›ÛÝ˜ÚXÚÕ\]Q˜Z[Y
-
-_J_]\]TÛ˜\ÚÝ
-
-^Ý\ËœÛ˜\ÚÝ]\Ëš[œÝ[˜Ù_
-\ËœÛ˜\ÚÝ]\Ë›YX\Ý\™J
-K\ËœÛ˜\ÚÝ	‰ˆ]YJ\ËœÛ˜\ÚÝ›YX\Ý\™Y›Þž
-I‰ˆ]YJ\ËœÛ˜\ÚÝ›YX\Ý\™Y›ÞžJI‰Š\ËœÛ˜\ÚÝ]›ÚY
-J_]\]S^[Ý]
-
-^ÚYŠ]\Ëš[œÝ[˜Ù_
-\Ë\]TØÜ›Û
-
-KJ\Ë›Ü[ÛœË˜[Ø^\ÓYX\Ý\™S^[Ý]	‰\Ëš\ÓXY
-
-JI‰ˆ]\Ëš\Ó^[Ý]\JJ\™]\›ŽÚYŠ\Ëœ™\Ý[YQœ›ÛI‰ˆ]\Ëœ™\Ý[YQœ›ÛKš[œÝ[˜ÙJY›ÜŠ]LÞ\Ëœ]›[™ÝÞ
-ÊÊ]\Ëœ]ÞK\]TØÜ›Û
-
-NØÛÛœÝ]\Ë›^[Ý]Ý\Ë›^[Ý]]\Ë›YX\Ý\™JLJK\Ë›^[Ý]™\œÚ[ÛŠÊË\Ë›^[Ý]ÛÜœ™XÝY
-\Ë›^[Ý]ÛÜœ™XÝYRÝ
-
-JK\Ëš\Ó^[Ý]\OHLK\Ëœ›Ú™XÝ[Û‘[O]›ÚY\Ë››ÝYžS\Ý[™\œÊ›YX\Ý\™H‹\Ë›^[Ý]›^[Ý]›Þ
-NØÛÛœÝÝš\ÝX[[[Y[ž_O]\Ë›Ü[ÛœÎÞI‰žK››ÝYžJ“^[Ý]YX\Ý\™H‹\Ë›^[Ý]›^[Ý]›ÞÚ›^[Ý]›Þ›ÚY
-_]\]TØÜ›Û
-H›YX\Ý\™HŠ^Û]OHHJ\Ë›Ü[ÛœË›^[Ý]ØÜ›Û	‰\Ëš[œÝ[˜ÙJNÚYŠ\ËœØÜ›Û	‰\ËœØÜ›Û˜[š[X][Û’YOO]\Ëœ›ÛÝ˜[š[X][Û’Y	‰\ËœØÜ›Ûœ\ÙOOOZ	‰ŠOHLJKI‰\Ëš[œÝ[˜ÙJ^ØÛÛœÝ[Ê\Ëš[œÝ[˜ÙJNÝ\ËœØÜ›Û^Ø[š[X][Û’Y\Ëœ›ÛÝ˜[š[X][Û’Y\ÙNš\Ô›ÛÝžÙ™œÙ]œŠ\Ëš[œÝ[˜ÙJKØ\Ô›ÛÝ\ËœØÜ›ÛÝ\ËœØÜ›Ûš\Ô›ÛÝž__\™\Ù]˜[œÙ›Ü›J
-^ÚYŠXÊ\™]\›ŽØÛÛœÝ]\Ëš\Ó^[Ý]\_\ËœÚÝ[™\Ù]˜[œÙ›Ü›_\Ë›Ü[ÛœË˜[Ø^\ÓYX\Ý\™S^[Ý]O]\Ëœ›Ú™XÝ[Û‘[I‰ˆZL
-\Ëœ›Ú™XÝ[Û‘[JK]\Ë™Ù]˜[œÙ›Ü›U[\]J
-K^Þ
-\Ë›]\Ý˜[Y\ËˆŠN›ÚY\OO]\Ëœ™]•˜[œÙ›Ü›U[\]U˜[YNÚ	‰\Ëš[œÝ[˜ÙI‰Š_J\Ë›]\Ý˜[Y\Ê_ŠI‰ŠÊ\Ëš[œÝ[˜ÙK
-K\ËœÚÝ[™\Ù]˜[œÙ›Ü›OHLK\ËœØÚY[T™[™\Š
-J_[YX\Ý\™JHL
-^ØÛÛœÝO]\Ë›YX\Ý\™TYÙP›Þ
-
-NÛ]]\Ëœ™[[Ý™Q[[Y[ØÜ›Û
-JNÜ™]\›ˆ	‰Š]\Ëœ™[[Ý™U˜[œÙ›Ü›J
-JKŠ
-KØ[š[X][Û’Y\Ëœ›ÛÝ˜[š[X][Û’YYX\Ý\™Y›ÞžK^[Ý]›Þž]\Ý˜[Y\ÎžßKÛÝ\˜ÙN\ËšY_[YX\Ý\™TYÙP›Þ
-
-^ØÛÛœÝÝš\ÝX[[[Y[šO]\Ë›Ü[ÛœÎÚYŠZ
-\™]\›ˆÝ
-
-NØÛÛœÝOZ›YX\Ý\™UšY]ÜÜ›Þ
-
-NÚYŠJ\ËœØÜ›ÛËØ\Ô›ÛÝ\Ëœ]œÛÛYJÌŠJJ^ØÛÛœÝÜØÜ›ÛœO]\Ëœ›ÛÝÜ	‰ŠÙJKž›Ù™œÙ]ž
-KÙJKžK›Ù™œÙ]žJJ_\™]\›ˆ_\™[[Ý™Q[[Y[ØÜ›Û
-
-^ØÛÛœÝORÝ
-
-NÚYŠJK
-K\ËœØÜ›ÛËØ\Ô›ÛÝ
-\™]\›ˆNÙ›ÜŠ]LÞ\Ëœ]›[™ÝÞ
-ÊÊ^ØÛÛœÝ]\Ëœ]ÞKÜØÜ›Û‹Ü[ÛœÎ˜ŸO\ÜOO]\Ëœ›ÛÝ	‰‰‰˜‹›^[Ý]ØÜ›Û	‰Š‹Ø\Ô›ÛÝ	‰’JK
-KÙJKž‹›Ù™œÙ]ž
-KÙJKžK‹›Ù™œÙ]žJJ_\™]\›ˆ_X\U˜[œÙ›Ü›JOHLK
-^ØÛÛœÝ^Ý
-
-NÒJ
-NÙ›ÜŠ]LÝ\Ëœ]›[™ÝÝŠÊÊ^ØÛÛœÝ]\Ëœ]Ý—NÈ^I‰˜‹›Ü[ÛœË›^[Ý]ØÜ›Û	‰˜‹œØÜ›Û	‰˜ˆOOX‹œ›ÛÝ	‰ŠÙJžX‹œØÜ›Û›Ù™œÙ]ž
-KÙJžKX‹œØÜ›Û›Ù™œÙ]žJJKJ‹›]\Ý˜[Y\ÊI‰œœŠ‹›]\Ý˜[Y\Ë‹›^[Ý]Ë›^[Ý]›Þ
-_\™]\›ˆJ\Ë›]\Ý˜[Y\ÊI‰œœŠ\Ë›]\Ý˜[Y\Ë\Ë›^[Ý]Ë›^[Ý]›Þ
-K\™[[Ý™U˜[œÙ›Ü›J
-^ØÛÛœÝORÝ
-
-NÒJK
-NÙ›ÜŠ]LÞ\Ëœ]›[™ÝÞ
-ÊÊ^ØÛÛœÝ]\Ëœ]ÞNÚYŠYJ›]\Ý˜[Y\ÊJXÛÛ[YNÛ]ŽÜš[œÝ[˜ÙI‰Š˜Ê›]\Ý˜[Y\ÊI‰œ\]TÛ˜\ÚÝ
-
-KRÝ
-
-KJ‹›YX\Ý\™TYÙP›Þ
-
-JJK^JK›]\Ý˜[Y\ËœÛ˜\ÚÝË›^[Ý]›ÞŠ_\™]\›ˆJ\Ë›]\Ý˜[Y\ÊI‰š^JK\Ë›]\Ý˜[Y\ÊK_\Ù]\™Ù][J
-^Ý\Ë\™Ù][OZ\Ëœ›ÛÝœØÚY[U\]T›Ú™XÝ[ÛŠ
-K\Ëš\Ô›Ú™XÝ[Û‘\OHL\Ù]Ü[ÛœÊ
-^Ý\Ë›Ü[ÛœÏ^Ë‹‹\Ë›Ü[ÛœË‹‹šÜ›ÜÜÙ˜YNš˜Ü›ÜÜÙ˜YHOO]›ÚYÚ˜Ü›ÜÜÙ˜YNˆL_XÛX\“YX\Ý\™[Y[Ê
-^Ý\ËœØÜ›Û]›ÚY\Ë›^[Ý]]›ÚY\ËœÛ˜\ÚÝ]›ÚY\Ëœ™]•˜[œÙ›Ü›U[\]U˜[YO]›ÚY\Ë\™Ù][O]›ÚY\Ë\™Ù]]›ÚY\Ëš\Ó^[Ý]\OHL_Y›Ü˜ÙT™[]]™T\™[Ô™\ÛÛ™U\™Ù]
-
-^Ý\Ëœ™[]]™T\™[	‰\Ëœ™[]]™T\™[œ™\ÛÛ™Y™[]]™U\™Ù]]OO[™K[Y\Ý[\	‰\Ëœ™[]]™T\™[œ™\ÛÛ™U\™Ù][JL
-_\™\ÛÛ™U\™Ù][JHLJ^ØÛÛœÝO]\Ë™Ù]XY
-
-NÝ\Ëš\Ô›Ú™XÝ[Û‘\_
-\Ëš\Ô›Ú™XÝ[Û‘\O^Kš\Ô›Ú™XÝ[Û‘\JK\Ëš\Õ˜[œÙ›Ü›Q\_
-\Ëš\Õ˜[œÙ›Ü›Q\O^Kš\Õ˜[œÙ›Ü›Q\JK\Ëš\ÔÚ\™Y›Ú™XÝ[Û‘\_
-\Ëš\ÔÚ\™Y›Ú™XÝ[Û‘\O^Kš\ÔÚ\™Y›Ú™XÝ[Û‘\JNØÛÛœÝHH]\Ëœ™\Ý[Z[™Ñœ›Û_\ÈOO^NÚYŠJ	‰\Ëš\ÔÚ\™Y›Ú™XÝ[Û‘\_\Ëš\Ô›Ú™XÝ[Û‘\_\Ëœ\™[Ëš\Ô›Ú™XÝ[Û‘\_\Ë˜][\Ô™\ÛÛ™T™[]]™U\™Ù]\Ëœ›ÛÝ\]P›ØÚÙYžT™\Ú^™JJ\™]\›ŽØÛÛœÝÛ^[Ý]‹^[Ý]Y˜ŸO]\Ë›Ü[ÛœÎÚYŠ]\Ë›^[Ý]JŸŠJ\™]\›ŽÝ\Ëœ™\ÛÛ™Y™[]]™U\™Ù]][™K[Y\Ý[\ØÛÛœÝ]\Ë™Ù]ÛÜÙ\Ý›Ú™XÝ[™Ô\™[
-
-NÕ	‰\Ë›[šÙY\™[™\œÚ[ÛˆOOU›^[Ý]™\œÚ[Û‰‰ˆU›Ü[ÛœË›^[Ý]›ÛÝ	‰\Ëœ™[[Ý™T™[]]™U\™Ù]
-
-K]\Ë\™Ù][I‰ˆ]\Ëœ™[]]™U\™Ù]	‰Š\Ë›Ü[ÛœË›^[Ý][˜ÚÜˆOOHLI‰•	‰•›^[Ý]Ý\Ë˜Ü™X]T™[]]™U\™Ù]
-\Ë›^[Ý]›^[Ý]›Þ›^[Ý]›^[Ý]›Þ
-N\Ëœ™[[Ý™T™[]]™U\™Ù]
-
-JKJ]\Ëœ™[]]™U\™Ù]	‰ˆ]\Ë\™Ù][JI‰Š\Ë\™Ù]
-\Ë\™Ù]RÝ
-
-K\Ë\™Ù]Ú]˜[œÙ›Ü›\ÏRÝ
-
-JK\Ëœ™[]]™U\™Ù]	‰\Ëœ™[]]™U\™Ù]ÜšYÚ[‰‰\Ëœ™[]]™T\™[	‰\Ëœ™[]]™T\™[\™Ù]Ê\Ë™›Ü˜ÙT™[]]™T\™[Ô™\ÛÛ™U\™Ù]
-
-KŠ\Ë\™Ù]\Ëœ™[]]™U\™Ù]\Ëœ™[]]™T\™[\™Ù]\Ë›Ü[ÛœË›^[Ý][˜ÚÜŸ›ÚY
-JN\Ë\™Ù][OÊ\Ëœ™\Ý[Z[™Ñœ›ÛOÝ\Ë˜\U˜[œÙ›Ü›J\Ë›^[Ý]›^[Ý]›ÞLK\Ë\™Ù]
-N’J\Ë\™Ù]\Ë›^[Ý]›^[Ý]›Þ
-KÊ\Ë\™Ù]\Ë\™Ù][JJN’J\Ë\™Ù]\Ë›^[Ý]›^[Ý]›Þ
-K\Ë˜][\Ô™\ÛÛ™T™[]]™U\™Ù]	‰Š\Ë˜][\Ô™\ÛÛ™T™[]]™U\™Ù]HLK\Ë›Ü[ÛœË›^[Ý][˜ÚÜˆOOHLI‰•	‰ˆHUœ™\Ý[Z[™Ñœ›ÛOOHH]\Ëœ™\Ý[Z[™Ñœ›ÛI‰ˆU›Ü[ÛœË›^[Ý]ØÜ›Û	‰•\™Ù]	‰\Ë˜[š[X][Û”›ÙÜ™\ÜÈOOLOÝ\Ë˜Ü™X]T™[]]™U\™Ù]
-\Ë\™Ù]\™Ù]
-N\Ëœ™[]]™T\™[]\Ëœ™[]]™U\™Ù]]›ÚY
-J_YÙ]ÛÜÙ\Ý›Ú™XÝ[™Ô\™[
-
-^ÚYŠJ]\Ëœ\™[˜Ê\Ëœ\™[›]\Ý˜[Y\Ê_Ê\Ëœ\™[›]\Ý˜[Y\ÊJJ\™]\›ˆ\Ëœ\™[š\Ô›Ú™XÝ[™Ê
-OÝ\Ëœ\™[\Ëœ\™[™Ù]ÛÜÙ\Ý›Ú™XÝ[™Ô\™[
-
-_Z\Ô›Ú™XÝ[™Ê
-^Ü™]\›ˆHJ
-\Ëœ™[]]™U\™Ù]\Ë\™Ù][_\Ë›Ü[ÛœË›^[Ý]›ÛÝ
-I‰\Ë›^[Ý]
-_XÜ™X]T™[]]™U\™Ù]
-K
-^Ý\Ëœ™[]]™T\™[Z\Ë›[šÙY\™[™\œÚ[ÛZ›^[Ý]™\œÚ[Û‹\Ë™›Ü˜ÙT™[]]™T\™[Ô™\ÛÛ™U\™Ù]
-
-K\Ëœ™[]]™U\™Ù]RÝ
-
-K\Ëœ™[]]™U\™Ù]ÜšYÚ[RÝ
-
-KŠ\Ëœ™[]]™U\™Ù]ÜšYÚ[‹K\Ë›Ü[ÛœË›^[Ý][˜ÚÜŸ›ÚY
-KJ\Ëœ™[]]™U\™Ù]\Ëœ™[]]™U\™Ù]ÜšYÚ[Š_\™[[Ý™T™[]]™U\™Ù]
-
-^Ý\Ëœ™[]]™T\™[]\Ëœ™[]]™U\™Ù]]›ÚYXØ[Ô›Ú™XÝ[ÛŠ
-^ØÛÛœÝ]\Ë™Ù]XY
-
-KOHH]\Ëœ™\Ý[Z[™Ñœ›Û_\ÈOOZÛ]HLÚYŠ
-\Ëš\Ô›Ú™XÝ[Û‘\_\Ëœ\™[Ëš\Ô›Ú™XÝ[Û‘\JI‰ŠHLJKI‰Š\Ëš\ÔÚ\™Y›Ú™XÝ[Û‘\_\Ëš\Õ˜[œÙ›Ü›Q\JI‰ŠHLJK\Ëœ™\ÛÛ™Y™[]]™U\™Ù]]OO[™K[Y\Ý[\	‰ŠHLJK
-\™]\›ŽØÛÛœÝÛ^[Ý]œ^[Ý]YŸO]\Ë›Ü[ÛœÎÚYŠ\Ëš\Õ™YP[š[X][™ÏHHJ\Ëœ\™[	‰\Ëœ\™[š\Õ™YP[š[X][™ß\Ë˜Ý\œ™[[š[X][ÛŸ\Ëœ[™[™Ð[š[X][ÛŠK\Ëš\Õ™YP[š[X][™ß
-\Ë\™Ù][O]\Ëœ™[]]™U\™Ù]]›ÚY
-K]\Ë›^[Ý]JŠJ\™]\›ŽÒJ\Ë›^[Ý]ÛÜœ™XÝY\Ë›^[Ý]›^[Ý]›Þ
-NØÛÛœÝ]\Ë™YTØØ[Kž]\Ë™YTØØ[KžNÕ”Ê\Ë›^[Ý]ÛÜœ™XÝY\Ë™YTØØ[K\Ëœ]JK›^[Ý]	‰ˆZ\™Ù]	‰Š\Ë™YTØØ[KžOOL_\Ë™YTØØ[KžHOOLJI‰Š\™Ù]Z›^[Ý]›^[Ý]›Þ\™Ù]Ú]˜[œÙ›Ü›\ÏRÝ
-
-JNØÛÛœÝÝ\™Ù]•_OZÚYŠUJ^Ý\Ëœ™]”›Ú™XÝ[Û‘[I‰Š\Ë˜Ü™X]T›Ú™XÝ[Û‘[\Ê
-K\ËœØÚY[T™[™\Š
-JNÜ™]\›ŸH]\Ëœ›Ú™XÝ[Û‘[_]\Ëœ™]”›Ú™XÝ[Û‘[OÝ\Ë˜Ü™X]T›Ú™XÝ[Û‘[\Ê
-NŠÜ
-\Ëœ™]”›Ú™XÝ[Û‘[Kž\Ëœ›Ú™XÝ[Û‘[Kž
-KÜ
-\Ëœ™]”›Ú™XÝ[Û‘[KžK\Ëœ›Ú™XÝ[Û‘[KžJJKÜÊ\Ëœ›Ú™XÝ[Û‘[K\Ë›^[Ý]ÛÜœ™XÝYK\Ë›]\Ý˜[Y\ÊK
-\Ë™YTØØ[KžOOXŸ\Ë™YTØØ[KžHOOU[ÞJ\Ëœ›Ú™XÝ[Û‘[Kž\Ëœ™]”›Ú™XÝ[Û‘[Kž
-_[ÞJ\Ëœ›Ú™XÝ[Û‘[KžK\Ëœ™]”›Ú™XÝ[Û‘[KžJJI‰Š\Ëš\Ô›Ú™XÝYHL\ËœØÚY[T™[™\Š
-K\Ë››ÝYžS\Ý[™\œÊœ›Ú™XÝ[Û•\]H‹JJ_ZYJ
-^Ý\Ëš\Õš\ÚX›OHL_\ÚÝÊ
-^Ý\Ëš\Õš\ÚX›OHL\ØÚY[T™[™\ŠHL
-^ÚYŠ\Ë›Ü[ÛœËš\ÝX[[[Y[ËœØÚY[T™[™\Š
-K
-^ØÛÛœÝO]\Ë™Ù]ÝXÚÊ
-NÞI‰žKœØÚY[T™[™\Š
-_]\Ëœ™\Ý[Z[™Ñœ›ÛI‰ˆ]\Ëœ™\Ý[Z[™Ñœ›ÛKš[œÝ[˜ÙI‰Š\Ëœ™\Ý[Z[™Ñœ›ÛO]›ÚY
-_XÜ™X]T›Ú™XÝ[Û‘[\Ê
-^Ý\Ëœ™]”›Ú™XÝ[Û‘[O[ØJ
-K\Ëœ›Ú™XÝ[Û‘[O[ØJ
-K\Ëœ›Ú™XÝ[Û‘[UÚ]˜[œÙ›Ü›O[ØJ
-_\Ù][š[X][Û“ÜšYÚ[ŠOHLK
-^ØÛÛœÝ]\ËœÛ˜\ÚÝ\Ü›]\Ý˜[Y\ÎžßK^Ë‹‹\Ë›]\Ý˜[Y\ßK[ØJ
-NÊ]\Ëœ™[]]™T\™[]\Ëœ™[]]™T\™[›Ü[ÛœË›^[Ý]›ÛÝ
-I‰Š\Ëœ™[]]™U\™Ù]]\Ëœ™[]]™U\™Ù]ÜšYÚ[]›ÚY
-K\Ë˜][\Ô™\ÛÛ™T™[]]™U\™Ù]H^NØÛÛœÝORÝ
-
-KÏ\ÜœÛÝ\˜ÙN›ÚY]\Ë›^[Ý]Ý\Ë›^[Ý]œÛÝ\˜ÙN›ÚYPÈOORÏ]\Ë™Ù]ÝXÚÊ
-KOHQßË›Y[X™\œË›[™ÝLKÏHHJ‰‰ˆ\I‰\Ë›Ü[ÛœË˜Ü›ÜÜÙ˜YOOOHL	‰ˆ]\Ëœ]œÛÛYJŒŠJNÝ\Ë˜[š[X][Û”›ÙÜ™\ÜÏLÛ]ÎØÛÛœÝ^Ëš[\œÛ]T›Ú™XÝ[ÛŠ
-NÝ\Ë›Z^\™Ù][O[OžØÛÛœÝ][ÌYLËOVËŠ]
-NÔOÊž˜[œÛ]OTKžžœØØ[OT
-žœØØ[KK]
-Kž›ÜšYÚ[Zž›ÜšYÚ[‹ž›ÜšYÚ[”Ú[Zž›ÜšYÚ[”Ú[žK˜[œÛ]OTKžKžKœØØ[OT
-žKœØØ[KK]
-KžK›ÜšYÚ[ZžK›ÜšYÚ[‹žK›ÜšYÚ[”Ú[ZžK›ÜšYÚ[”Ú[
-NŠJžž]
-KJžKžK]
-JK\ËœÙ]\™Ù][J
-K\Ëœ™[]]™U\™Ù]	‰\Ëœ™[]]™U\™Ù]ÜšYÚ[‰‰\Ë›^[Ý]	‰\Ëœ™[]]™T\™[	‰\Ëœ™[]]™T\™[›^[Ý]	‰ŠŠK\Ë›^[Ý]›^[Ý]›Þ\Ëœ™[]]™T\™[›^[Ý]›^[Ý]›Þ\Ë›Ü[ÛœË›^[Ý][˜ÚÜŸ›ÚY
-KŒŠ\Ëœ™[]]™U\™Ù]\Ëœ™[]]™U\™Ù]ÜšYÚ[‹K]
-KÉ‰˜ÌŠ\Ëœ™[]]™U\™Ù]ÊI‰Š\Ëš\Ô›Ú™XÝ[Û‘\OHLJKß
-ÏRÝ
-
-JKJË\Ëœ™[]]™U\™Ù]
-JK‰‰Š\Ë˜[š[X][Û•˜[Y\ÏX‹Š‹‹\Ë›]\Ý˜[Y\Ë]ËJJKI‰”Kœ›Ý]HOO]›ÚY	‰Š\Ë˜[š[X][Û•˜[Y\ß
-\Ë˜[š[X][Û•˜[Y\ÏXŠK\Ë˜[š[X][Û•˜[Y\Ëœ]›Ý][ÛTKœ›Ý]JK\Ëœ›ÛÝœØÚY[U\]T›Ú™XÝ[ÛŠ
-K\ËœØÚY[T™[™\Š
-K\Ë˜[š[X][Û”›ÙÜ™\ÜÏX]K\Ë›Z^\™Ù][J\Ë›Ü[ÛœË›^[Ý]›ÛÝÌYLÎŒ
-_\Ý\[š[X][ÛŠ
-^Ý\Ë››ÝYžS\Ý[™\œÊ˜[š[X][Û”Ý\ŠK\Ë˜Ý\œ™[[š[X][ÛËœÝÜ
-
-K\Ëœ™\Ý[Z[™Ñœ›ÛOË˜Ý\œ™[[š[X][ÛËœÝÜ
-
-K\Ëœ[™[™Ð[š[X][Û‰‰Š›Š\Ëœ[™[™Ð[š[X][ÛŠK\Ëœ[™[™Ð[š[X][Û]›ÚY
-K\Ëœ[™[™Ð[š[X][ÛS\]J
-
-OOžÝ\‹š\Ð[š[X]YÚ[˜ÙT™\Ú^™OHL\Ë›[Ý[Û•˜[Y_
-\Ë›[Ý[Û•˜[YOZJ
-JK\Ë›[Ý[Û•˜[YKš[\
-LJK\Ë˜Ý\œ™[[š[X][Û^LŠ\Ë›[Ý[Û•˜[YKÌYL×KË‹‹š™[ØÚ]NŒ\ÔÞ[˜ÎˆLÛ•\]NžOOžÝ\Ë›Z^\™Ù][JJK›Û•\]I‰š›Û•\]JJ_KÛÛÛ\]NŠ
-OOžÚ›ÛÛÛ\]I‰š›ÛÛÛ\]J
-K\Ë˜ÛÛ\]P[š[X][ÛŠ
-__JK\Ëœ™\Ý[Z[™Ñœ›ÛI‰Š\Ëœ™\Ý[Z[™Ñœ›ÛK˜Ý\œ™[[š[X][Û]\Ë˜Ý\œ™[[š[X][ÛŠK\Ëœ[™[™Ð[š[X][Û]›ÚYJ_XÛÛ\]P[š[X][ÛŠ
-^Ý\Ëœ™\Ý[Z[™Ñœ›ÛI‰Š\Ëœ™\Ý[Z[™Ñœ›ÛK˜Ý\œ™[[š[X][Û]›ÚY\Ëœ™\Ý[Z[™Ñœ›ÛKœ™\Ù\™SÜXÚ]O]›ÚY
-NØÛÛœÝ]\Ë™Ù]ÝXÚÊ
-NÚ	‰š™^][š[X][ÛÛÛ\]J
-K\Ëœ™\Ý[Z[™Ñœ›ÛO]\Ë˜Ý\œ™[[š[X][Û]\Ë˜[š[X][Û•˜[Y\Ï]›ÚY\Ë››ÝYžS\Ý[™\œÊ˜[š[X][ÛÛÛ\]HŠ_Yš[š\Ú[š[X][ÛŠ
-^Ý\Ë˜Ý\œ™[[š[X][Û‰‰Š\Ë›Z^\™Ù][I‰\Ë›Z^\™Ù][JÌŠK\Ë˜Ý\œ™[[š[X][Û‹œÝÜ
-
-JK\Ë˜ÛÛ\]P[š[X][ÛŠ
-_X\U˜[œÙ›Ü›\ÕÕ\™Ù]
-
-^ØÛÛœÝ]\Ë™Ù]XY
-
-NÛ]Ý\™Ù]Ú]˜[œÙ›Ü›\ÎžK\™Ù]ž^[Ý]œ]\Ý˜[Y\ÎŸOZÚYŠJ^_^\
-J^ÚYŠ\ÈOOZ	‰\Ë›^[Ý]	‰œ	‰›Ì
-\Ë›Ü[ÛœË˜[š[X][Û•\K\Ë›^[Ý]›^[Ý]›Þ›^[Ý]›Þ
-J^Þ]\Ë\™Ù]Ý
-
-NØÛÛœÝ]YJ\Ë›^[Ý]›^[Ý]›Þž
-NÞž›Z[Z\™Ù]ž›Z[‹ž›X^^ž›Z[ŠØŽØÛÛœÝ]YJ\Ë›^[Ý]›^[Ý]›ÞžJNÞžK›Z[Z\™Ù]žK›Z[‹žK›X^^žK›Z[ŠÕRJK
-KœŠKŠKÜÊ\Ëœ›Ú™XÝ[Û‘[UÚ]˜[œÙ›Ü›K\Ë›^[Ý]ÛÜœ™XÝYKŠ__\™YÚ\Ý\”Ú\™Y›ÙJJ^Ý\ËœÚ\™Y›Ù\Ëš\Ê
-_\ËœÚ\™Y›Ù\ËœÙ]
-™]ÈŒŠK\ËœÚ\™Y›Ù\Ë™Ù]
-
-K˜Y
-JNØÛÛœÝ^K›Ü[ÛœËš[š]X[›Û[Ý[ÛÛÛ™šYÎÞKœ›Û[ÝJÝ˜[œÚ][ÛŽœÜ˜[œÚ][ÛŽ›ÚY™\Ù\™Q›ÛÝÓÜXÚ]Nœ	‰œœÚÝ[™\Ù\™Q›ÛÝÓÜXÚ]OÜœÚÝ[™\Ù\™Q›ÛÝÓÜXÚ]JJN›ÚYJ_Z\ÓXY
-
-^ØÛÛœÝ]\Ë™Ù]ÝXÚÊ
-NÜ™]\›ˆÚ›XYOO]\ÎˆLYÙ]XY
-
-^ØÛÛœÝÛ^[Ý]YšO]\Ë›Ü[ÛœÎÜ™]\›ˆÝ\Ë™Ù]ÝXÚÊ
-OË›XY\Î\ßYÙ]™]“XY
-
-^ØÛÛœÝÛ^[Ý]YšO]\Ë›Ü[ÛœÎÜ™]\›ˆÝ\Ë™Ù]ÝXÚÊ
-OËœ™]“XY›ÚYYÙ]ÝXÚÊ
-^ØÛÛœÝÛ^[Ý]YšO]\Ë›Ü[ÛœÎÚYŠ
-\™]\›ˆ\Ëœ›ÛÝœÚ\™Y›Ù\Ë™Ù]
-
-_\›Û[ÝJÛ™YYÔ™\Ù]š˜[œÚ][ÛŽžK™\Ù\™Q›ÛÝÓÜXÚ]NžO^ßJ^ØÛÛœÝ]\Ë™Ù]ÝXÚÊ
-NÜ	‰œœ›Û[ÝJ\Ë
-K	‰Š\Ëœ›Ú™XÝ[Û‘[O]›ÚY\Ë›™YYÔ™\Ù]HL
-KI‰\ËœÙ]Ü[ÛœÊÝ˜[œÚ][ÛŽž_J_\™[YØ]J
-^ØÛÛœÝ]\Ë™Ù]ÝXÚÊ
-NÜ™]\›ˆÚœ™[YØ]J\ÊNˆL_\™\Ù]ÚÙ]Ð[™›Ý][ÛŠ
-^ØÛÛœÝÝš\ÝX[[[Y[šO]\Ë›Ü[ÛœÎÚYŠZ
-\™]\›ŽÛ]OHLNØÛÛœÝÛ]\Ý˜[Y\ÎžOZÚYŠ
-žŸœ›Ý]_œ›Ý]Vœ›Ý]V_œ›Ý]VŸœÚÙ]ÖœÚÙ]ÖJI‰ŠOHL
-K^J\™]\›ŽØÛÛœÝ^ßNÞž‰‰˜XÊžˆ‹\Ë˜[š[X][Û•˜[Y\ÊNÙ›ÜŠ]LÝXË›[™ÝÝŠÊÊXXÊ›Ý]IÚXÖÝ—_X\Ë˜[š[X][Û•˜[Y\ÊKXÊÚÙ]ÉÚXÖÝ—_X\Ë˜[š[X][Û•˜[Y\ÊNÚœ™[™\Š
-NÙ›ÜŠÛÛœÝˆ[ˆ
-ZœÙ]Ý]XÕ˜[YJ‹Ý—JK\Ë˜[š[X][Û•˜[Y\É‰Š\Ë˜[š[X][Û•˜[Y\ÖÝ—O\Ý—JNÚœØÚY[T™[™\Š
-_X\T›Ú™XÝ[Û”Ý[\ÊJ^ÚYŠ]\Ëš[œÝ[˜Ù_\Ëš\ÔÕ‘Ê\™]\›ŽÚYŠ]\Ëš\Õš\ÚX›J^Úš\ÚXš[]OHšY[ˆŽÜ™]\›ŸXÛÛœÝ]\Ë™Ù]˜[œÙ›Ü›U[\]J
-NÚYŠ\Ë›™YYÔ™\Ù]
-^Ý\Ë›™YYÔ™\Ù]HLKš\ÚXš[]OHˆ‹›ÜXÚ]OHˆ‹œÚ[\‘]™[Ï[ÜŠOËœÚ[\‘]™[Ê_ˆ‹˜[œÙ›Ü›O^Þ
-\Ë›]\Ý˜[Y\ËˆŠNˆ››Û™HŽÜ™]\›ŸXÛÛœÝ]\Ë™Ù]XY
-
-NÚYŠ]\Ëœ›Ú™XÝ[Û‘[_]\Ë›^[Ý]\\™Ù]
-^Ý\Ë›Ü[ÛœË›^[Ý]Y	‰Š›ÜXÚ]O]\Ë›]\Ý˜[Y\Ë›ÜXÚ]HOO]›ÚYÝ\Ë›]\Ý˜[Y\Ë›ÜXÚ]NŒKœÚ[\‘]™[Ï[ÜŠOËœÚ[\‘]™[Ê_ˆŠK\Ëš\Ô›Ú™XÝY	‰ˆYJ\Ë›]\Ý˜[Y\ÊI‰Š˜[œÙ›Ü›O^Þ
-ßKˆŠNˆ››Û™H‹\Ëš\Ô›Ú™XÝYHLJNÜ™]\›ŸZš\ÚXš[]OHˆŽØÛÛœÝ\˜[š[X][Û•˜[Y\ß›]\Ý˜[Y\ÎÝ\Ë˜\U˜[œÙ›Ü›\ÕÕ\™Ù]
-
-NÛ]YŒŠ\Ëœ›Ú™XÝ[Û‘[UÚ]˜[œÙ›Ü›K\Ë™YTØØ[KŠNÞ	‰Š^
-‹ŠJK˜[œÙ›Ü›OXŽØÛÛœÝÞ•N•_O]\Ëœ›Ú™XÝ[Û‘[NÚ˜[œÙ›Ü›SÜšYÚ[X	Õ›ÜšYÚ[ŠŒLIH	ÕK›ÜšYÚ[ŠŒLIH˜[š[X][Û•˜[Y\ÏÚ›ÜXÚ]O\OO]\ÏÝ‹›ÜXÚ]OÏÝ\Ë›]\Ý˜[Y\Ë›ÜXÚ]OÏÌN\Ëœ™\Ù\™SÜXÚ]OÝ\Ë›]\Ý˜[Y\Ë›ÜXÚ]N‹›ÜXÚ]Q^]š›ÜXÚ]O\OO]\ÏÝ‹›ÜXÚ]HOO]›ÚYÝ‹›ÜXÚ]NˆˆŽ‹›ÜXÚ]Q^]OO]›ÚYÝ‹›ÜXÚ]Q^]ŒÙ›ÜŠÛÛœÝÈ[ˆ˜Ê^ÚYŠ–Ð×OOO]›ÚY
-XÛÛ[YNØÛÛœÝØÛÜœ™XÝ’\UÎ•‹\ÐÔÔÕ˜\šXX›N‘ßO^˜ÖÐ×KOXOOH››Û™HÝ–Ð×N’
-–Ð×K
-NÚYŠŠ^ØÛÛœÝÏU‹›[™ÝÙ›ÜŠ]ÏLÚÏÎÚÊÊÊZÕ–Ú×WO\_Y[ÙHÏÝ\Ë›Ü[ÛœËš\ÝX[[[Y[œ™[™\”Ý]K˜\œÖÐ×O\NšÐ×O\_]\Ë›Ü[ÛœË›^[Ý]Y	‰ŠœÚ[\‘]™[Ï\OO]\ÏÛÜŠOËœÚ[\‘]™[Ê_ˆŽˆ››Û™HŠ_XÛX\”Û˜\ÚÝ
-
-^Ý\Ëœ™\Ý[YQœ›ÛO]\ËœÛ˜\ÚÝ]›ÚY\™\Ù]™YJ
-^Ý\Ëœ›ÛÝ››Ù\Ë™›Ü‘XXÚ
-Oš˜Ý\œ™[[š[X][ÛËœÝÜ
-
-JK\Ëœ›ÛÝ››Ù\Ë™›Ü‘XXÚ
-JK\Ëœ›ÛÝœÚ\™Y›Ù\Ë˜ÛX\Š
-___Y[˜Ý[ÛˆLŠJ^ÚK\]S^[Ý]
-
-_Y[˜Ý[ÛˆŒŠJ^ØÛÛœÝÏZKœ™\Ý[YQœ›ÛOËœÛ˜\ÚÝKœÛ˜\ÚÝÚYŠKš\ÓXY
-
-I‰šK›^[Ý]	‰œÉ‰šKš\Ó\Ý[™\œÊ™Y\]HŠJ^ØÛÛœÝÛ^[Ý]›Þœ‹YX\Ý\™Y›Þ›ßOZK›^[Ý]Ø[š[X][Û•\N˜ßOZK›Ü[ÛœË\ËœÛÝ\˜ÙHOOZK›^[Ý]œÛÝ\˜ÙNÚYŠÏOOHœÚ^™HŠR™JOžØÛÛœÝYÜË›YX\Ý\™Y›ÞÝ—NœË›^[Ý]›ÞÝ—K]YJŠNØ‹›Z[\–Ý—K›Z[‹‹›X^X‹›Z[ŠÕJNÙ[ÙHYŠÏOOHžŸÏOOHžHŠ^ØÛÛœÝXÏOOHžÈžHŽˆžŽÕXÊÜË›YX\Ý\™Y›ÞÝ—NœË›^[Ý]›ÞÝ—K–Ý—J_Y[ÙHÌ
-ËË›^[Ý]›ÞŠI‰’™JOžØÛÛœÝYÜË›YX\Ý\™Y›ÞÝ—NœË›^[Ý]›ÞÝ—K]YJ–Ý—JNØ‹›X^X‹›Z[ŠÕKœ™[]]™U\™Ù]	‰ˆZK˜Ý\œ™[[š[X][Û‰‰ŠKš\Ô›Ú™XÝ[Û‘\OHLKœ™[]]™U\™Ù]Ý—K›X^ZKœ™[]]™U\™Ù]Ý—K›Z[ŠÕ
-_JNØÛÛœÝ[ØJ
-NÔÜÊ‹Ë›^[Ý]›Þ
-NØÛÛœÝO[ØJ
-NÙÔÜÊKK˜\U˜[œÙ›Ü›JËL
-KË›YX\Ý\™Y›Þ
-N”ÜÊK‹Ë›^[Ý]›Þ
-NØÛÛœÝHZL
-
-NÛ]HLNÚYŠZKœ™\Ý[YQœ›ÛJ^ØÛÛœÝZK™Ù]ÛÜÙ\Ý›Ú™XÝ[™Ô\™[
-
-NÚYŠ‰‰ˆ]‹œ™\Ý[YQœ›ÛJ^ØÛÛœÝÜÛ˜\ÚÝ˜‹^[Ý]•O]ŽÚYŠ‰‰•
-^ØÛÛœÝOZK›Ü[ÛœË›^[Ý][˜ÚÜŸ›ÚYÏRÝ
-
-NÞŠËË›^[Ý]›Þ‹›^[Ý]›ÞJNØÛÛœÝRÝ
-
-NÞŠ‹›^[Ý]›ÞJKL
-Ë
-_
-HL
-K‹›Ü[ÛœË›^[Ý]›ÛÝ	‰ŠKœ™[]]™U\™Ù]RKœ™[]]™U\™Ù]ÜšYÚ[PËKœ™[]]™T\™[]Š___ZK››ÝYžS\Ý[™\œÊ™Y\]H‹Û^[Ý]œ‹Û˜\ÚÝœË[NžK^[Ý][Nš\Ó^[Ý]Ú[™ÙYž\Ô™[]]™S^[Ý]Ú[™ÙYœJ_Y[ÙHYŠKš\ÓXY
-
-J^ØÛÛœÝÛÛ‘^]ÛÛ\]NœŸOZK›Ü[ÛœÎÜ‰‰œŠ
-_ZK›Ü[ÛœË˜[œÚ][Û]›ÚYY[˜Ý[ÛˆLŠJ^ÚKœ\™[	‰ŠKš\Ô›Ú™XÝ[™Ê
-_
-Kš\Ô›Ú™XÝ[Û‘\OZKœ\™[š\Ô›Ú™XÝ[Û‘\JKKš\ÔÚ\™Y›Ú™XÝ[Û‘\_
-Kš\ÔÚ\™Y›Ú™XÝ[Û‘\OHHJKš\Ô›Ú™XÝ[Û‘\_Kœ\™[š\Ô›Ú™XÝ[Û‘\_Kœ\™[š\ÔÚ\™Y›Ú™XÝ[Û‘\JJKKš\Õ˜[œÙ›Ü›Q\_
-Kš\Õ˜[œÙ›Ü›Q\OZKœ\™[š\Õ˜[œÙ›Ü›Q\JJ_Y[˜Ý[ÛˆLŠJ^ÚKš\Ô›Ú™XÝ[Û‘\OZKš\ÔÚ\™Y›Ú™XÝ[Û‘\OZKš\Õ˜[œÙ›Ü›Q\OHL_Y[˜Ý[ÛˆŠJ^ÚK˜ÛX\”Û˜\ÚÝ
-
-_Y[˜Ý[ÛˆJJ^ÚK˜ÛX\“YX\Ý\™[Y[Ê
-_Y[˜Ý[ÛˆÌŠJ^ÚKš\Ó^[Ý]\OHLK\]S^[Ý]
-
-_Y[˜Ý[ÛˆJJ^ÚKš\Ó^[Ý]\OHL_Y[˜Ý[ÛˆÌŠJ^ÚKš\Ð[š[X][Û›ØÚÙY	‰šK›^[Ý]	‰ˆZKš\Ó^[Ý]\I‰ŠKœÛ˜\ÚÝZK›^[Ý]Kš\Ó^[Ý]\OHL
-_Y[˜Ý[ÛˆŒŠJ^ØÛÛœÝÝš\ÝX[[[Y[œßOZK›Ü[ÛœÎÜÉ‰œË™Ù]›ÜÊ
-K›Û™Y›Ü™S^[Ý]YX\Ý\™I‰œË››ÝYžJ™Y›Ü™S^[Ý]YX\Ý\™HŠKKœ™\Ù]˜[œÙ›Ü›J
-_Y[˜Ý[Ûˆ^JJ^ÚK™š[š\Ú[š[X][ÛŠ
-KK\™Ù][OZKœ™[]]™U\™Ù]ZK\™Ù]]›ÚYKš\Ô›Ú™XÝ[Û‘\OHLY[˜Ý[ÛˆŒŠJ^ÚKœ™\ÛÛ™U\™Ù][J
-_Y[˜Ý[ÛˆÌŠJ^ÚK˜Ø[Ô›Ú™XÝ[ÛŠ
-_Y[˜Ý[ÛˆŒŠJ^ÚKœ™\Ù]ÚÙ]Ð[™›Ý][ÛŠ
-_Y[˜Ý[ÛˆLŠJ^ÚKœ™[[Ý™SXYÛ˜\ÚÝ
-
-_Y[˜Ý[ÛˆJKËŠ^ÚK˜[œÛ]OT
-Ë˜[œÛ]KŠKKœØØ[OT
-ËœØØ[KKŠKK›ÜšYÚ[\Ë›ÜšYÚ[‹K›ÜšYÚ[”Ú[\Ë›ÜšYÚ[”Ú[Y[˜Ý[Ûˆ^JKË‹Ê^ÚK›Z[T
-Ë›Z[‹‹›Z[‹ÊKK›X^T
-Ë›X^‹›X^Ê_Y[˜Ý[ÛˆŒŠKË‹Ê^Þ^JKžËž‹žÊK^JKžKËžK‹žKÊ_Y[˜Ý[ÛˆŒŠJ^Ü™]\›ˆK˜[š[X][Û•˜[Y\É‰šK˜[š[X][Û•˜[Y\Ë›ÜXÚ]Q^]OO]›ÚYXÛÛœÝÌ^Ù\˜][ÛŽ‹KX\ÙN–ËŒKW_KÞOZOO\[Ùˆ˜]šYØ]ÜH‰‰›˜]šYØ]Ü‹\Ù\YÙ[	‰›˜]šYØ]Ü‹\Ù\YÙ[ÓÝÙ\Ø\ÙJ
-Kš[˜ÛY\ÊJKOYÞJ˜\]ÙXšÚ]ÈŠI‰ˆYÞJ˜Ú›ÛYKÈŠOÓX]œ›Ý[™™NÙ[˜Ý[ÛˆžJJ^ÚK›Z[^JK›Z[ŠKK›X^^JK›X^
-_Y[˜Ý[ÛˆŠJ^ÝžJKž
-KžJKžJ_Y[˜Ý[ÛˆÌ
-KËŠ^Ü™]\›ˆOOOHœÜÚ][ÛˆŸOOOHœ™\Ù\™KX\ÜXÝ‰‰ˆ\ÌŠžJÊKžJŠKŒŠ_Y[˜Ý[ÛˆÌŠJ^Ü™]\›ˆHOOZKœ›ÛÝ	‰šKœØÜ›ÛËØ\Ô›ÛÝXÛÛœÝ\Œ
-Ø]XÚ™\Ú^™S\Ý[™\ŽŠKÊOOÜÊKœ™\Ú^™H‹ÊKYX\Ý\™TØÜ›ÛŠ
-OOŠÞ™ØÝ[Y[™ØÝ[Y[[[Y[œØÜ›ÛYØÝ[Y[˜›ÙOËœØÜ›ÛYN™ØÝ[Y[™ØÝ[Y[[[Y[œØÜ›ÛÜØÝ[Y[˜›ÙOËœØÜ›ÛÜJKÚXÚÒ\ÔØÜ›Û›ÛÝŠ
-OOˆLJKØÏ^ØÝ\œ™[›ÚYKL\Œ
-ÛYX\Ý\™TØÜ›ÛšOOŠÞšKœØÜ›ÛYNšKœØÜ›ÛÜJKY˜][\™[Š
-OOžÚYŠ\ØË˜Ý\œ™[
-^ØÛÛœÝO[™]ÈŠßJNÚK›[Ý[
-Ú[™ÝÊKKœÙ]Ü[ÛœÊÛ^[Ý]ØÜ›ÛˆLJKØË˜Ý\œ™[Z_\™]\›ˆØË˜Ý\œ™[K™\Ù]˜[œÙ›Ü›NŠKÊOOžÚKœÝ[K˜[œÙ›Ü›O\ÈOO]›ÚYÜÎˆ››Û™HŸKÚXÚÒ\ÔØÜ›Û›ÛÝšOOÚ[™ÝË™Ù]ÛÛ\]YÝ[JJKœÜÚ][ÛOOH™š^YŸJKRË˜Ü™X]PÛÛ^
-Ý˜[œÙ›Ü›TYÙTÚ[šOOšK\ÔÝ]XÎˆLK™YXÙY[Ý[ÛŽˆ›™]™\ˆŸJNÙ[˜Ý[ÛˆžJKÊ^ÚYŠ\[ÙˆOOH™[˜Ý[ÛˆŠ\™]\›ˆJÊNÚHO[[	‰ŠK˜Ý\œ™[\Ê_Y[˜Ý[ÛˆÌŠ‹‹šJ^Ü™]\›ˆÏOžÛ]HLNØÛÛœÝÏZK›X\
-ÏOžØÛÛœÝXžJËÊNÜ™]\›ˆ\‰‰\[ÙˆOH™[˜Ý[Ûˆ‰‰ŠHL
-KJNÚYŠŠ\™]\›Š
-OOžÙ›ÜŠ]ÏLØÏË›[™ÝØÊÊÊ^ØÛÛœÝ[ÖØ×NÝ\[ÙˆOH™[˜Ý[ÛˆÙ
-
-N˜žJVØ×K[
-____Y[˜Ý[ÛˆLŠ‹‹šJ^Ü™]\›ˆË\ÙPØ[˜XÚÊÌŠ‹‹šJKJ_XÛ\ÜÈLˆ^[™ÈËÛÛ\Û™[ÙÙ]Û˜\ÚÝ™Y›Ü™U\]JÊ^ØÛÛœÝ]\Ëœ›ÜË˜Ú[™Y‹˜Ý\œ™[ÚYŠœŠŠI‰œËš\Ô™\Ù[	‰ˆ]\Ëœ›ÜËš\Ô™\Ù[	‰\Ëœ›ÜËœÜOOHLJ^ØÛÛœÝÏ\‹›Ù™œÙ]\™[Ï[œŠÊI‰›Ë›Ù™œÙ]ÚY[œŠÊI‰›Ë›Ù™œÙ]ZYÚYÙ]ÛÛ\]YÝ[JŠKO]\Ëœ›ÜËœÚ^™T™Y‹˜Ý\œ™[ÞKšZYÚ\\œÙQ›Ø]
-šZYÚ
-KKÚY\\œÙQ›Ø]
-ÚY
-KKÜ\‹›Ù™œÙ]ÜK›Y\‹›Ù™œÙ]YKœšYÚXË^KÚY^K›YK˜›ÝÛOY^KšZYÚ^KÜK™\™XÝ[ÛZ™\™XÝ[ÛŸ\™]\›ˆ[XÛÛ\Û™[Y\]J
-^ß\™[™\Š
-^Ü™]\›ˆ\Ëœ›ÜË˜Ú[™[Ÿ_Y[˜Ý[ÛˆŠØÚ[™[ŽšK\Ô™\Ù[œË[˜ÚÜ–œ‹[˜ÚÜ–N›Ë›ÛÝ˜ËÜ™J^ØÛÛœÝRË\ÙRY
-
-KORË\ÙT™YŠ[
-KRË\ÙT™YŠÝÚYŒZYÚŒÜŒYŒšYÚŒ›ÝÛNŒ\™XÝ[ÛŽˆ›ˆŸJKÛ›Û˜ÙNœORË\ÙPÛÛ^
-ŠKYOOHLOÚKœ›ÜÏËœ™YÏÚOËœ™YŽ›ÚYVLŠKŠNÜ™]\›ˆË\ÙR[œÙ\[Û‘Y™™XÝ
-
-
-OOžØÛÛœÝÝÚY•ZYÚ•KÜËY’šYÚ•‹›ÝÛN‘Ë\™XÝ[ÛŽœ_O^˜Ý\œ™[ÚYŠßOOHL_^K˜Ý\œ™[UUJ\™]\›ŽØÛÛœÝÏ\OOOHœ‹Ï\OOH›Y×ÏØšYÚˆ	ÕŸX˜Yˆ	ÒX—ÏØYˆ	ÒX˜šYÚˆ	ÕŸX[ÏOOH˜›ÝÛHØ›ÝÛNˆ	ÑßX˜Üˆ	ÐßXÞK˜Ý\œ™[™]\Ù]›[Ý[Û”ÜYZØÛÛœÝYØÝ[Y[˜Ü™X]Q[[Y[
-œÝ[HŠNÜ	‰Š››Û˜ÙO\
-NØÛÛœÝ]XÏÏÙØÝ[Y[šXYÜ™]\›ˆ]˜\[™Ú[
-
-KœÚY]	‰›œÚY]š[œÙ\[JˆÙ]K[[Ý[Û‹\ÜZYH‰ÚH—HÂˆÜÚ][ÛŽˆXœÛÛ]HZ[\Ü[ÂˆÚYˆ	Õ\Z[\Ü[ÂˆZYÚˆ	Õ_\Z[\Ü[Âˆ	Úß\Z[\Ü[Âˆ	ÖŸ\Z[\Ü[ÂˆBˆ
-K
-
-OOžÞK˜Ý\œ™[Ëœ™[[Ý™P]šX]J™]K[[Ý[Û‹\ÜZYŠK]˜ÛÛZ[œÊ
-I‰˜]œ™[[Ý™PÚ[
-
-__KÜ×JK‹šœÞ
-L‹Ú\Ô™\Ù[œËÚ[™YŽžKÚ^™T™YŽžÜ™Ú[™[Ž™OOHLOÚN’Ë˜ÛÛ™Q[[Y[
-KÜ™YŽ˜ŸJ_J_XÛÛœÝJØÚ[™[ŽšK[š]X[œË\Ô™\Ù[œ‹Û‘^]ÛÛ\]N›ËÝ\ÝÛN˜Ë™\Ù[˜ÙPY™™XÝÓ^[Ý]™[ÙNš[˜ÚÜ–žK[˜ÚÜ–Nž›ÛÝœJOOžØÛÛœÝRÊŒŠKRË\ÙRY
-
-KRË\ÙT™YŠŠKORË\ÙT™YŠÊNÚØÊ
-
-OOžÕ˜Ý\œ™[\‹K˜Ý\œ™[[ßJNÛ]ÏHLRË\ÙSY[[Ê
-
-OOŠÏHLKÚY˜‹[š]X[œË\Ô™\Ù[œ‹Ý\ÝÛN˜ËÛ‘^]ÛÛ\]N•OžÝ‹œÙ]
-‹L
-NÙ›ÜŠÛÛœÝÈÙˆ‹˜[Y\Ê
-JZYŠQÊ\™]\›ŽÛÉ‰›Ê
-_K™YÚ\Ý\Ž•OŠ‹œÙ]
-‹LJK
-
-OOžÝ‹™[]JŠKU˜Ý\œ™[	‰ˆ]‹œÚ^™I‰•K˜Ý\œ™[ËŠ
-_J_JKÜ‹‹×JNÜ™]\›ˆ	‰É‰Š^Ë‹‹’JKË\ÙSY[[Ê
-
-OOžÝ‹™›Ü‘XXÚ
-
-‹ÊOO‹œÙ]
-ËLJJ_KÜ—JKË\ÙQY™™XÝ
-
-
-OOžÈ\‰‰ˆ]‹œÚ^™I‰›É‰›Ê
-_KÜ—JKOY‹šœÞ
-‹ÜÜšOOHœÜ^[Ý]‹\Ô™\Ù[œ‹[˜ÚÜ–žK[˜ÚÜ–Nž›ÛÝœÚ[™[Žš_JK‹šœÞ
-Ü‹”›ÝšY\‹Ý˜[YN’Ú[™[Žš_J_NÙ[˜Ý[ÛˆŒŠ
-^Ü™]\›ˆ™]ÈX\Y[˜Ý[ÛˆÌ
-OHL
-^ØÛÛœÝÏRË\ÙPÛÛ^
-ÜŠNÚYŠÏOO[[
-\™]\›–ÈL[NØÛÛœÝÚ\Ô™\Ù[œ‹Û‘^]ÛÛ\]N›Ë™YÚ\Ý\Ž˜ßO\ËRË\ÙRY
-
-NÒË\ÙQY™™XÝ
-
-
-OOžÚYŠJ\™]\›ˆÊ
-_KÚWJNØÛÛœÝRË\ÙPØ[˜XÚÊ
-
-OOšI‰›É‰›Ê
-KÙËWJNÜ™]\›ˆ\‰‰›ÏÖÈLKN–ÈL_XÛÛœÝÛZOOšKšÙ^_ˆŽÙ[˜Ý[ÛˆÞJJ^ØÛÛœÝÏV×NÜ™]\›ˆËÚ[™[‹™›Ü‘XXÚ
-KOžÒËš\Õ˜[Y[[Y[
-ŠI‰œËœ\Ú
-Š_JKßXÛÛœÝJØÚ[™[ŽšKÝ\ÝÛNœË[š]X[œHLÛ‘^]ÛÛ\]N›Ë™\Ù[˜ÙPY™™XÝÓ^[Ý]˜ÏHL[ÙN™HœÞ[˜È‹›ÜYØ]NšHLK[˜ÚÜ–žOH›Y‹[˜ÚÜ–NžHÜ‹›ÛÝœJOOžØÛÛœÝÝ‹—OXÌ
-
-KRË\ÙSY[[Ê
-
-OO”ÞJJKÚWJKOZ	‰ˆ]Ö×N•›X\
-Û
-KÏRË\ÙT™YŠL
-KRË\ÙT™YŠ
-KRÊ
-
-OO›™]ÈX\
-KÏRË\ÙT™YŠ™]ÈÙ]
-KÜK×ORË\ÙTÝ]J
-KÚË—ORË\ÙTÝ]J
-NÚØÊ
-
-OOžÐË˜Ý\œ™[HLK˜Ý\œ™[UÙ›ÜŠ]OLÔOË›[™ÝÔJÊÊ^ØÛÛœÝUÛ
-ÖÔWJNÕKš[˜ÛY\Ê
-OÊ‹™[]J
-KË˜Ý\œ™[™[]J
-JN•‹™Ù]
-
-HOOHL	‰•‹œÙ]
-LJ__KÚËK›[™ÝKš›Ú[Š‹HŠWJNØÛÛœÝV×NÚYŠOO\J^Û]OVË‹‹•NÙ›ÜŠ]LÛË›[™ÝÛ
-ÊÊ^ØÛÛœÝ]ZÖÛK]UÛ
-]
-NÕKš[˜ÛY\Ê]
-_
-KœÜXÙJ]
-Kœ\Ú
-]
-J_\™]\›ˆOOHØZ]‰‰››[™Ý	‰ŠO[
-KŠÞJJJKÊ
-K[XÛÛœÝÙ›Ü˜ÙT™[™\Ž˜]ORË\ÙPÛÛ^
-ØÊNÜ™]\›ˆ‹šœÞ
-‹‘œ˜YÛY[ØÚ[™[ŽšË›X\
-OOžØÛÛœÝUÛ
-JK]Z	‰ˆ]ÈLN•OOZßKš[˜ÛY\Ê
-K]J
-OOžÚYŠË˜Ý\œ™[š\Ê
-J\™]\›ŽÚYŠ‹š\Ê
-JQË˜Ý\œ™[˜Y
-
-K‹œÙ]
-L
-NÙ[ÙH™]\›ŽÛ]HLÕ‹™›Ü‘XXÚ
-OžÖ
-HLJ_JK	‰Š]ËŠ
-KŠ˜Ý\œ™[
-K	‰˜ËŠ
-KÉ‰›Ê
-J_NÜ™]\›ˆ‹šœÞ
-‹Ú\Ô™\Ù[š][š]X[ˆPË˜Ý\œ™[Ý›ÚYˆLKÝ\ÝÛNœË™\Ù[˜ÙPY™™XÝÓ^[Ý]˜Ë[ÙN™›ÛÝœÛ‘^]ÛÛ\]Nš]Ý›ÚY][˜ÚÜ–žK[˜ÚÜ–NžÚ[™[Ž”_K
-_J_J_KŒRË˜Ü™X]PÛÛ^
-ÜÝšXÝˆL_JKO^Ø[š[X][ÛŽ–È˜[š[X]H‹˜\šX[È‹Ú[RÝ™\ˆ‹Ú[U\‹™^]‹Ú[R[•šY]È‹Ú[Q›ØÝ\È‹Ú[Q˜YÈ—K^]–È™^]—K˜YÎ–È™˜YÈ‹™˜YÐÛÛ›ÛÈ—K›ØÝ\Î–ÈÚ[Q›ØÝ\È—KÝ™\Ž–ÈÚ[RÝ™\ˆ‹›Û’Ý™\”Ý\‹›Û’Ý™\‘[™—K\–ÈÚ[U\‹›Û•\‹›Û•\Ý\‹›Û•\Ø[˜Ù[—K[Ž–È›Û”[ˆ‹›Û”[”Ý\‹›Û”[”Ù\ÜÚ[Û”Ý\‹›Û”[‘[™—K[•šY]Î–ÈÚ[R[•šY]È‹›Û•šY]ÜÜ[\ˆ‹›Û•šY]ÜÜX]™H—K^[Ý]–È›^[Ý]‹›^[Ý]Y—_NÛ]^OHLNÙ[˜Ý[ÛˆÌŠ
-^ÚYŠ^J\™]\›ŽØÛÛœÝO^ßNÙ›ÜŠÛÛœÝÈ[ˆJZVÜ×O^Ú\Ñ[˜X›YœO•VÜ×KœÛÛYJÏOˆH\–Û×J_NÚÙÊJK^OHLY[˜Ý[Ûˆ
-
-^Ü™]\›ˆÌŠ
-K”Ê
-_Y[˜Ý[ÛˆLŠJ^ØÛÛœÝÏZ
-
-NÙ›ÜŠÛÛœÝˆ[ˆJ\ÖÜ—O^Ë‹‹œÖÜ—K‹‹šVÜ—_NÚÙÊÊ_XÛÛœÝŒ[™]ÈÙ]
-È˜[š[X]H‹™^]‹˜\šX[È‹š[š]X[‹œÝ[H‹˜[Y\È‹˜\šX[È‹˜[œÚ][Ûˆ‹˜[œÙ›Ü›U[\]H‹˜Ý\ÝÛH‹š[š\š]‹›Û™Y›Ü™S^[Ý]YX\Ý\™H‹›Û[š[X][Û”Ý\‹›Û[š[X][ÛÛÛ\]H‹›Û•\]H‹›Û‘˜YÔÝ\‹›Û‘˜YÈ‹›Û‘˜YÑ[™‹›Û“YX\Ý\™Q˜YÐÛÛœÝ˜Z[È‹›Û‘\™XÝ[Û“ØÚÈ‹›Û‘˜YÕ˜[œÚ][Û‘[™‹—Ù˜YÖ‹—Ù˜YÖH‹›Û’Ý™\”Ý\‹›Û’Ý™\‘[™‹›Û•šY]ÜÜ[\ˆ‹›Û•šY]ÜÜX]™H‹™ÛØ˜[\\™Ù]‹œ›ÜYØ]H‹šYÛ›Ü™TÝšXÝ‹šY]ÜÜ—JNÙ[˜Ý[ÛˆœŠJ^Ü™]\›ˆKœÝ\ÕÚ]
-Ú[HŠ_KœÝ\ÕÚ]
-™˜YÈŠI‰šHOOH™˜YÙØX›HŸKœÝ\ÕÚ]
-›^[Ý]Š_KœÝ\ÕÚ]
-›Û•\Š_KœÝ\ÕÚ]
-›Û”[ˆŠ_KœÝ\ÕÚ]
-›Û“^[Ý]Š_Œ‹š\ÊJ_[]ZOOˆ]œŠJNÙ[˜Ý[ÛˆŒŠJ^Ý\[ÙˆOOH™[˜Ý[Ûˆ‰‰Š\ÏOœËœÝ\ÕÚ]
-›ÛˆŠOÈ]œŠÊNšJÊJ_]ž^ÒŒŠ™\]Z\™J[[Ý[Û‹Ú\Ë\›Ü]˜[YŠK™Y˜][
-_XØ]ÚßY[˜Ý[ÛˆÌŠKËŠ^ØÛÛœÝÏ^ßNÙ›ÜŠÛÛœÝÈ[ˆJXÏOOH˜[Y\È‰‰\[ÙˆK˜[Y\ÏOH›Øš™XÝŸYJVØ×J_
-
-Ê_OOHL	‰œŠÊ_\É‰ˆ]œŠÊ_K™˜YÙØX›I‰˜ËœÝ\ÕÚ]
-›Û‘˜YÈŠJI‰ŠÖØ×OZVØ×JNÜ™]\›ˆßXÛÛœÝ\RË˜Ü™X]PÛÛ^
-ßJNÙ[˜Ý[Ûˆ	ŠKÊ^ÚYŠ\ŠJJ^ØÛÛœÝÚ[š]X[œ‹[š[X]N›ßOZNÜ™]\›žÚ[š]X[œOOHL_ÊŠOÜŽ›ÚY[š[X]N‘ÊÊOÛÎ›ÚY_\™]\›ˆKš[š\š]OOHLOÜÎžß_Y[˜Ý[ÛˆLŠJ^ØÛÛœÝÚ[š]X[œË[š[X]NœŸOIŠKË\ÙPÛÛ^
-\ŠJNÜ™]\›ˆË\ÙSY[[Ê
-
-OOŠÚ[š]X[œË[š[X]NœŸJKÚžJÊKžJŠWJ_Y[˜Ý[ÛˆžJJ^Ü™]\›ˆ\œ˜^Kš\Ð\œ˜^JJOÚKš›Ú[ŠˆŠNš_XÛÛœÝYJ
-OOŠÜÝ[NžßK˜[œÙ›Ü›NžßK˜[œÙ›Ü›SÜšYÚ[ŽžßK˜\œÎžß_JNÙ[˜Ý[ÛˆL
-KËŠ^Ù›ÜŠÛÛœÝÈ[ˆÊHZYJÖÛ×JI‰ˆTYÊËŠI‰ŠVÛ×O\ÖÛ×J_Y[˜Ý[Ûˆ
-Ý˜[œÙ›Ü›U[\]Nš_KÊ^Ü™]\›ˆË\ÙSY[[Ê
-
-OOžØÛÛœÝ[YŠ
-NÜ™]\›ˆÙŠ‹ËJKØš™XÝ˜\ÜÚYÛŠßK‹˜\œË‹œÝ[J_KÜ×J_Y[˜Ý[ÛˆU
-KÊ^ØÛÛœÝZKœÝ[_ßKÏ^ßNÜ™]\›ˆL
-Ë‹JKØš™XÝ˜\ÜÚYÛŠË
-KÊJKßY[˜Ý[Ûˆ•
-KÊ^ØÛÛœÝ^ßKÏYU
-KÊNÜ™]\›ˆK™˜YÉ‰šK™˜YÓ\Ý[™\ˆOOHLI‰Š‹™˜YÙØX›OHLKË\Ù\”Ù[XÝ[Ë•ÙXšÚ]\Ù\”Ù[XÝ[Ë•ÙXšÚ]ÝXÚØ[Ý]H››Û™H‹ËÝXÚXÝ[ÛZK™˜YÏOOHLÈ››Û™HŽ˜[‹IÚK™˜YÏOOHžÈžHŽˆžŸX
-KKX’[™^OO]›ÚY	‰ŠK›Û•\K›Û•\Ý\KÚ[U\
-I‰Š‹X’[™^L
-K‹œÝ[O[ËŸXÛÛœÝJ
-OOŠË‹‹›YŠ
-K]œÎžß_JNÙ[˜Ý[ÛˆU
-KË‹Ê^ØÛÛœÝÏRË\ÙSY[[Ê
-
-OOžØÛÛœÝ\
-
-NÜ™]\›ˆ™ÊËÙÊÊKK˜[œÙ›Ü›U[\]KKœÝ[JKË‹‹™˜]œËÝ[NžË‹‹™œÝ[___KÜ×JNÚYŠKœÝ[J^ØÛÛœÝ^ßNÛL
-KœÝ[KJKËœÝ[O^Ë‹‹™‹‹˜ËœÝ[__\™]\›ˆßXÛÛœÝUVÈ˜[š[X]H‹˜Ú\˜ÛH‹™YœÈ‹™\ØÈ‹™[\ÙH‹™È‹š[XYÙH‹›[™H‹™š[\ˆ‹›X\šÙ\ˆ‹›X\ÚÈ‹›Y]Y]H‹œ]‹œ]\›ˆ‹œÛYÛÛˆ‹œÛ[[™H‹œ™XÝ‹œÝÜ‹œÝÚ]Ú‹œÞ[X›Û‹œÝ™È‹^‹Ü[ˆ‹\ÙH‹šY]È—NÙ[˜Ý[ÛˆŠJ^Ü™]\›ˆ\[ÙˆHOHœÝš[™ÈŸKš[˜ÛY\Ê‹HŠOÈLNˆHJUš[™^ÙŠJO‹L_ÖÐKV—KÝK\Ý
-JJ_Y[˜Ý[ÛˆÕ
-KË‹Û]\Ý˜[Y\Î›ßKËHLK
-^ØÛÛœÝJÏÜŠJOÚU›•
-JËËËJKUÌŠË\[ÙˆOOHœÝš[™È‹
-KZHOORË‘œ˜YÛY[ÞË‹‹œ‹‹ž™YŽœŸNžßKØÚ[™[Ž˜ŸO\ËRË\ÙSY[[Ê
-
-OOšYJŠOØ‹™Ù]
-
-N˜‹Ø—JNÜ™]\›ˆË˜Ü™X]Q[[Y[
-KË‹‹‹Ú[™[Ž•J_Y[˜Ý[Ûˆ
-ÜØÜ˜\S[Ý[Û•˜[Y\Ñœ›ÛT›ÜÎšKÜ™X]T™[™\”Ý]NœßK‹ËÊ^Ü™]\›žÛ]\Ý˜[Y\Îœ•
-‹ËËJK™[™\”Ý]NœÊ
-__Y[˜Ý[Ûˆ•
-KË‹Ê^ØÛÛœÝÏ^ßK[ÊKßJNÙ›ÜŠÛÛœÝ[ˆ
-XÖÕO[ÜŠÕJNÛ]Ú[š]X[š[š[X]Nž_OZNØÛÛœÝQ\ŠJKQÙÊJNÜÉ‰œ	‰ˆ^	‰šKš[š\š]OOHLI‰ŠOO]›ÚY	‰Š\Ëš[š]X[
-KOOO]›ÚY	‰ŠO\Ë˜[š[X]JJNÛ]\Ü‹š[š]X[OOHLNˆLNÝ]ŸOOHLNØÛÛœÝ]ÞNšÚYŠ‰‰\[ÙˆˆOH˜›ÛÛX[ˆ‰‰ˆZœŠŠJ^ØÛÛœÝP\œ˜^Kš\Ð\œ˜^JŠOØŽ–Ø—NÙ›ÜŠ]OLÕO›[™ÝÕJÊÊ^ØÛÛœÝÏYYŠKÕWJNÚYŠÊ^ØÛÛœÝÝ˜[œÚ][Û‘[™’˜[œÚ][ÛŽ•‹‹‹‘ßOPÎÙ›ÜŠÛÛœÝH[ˆÊ^Û]ÏQÖÜWNÚYŠ\œ˜^Kš\Ð\œ˜^JÊJ^ØÛÛœÝÏ]×Ë›[™ÝLNŒ×ÏWÖÚ×_WÈOO[[	‰ŠÖÜWOWÊ_Y›ÜŠÛÛœÝH[ˆ
-XÖÜWORÜW___\™]\›ˆßXÛÛœÝLZOOŠËŠOOžØÛÛœÝÏRË\ÙPÛÛ^
-\ŠKÏRË\ÙPÛÛ^
-ÜŠKJ
-OO›
-KËËÊNÜ™]\›ˆÙ
-
-N’Ê
-_KÕ^L
-ÜØÜ˜\S[Ý[Û•˜[Y\Ñœ›ÛT›ÜÎ™™‹Ü™X]T™[™\”Ý]N›YŸJKU^L
-ÜØÜ˜\S[Ý[Û•˜[Y\Ñœ›ÛT›ÜÎ‰ËÜ™X]T™[™\”Ý]NœJKÕTÞ[X›Û™›ÜŠ›[Ý[ÛÛÛ\Û™[Þ[X›ÛŠNÙ[˜Ý[Ûˆ•
-KËŠ^ØÛÛœÝÏRË\ÙT™YŠŠNÒË\ÙR[œÙ\[Û‘Y™™XÝ
-
-
-OOžÛË˜Ý\œ™[\ŸJNØÛÛœÝÏRË\ÙT™YŠ[
-NÜ™]\›ˆË\ÙPØ[˜XÚÊOžÙ	‰šK›Û“[Ý[ËŠ
-KÉ‰ŠÜË›[Ý[
-
-NœË[›[Ý[
-
-JNØÛÛœÝ[Ë˜Ý\œ™[ÚYŠ\[ÙˆOH™[˜Ý[ÛˆŠZYŠ
-^ØÛÛœÝOZ
-
-NÝ\[ÙˆOOH™[˜Ý[Ûˆ‰‰ŠË˜Ý\œ™[^J_Y[ÙHË˜Ý\œ™[ÊË˜Ý\œ™[
-
-KË˜Ý\œ™[[[
-Nš
-
-NÙ[ÙH	‰Š˜Ý\œ™[Y
-_KÜ×J_XÛÛœÝÌRË˜Ü™X]PÛÛ^
-ßJNÙ[˜Ý[ÛˆØJJ^Ü™]\›ˆI‰\[ÙˆOOH›Øš™XÝ‰‰“Øš™XÝœ›ÝÝ\Kš\ÓÝÛ”›Ü\K˜Ø[
-K˜Ý\œ™[Š_Y[˜Ý[Ûˆ
-KË‹ËË
-^ØÛÛœÝÝš\ÝX[[[Y[šORË\ÙPÛÛ^
-\ŠKORË\ÙPÛÛ^
-Œ
-KRË\ÙPÛÛ^
-ÜŠKRË\ÙPÛÛ^
-ŠK\œ™YXÙY[Ý[Û‹\œÚÚ\[š[X][ÛœËRË\ÙT™YŠ[
-KORË\ÙT™YŠLJNÛÏ[ßKœ™[™\™\‹U˜Ý\œ™[	‰›É‰Š˜Ý\œ™[[ÊKÝš\ÝX[Ý]NœË\™[š›ÜÎœ‹™\Ù[˜ÙPÛÛ^ž›ØÚÒ[š]X[[š[X][ÛŽžÞš[š]X[OOHLNˆLK™YXÙY[Ý[ÛÛÛ™šYÎ‹ÚÚ\[š[X][ÛœÎ˜‹\ÔÕ‘Î™JKK˜Ý\œ™[	‰•˜Ý\œ™[	‰Š˜Ý\œ™[›X[X[P[š[X]SÛ“[Ý[HL
-JNØÛÛœÝÏU˜Ý\œ™[RË\ÙPÛÛ^
-Ì
-NÐÉ‰ˆPËœ›Ú™XÝ[Û‰‰˜É‰ŠË\OOOHš[ŸË\OOOHœÝ™ÈŠI‰™
-˜Ý\œ™[‹Ë
-NØÛÛœÝRË\ÙT™YŠLJNÒË\ÙR[œÙ\[Û‘Y™™XÝ
-
-
-OOžÐÉ‰•‹˜Ý\œ™[	‰Ë\]J‹
-_JNØÛÛœÝÏ\–Ñ×KORË\ÙT™YŠHQÉ‰\[ÙˆÚ[™ÝÏH‰‰ˆ]Ú[™ÝË“[Ý[Û’[™Ù™’\ÐÛÛ\]OËŠÊI‰Ú[™ÝË“[Ý[Û’\ÓÜ[Z\ÙY[š[X][ÛËŠÊJNÜ™]\›ˆØÊ
-
-OOžÕK˜Ý\œ™[HLÉ‰Š‹˜Ý\œ™[HLÚ[™ÝË“[Ý[Û’\Ó[Ý[YHLË\]Q™X]\™\Ê
-KËœØÚY[T™[™\“ZXÜ›Ý\ÚÊ
-KK˜Ý\œ™[	‰Ë˜[š[X][Û”Ý]I‰Ë˜[š[X][Û”Ý]K˜[š[X]PÚ[™Ù\Ê
-J_JKË\ÙQY™™XÝ
-
-
-OOžÐÉ‰Š\K˜Ý\œ™[	‰Ë˜[š[X][Û”Ý]I‰Ë˜[š[X][Û”Ý]K˜[š[X]PÚ[™Ù\Ê
-KK˜Ý\œ™[	‰Š]Y]YSZXÜ›Ý\ÚÊ
-
-OOžÝÚ[™ÝË“[Ý[Û’[™Ù™“X\šÐ\ÐÛÛ\]OËŠÊ_JKK˜Ý\œ™[HLJKË™[\š[™ÐÚ[™[]›ÚY
-_JKßY[˜Ý[Ûˆ
-KË‹Ê^ØÛÛœÝÛ^[Ý]Y˜Ë^[Ý]™˜YÎš˜YÐÛÛœÝ˜Z[ÎžK^[Ý]ØÜ›Ûž^[Ý]›ÛÝœ^[Ý][˜ÚÜŽ‹^[Ý]Ü›ÜÜÙ˜YN˜ŸO\ÎÚKœ›Ú™XÝ[Û[™]ÈŠK›]\Ý˜[Y\ËÖÈ™]KYœ˜[Y\‹\Ü[ZY—OÝ›ÚYž
-Kœ\™[
-JKKœ›Ú™XÝ[Û‹œÙ]Ü[ÛœÊÛ^[Ý]Y˜Ë^[Ý]™[Ø^\ÓYX\Ý\™S^[Ý]ˆHZI‰œØJJKš\ÝX[[[Y[šK[š[X][Û•\N\[ÙˆOHœÝš[™ÈÙˆ˜›Ý‹[š]X[›Û[Ý[ÛÛÛ™šYÎ›ËÜ›ÜÜÙ˜YN˜‹^[Ý]ØÜ›Ûž^[Ý]›ÛÝœ^[Ý][˜ÚÜŽŸJ_Y[˜Ý[Ûˆ
-J^ÚYŠJ\™]\›ˆK›Ü[ÛœË˜[ÝÔ›Ú™XÝ[ÛˆOOHLOÚKœ›Ú™XÝ[ÛŽž
-Kœ\™[
-_Y[˜Ý[ÛˆÊKÙ›ÜØ\™[Ý[Û”›ÜÎœÏHLK\NœŸO^ßKËÊ^ÛÉ‰”LŠÊNØÛÛœÝ\ÜOOHœÝ™ÈŽœŠJKYÝU›ÕÙ[˜Ý[ÛˆJŠ^Û]ŽØÛÛœÝ^Ë‹‹’Ë\ÙPÛÛ^
-ŠK‹‹œ^[Ý]Y›U
-
-_KÚ\ÔÝ]XÎ•_OUÏRLŠ
-KZ
-JNÚYŠUI‰\[ÙˆÚ[™ÝÏHŠ^Ü
-
-NØÛÛœÝ^U
-
-NØU‹“YX\Ý\™S^[Ý]Ëš\ÝX[[[Y[Z
-KË‹”›Ú™XÝ[Û“›ÙK
-_\™]\›ˆ‹šœÞÊ\‹”›ÝšY\‹Ý˜[YNËÚ[™[Ž–Ø‰‰Ëš\ÝX[[[Y[Ù‹šœÞ
-‹Ýš\ÝX[[[Y[Ëš\ÝX[[[Y[‹‹•JN›[Õ
-K•
-Ëš\ÝX[[[Y[ŠKKË
-W_J_^K™\Ü^S˜[YOX[Ý[Û‹‰Ý\[ÙˆOOHœÝš[™ÈÚN˜Ü™X]J	ÚK™\Ü^S˜[YOÏÚK›˜[YOÏÈˆŸJXXØÛÛœÝRË™›ÜØ\™™YŠJNÜ™]\›ˆØÕOZKY[˜Ý[ÛˆU
-Û^[Ý]Yš_J^ØÛÛœÝÏRË\ÙPÛÛ^
-ØÊKšYÜ™]\›ˆÉ‰šHOO]›ÚYÜÊÈ‹HŠÚNš_Y[˜Ý[Ûˆ
-KÊ^ÒË\ÙPÛÛ^
-Œ
-KœÝšXÝY[˜Ý[ÛˆU
-J^ØÛÛœÝÏZ
-
-KÙ˜YÎœ‹^[Ý]›ßO\ÎÚYŠ\‰‰ˆ[Ê\™]\›žßNØÛÛœÝÏ^Ë‹‹œ‹‹‹›ßNÜ™]\›žÓYX\Ý\™S^[Ý]œËš\Ñ[˜X›Y
-J_ÏËš\Ñ[˜X›Y
-JOØË“YX\Ý\™S^[Ý]›ÚY›Ú™XÝ[Û“›ÙN˜Ë”›Ú™XÝ[Û“›Ù__Y[˜Ý[ÛˆÕ
-KÊ^ÚYŠ\[Ùˆ›ÞOˆHŠ\™]\›ˆÎØÛÛœÝ[™]ÈX\ÏJ
-OO›ÊKÊKÏJ
-OO›Ê
-NÜ™]\›ˆ™]È›ÞJËÙÙ]Š
-OOšOOH˜Ü™X]HÛÎŠ‹š\Ê
-_‹œÙ]
-Ê›ÚYKÊJK‹™Ù]
-
-J_J_XÛÛœÝJKÊOOœËš\ÔÕ‘ÏÏÜŠJOÛ™]ÈTÊÊN›™]ÈTÊËØ[ÝÔ›Ú™XÝ[ÛŽšHOORË‘œ˜YÛY[JNØÛ\ÜÈ•^[™ÈÛžØÛÛœÝXÝÜŠÊ^ÜÝ\\ŠÊKË˜[š[X][Û”Ý]_
-Ë˜[š[X][Û”Ý]ORTÊÊJ_]\]P[š[X][ÛÛÛ›ÛÔÝXœØÜš\[ÛŠ
-^ØÛÛœÝØ[š[X]NœßO]\Ë››ÙK™Ù]›ÜÊ
-NÚœŠÊI‰Š\Ë[›[Ý[ÛÛ›ÛÏ\ËœÝXœØÜšX™J\Ë››ÙJJ_[[Ý[
-
-^Ý\Ë\]P[š[X][ÛÛÛ›ÛÔÝXœØÜš\[ÛŠ
-_]\]J
-^ØÛÛœÝØ[š[X]NœßO]\Ë››ÙK™Ù]›ÜÊ
-KØ[š[X]NœŸO]\Ë››ÙKœ™]”›ÜßßNÜÈOO\‰‰\Ë\]P[š[X][ÛÛÛ›ÛÔÝXœØÜš\[ÛŠ
-_][›[Ý[
-
-^Ý\Ë››ÙK˜[š[X][Û”Ý]Kœ™\Ù]
-
-K\Ë[›[Ý[ÛÛ›ÛÏËŠ
-__[]•LØÛ\ÜÈÕ^[™ÈÛžØÛÛœÝXÝÜŠ
-^ÜÝ\\Š‹‹˜\™Ý[Y[ÊK\ËšYX•
-ÊË\Ëš\Ñ^]ÛÛ\]OHL_]\]J
-^ÚYŠ]\Ë››ÙKœ™\Ù[˜ÙPÛÛ^
-\™]\›ŽØÛÛœÝÚ\Ô™\Ù[œËÛ‘^]ÛÛ\]NœŸO]\Ë››ÙKœ™\Ù[˜ÙPÛÛ^Ú\Ô™\Ù[›ßO]\Ë››ÙKœ™]”™\Ù[˜ÙPÛÛ^ßNÚYŠ]\Ë››ÙK˜[š[X][Û”Ý]_ÏOO[Ê\™]\›ŽÚYŠÉ‰›ÏOOHLJ^ÚYŠ\Ëš\Ñ^]ÛÛ\]J^ØÛÛœÝÚ[š]X[™Ý\ÝÛNšO]\Ë››ÙK™Ù]›ÜÊ
-NÚYŠ\[ÙˆOHœÝš[™ÈŸ\[ÙˆOH›Øš™XÝ‰‰™OO[[	‰ˆP\œ˜^Kš\Ð\œ˜^J
-J^ØÛÛœÝOYÚJ\Ë››ÙK
-NÚYŠJ^ØÛÛœÝÝ˜[œÚ][ÛŽž˜[œÚ][Û‘[™œ‹‹ŸO^NÙ›ÜŠÛÛœÝˆ[ˆŠ]\Ë››ÙK™Ù]˜[YJŠOËš[\
-–Ø—J__]\Ë››ÙK˜[š[X][Û”Ý]Kœ™\Ù]
-
-K\Ë››ÙK˜[š[X][Û”Ý]K˜[š[X]PÚ[™Ù\Ê
-_Y[ÙH\Ë››ÙK˜[š[X][Û”Ý]KœÙ]XÝ]™J™^]‹LJNÝ\Ëš\Ñ^]ÛÛ\]OHLNÜ™]\›ŸXÛÛœÝÏ]\Ë››ÙK˜[š[X][Û”Ý]KœÙ]XÝ]™J™^]‹\ÊNÜ‰‰ˆ\É‰˜Ë[Š
-
-OOžÝ\Ëš\Ñ^]ÛÛ\]OHLŠ\ËšY
-_J_[[Ý[
-
-^ØÛÛœÝÜ™YÚ\Ý\ŽœËÛ‘^]ÛÛ\]NœŸO]\Ë››ÙKœ™\Ù[˜ÙPÛÛ^ßNÜ‰‰œŠ\ËšY
-KÉ‰Š\Ë[›[Ý[\Ê\ËšY
-J_][›[Ý[
-
-^ß_XÛÛœÝ^Ø[š[X][ÛŽžÑ™X]\™N•K^]žÑ™X]\™N”Õ_NÙ[˜Ý[ÛˆÜÊJ^Ü™]\›žÜÚ[žÞšKœYÙVNšKœYÙV___XÛÛœÝUZOOœÏO›ŠÊI‰šJËÜÊÊJNÙ[˜Ý[ÛˆÊKË‹Ê^Ü™]\›ˆÜÊKËU
-ŠKÊ_XÛÛœÝŒJØÝ\œ™[š_JOOšOÚK›ÝÛ™\‘ØÝ[Y[™Y˜][šY]Î›[^OJKÊOO“X]˜XœÊK\ÊNÙ[˜Ý[Ûˆ•
-KÊ^ØÛÛœÝQ^JKžËž
-KÏQ^JKžKËžJNÜ™]\›ˆX]œÜ\
-ŠŠŒŠÛÊŠŒŠ_XÛÛœÝ^O[™]ÈÙ]
-È˜]]È‹œØÜ›Û—JNØÛ\ÜÈŒØÛÛœÝXÝÜŠË‹Ý˜[œÙ›Ü›TYÙTÚ[›ËÛÛ^Ú[™ÝÎ˜Ï]Ú[™ÝË˜YÔÛ˜\ÓÜšYÚ[Ž™HLK\Ý[˜ÙU™\ÚÛšLË[[Y[ž_O^ßJ^ÚYŠ\ËœÝ\]™[[[\Ë›\Ý[Ý™Q]™[[[\Ë›\Ý[Ý™Q]™[[™›Ï[[\Ë›\Ý˜]Ó[Ý™Q]™[[™›Ï[[\Ëš[™\œÏ^ßK\Ë˜ÛÛ^Ú[™ÝÏ]Ú[™ÝË\ËœØÜ›ÛÜÚ][ÛœÏ[™]ÈX\\Ëœ™[[Ý™TØÜ›Û\Ý[™\œÏ[[\Ë›Û‘[[Y[ØÜ›ÛPÏOžÝ\Ëš[™TØÜ›Û
-Ë\™Ù]
-_K\Ë›Û•Ú[™ÝÔØÜ›ÛJ
-OOžÝ\Ëš[™TØÜ›Û
-Ú[™ÝÊ_K\Ë\]TÚ[J
-OOžÚYŠJ\Ë›\Ý[Ý™Q]™[	‰\Ë›\Ý[Ý™Q]™[[™›ÊJ\™]\›ŽÝ\Ë›\Ý˜]Ó[Ý™Q]™[[™›É‰Š\Ë›\Ý[Ý™Q]™[[™›ÏI
-\Ë›\Ý˜]Ó[Ý™Q]™[[™›Ë\Ë˜[œÙ›Ü›TYÙTÚ[
-JNØÛÛœÝÏ\˜Ê\Ë›\Ý[Ý™Q]™[[™›Ë\Ëš\ÝÜžJK]\ËœÝ\]™[OO[[Z•
-Ë›Ù™œÙ]ÞŒNŒJO]\Ë™\Ý[˜ÙU™\ÚÛÚYŠR	‰ˆUŠ\™]\›ŽØÛÛœÝÜÚ[‘ßOPËÝ[Y\Ý[\œ_O[™NÝ\Ëš\ÝÜžKœ\Ú
-Ë‹‹‘Ë[Y\Ý[\œ_JNØÛÛœÝÛÛ”Ý\—ËÛ“[Ý™NšßO]\Ëš[™\œÎÒ
-É‰—Ê\Ë›\Ý[Ý™Q]™[ÊK\ËœÝ\]™[]\Ë›\Ý[Ý™Q]™[
-KÉ‰šÊ\Ë›\Ý[Ý™Q]™[Ê_K\Ëš[™TÚ[\“[Ý™OJË
-OOžÝ\Ë›\Ý[Ý™Q]™[PË\Ë›\Ý˜]Ó[Ý™Q]™[[™›ÏR\Ë›\Ý[Ý™Q]™[[™›ÏI
-\Ë˜[œÙ›Ü›TYÙTÚ[
-K\]J\Ë\]TÚ[L
-_K\Ëš[™TÚ[\•\JË
-OOžÝ\Ë™[™
-
-NØÛÛœÝÛÛ‘[™•‹Û”Ù\ÜÚ[Û‘[™‘Ë™\Ý[YP[š[X][ÛŽœ_O]\Ëš[™\œÎÚYŠ
-\Ë™˜YÔÛ˜\ÓÜšYÚ[Ÿ]\ËœÝ\]™[
-I‰œI‰œJ
-KJ\Ë›\Ý[Ý™Q]™[	‰\Ë›\Ý[Ý™Q]™[[™›ÊJ\™]\›ŽØÛÛœÝÏ\˜ÊË\OOOHœÚ[\˜Ø[˜Ù[Ý\Ë›\Ý[Ý™Q]™[[™›Î‰
-\Ë˜[œÙ›Ü›TYÙTÚ[
-K\Ëš\ÝÜžJNÝ\ËœÝ\]™[	‰•‰‰•ŠËÊKÉ‰‘ÊËÊ_K[ŠÊJ\™]\›ŽÝ\Ë™˜YÔÛ˜\ÓÜšYÚ[Y\Ëš[™\œÏ\‹\Ë˜[œÙ›Ü›TYÙTÚ[[Ë\Ë™\Ý[˜ÙU™\ÚÛZ\Ë˜ÛÛ^Ú[™ÝÏXßÚ[™ÝÎØÛÛœÝSÜÊÊKI
-\Ë˜[œÙ›Ü›TYÙTÚ[
-KÜÚ[ŸO\Ý[Y\Ý[\˜ŸO[™NÝ\Ëš\ÝÜžOVÞË‹‹‹[Y\Ý[\˜ŸWNØÛÛœÝÛÛ”Ù\ÜÚ[Û”Ý\•O\ŽÕ	‰•
-Ë˜Ê\Ëš\ÝÜžJJNØÛÛœÝO^Ü\ÜÚ]™NˆLØ\\™NˆLNÝ\Ëœ™[[Ý™S\Ý[™\œÏ]ÜÊÊ\Ë˜ÛÛ^Ú[™ÝËœÚ[\›[Ý™H‹\Ëš[™TÚ[\“[Ý™KJKÊ\Ë˜ÛÛ^Ú[™ÝËœÚ[\\‹\Ëš[™TÚ[\•\JKÊ\Ë˜ÛÛ^Ú[™ÝËœÚ[\˜Ø[˜Ù[‹\Ëš[™TÚ[\•\JJKI‰\ËœÝ\ØÜ›Û˜XÚÚ[™ÊJ_\Ý\ØÜ›Û˜XÚÚ[™ÊÊ^Û]\Ëœ\™[[[Y[Ù›ÜŠÜŽÊ^ØÛÛœÝÏYÙ]ÛÛ\]YÝ[JŠNÊ^Kš\ÊË›Ý™\™›ÝÖ
-_^Kš\ÊË›Ý™\™›ÝÖJJI‰\ËœØÜ›ÛÜÚ][ÛœËœÙ]
-‹Þœ‹œØÜ›ÛYNœ‹œØÜ›ÛÜJK\‹œ\™[[[Y[]\ËœØÜ›ÛÜÚ][ÛœËœÙ]
-Ú[™ÝËÞÚ[™ÝËœØÜ›ÛNÚ[™ÝËœØÜ›Û_JKÚ[™ÝË˜Y]™[\Ý[™\ŠœØÜ›Û‹\Ë›Û‘[[Y[ØÜ›ÛØØ\\™NˆLJKÚ[™ÝË˜Y]™[\Ý[™\ŠœØÜ›Û‹\Ë›Û•Ú[™ÝÔØÜ›Û
-K\Ëœ™[[Ý™TØÜ›Û\Ý[™\œÏJ
-OOžÝÚ[™ÝËœ™[[Ý™Q]™[\Ý[™\ŠœØÜ›Û‹\Ë›Û‘[[Y[ØÜ›ÛØØ\\™NˆLJKÚ[™ÝËœ™[[Ý™Q]™[\Ý[™\ŠœØÜ›Û‹\Ë›Û•Ú[™ÝÔØÜ›Û
-__Z[™TØÜ›Û
-Ê^ØÛÛœÝ]\ËœØÜ›ÛÜÚ][ÛœË™Ù]
-ÊNÚYŠ\Š\™]\›ŽØÛÛœÝÏ\ÏOO]Ú[™ÝËÏ[ÏÞÞÚ[™ÝËœØÜ›ÛNÚ[™ÝËœØÜ›Û_NžÞœËœØÜ›ÛYNœËœØÜ›ÛÜK^Þ˜Ëž\‹žN˜ËžK\‹ž_NÙžOOL	‰™žOOOL
-ÏÝ\Ë›\Ý[Ý™Q]™[[™›É‰Š\Ë›\Ý[Ý™Q]™[[™›ËœÚ[ž
-ÏYž\Ë›\Ý[Ý™Q]™[[™›ËœÚ[žJÏYžJN\Ëš\ÝÜžK›[™ÝŒ	‰Š\Ëš\ÝÜžVÌKžOYž\Ëš\ÝÜžVÌKžKOYžJK\ËœØÜ›ÛÜÚ][ÛœËœÙ]
-ËÊK\]J\Ë\]TÚ[L
-J_]\]R[™\œÊÊ^Ý\Ëš[™\œÏ\ßY[™
-
-^Ý\Ëœ™[[Ý™S\Ý[™\œÉ‰\Ëœ™[[Ý™S\Ý[™\œÊ
-K\Ëœ™[[Ý™TØÜ›Û\Ý[™\œÉ‰\Ëœ™[[Ý™TØÜ›Û\Ý[™\œÊ
-K\ËœØÜ›ÛÜÚ][ÛœË˜ÛX\Š
-K›Š\Ë\]TÚ[
-__Y[˜Ý[Ûˆ	
-KÊ^Ü™]\›ˆÏÞÜÚ[œÊKœÚ[
-_Nš_Y[˜Ý[ÛˆJKÊ^Ü™]\›žÞšKž\ËžNšKžK\Ëž__Y[˜Ý[Ûˆ˜ÊÜÚ[š_KÊ^Ü™]\›žÜÚ[šK[N‘JKÌ
-ÊJKÙ™œÙ]‘JKU
-ÊJK™[ØÚ]N“U
-ËŒJ__Y[˜Ý[ÛˆU
-J^Ü™]\›ˆVÌ_Y[˜Ý[ÛˆÌ
-J^Ü™]\›ˆVÚK›[™ÝLW_Y[˜Ý[ÛˆU
-KÊ^ÚYŠK›[™ÝŠ\™]\›žÞŒNŒNÛ]ZK›[™ÝLKÏ[[ØÛÛœÝÏTÌ
-JNÙ›ÜŠÜL	‰ŠÏZVÜ—KJË[Y\Ý[\[Ë[Y\Ý[\‘YJÊJJNÊ\‹KNÚYŠ[Ê\™]\›žÞŒNŒNÛÏOOZVÌI‰šK›[™ÝŒ‰‰˜Ë[Y\Ý[\[Ë[Y\Ý[\‘YJÊJŒ‰‰ŠÏZVÌWJNØÛÛœÝU™JË[Y\Ý[\[Ë[Y\Ý[\
-NÚYŠOOL
-\™]\›žÞŒNŒNØÛÛœÝ^ÞŠËž[Ëž
-KÙNŠËžK[ËžJKÙNÜ™]\›ˆžOOLKÌ	‰ŠžL
-KžOOOLKÌ	‰ŠžOL
-KY[˜Ý[Ûˆ
-KÛZ[ŽœËX^œŸKÊ^Ü™]\›ˆÈOO]›ÚY	‰šOÏÚO[ÏÔ
-ËKË›Z[ŠN“X]›X^
-KÊNœˆOO]›ÚY	‰šOœ‰‰ŠO[ÏÔ
-‹KË›X^
-N“X]›Z[ŠKŠJK_Y[˜Ý[ÛˆÞJKËŠ^Ü™]\›žÛZ[ŽœÈOO]›ÚYÚK›Z[ŠÜÎ›ÚYX^œˆOO]›ÚYÚK›X^
-Ü‹JK›X^ZK›Z[ŠN›ÚY_Y[˜Ý[ÛˆÕ
-KÝÜœËYœ‹›ÝÛN›ËšYÚ˜ßJ^Ü™]\›žÞÞJKž‹ÊKNÞJKžKËÊ__Y[˜Ý[ÛˆÞJKÊ^Û]\Ë›Z[‹ZK›Z[‹Ï\Ë›X^ZK›X^Ü™]\›ˆË›X^\Ë›Z[K›X^ZK›Z[‰‰ŠÜ‹×OVÛË—JKÛZ[Žœ‹X^›ß_Y[˜Ý[ÛˆÕ
-KÊ^Ü™]\›žÞÞJKžËž
-KNÞJKžKËžJ__Y[˜Ý[Ûˆ•
-KÊ^Û]KNØÛÛœÝÏ]YJJKÏ]YJÊNÜ™]\›ˆÏ›ÏÜQ\ÊË›Z[‹Ë›X^[ËK›Z[ŠN›Ï˜É‰ŠQ\ÊK›Z[‹K›X^XËË›Z[ŠJKYJKŠ_Y[˜Ý[Ûˆ•
-KÊ^ØÛÛœÝ^ßNÜ™]\›ˆË›Z[ˆOO]›ÚY	‰Š‹›Z[\Ë›Z[‹ZK›Z[ŠKË›X^OO]›ÚY	‰Š‹›X^\Ë›X^ZK›Z[ŠKŸXÛÛœÝ˜ÏKŒÍNÙ[˜Ý[ÛˆÕ
-OU˜Ê^Ü™]\›ˆOOOHLOÚOLšOOOHL	‰ŠOU˜ÊKÞ”žJK›Y‹œšYÚŠKN”žJKÜ‹˜›ÝÛHŠ__Y[˜Ý[ÛˆžJKËŠ^Ü™]\›žÛZ[Ž“žJKÊKX^“žJKŠ__Y[˜Ý[ÛˆžJKÊ^Ü™]\›ˆ\[ÙˆOOH›[X™\ˆÚNšVÜ×_XÛÛœÝ•[™]ÈÙXZÓX\ØÛ\ÜÈUØÛÛœÝXÝÜŠÊ^Ý\Ë›Ü[‘˜YÓØÚÏ[[\Ëš\Ñ˜YÙÚ[™ÏHLK\Ë˜Ý\œ™[\™XÝ[Û[[\Ë›ÜšYÚ[”Ú[^ÞŒNŒK\Ë˜ÛÛœÝ˜Z[ÏHLK\Ëš\Ó]]]YÛÛœÝ˜Z[ÏHLK\Ë™[\ÝXÏRÝ
-
-K\Ë›]\ÝÚ[\‘]™[[[\Ë›]\Ý[’[™›Ï[[\Ëš\ÝX[[[Y[\ß\Ý\
-ËÜÛ˜\ÐÝ\œÛÜŽœHLK\Ý[˜ÙU™\ÚÛ›ßO^ßJ^ØÛÛœÝÜ™\Ù[˜ÙPÛÛ^˜ßO]\Ëš\ÝX[[[Y[ÚYŠÉ‰˜Ëš\Ô™\Ù[OOHLJ\™]\›ŽØÛÛœÝXOžÜ‰‰\ËœÛ˜\ÐÝ\œÛÜŠÜÊŠKœÚ[
-K\ËœÝÜ[š[X][ÛŠ
-_KJ‹
-OOžØÛÛœÝÙ˜YÎ•K˜YÔ›ÜYØ][ÛŽËÛ‘˜YÔÝ\’O]\Ë™Ù]›ÜÊ
-NÚYŠI‰ˆPÉ‰Š\Ë›Ü[‘˜YÓØÚÉ‰\Ë›Ü[‘˜YÓØÚÊ
-K\Ë›Ü[‘˜YÓØÚÏ\”ÊJK]\Ë›Ü[‘˜YÓØÚÊJ\™]\›ŽÝ\Ë›]\ÝÚ[\‘]™[X‹\Ë›]\Ý[’[™›ÏU\Ëš\Ñ˜YÙÚ[™ÏHL\Ë˜Ý\œ™[\™XÝ[Û[[\Ëœ™\ÛÛ™PÛÛœÝ˜Z[Ê
-K\Ëš\ÝX[[[Y[œ›Ú™XÝ[Û‰‰Š\Ëš\ÝX[[[Y[œ›Ú™XÝ[Û‹š\Ð[š[X][Û›ØÚÙYHL\Ëš\ÝX[[[Y[œ›Ú™XÝ[Û‹\™Ù]]›ÚY
-K™JÏOžÛ]O]\Ë™Ù]^\Ó[Ý[Û•˜[YJÊK™Ù]
-
-_ÚYŠ	K\Ý
-JJ^ØÛÛœÝÜ›Ú™XÝ[ÛŽ—ßO]\Ëš\ÝX[[[Y[ÚYŠÉ‰—Ë›^[Ý]
-^ØÛÛœÝÏWË›^[Ý]›^[Ý]›ÞÑ×NÚÉ‰ŠO]YJÊJŠ\œÙQ›Ø]
-JKÌL
-J__]\Ë›ÜšYÚ[”Ú[Ñ×O\_JK	‰“\]J
-
-OO’
-‹
-KLKL
-KXÊ\Ëš\ÝX[[[Y[˜[œÙ›Ü›HŠNØÛÛœÝØ[š[X][Û”Ý]N•ŸO]\Ëš\ÝX[[[Y[Õ‰‰•‹œÙ]XÝ]™JÚ[Q˜YÈ‹L
-_KOJ‹
-OOžÝ\Ë›]\ÝÚ[\‘]™[X‹\Ë›]\Ý[’[™›ÏUØÛÛœÝÙ˜YÔ›ÜYØ][ÛŽ•K˜YÑ\™XÝ[Û“ØÚÎËÛ‘\™XÝ[Û“ØÚÎ’Û‘˜YÎ•ŸO]\Ë™Ù]›ÜÊ
-NÚYŠUI‰ˆ]\Ë›Ü[‘˜YÓØÚÊ\™]\›ŽØÛÛœÝÛÙ™œÙ]‘ßOUÚYŠÉ‰\Ë˜Ý\œ™[\™XÝ[ÛOO[[
-^Ý\Ë˜Ý\œ™[\™XÝ[ÛP•
-ÊK\Ë˜Ý\œ™[\™XÝ[ÛˆOO[[	‰’	‰’
-\Ë˜Ý\œ™[\™XÝ[ÛŠNÜ™]\›Ÿ]\Ë\]P^\Êž‹œÚ[ÊK\Ë\]P^\ÊžH‹œÚ[ÊK\Ëš\ÝX[[[Y[œ™[™\Š
-K‰‰“\]J
-
-OO•Š‹
-KLKL
-_KJ‹
-OOžÝ\Ë›]\ÝÚ[\‘]™[X‹\Ë›]\Ý[’[™›ÏU\ËœÝÜ
-‹
-K\Ë›]\ÝÚ[\‘]™[[[\Ë›]\Ý[’[™›Ï[[KJ
-OOžØÛÛœÝÙ˜YÔÛ˜\ÓÜšYÚ[Ž˜ŸO]\Ë™Ù]›ÜÊ
-NÊŸ\Ë˜ÛÛœÝ˜Z[ÊI‰\ËœÝ\[š[X][ÛŠÞŒNŒJ_KÙ˜YÔÛ˜\ÓÜšYÚ[ŽŸO]\Ë™Ù]›ÜÊ
-NÝ\Ëœ[”Ù\ÜÚ[Û[™]ÈŒ
-ËÛÛ”Ù\ÜÚ[Û”Ý\™Û”Ý\šÛ“[Ý™NžKÛ”Ù\ÜÚ[Û‘[™ž™\Ý[YP[š[X][ÛŽœKÝ˜[œÙ›Ü›TYÙTÚ[\Ëš\ÝX[[[Y[™Ù]˜[œÙ›Ü›TYÙTÚ[
-
-K˜YÔÛ˜\ÓÜšYÚ[Ž‹\Ý[˜ÙU™\ÚÛ›ËÛÛ^Ú[™ÝÎŒ
-\Ëš\ÝX[[[Y[
-K[[Y[\Ëš\ÝX[[[Y[˜Ý\œ™[J_\ÝÜ
-ËŠ^ØÛÛœÝÏ\ß\Ë›]\ÝÚ[\‘]™[Ï\Ÿ\Ë›]\Ý[’[™›Ë]\Ëš\Ñ˜YÙÚ[™ÎÚYŠ\Ë˜Ø[˜Ù[
-
-KYXß[Ê\™]\›ŽØÛÛœÝÝ™[ØÚ]NšOXÎÝ\ËœÝ\[š[X][ÛŠ
-NØÛÛœÝÛÛ‘˜YÑ[™ž_O]\Ë™Ù]›ÜÊ
-NÞI‰“œÜÝ™[™\Š
-
-OOžJËÊJ_XØ[˜Ù[
-
-^Ý\Ëš\Ñ˜YÙÚ[™ÏHLNØÛÛœÝÜ›Ú™XÝ[ÛŽœË[š[X][Û”Ý]NœŸO]\Ëš\ÝX[[[Y[ÜÉ‰ŠËš\Ð[š[X][Û›ØÚÙYHLJK\Ë™[™[”Ù\ÜÚ[ÛŠ
-NØÛÛœÝÙ˜YÔ›ÜYØ][ÛŽ›ßO]\Ë™Ù]›ÜÊ
-NÈ[É‰\Ë›Ü[‘˜YÓØÚÉ‰Š\Ë›Ü[‘˜YÓØÚÊ
-K\Ë›Ü[‘˜YÓØÚÏ[[
-K‰‰œ‹œÙ]XÝ]™JÚ[Q˜YÈ‹LJ_Y[™[”Ù\ÜÚ[ÛŠ
-^Ý\Ëœ[”Ù\ÜÚ[Û‰‰\Ëœ[”Ù\ÜÚ[Û‹™[™
-
-K\Ëœ[”Ù\ÜÚ[Û]›ÚY]\]P^\ÊË‹Ê^ØÛÛœÝÙ˜YÎ˜ßO]\Ë™Ù]›ÜÊ
-NÚYŠ[ßR[
-ËË\Ë˜Ý\œ™[\™XÝ[ÛŠJ\™]\›ŽØÛÛœÝ]\Ë™Ù]^\Ó[Ý[Û•˜[YJÊNÛ]]\Ë›ÜšYÚ[”Ú[Ü×JÛÖÜ×NÝ\Ë˜ÛÛœÝ˜Z[É‰\Ë˜ÛÛœÝ˜Z[ÖÜ×I‰ŠQ
-\Ë˜ÛÛœÝ˜Z[ÖÜ×K\Ë™[\ÝXÖÜ×JJKœÙ]
-
-_\™\ÛÛ™PÛÛœÝ˜Z[Ê
-^ØÛÛœÝÙ˜YÐÛÛœÝ˜Z[ÎœË˜YÑ[\ÝXÎœŸO]\Ë™Ù]›ÜÊ
-KÏ]\Ëš\ÝX[[[Y[œ›Ú™XÝ[Û‰‰ˆ]\Ëš\ÝX[[[Y[œ›Ú™XÝ[Û‹›^[Ý]Ý\Ëš\ÝX[[[Y[œ›Ú™XÝ[Û‹›YX\Ý\™JLJN\Ëš\ÝX[[[Y[œ›Ú™XÝ[ÛË›^[Ý]Ï]\Ë˜ÛÛœÝ˜Z[ÎÜÉ‰œØJÊOÝ\Ë˜ÛÛœÝ˜Z[ß
-\Ë˜ÛÛœÝ˜Z[Ï]\Ëœ™\ÛÛ™T™YÛÛœÝ˜Z[Ê
-JNœÉ‰›ÏÝ\Ë˜ÛÛœÝ˜Z[ÏPÕ
-Ë›^[Ý]›ÞÊN\Ë˜ÛÛœÝ˜Z[ÏHLK\Ë™[\ÝXÏSÕ
-ŠKÈOO]\Ë˜ÛÛœÝ˜Z[É‰ˆ\ØJÊI‰›É‰\Ë˜ÛÛœÝ˜Z[É‰ˆ]\Ëš\Ó]]]YÛÛœÝ˜Z[É‰’™JOžÝ\Ë˜ÛÛœÝ˜Z[ÈOOHLI‰\Ë™Ù]^\Ó[Ý[Û•˜[YJ
-I‰Š\Ë˜ÛÛœÝ˜Z[ÖÙOS•
-Ë›^[Ý]›ÞÙK\Ë˜ÛÛœÝ˜Z[ÖÙJJ_J_\™\ÛÛ™T™YÛÛœÝ˜Z[Ê
-^ØÛÛœÝÙ˜YÐÛÛœÝ˜Z[ÎœËÛ“YX\Ý\™Q˜YÐÛÛœÝ˜Z[ÎœŸO]\Ë™Ù]›ÜÊ
-NÚYŠ\ß\ØJÊJ\™]\›ˆLNØÛÛœÝÏ\Ë˜Ý\œ™[Ü›Ú™XÝ[ÛŽ˜ßO]\Ëš\ÝX[[[Y[ÚYŠXßXË›^[Ý]
-\™]\›ˆLNØËœ›ÛÝ	‰ŠËœ›ÛÝœØÜ›Û]›ÚYËœ›ÛÝ\]TØÜ›Û
-
-JNØÛÛœÝP”ÊËËœ›ÛÝ\Ëš\ÝX[[[Y[™Ù]˜[œÙ›Ü›TYÙTÚ[
-
-JNÛ]]Õ
-Ë›^[Ý]›^[Ý]›Þ
-NÚYŠŠ^ØÛÛœÝO\Š”Ê
-JNÝ\Ëš\Ó]]]YÛÛœÝ˜Z[ÏHH^KI‰Š\YÊJJ_\™]\›ˆ\Ý\[š[X][ÛŠÊ^ØÛÛœÝÙ˜YÎœ‹˜YÓ[ÛY[[N›Ë˜YÑ[\ÝXÎ˜Ë˜YÕ˜[œÚ][ÛŽ™˜YÔÛ˜\ÓÜšYÚ[ŽšÛ‘˜YÕ˜[œÚ][Û‘[™ž_O]\Ë™Ù]›ÜÊ
-K]\Ë˜ÛÛœÝ˜Z[ßßKR™JOžÚYŠR[
-‹‹\Ë˜Ý\œ™[\™XÝ[ÛŠJ\™]\›ŽÛ]^	‰žÝ—_ßNÊOOHLOO]ŠI‰Š^ÛZ[ŽŒX^ŒJNØÛÛœÝXÏÌŒŒYM‹OXÏÍŒYMËÏ^Ý\Nˆš[™\XH‹™[ØÚ]N›ÏÜÖÝ—NŒ›Ý[˜ÙTÝY™›™\ÜÎ•›Ý[˜ÙQ[\[™Î•K[YPÛÛœÝ[ÍL™\Ý[NŒK™\ÝÜYYŒL‹‹™‹‹˜ŸNÜ™]\›ˆ\ËœÝ\^\Õ˜[YP[š[X][ÛŠ‹Ê_JNÜ™]\›ˆ›ÛZ\ÙK˜[
-
-K[ŠJ_\Ý\^\Õ˜[YP[š[X][ÛŠËŠ^ØÛÛœÝÏ]\Ë™Ù]^\Ó[Ý[Û•˜[YJÊNÜ™]\›ˆXÊ\Ëš\ÝX[[[Y[ÊKËœÝ\
-ŠËË‹\Ëš\ÝX[[[Y[LJJ_\ÝÜ[š[X][ÛŠ
-^Ò™JÏO\Ë™Ù]^\Ó[Ý[Û•˜[YJÊKœÝÜ
-
-J_YÙ]^\Ó[Ý[Û•˜[YJÊ^ØÛÛœÝXÙ˜YÉÜËÕ\\Ø\ÙJ
-_XÏ]\Ëš\ÝX[[[Y[™Ù]›ÜÊ
-VÜ—NÜ™]\›ˆß\Ëš\ÝX[[[Y[™Ù]˜[YJË\Ëš\ÝX[[[Y[›]\Ý˜[Y\ÖÜ×OÏÌ
-_\Û˜\ÐÝ\œÛÜŠÊ^Ò™JOžØÛÛœÝÙ˜YÎ›ßO]\Ë™Ù]›ÜÊ
-NÚYŠR[
-‹Ë\Ë˜Ý\œ™[\™XÝ[ÛŠJ\™]\›ŽØÛÛœÝÜ›Ú™XÝ[ÛŽ˜ßO]\Ëš\ÝX[[[Y[]\Ë™Ù]^\Ó[Ý[Û•˜[YJŠNÚYŠÉ‰˜Ë›^[Ý]
-^ØÛÛœÝÛZ[ŽšX^ž_OXË›^[Ý]›^[Ý]›ÞÜ—KY™Ù]
-
-_ÙœÙ]
-ÖÜ—KT
-KJJÞ
-__J_\ØØ[TÜÚ][Û•Ú][ÛÛœÝ˜Z[Ê
-^ÚYŠ]\Ëš\ÝX[[[Y[˜Ý\œ™[
-\™]\›ŽØÛÛœÝÙ˜YÎœË˜YÐÛÛœÝ˜Z[ÎœŸO]\Ë™Ù]›ÜÊ
-KÜ›Ú™XÝ[ÛŽ›ßO]\Ëš\ÝX[[[Y[ÚYŠ\ØJŠ_[ß]\Ë˜ÛÛœÝ˜Z[Ê\™]\›ŽÝ\ËœÝÜ[š[X][ÛŠ
-NØÛÛœÝÏ^ÞŒNŒNÒ™JOžØÛÛœÝO]\Ë™Ù]^\Ó[Ý[Û•˜[YJ
-NÚYŠI‰\Ë˜ÛÛœÝ˜Z[ÈOOHLJ^ØÛÛœÝ^K™Ù]
-
-NØÖÚOT•
-ÛZ[ŽžX^žK\Ë˜ÛÛœÝ˜Z[ÖÚJ__JNØÛÛœÝÝ˜[œÙ›Ü›U[\]N™O]\Ëš\ÝX[[[Y[™Ù]›ÜÊ
-NÝ\Ëš\ÝX[[[Y[˜Ý\œ™[œÝ[K˜[œÙ›Ü›OYÙ
-ßKˆŠNˆ››Û™H‹Ëœ›ÛÝ	‰›Ëœ›ÛÝ\]TØÜ›Û
-
-KË\]S^[Ý]
-
-K\Ë˜ÛÛœÝ˜Z[ÏHLK\Ëœ™\ÛÛ™PÛÛœÝ˜Z[Ê
-K™JOžÚYŠR[
-Ë[
-J\™]\›ŽØÛÛœÝO]\Ë™Ù]^\Ó[Ý[Û•˜[YJ
-KÛZ[ŽžX^œO]\Ë˜ÛÛœÝ˜Z[ÖÚNÞKœÙ]
-
-ÖÚJJ_JK\Ëš\ÝX[[[Y[œ™[™\Š
-_XY\Ý[™\œÊ
-^ÚYŠ]\Ëš\ÝX[[[Y[˜Ý\œ™[
-\™]\›ŽÞ•œÙ]
-\Ëš\ÝX[[[Y[\ÊNØÛÛœÝÏ]\Ëš\ÝX[[[Y[˜Ý\œ™[UÊËœÚ[\™ÝÛˆ‹OžØÛÛœÝÙ˜YÎ‹˜YÓ\Ý[™\Ž˜HLO]\Ë™Ù]›ÜÊ
-K\\™Ù]OUOO\É‰™Ê
-NÝ‰‰˜‰‰ˆUI‰\ËœÝ\
-
-_JNÛ]ÎØÛÛœÝÏJ
-OOžØÛÛœÝÙ˜YÐÛÛœÝ˜Z[ÎœO]\Ë™Ù]›ÜÊ
-NÜØJ
-I‰œ˜Ý\œ™[	‰Š\Ë˜ÛÛœÝ˜Z[Ï]\Ëœ™\ÛÛ™T™YÛÛœÝ˜Z[Ê
-Kß
-ÏU•
-Ë˜Ý\œ™[
-
-OO\ËœØØ[TÜÚ][Û•Ú][ÛÛœÝ˜Z[Ê
-JJJ_KÜ›Ú™XÝ[ÛŽ™O]\Ëš\ÝX[[[Y[Y˜Y]™[\Ý[™\Š›YX\Ý\™H‹ÊNÙ	‰ˆY›^[Ý]	‰Šœ›ÛÝ	‰™œ›ÛÝ\]TØÜ›Û
-
-K\]S^[Ý]
-
-JKœ™XY
-ÊNØÛÛœÝOPÜÊÚ[™ÝËœ™\Ú^™H‹
-
-OO\ËœØØ[TÜÚ][Û•Ú][ÛÛœÝ˜Z[Ê
-JKY˜Y]™[\Ý[™\Š™Y\]H‹
-
-Ù[Nœ\Ó^[Ý]Ú[™ÙYŸJOOžÝ\Ëš\Ñ˜YÙÚ[™É‰‰‰Š™JOžØÛÛœÝ]\Ë™Ù]^\Ó[Ý[Û•˜[YJŠNÕ	‰Š\Ë›ÜšYÚ[”Ú[Ø—JÏ\Ø—K˜[œÛ]KœÙ]
-™Ù]
-
-JÜØ—K˜[œÛ]JJ_JK\Ëš\ÝX[[[Y[œ™[™\Š
-J_JJNÜ™]\›Š
-OOžÞJ
-KŠ
-K
-
-K	‰ž
-
-KÉ‰›Ê
-__YÙ]›ÜÊ
-^ØÛÛœÝÏ]\Ëš\ÝX[[[Y[™Ù]›ÜÊ
-KÙ˜YÎœHLK˜YÑ\™XÝ[Û“ØÚÎ›ÏHLK˜YÔ›ÜYØ][ÛŽ˜ÏHLK˜YÐÛÛœÝ˜Z[Î™HLK˜YÑ[\ÝXÎšU˜Ë˜YÓ[ÛY[[NžOHLO\ÎÜ™]\›žË‹‹œË˜YÎœ‹˜YÑ\™XÝ[Û“ØÚÎ›Ë˜YÔ›ÜYØ][ÛŽ˜Ë˜YÐÛÛœÝ˜Z[Î™˜YÑ[\ÝXÎš˜YÓ[ÛY[[Nž___Y[˜Ý[ÛˆÞJJ^Û]ÏHLÜ™]\›Š
-OOžÚYŠÊ^ÜÏHLNÜ™]\›ŸZJ
-__Y[˜Ý[Ûˆ•
-KËŠ^ØÛÛœÝÏQÜ
-KÞJŠJKÏQÜ
-ËÞJŠJNÜ™]\›Š
-OOžÛÊ
-KÊ
-__Y[˜Ý[Ûˆ[
-KËŠ^Ü™]\›ŠÏOOHLÏOOZJI‰ŠOO[[OOZJ_Y[˜Ý[Ûˆ•
-KÏLL
-^Û][[Ü™]\›ˆX]˜XœÊKžJOœÏÜHžHŽ“X]˜XœÊKž
-OœÉ‰ŠHžŠKŸXÛ\ÜÈÕ^[™ÈÛžØÛÛœÝXÝÜŠÊ^ÜÝ\\ŠÊK\Ëœ™[[Ý™QÜ›Ý\ÛÛ›ÛÏP™K\Ëœ™[[Ý™S\Ý[™\œÏP™K\Ë˜ÛÛ›ÛÏ[™]ÈU
-Ê_[[Ý[
-
-^ØÛÛœÝÙ˜YÐÛÛ›ÛÎœßO]\Ë››ÙK™Ù]›ÜÊ
-NÜÉ‰Š\Ëœ™[[Ý™QÜ›Ý\ÛÛ›ÛÏ\ËœÝXœØÜšX™J\Ë˜ÛÛ›ÛÊJK\Ëœ™[[Ý™S\Ý[™\œÏ]\Ë˜ÛÛ›ÛË˜Y\Ý[™\œÊ
-_™_]\]J
-^ØÛÛœÝÙ˜YÐÛÛ›ÛÎœßO]\Ë››ÙK™Ù]›ÜÊ
-KÙ˜YÐÛÛ›ÛÎœŸO]\Ë››ÙKœ™]”›ÜßßNÜÈOO\‰‰Š\Ëœ™[[Ý™QÜ›Ý\ÛÛ›ÛÊ
-KÉ‰Š\Ëœ™[[Ý™QÜ›Ý\ÛÛ›ÛÏ\ËœÝXœØÜšX™J\Ë˜ÛÛ›ÛÊJJ_][›[Ý[
-
-^Ý\Ëœ™[[Ý™QÜ›Ý\ÛÛ›ÛÊ
-K\Ëœ™[[Ý™S\Ý[™\œÊ
-K\Ë˜ÛÛ›ÛËš\Ñ˜YÙÚ[™ß\Ë˜ÛÛ›ÛË™[™[”Ù\ÜÚ[ÛŠ
-__XÛÛœÝØÏZOOŠËŠOOžÚI‰“\]J
-
-OOšJËŠKLKL
-_NØÛ\ÜÈ^[™ÈÛžØÛÛœÝXÝÜŠ
-^ÜÝ\\Š‹‹˜\™Ý[Y[ÊK\Ëœ™[[Ý™TÚ[\‘ÝÛ“\Ý[™\P™_[Û”Ú[\‘ÝÛŠÊ^Ý\ËœÙ\ÜÚ[Û[™]ÈŒ
-Ë\Ë˜Ü™X]T[’[™\œÊ
-KÝ˜[œÙ›Ü›TYÙTÚ[\Ë››ÙK™Ù]˜[œÙ›Ü›TYÙTÚ[
-
-KÛÛ^Ú[™ÝÎŒ
-\Ë››ÙJ_J_XÜ™X]T[’[™\œÊ
-^ØÛÛœÝÛÛ”[”Ù\ÜÚ[Û”Ý\œËÛ”[”Ý\œ‹Û”[Ž›ËÛ”[‘[™˜ßO]\Ë››ÙK™Ù]›ÜÊ
-NÜ™]\›žÛÛ”Ù\ÜÚ[Û”Ý\›ØÊÊKÛ”Ý\›ØÊŠKÛ“[Ý™N›ØÊÊKÛ‘[™Š
-OOžÙ[]H\ËœÙ\ÜÚ[Û‹É‰“œÜÝ™[™\Š
-
-OO˜Ê
-J___[[Ý[
-
-^Ý\Ëœ™[[Ý™TÚ[\‘ÝÛ“\Ý[™\UÊ\Ë››ÙK˜Ý\œ™[œÚ[\™ÝÛˆ‹ÏO\Ë›Û”Ú[\‘ÝÛŠÊJ_]\]J
-^Ý\ËœÙ\ÜÚ[Û‰‰\ËœÙ\ÜÚ[Û‹\]R[™\œÊ\Ë˜Ü™X]T[’[™\œÊ
-J_][›[Ý[
-
-^Ý\Ëœ™[[Ý™TÚ[\‘ÝÛ“\Ý[™\Š
-K\ËœÙ\ÜÚ[Û‰‰\ËœÙ\ÜÚ[Û‹™[™
-
-__[]XÏHLNØÛ\ÜÈÕ^[™ÈËÛÛ\Û™[ØÛÛ\Û™[Y[Ý[
-
-^ØÛÛœÝÝš\ÝX[[[Y[œË^[Ý]Ü›Ý\œ‹ÝÚ]Ú^[Ý]Ü›Ý\›Ë^[Ý]Y˜ßO]\Ëœ›ÜËÜ›Ú™XÝ[ÛŽ™O\ÎÙ	‰Š‹™Ü›Ý\	‰œ‹™Ü›Ý\˜Y
-
-KÉ‰›Ëœ™YÚ\Ý\‰‰˜É‰›Ëœ™YÚ\Ý\Š
-KXÉ‰™œ›ÛÝ™Y\]J
-K˜Y]™[\Ý[™\Š˜[š[X][ÛÛÛ\]H‹
-
-OOžÝ\ËœØY™UÔ™[[Ý™J
-_JKœÙ]Ü[ÛœÊË‹‹™›Ü[ÛœË^[Ý]\[™[˜ÞN\Ëœ›ÜË›^[Ý]\[™[˜ÞKÛ‘^]ÛÛ\]NŠ
-OO\ËœØY™UÔ™[[Ý™J
-_JJK\‹š\Ñ]™\•\]YHLYÙ]Û˜\ÚÝ™Y›Ü™U\]JÊ^ØÛÛœÝÛ^[Ý]\[™[˜ÞNœ‹š\ÝX[[[Y[›Ë˜YÎ˜Ë\Ô™\Ù[™O]\Ëœ›ÜËÜ›Ú™XÝ[ÛŽšO[ÎÜ™]\›ˆ	‰Šš\Ô™\Ù[YË›^[Ý]\[™[˜ÞHOO\‰‰šœÙ]Ü[ÛœÊË‹‹š›Ü[ÛœË^[Ý]\[™[˜ÞNœŸJKXÏHLßË›^[Ý]\[™[˜ÞHOO\ŸOO]›ÚYËš\Ô™\Ù[OOYÚÚ[\]J
-N\ËœØY™UÔ™[[Ý™J
-KËš\Ô™\Ù[OOY	‰ŠÚœ›Û[ÝJ
-Nšœ™[YØ]J
-_œÜÝ™[™\Š
-
-OOžØÛÛœÝOZ™Ù]ÝXÚÊ
-NÊ^_^K›Y[X™\œË›[™Ý
-I‰\ËœØY™UÔ™[[Ý™J
-_JJJK[XÛÛ\Û™[Y\]J
-^ØÛÛœÝÝš\ÝX[[[Y[œË^[Ý][˜ÚÜŽœŸO]\Ëœ›ÜËÜ›Ú™XÝ[ÛŽ›ßO\ÎÛÉ‰ŠË›Ü[ÛœË›^[Ý][˜ÚÜ\‹Ëœ›ÛÝ™Y\]J
-KÙ‹œÜÝ™[™\Š
-
-OOžÈ[Ë˜Ý\œ™[[š[X][Û‰‰›Ëš\ÓXY
-
-I‰\ËœØY™UÔ™[[Ý™J
-_JJ_XÛÛ\Û™[Ú[[›[Ý[
-
-^ØÛÛœÝÝš\ÝX[[[Y[œË^[Ý]Ü›Ý\œ‹ÝÚ]Ú^[Ý]Ü›Ý\›ßO]\Ëœ›ÜËÜ›Ú™XÝ[ÛŽ˜ßO\ÎÝXÏHLÉ‰ŠËœØÚY[PÚXÚÐY\•[›[Ý[
-
-K‰‰œ‹™Ü›Ý\	‰œ‹™Ü›Ý\œ™[[Ý™JÊKÉ‰›Ë™\™YÚ\Ý\‰‰›Ë™\™YÚ\Ý\ŠÊJ_\ØY™UÔ™[[Ý™J
-^ØÛÛœÝÜØY™UÔ™[[Ý™NœßO]\Ëœ›ÜÎÜÉ‰œÊ
-_\™[™\Š
-^Ü™]\›ˆ[_Y[˜Ý[Ûˆ
-J^ØÛÛœÝÜË—OXÌ
-
-KÏRË\ÙPÛÛ^
-ØÊNÜ™]\›ˆ‹šœÞ
-ÕË‹‹šK^[Ý]Ü›Ý\›ËÝÚ]Ú^[Ý]Ü›Ý\’Ë\ÙPÛÛ^
-Ì
-K\Ô™\Ù[œËØY™UÔ™[[Ý™NœŸJ_XÛÛœÝ^Ü[ŽžÑ™X]\™N“K˜YÎžÑ™X]\™N—Õ›Ú™XÝ[Û“›ÙNLYX\Ý\™S^[Ý]•_NÙ[˜Ý[ÛˆžJKËŠ^ØÛÛœÝÜ›ÜÎ›ßOZNÚK˜[š[X][Û”Ý]I‰›ËÚ[RÝ™\‰‰šK˜[š[X][Û”Ý]KœÙ]XÝ]™JÚ[RÝ™\ˆ‹OOH”Ý\ŠNØÛÛœÝÏH›Û’Ý™\ˆŠÜ‹[ÖØ×NÙ	‰“œÜÝ™[™\Š
-
-OO™
-ËÜÊÊJJ_XÛ\ÜÈÕ^[™ÈÛžÛ[Ý[
-
-^ØÛÛœÝØÝ\œ™[œßO]\Ë››ÙNÜÉ‰Š\Ë[›[Ý[]TÊË
-‹ÊOOŠžJ\Ë››ÙKË”Ý\ŠKÏOžžJ\Ë››ÙKË‘[™ŠJJJ_][›[Ý[
-
-^ß_XÛ\ÜÈU^[™ÈÛžØÛÛœÝXÝÜŠ
-^ÜÝ\\Š‹‹˜\™Ý[Y[ÊK\Ëš\ÐXÝ]™OHL_[Û‘›ØÝ\Ê
-^Û]ÏHLNÝž^ÜÏ]\Ë››ÙK˜Ý\œ™[›X]Ú\ÊŽ™›ØÝ\Ë]š\ÚX›HŠ_XØ]ÚÜÏHLH\ß]\Ë››ÙK˜[š[X][Û”Ý]_
-\Ë››ÙK˜[š[X][Û”Ý]KœÙ]XÝ]™JÚ[Q›ØÝ\È‹L
-K\Ëš\ÐXÝ]™OHL
-_[Û›\Š
-^È]\Ëš\ÐXÝ]™_]\Ë››ÙK˜[š[X][Û”Ý]_
-\Ë››ÙK˜[š[X][Û”Ý]KœÙ]XÝ]™JÚ[Q›ØÝ\È‹LJK\Ëš\ÐXÝ]™OHLJ_[[Ý[
-
-^Ý\Ë[›[Ý[]ÜÊÜÊ\Ë››ÙK˜Ý\œ™[™›ØÝ\È‹
-
-OO\Ë›Û‘›ØÝ\Ê
-JKÜÊ\Ë››ÙK˜Ý\œ™[˜›\ˆ‹
-
-OO\Ë›Û›\Š
-JJ_][›[Ý[
-
-^ß_Y[˜Ý[Ûˆ^JKËŠ^ØÛÛœÝÜ›ÜÎ›ßOZNÚYŠK˜Ý\œ™[[œÝ[˜Ù[ÙˆS]Û‘[[Y[	‰šK˜Ý\œ™[™\ØX›Y
-\™]\›ŽÚK˜[š[X][Û”Ý]I‰›ËÚ[U\	‰šK˜[š[X][Û”Ý]KœÙ]XÝ]™JÚ[U\‹OOH”Ý\ŠNØÛÛœÝÏH›Û•\ŠÊOOH‘[™ÈˆŽœŠK[ÖØ×NÙ	‰“œÜÝ™[™\Š
-
-OO™
-ËÜÊÊJJ_XÛ\ÜÈU^[™ÈÛžÛ[Ý[
-
-^ØÛÛœÝØÝ\œ™[œßO]\Ë››ÙNÚYŠ\Ê\™]\›ŽØÛÛœÝÙÛØ˜[\\™Ù]œ‹›ÜYØ]N›ßO]\Ë››ÙKœ›ÜÎÝ\Ë[›[Ý[\ÊË
-Ë
-OOŠ^J\Ë››ÙK”Ý\ŠK
-ÜÝXØÙ\ÜÎž_JOO•^J\Ë››ÙKOÈ‘[™ŽˆØ[˜Ù[ŠJKÝ\ÙQÛØ˜[\™Ù]œ‹ÝÜ›ÜYØ][ÛŽ›ÏË\OOHL_J_][›[Ý[
-
-^ß_XÛÛœÝ˜Ï[™]ÈÙXZÓX\ØÏ[™]ÈÙXZÓX\ZOOžØÛÛœÝÏP˜Ë™Ù]
-K\™Ù]
-NÜÉ‰œÊJ_KZOOžÚK™›Ü‘XXÚ
-
-_NÙ[˜Ý[Ûˆ•
-Ü›ÛÝšK‹‹œßJ^ØÛÛœÝZ_ØÝ[Y[ØØËš\ÊŠ_ØËœÙ]
-‹ßJNØÛÛœÝÏXØË™Ù]
-ŠKÏR”ÓÓ‹œÝš[™ÚYžJÊNÜ™]\›ˆÖØ×_
-ÖØ×O[™]È[\œÙXÝ[Û“ØœÙ\™\ŠÜ›ÛÝšK‹‹œßJJKÖØ×_Y[˜Ý[ÛˆÕ
-KËŠ^ØÛÛœÝÏV•
-ÊNÜ™]\›ˆ˜ËœÙ]
-KŠKË›ØœÙ\™JJK
-
-OOžÐ˜Ë™[]JJKË[›ØœÙ\™JJ__XÛÛœÝU^ÜÛÛYNŒ[Œ_NØÛ\ÜÈ•^[™ÈÛžØÛÛœÝXÝÜŠ
-^ÜÝ\\Š‹‹˜\™Ý[Y[ÊK\Ëš\Ñ[\™YšY]ÏHLK\Ëš\Ò[•šY]ÏHL_\Ý\ØœÙ\™\Š
-^Ý\ËœÝÜØœÙ\™\ËŠ
-NØÛÛœÝÝšY]ÜÜœÏ^ß_O]\Ë››ÙK™Ù]›ÜÊ
-KÜ›ÛÝœ‹X\™Ú[Ž›Ë[[Ý[˜ÏHœÛÛYH‹Û˜ÙN™O\Ë^Ü›ÛÝœÜ‹˜Ý\œ™[›ÚY›ÛÝX\™Ú[Ž›Ë™\ÚÛ\[ÙˆÏOH›[X™\ˆØÎ”UØ×_KO^OžØÛÛœÝÚ\Ò[\œÙXÝ[™ÎœO^ÚYŠ\Ëš\Ò[•šY]ÏOO\
-\Ëš\Ò[•šY]Ï\	‰ˆ\	‰\Ëš\Ñ[\™YšY]ÊJ\™]\›ŽÜ	‰Š\Ëš\Ñ[\™YšY]ÏHL
-K\Ë››ÙK˜[š[X][Û”Ý]I‰\Ë››ÙK˜[š[X][Û”Ý]KœÙ]XÝ]™JÚ[R[•šY]È‹
-NØÛÛœÝÛÛ•šY]ÜÜ[\Ž‹Û•šY]ÜÜX]™N˜ŸO]\Ë››ÙK™Ù]›ÜÊ
-K\ÝŽ˜ŽÕ	‰•
-
-_NÝ\ËœÝÜØœÙ\™\RÕ
-\Ë››ÙK˜Ý\œ™[J_[[Ý[
-
-^Ý\ËœÝ\ØœÙ\™\Š
-_]\]J
-^ÚYŠ\[Ùˆ[\œÙXÝ[Û“ØœÙ\™\ˆHŠ\™]\›ŽØÛÛœÝÜ›ÜÎœË™]”›ÜÎœŸO]\Ë››ÙNÖÈ˜[[Ý[‹›X\™Ú[ˆ‹œ›ÛÝ—KœÛÛYJ•
-ËŠJI‰\ËœÝ\ØœÙ\™\Š
-_][›[Ý[
-
-^Ý\ËœÝÜØœÙ\™\ËŠ
-K\Ëš\Ñ[\™YšY]ÏHLK\Ëš\Ò[•šY]ÏHL__Y[˜Ý[Ûˆ•
-ÝšY]ÜÜšO^ß_KÝšY]ÜÜœÏ^ß_O^ßJ^Ü™]\›ˆOšVÜ—HOO\ÖÜ—_XÛÛœÝÕ^Ú[•šY]ÎžÑ™X]\™N‘•K\žÑ™X]\™NœUK›ØÝ\ÎžÑ™X]\™N–UKÝ™\ŽžÑ™X]\™NšÕ_K	^Û^[Ý]žÔ›Ú™XÝ[Û“›ÙNLYX\Ý\™S^[Ý]•_KU^Ë‹‹•‹‹•Õ‹‹’‹‹‰KœYÕ
-U
-NØÛÛœÝOZOOšKœ™\XÙJÊØK^ŒNWJJÐKV—JKÙË‰KIˆŠKÓÝÙ\Ø\ÙJ
-KPOZOOšKœ™\XÙJ×ŠÐKV—J_×ËW×JÊÊKÙË
-Ë‹ÊOO›ÏÛËÕ\\Ø\ÙJ
-Nœ‹ÓÝÙ\Ø\ÙJ
-JKžOZOOžØÛÛœÝÏYPJJNÜ™]\›ˆË˜Ú\]
-
-KÕ\\Ø\ÙJ
-JÜËœÛXÙJJ_KLJ‹‹šJOOšK™š[\Š
-Ë‹ÊOOˆH\É‰œËš[J
-HOOHˆ‰‰›Ëš[™^ÙŠÊOOO\ŠKš›Ú[ŠˆŠKš[J
-KOZOOžÙ›ÜŠÛÛœÝÈ[ˆJZYŠËœÝ\ÕÚ]
-˜\šXKHŠ_ÏOOHœ›ÛHŸÏOOH]HŠ\™]\›ˆLNÝ˜\ˆPO^Þ[œÎˆš‹ËÝÝÝËÌË›Ü™ËÌŒÜÝ™È‹ÚYŒZYÚŒšY]Ð›ÞˆŒ‹š[ˆ››Û™H‹Ý›ÚÙNˆ˜Ý\œ™[ÛÛÜˆ‹Ý›ÚÙUÚYŒ‹Ý›ÚÙS[™XØ\ˆœ›Ý[™‹Ý›ÚÙS[™Z›Ú[Žˆœ›Ý[™ŸNØÛÛœÝPORË™›ÜØ\™™YŠ
-ØÛÛÜŽšOH˜Ý\œ™[ÛÛÜˆ‹Ú^™NœÏLÝ›ÚÙUÚYœL‹XœÛÛ]TÝ›ÚÙUÚY›ËÛ\ÜÓ˜[YN˜ÏHˆ‹Ú[™[Ž™XÛÛ“›ÙNš‹‹ž_K
-OO’Ë˜Ü™X]Q[[Y[
-œÝ™È‹Ü™YŽž‹‹šPKÚYœËZYÚœËÝ›ÚÙNšKÝ›ÚÙUÚY›ÏÓ[X™\ŠŠJŒÓ[X™\ŠÊNœ‹Û\ÜÓ˜[YNL
-›XÚYH‹ÊK‹‹ˆY	‰ˆ[JJI‰žÈ˜\šXKZY[ˆŽˆYHŸK‹‹ž_KË‹‹š›X\
-
-Ü—JOO’Ë˜Ü™X]Q[[Y[
-ŠJK‹‹\œ˜^Kš\Ð\œ˜^J
-OÙ–ÙWJJNØÛÛœÝJKÊOOžØÛÛœÝRË™›ÜØ\™™YŠ
-ØÛ\ÜÓ˜[YN›Ë‹‹˜ßK
-OO’Ë˜Ü™X]Q[[Y[
-PKÜ™YŽ™XÛÛ“›ÙNœËÛ\ÜÓ˜[YNL
-XÚYKIÝJžJJJ_XXÚYKIÚ_XÊK‹‹˜ßJJNÜ™]\›ˆ‹™\Ü^S˜[YOUžJJKŸNØÛÛœÝÐOVÖÈœ]‹Ùˆ“MÈÚLŒL‹Ù^NˆŒ]]›ŽHŸWKÈœ]‹Ùˆ“MÈMÈMÈÈ‹Ù^NˆŒ]šÚ^˜HŸWWKOQŠ˜\œ›ÝË]\\šYÚ‹ÐJNØÛÛœÝOVÖÈœ]‹Ùˆ›NHN‹M‹M‹Mˆ‹Ù^Nˆ›]ÜHŸWWKÐOQŠ˜Ú]œ›Û‹\šYÚ‹JNØÛÛœÝPOVÖÈœ]‹Ùˆ“MHXLˆˆHËŒLKÌŽLKŽNMÈ‹ŽNNLˆˆHŒÈËNLLˆÐLˆˆHHN^ˆ‹Ù^NˆŒLZÙŒHŸWWKÐOQŠœ^H‹PJNØÛÛœÝOVÖÈœ]‹Ùˆ›LNMM‹Ù^NˆŒLLˆŸWKÈœ]‹Ùˆ›LNˆM‹Ù^NˆœXÜYŸWKÈœ]‹Ùˆ“LˆNKŽMÌØMËŒËLKÛKMN˜MHËŒËLKÒŒˆ‹Ù^NˆŒXZ[ÚŸWKÈœ]‹Ùˆ“LˆšKŽMÌ˜MHËˆ‹Œˆ‹Ù^NˆšÛMMÝžŸWKÈœ]‹Ùˆ“LŒˆNM‹ŒXMKLËŒËLKŽKŒÍNKKH‹Ù^Nˆ›ÜÌNHŸWWKOQŠœÚY™›H‹JKO^ÙÜNˆˆÙŒY‹ÜTÎˆˆÙ˜™MH‹ÜSˆˆÙYXMˆ‹ÜNˆˆÌØMØ‹ÜTÎˆˆÙLÙM™È‹™]ˆˆÌØ˜H‹™]ÎˆˆÙYYŽ‹NˆˆÌÙLˆ‹ŽˆˆØŒØH‹”ÎˆˆÙ™LY‹ÝÎˆˆÌLÎ™ˆ‹ÝÔÎˆˆÙYŒN‹Ý˜ÎˆˆÎMÙÌˆ‹Ý˜ÔÎˆˆÙXÙNH‹ÝˆˆÙŒ‹[šÎˆˆÌMŒŒ˜È‹]]ˆˆÍYÌˆ‹[™NˆˆÙYØÍH‹\\ŽˆˆÙ˜™˜Yˆ‹˜XÚÎˆˆÙXÙNHŸKžOHšÎ‹ËÙØÜË›™\œØË™ÛÝ‹ÜÞ\Ý[\ËÜ\›]]\‹Ø\˜Ú]XÝ\™KÈŽÛ]Y[[ØÛÛœÝØÏ[™]ÈÙ]ŒJ
-OO—ØË™›Ü‘XXÚ
-OOšJ
-JNÙ[˜Ý[ÛˆJKËŠ^ÞY^ØÛÛ[šKœËNœŸKŒ
-
-_Y[˜Ý[ÛˆPJ
-^ÞY[[Œ
-
-_Y[˜Ý[ÛˆJJ^Ü™]\›žÛÛ“[Ý\ÙS[Ý™NœÏO™JKË˜ÛY[Ë˜ÛY[JKÛ“[Ý\ÙSX]™N›P__Y[˜Ý[ÛˆJ
-^ØÛÛœÝORË\ÙTÞ[˜Ñ^\›˜[ÝÜ™JOŠØË˜Y
-ŠK
-
-OO—ØË™[]JŠJK
-
-OOžYŠNÚYŠZJ\™]\›ˆ[ØÛÛœÝÏSX]›Z[ŠKž
-ÌMÚ[™ÝËš[›™\•ÚYLŽL
-NÜ™]\›ˆ‹šœÞ
-™]ˆ‹ØÛ\ÜÓ˜[YNˆœÚ[\‹Y]™[Ë[›Û™Hš^Y‹MLX^]ËVÌÌH›Ý[™YVÌÜH›Ü™\ˆ›Ü™\‹\ÚYX˜\‹X›Ü™\ˆ™Ë\ÜÝ™\ˆL‹HKLKH^VÌLK\HXY[™Ë\ÛYÈ^\ÜÝ™\‹Y›Ü™YÜ›Ý[™ÚYÝË[È‹Ý[NžÛYœËÜšKžJÌMKÚ[™[ŽšK˜ÛÛ[J_Y[˜Ý[ÛˆŠØÚ[™[ŽšOH™\š]™YŸJ^Ü™]\›ˆ‹šœÞ
-œÜ[ˆ‹ØÛ\ÜÓ˜[YNˆ›[LH[›[™KX›ØÚÈ›Ý[™YVÌœH›Ü™\ˆ›Ü™\‹Y\ÚY›Ü™\‹VÈØŽŒ—HLH[YÛ‹[ZYH›Û[[Û›È^VÎK\H\\˜Ø\ÙH˜XÚÚ[™Ë]ÚY\ˆ^VÈÎMH‹Ú[™[Žš_J_Y[˜Ý[ÛˆJØÚ[™[Žš_J^Ü™]\›ˆ‹šœÞ
-œ‹ØÛ\ÜÓ˜[YNˆ›]Lˆ›Ü™\‹[Lˆ›Ü™\‹VÈÙXMH™ËVÈÙ˜™ŒÙ—HL‹HKLKH^VÌLK\HXY[™Ë\ÛYÈ^VÈÍ˜ŒH‹Ú[™[Žš_J_Y[˜Ý[ÛˆØJØÎšK™ÎœËÚ[™[ŽœŸJ^Ü™]\›ˆ‹šœÞ
-œÜ[ˆ‹ØÛ\ÜÓ˜[YNˆš[›[™KX›ØÚÈ›Ý[™YVÌœHLKHKVÌ\H›Û[[Û›È^VÌL\H›Û\Ù[ZX›Û‹Ý[NžØÛÛÜŽšK˜XÚÙÜ›Ý[™œßKÚ[™[ŽœŸJ_Y[˜Ý[Ûˆ\ÊÝ˜[YNšKÜ[ÛœÎœËÛÚ[™ÙNœ‹Y›ßJ^Ü™]\›ˆ‹šœÞ
-™]ˆ‹ØÛ\ÜÓ˜[YNˆš[›[™KY›^›Ý[™YVÌÜH›Ü™\ˆ›Ü™\‹Z[œ]™ËXØ\™LH‹Ú[™[ŽœË›X\
-ÏOžØÛÛœÝXËOOZNÜ™]\›ˆ‹šœÞÊ˜]Ûˆ‹È™]K]\ÝYŽ˜]Û‹IÛßKIØËŸXÛÛXÚÎŠ
-OOœŠËŠKÛ\ÜÓ˜[YN˜›^][\ËXÙ[\ˆØ\LKH›Ý[™YVÌœHL‹HKLH^VÌLœH›Û[YY][H˜[œÚ][Û‹XÛÛÜœÈ	ÙÈ˜™Ë\š[X\žH^\š[X\žKY›Ü™YÜ›Ý[™Žˆ^[]]YY›Ü™YÜ›Ý[™Ý™\Ž^Y›Ü™YÜ›Ý[™ŸXÚ[™[Ž–ØË˜ÛÛÜ‰‰™‹šœÞ
-œÜ[ˆ‹ØÛ\ÜÓ˜[YNˆšLˆËLˆ›Ý[™YVÌ\H‹Ý[NžØ˜XÚÙÜ›Ý[™˜Ë˜ÛÛÜŸ_JKË›X™[_KËŠ_J_J_Y[˜Ý[ÛˆYJØÚ[™[ŽšKÚXÚÙ\ŽœßJ^Ü™]\›ˆ‹šœÞÊ™]ˆ‹ØÛ\ÜÓ˜[YNˆ›X‹LKH‹Ú[™[Ž–ÜÉ‰™‹šœÞ
-™]ˆ‹ØÛ\ÜÓ˜[YNˆ™›Û[[Û›È^VÌLH\\˜Ø\ÙH˜XÚÚ[™ËVÌŒM[WH^[]]YY›Ü™YÜ›Ý[™‹Ú[™[ŽœßJK‹šœÞ
-šˆ‹ØÛ\ÜÓ˜[YNˆ™›ÛXÛÛ™^VÌM\H›Û\Ù[ZX›ÛXY[™Ë]YÚ‹Ú[™[Žš_JW_J_Y[˜Ý[ÛˆŠØÚ[™[Žš_J^Ü™]\›ˆ‹šœÞ
-šÈ‹ØÛ\ÜÓ˜[YNˆ›X‹LH]LÈ›Û[[Û›È^VÌL\H›Û\Ù[ZX›Û\\˜Ø\ÙH˜XÚÚ[™ËVÌŒL™[WH^[]]YY›Ü™YÜ›Ý[™‹Ú[™[Žš_J_Y[˜Ý[ÛˆÞJØÚ[™[ŽšKÛ\ÜÓ˜[YNœÏHˆŸJ^Ü™]\›ˆ‹šœÞ
-™]ˆ‹ØÛ\ÜÓ˜[YN˜›Ý[™YVÍH›Ü™\ˆ›Ü™\‹XØ\™X›Ü™\ˆ™ËXØ\™	ÜßXÚ[™[Žš_J_Y[˜Ý[ÛˆœÊÛXZ[ŽšKÚYNœßJ^Ü™]\›ˆ‹šœÞÊ™]ˆ‹ØÛ\ÜÓ˜[YNˆ™ÜšYØ\LÈÎ™ÜšYXÛÛËVÛZ[›X^
-KYœŠWÛZ[›X^
-ŽYœŠWH‹Ú[™[Ž–Ù‹šœÞ
-ÞKØÛ\ÜÓ˜[YNˆ›Z[‹]ËLLÈ‹Ú[™[Žš_JK‹šœÞ
-ÞKØÛ\ÜÓ˜[YNˆ›Z[‹]ËLLÈ‹Ú[™[ŽœßJW_J_XÛÛœÝPOVÞÝ]NˆYÙÜ™YØ]HXZÈ”‹[š]ˆ”ˆ‹X^ÍK˜\œÎ–ÞÛˆ‘ÔH\][Ûˆ0­ÈLLÈ‹ŽŽKKÎ‘K™ÜKˆ•[œÛÜ‹XÛÜ™H”ˆMˆŸKÛˆ‘ÔH\][Ûˆ0­ÈTPÈÔ\È‹ŽKÎ‘K™ÜSKÛˆÔH\][Ûˆ‹ŽŒMKÎ‘K˜Ü_W_KÝ]NˆYÙÜ™YØ]HY[[ÜžH‹[š]ˆ•ˆ‹X^ŒMŒ˜\œÎ–ÞÛˆ‘ÔH\][Ûˆ0­È“H‹ŽŒÌŽÎ‘K™Ü_KÛˆ‘ÔH\][Ûˆ0­È‹ŽÎ‘K™ÜSKÛˆÔH\][Ûˆ0­È‹ŽŒMLÍ‹Î‘K˜Ü_W_WNÙ[˜Ý[ÛˆÐJ
-^Û]OMŽØÛÛœÝÏMÜ™]\›ˆ‹šœÞ
-œËÛXZ[Ž™‹šœÞÊ‹‘œ˜YÛY[ØÚ[™[Ž–Ù‹šœÞ
-YKÚÚXÚÙ\ŽˆŒHÈÝ™\šY]È‹Ú[™[Žˆ”\][ÛœÈ[™Ú\™HHÛÛ\]HÚ]ÈŸJK‹šœÞ
-œ‹ØÛ\ÜÓ˜[YNˆ^[]]YY›Ü™YÜ›Ý[™‹Ú[™[Žˆ’Ý™\ˆH˜\ˆ›Üˆ^XÝšYÝ\™\ËˆHÔH\][ÛˆÛÛšX]\È[ÜÝÙˆH”XZËÚ[HHÔH\][ÛˆÛÈ[ÜÝÙˆHYÙÜ™YØ]HY[[ÜžKˆŸJK‹šœÞÊœÝ™È‹ÝšY]Ð›ÞˆŒŽL‹Û\ÜÓ˜[YNˆ›]LˆËY[‹Ú[™[Ž–ÞPK›X\
-
-‹ÊOOžØÛÛœÝÏZKY‹šœÞÊ™È‹ØÚ[™[Ž–Ù‹šœÞÊ^‹ÞŒN˜ÊÌL‹›ÛÚ^™NŒL‹K›ÛÙZYÚŒš[‘Kš[šËÚ[™[Ž–Ü‹]Kˆ‹‹šœÞÊÜ[ˆ‹Ùš[‘K›]]›ÛÙZYÚÚ[™[Ž–ÈŠ‹‹[š]OOH”ˆÈ”“ÔÈŽˆ•ˆ‹ŠH—_JW_JKÌŒKKÍKWK›X\
-O™‹šœÞÊ™È‹ØÚ[™[Ž–Ù‹šœÞ
-›[™H‹ÞNŒNL
-ÜÊšŽŒNL
-ÜÊšLN˜ÊÌŒ‹LŽ˜ÊÌŒŠÎÝ›ÚÙN‘K›[™KÝ›ÚÙQ\Ú\œ˜^NˆŒˆÈŸJK‹šœÞ
-^‹ÞŒNL
-ÜÊšN˜ÊÌŒŠÎ
-ÌLK›ÛÚ^™NŽKš[‘K›]]^[˜ÚÜŽˆ›ZYH‹›Û˜[Z[Nˆ’P“H^[Û›È‹Ú[™[Ž“X]œ›Ý[™
-‹›X^
-š
-_JW_K
-JK‹˜˜\œË›X\
-
-JOOžØÛÛœÝXÊÌ
-ÞJŒŽ\Êš‹Ü‹›X^Ü™]\›ˆ‹šœÞÊ™È‹Ë‹‹œJ‹šœÞÊ‹‘œ˜YÛY[ØÚ[™[Ž–Ù‹šœÞ
-˜ˆ‹ØÚ[™[Žš›JK‹šœÞ
-˜œˆ‹ßJK‹ˆ‹‹[š]ž	‰™‹šœÞÊ‹‘œ˜YÛY[ØÚ[™[Ž–Ù‹šœÞ
-˜œˆ‹ßJKž_JW_JJKÛ\ÜÓ˜[YNˆš]‹Ú[™[Ž–Ù‹šœÞ
-^‹ÞŒNž
-ÌLË›ÛÚ^™NŒLKKš[‘K›]]Ú[™[Žš›JK‹šœÞ
-œ™XÝ‹ÞŒNLNžÚYœËZYÚŒNš[‘K˜XÚËžŒ_JK‹šœÞ
-œ™XÝ‹ÞŒNLNžÚYœZYÚŒNš[š˜ËžŒKÝ[NžÝ˜[œÙ›Ü›P›Þˆ™š[X›Þ‹˜[œÙ›Ü›SÜšYÚ[Žˆ›Y‹[š[X][ÛŽ˜Ü›ÝÈŽ\ÈÝXšXËX™^šY\ŠŒ‹ËŒ‹JH	ËŒJÊÊŒÊÞJJ‹Œß\È›Ý_JK‹šœÞ
-^‹ÞŒNMŠÜNž
-ÌLË›ÛÚ^™NŒLKK›ÛÙZYÚŒš[‘Kš[šË›Û˜[Z[Nˆ’P“H^[Û›È‹Ú[™[Žš‹ÓØØ[TÝš[™Ê
-_JW_K›
-_JW_K‹]JNÜ™]\›ˆJÏLLÎJK‹šœÞ
-œÝ[H‹ØÚ[™[ŽˆÙ^Yœ˜[Y\ÈÜ›ÝÞÙœ›Û^Ý˜[œÙ›Ü›NœØØ[V
-
-_]ÞÝ˜[œÙ›Ü›NœØØ[V
-J__HŸJW_JK‹šœÞ
-™]ˆ‹ØÛ\ÜÓ˜[YNˆ›]LH›^›^]Ü˜\Ø\LÈ^VÌLK\H^[]]YY›Ü™YÜ›Ý[™‹Ú[™[Ž–ÖÑK™ÜK‘Ô\È[ˆÔH›Ù\È—KÑK™ÜSÔ\È[ˆÔH›Ù\È—KÑK˜ÜKÔK[Û›H\][Ûˆ—WK›X\
-
-Ü‹×JOO™‹šœÞÊœÜ[ˆ‹ØÛ\ÜÓ˜[YNˆ™›^][\ËXÙ[\ˆØ\LKH‹Ú[™[Ž–Ù‹šœÞ
-œÜ[ˆ‹ØÛ\ÜÓ˜[YNˆšL‹HËLËH‹Ý[NžØ˜XÚÙÜ›Ý[™œŸ_JK×_KÊJ_JW_JKÚYN™‹šœÞÊ‹‘œ˜YÛY[ØÚ[™[Ž–Ù‹šœÞ
-YKÚÚXÚÙ\ŽˆœÜXÜÈ‹Ú[™[Žˆ”Þ\Ý[HÜXÚYšXØ][ÛœÈŸJK‹šœÞÊX›H‹ØÛ\ÜÓ˜[YNˆœÜXÈ‹Ú[™[Ž–Ù‹šœÞ
-XY‹ØÚ[™[Ž™‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ”\][ÛˆŸJK‹šœÞ
-‹ØÚ[™[Žˆ“›Ù\ÈŸJK‹šœÞ
-‹ØÚ[™[Žˆ”\ˆ›ÙHŸJK‹šœÞ
-‹ØÚ[™[Žˆ“’PÜÈŸJW_J_JK‹šœÞÊ›ÙH‹ØÚ[™[Ž–Ù‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Ž™‹šœÞ
-ØKØÎ‘K™ÜK™Î‘K™ÜTËÚ[™[Žˆ‘ÔHŸJ_JK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽˆŒKLÍˆŸJK‹šœÞ
-‹ØÚ[™[ŽˆŒpåÈTPÈÍÍŒÈ
-È0åÈLLÐˆŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽˆŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Ž™‹šœÞ
-ØKØÎ‘K™ÜK™Î‘K™ÜTËÚ[™[Žˆ‘ÔHŸJ_JK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽˆŒMˆŸJK‹šœÞ
-‹ØÚ[™[ŽˆŒpåÈTPÈÍÍŒÈ
-È0åÈLLÐˆŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽˆŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Ž™‹šœÞ
-ØKØÎ‘K˜ÜK™Î‘K˜ÜTËÚ[™[ŽˆÔHŸJ_JK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽˆŒËÌˆŸJK‹šœÞ
-‹ØÚ[™[ŽˆŒ°åÈTPÈÍÍŒÈŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽˆŒHŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ“ÙÚ[ˆŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽˆŸJK‹šœÞ
-‹ØÚ[™[ŽˆŒ°åÈTPÈÍÌLÈ
-ÈpåÈLLÐˆŸJK‹šœÞ
-‹ØÚ[™[Žˆ‹HŸJW_JW_JW_JK‹šœÞ
-‹ØÚ[™[Žˆ”™XY[™ÈH\˜Ú]XÝ\™HÜYÝÛˆŸJK‹šœÞ
-X›H‹ØÛ\ÜÓ˜[YNˆœÜXÈ‹Ú[™[Ž™‹šœÞÊ›ÙH‹ØÚ[™[Ž–Ù‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[ŽˆØXš[™]ŸJK‹šœÞ
-‹ØÚ[™[ŽˆŽÚ\ÜÚ\ÈŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[ŽˆÚ\ÜÚ\ÈŸJK‹šœÞ
-‹ØÚ[™[ŽˆŽÛÛ\]H›Y\È
-œ›Û
-H
-ÈÝÚ]Ú›Y\È
-™X\ŠNˆÔHÈˆÔHŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ›YHŸJK‹šœÞ
-‹ØÚ[™[ŽˆŒˆÔH›Ù\ÈÜˆÔH›Ù\ÈŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ“™]ÛÜšÈÜ›Ý\ŸJK‹šœÞ
-‹ØÚ[™[ŽˆŒMˆÝÚ]Ú\Ë[]ËX[ÛÜ\ˆŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ‘Ü›Ý\ÈŸJK‹šœÞ
-‹ØÚ[™[ŽˆÛÛ›™XÝYžHÜXØ[ÛØ˜[[šÜÈŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[ŽˆLLÔ\ÈŸJK‹šœÞÊ‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[Ž–ÈËMŽ‹‹šœÞ
-‹ØÚ[™[Žˆ™\š]™YˆKÎLˆ0åÈŸJW_JW_JW_J_JK‹šœÞ
-KØÚ[™[Ž˜˜[Y\ÈÛÛYHœ›ÛH‘T”ÐÉÜÈYÙKˆšYÝ\™\ÈX\šÙY™\š]™Yˆ\™HÚ[\H\š]Y]XÈœ›ÛHÜÙH˜[Y\Ë›ÝÙ\\˜][HX›\ÚY‘T”ÐÈ[X™\œË˜JW_J_J_XÛÛœÝOZOOšOOOH™ÜHÞØÛÛ‘K™ÜKÛÙ‘K™ÜTË˜[YNˆ‘ÔH‹ÝÎœŽŒ‹šXÎØXœÎŒMÜœŒŸNžØÛÛ‘K˜ÜKÛÙ‘K˜ÜTË˜[YNˆÔK[Û›H‹ÝÎŒ‹œŽšXÎŒKØXœÎŒL‹ÜœŒ_NÙ[˜Ý[ÛˆJÛÜ[“›ÙNš_J^ØÛÛœÝÜË—ORË\ÙTÝ]J™ÜHŠKÛË×ORË\ÙTÝ]JœÞ\Ý[HŠKÙORË\ÙTÝ]J
-KÞKORË\ÙTÝ]J
-KSJÊKVÈœÞ\Ý[H‹˜ØXš[™]‹˜Ú\ÜÚ\È‹˜›YH—K^ÜÞ\Ý[Nˆ”Þ\Ý[H‹ØXš[™]˜	Ü›˜[Y_HØXš[™]Ú\ÜÚ\Î˜Ú\ÜÚ\È	Ù
-Ì_X›YN˜›YH	ÞJÌ_XK]‹š[™^ÙŠÊNÛ]O[[Ï[[HˆŽÚYŠÏOOHœÞ\Ý[H‰‰ŠHÛÛ\]HØXš[™]È
-\š]™YÛÝ[›ÝH\ÚXØ[›ÛÜˆ^[Ý]
-H‹OVË‹‹\œ˜^JM
-K™š[
-™ÜHŠK‹‹\œ˜^JLŠK™š[
-˜ÜHŠWK›X\
-
-ËJOOžØÛÛœÝÏSJÊKÏ\ILLËSX]™›ÛÜŠKÌLÊKN
-ÚÊ]LM
-ÖŠŒMÌÜ™]\›ˆ‹šœÞÊ™È‹ØÛ\ÜÓ˜[YNˆš]‹™]K]\ÝYŽ˜ØXš[™]IÜ_XÛÛXÚÎŠ
-OOžÜŠÊKÊ˜ØXš[™]Š_K‹‹œJ	×Ë›˜[Y_HØXš[™]	ÑÏOOH™ÜHÜJÌNœKLLßNˆÛXÚÈÈÜ[˜
-KÚ[™[Ž–Ù‹šœÞ
-œ™XÝ‹Þ›N˜]ÚYZYÚŒMžŒ‹š[—ËœÛÙÝ›ÚÙN—Ë˜ÛÛÝ›ÚÙUÚYŒK_JK\œ˜^K™œ›ÛJÛ[™ÝŽK
-K
-OO™‹šœÞ
-œ™XÝ‹Þ›
-ÍN˜]
-ÍŠÛ
-ŒM‹ŽÚYŒÌ‹ZYÚŒLËš[—Ë˜ÛÛÜXÚ]N‹ŒÍ_K
-JK‹šœÞ
-^‹Þ›
-ÌŒN˜]
-ÌMM‹›ÛÚ^™NŒL^[˜ÚÜŽˆ›ZYH‹š[—Ë˜ÛÛ›Û˜[Z[Nˆ’P“H^[Û›È‹Ú[™[Ž‘ËÕ\\Ø\ÙJ
-_JW_KJ_JKÏY‹šœÞÊ‹‘œ˜YÛY[ØÚ[™[Ž–Ù‹šœÞ
-YKÚÚXÚÙ\Žˆ›]™[‹Ú[™[Žˆ”Þ\Ý[HŸJK‹šœÞ
-œ‹ØÚ[™[Žˆ”\›]]\ˆ\ÈH]\›ÙÙ[™[Ý\ÈHÜ˜^HVÞ\Ý[HÚ]KÎLˆÔH›Ù\È[™ËÌˆÔK[Û›H›Ù\ËˆŸJK‹šœÞÊX›H‹ØÛ\ÜÓ˜[YNˆœÜXÈ‹Ú[™[Ž–Ù‹šœÞ
-XY‹ØÚ[™[Ž™‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ßJK‹šœÞ
-‹ØÚ[™[Žˆ‘ÔHŸJK‹šœÞ
-‹ØÚ[™[ŽˆÔK[Û›HŸJW_J_JK‹šœÞÊ›ÙH‹ØÚ[™[Ž–Ù‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ“›Ù\È\ˆØXš[™]ŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽˆŽ0åÈ0åÈˆHLŽŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽˆŽ0åÈ0åÈHMˆŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞÊ‹ØÚ[™[Ž–ÈØXš[™]È‹‹šœÞ
-‹ßJW_JK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽˆŒMŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽˆŒLˆŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ”ÝÚ]Ú›Y\ÈÈØXš[™]ŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽˆŒÌˆŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽˆŒMˆŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ‘˜YÛÛ™›HÜ›Ý\ÈÈØXš[™]ŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽˆŒˆŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽˆŒHŸJW_JW_JW_JK‹šœÞ
-KØÚ[™[ŽˆØXš[™]ÛÝ[È\™HØ[Ý[]Yœ›ÛH›ÙHÛÝ[ËˆKÓËÙ\šXÙK[™ÙÚ[ˆ[™œ˜\ÝXÝ\™H\™H›ÝÚÝÛˆ\™KˆŸJW_JJKÏOOH˜ØXš[™]‰‰ŠX	Ü›˜[Y_HØXš[™]ˆÚ\ÜÚ\È
-ÛXÚÈÛ™JXOY‹šœÞÊ‹‘œ˜YÛY[ØÚ[™[Ž–Ð\œ˜^K™œ›ÛJÛ[™ÝŽK
-‹ÊOOžØÛÛœÝON
-ÑÊÎÜ™]\›ˆ‹šœÞÊ™È‹ØÛ\ÜÓ˜[YNˆš]‹™]K]\ÝYŽ˜Ú\ÜÚ\ËIÑßXÛÛXÚÎŠ
-OOžÚ
-ÊKÊ˜Ú\ÜÚ\ÈŠ_K‹‹œJÚ\ÜÚ\È	ÑÊÌ_NˆÛÛ\]H›Y\È
-È	ÜœÝßHÝÚ]Ú›Y\Ø
-KÚ[™[Ž–Ù‹šœÞ
-œ™XÝ‹ÞŒMLNœKÚYŒÍZYÚŒÎžŒ‹š[œœÛÙÝ›ÚÙNœ˜ÛÛJK\œ˜^K™œ›ÛJÛ[™ÝŽK
-ËÊOO™‹šœÞ
-œ™XÝ‹ÞŒMN
-ÚÊŒÌNœJÍKÚYŒZYÚŒŽš[œ˜ÛÛÜXÚ]N‹MKžŒ_KÊJK\œ˜^K™œ›ÛJÛ[™ÝœœÝßK
-ËÊOO™‹šœÞ
-œ™XÝ‹ÞJÚÊŠÜœÝÊKNœJÍKÚYŽÜœÝËMZYÚŒŽš[‘K›™]ÜXÚ]N‹ËžŒ_KÊJK‹šœÞÊ^‹ÞŒMNœJÌ›ÛÚ^™NŒLK^[˜ÚÜŽˆ™[™‹š[‘K›]]›Û˜[Z[Nˆ’P“H^[Û›È‹Ú[™[Ž–ÈÒ‹Ýš[™ÊÊÌJKœYÝ\
-‹ŒŠW_JW_KÊ_JK‹šœÞ
-^‹ÞŒMNNŒÍ›ÛÚ^™NŒLKš[œ˜ÛÛÚ[™[Žˆ˜ÛÛ\]H›Y\È
-œ›Û
-HŸJK‹šœÞ
-^‹ÞKNŒÍ›ÛÚ^™NŒLKš[‘K›™]Ú[™[ŽˆœÝÚ]Ú›Y\È
-™X\ŠHŸJW_JKÏY‹šœÞÊ‹‘œ˜YÛY[ØÚ[™[Ž–Ù‹šœÞÊYKÚÚXÚÙ\Žˆ›]™[H‹Ú[™[Ž–Ü›˜[YKˆØXš[™]—_JK‹šœÞ
-X›H‹ØÛ\ÜÓ˜[YNˆœÜXÈ‹Ú[™[Ž™‹šœÞÊ›ÙH‹ØÚ[™[Ž–Ù‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[ŽˆÚ\ÜÚ\ÈŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽˆŽŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[ŽˆÛÛ\]H›Y\ÈŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽˆŽ\ˆÚ\ÜÚ\È0­ÈÝ[ŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ”ÝÚ]Ú›Y\ÈŸJK‹šœÞÊ‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[Ž–ÜœÝËˆ\ˆÚ\ÜÚ\È0­È‹œÝÊŽˆÝ[—_JW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ“›Ù\ÈŸJK‹šœÞÊ‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[Ž–Ü›œ‹ˆ\ˆ›YH0­È‹
-œ›œ‹ˆÝ[—_JW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ‘˜YÛÛ™›HÜ›Ý\ÈŸJK‹šœÞÊ‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[Ž–Ü™Üœˆ0åÈMˆÝÚ]Ú\È—_JW_JW_J_JK‹šœÞ
-œ‹ØÛ\ÜÓ˜[YNˆ›]Lˆ‹Ú[™[ŽœÏOOH™ÜHÈ•HÔHØXš[™]\Ù\ÈÚXÙH\ÈX[žHÝÚ]Ú›Y\È™XØ]\ÙHXXÚÔH›ÙH\È’PÜËˆŽˆ•HÔK[Û›HØXš[™]XÚÜÈ[Ü™H›Ù\È\ˆ›YK]XXÚ›ÙH\ÈHÚ[™ÛH’PËˆŸJW_JJKÏOOH˜Ú\ÜÚ\ÈŠ^ÒXÚ\ÜÚ\È	Ù
-Ì_Nˆ›È˜XÚÜ[™NÈ™X\ˆÝÚ]Ú›Y\ÈÜ›ÜÜÈHœ›ÛÛÛ\]H›Y\ØØÛÛœÝP\œ˜^K™œ›ÛJÛ[™ÝŽK
-ËJOOŒ
-ÜJŠNÕOY‹šœÞÊ‹‘œ˜YÛY[ØÚ[™[Ž–Õ‹›X\
-
-ËJOO™‹šœÞÊ™È‹ØÛ\ÜÓ˜[YNˆš]‹™]K]\ÝYŽ˜›YKIÜ_XÛÛXÚÎŠ
-OOžÞ
-JKÊ˜›YHŠ_K‹‹œJÛÛ\]H›YH	ÜJÌ_Nˆ	Ü›œŸH	ÜÏOOH™ÜHÈ‘ÔHŽˆÔHŸH›Ù\ËˆÛXÚÈÈÜ[‹˜
-KÚ[™[Ž–Ù‹šœÞ
-œ™XÝ‹Þ‘ËNŒMÚYLZYÚŒÌžŒ‹š[œœÛÙÝ›ÚÙNœ˜ÛÛÝ›ÚÙUÚYŒK_JK\œ˜^K™œ›ÛJÛ[™Ýœ›œŸK
-ËÊOO™‹šœÞ
-œ™XÝ‹Þ‘ÊÍ‹NŒ
-ÚÊŠŽÜ›œŠKÚYŒÎZYÚŒŽÜ›œ‹NžŒKš[œ˜ÛÛÜXÚ]N‹_KÊJK‹šœÞÊ^‹Þ‘ÊÌKNŒÌÌ‹›ÛÚ^™NŒLK^[˜ÚÜŽˆ›ZYH‹š[‘K›]]›Û˜[Z[Nˆ’P“H^[Û›È‹Ú[™[Ž–Èˆ‹JÌW_JW_KJJK\œ˜^K™œ›ÛJÛ[™ÝœœÝßK
-ËJOOžØÛÛœÝÏM
-ÜJŠLÜœÝÊJÊœÝÏOOLÍŒ
-NÜ™]\›ˆ‹šœÞÊ™È‹Ë‹‹œJÝÚ]Ú›YH	ÜJÌ_Nˆ[šÜÈÈ›Ù\ËH[šÜÈ[œÚYHHÜ›Ý\ˆÜXØ[[šÜÈÈÝ\ˆÜ›Ý\Ø
-KÝ[NžÜÚ[\‘]™[Îˆ˜[ŸKÚ[™[Ž–Õ‹›X\
-ÏO™‹šœÞ
-˜Ú\˜ÛH‹ØÞšÊÌKÞN—ÊÎKŽš[‘Kœ\\‹Ý›ÚÙN‘K›™]Ý›ÚÙUÚYŒK_KÊJK‹šœÞ
-œ™XÝ‹ÞN—ËÚYMŒZYÚŒNžŒ‹š[‘K›™]ÜXÚ]N‹ŽJK‹šœÞÊ^‹ÞŒÌŒN—ÊÌLË›ÛÚ^™NŒLK^[˜ÚÜŽˆ›ZYH‹š[ˆˆÙ™™ˆ‹›ÛÙZYÚŒÚ[™[Ž–È”ÝÚ]Ú›YH‹JÌKˆ
-™X\ŠH0­ÈÛ[™ÜÚÝ—_JW_KJ_JW_JKÏY‹šœÞÊ‹‘œ˜YÛY[ØÚ[™[Ž–Ù‹šœÞ
-YKÚÚXÚÙ\Žˆ›]™[ˆ‹Ú[™[ŽˆÚ\ÜÚ\ÈŸJK‹šœÞ
-œ‹ØÚ[™[ŽˆÛÛ\]H›Y\ÈÚ][ˆHœ›ÛÈÝÚ]Ú›Y\ÈÚ]]H™X\‹ÜšY[YXÜ›ÜÜÈ[Kˆ\ÈÜÙÛÛ˜[\œ˜[™Ù[Y[ÛÛ›™XÝÈ›Y\ÈÈÝÚ]Ú\ÈÚ]Ý]HÚ\ÜÚ\È˜XÚÜ[™KˆŸJK‹šœÞ
-X›H‹ØÛ\ÜÓ˜[YNˆœÜXÈ‹Ú[™[Ž™‹šœÞÊ›ÙH‹ØÚ[™[Ž–Ù‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[ŽˆÛÛ\]H›Y\ÈŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽˆŽŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ”ÝÚ]Ú›Y\ÈŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽœœÝßJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ“›Ù\ÈŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽŽ
-œ›œŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞÊ‹ØÚ[™[Ž–È“’PÈÛÛ›™XÝ[ÛœÈ‹‹šœÞ
-‹ßJW_JK‹šœÞÊ‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[Ž–Î
-œ›œ‹ˆ0åÈ‹›šXËˆH‹
-œ›œŠœ›šX×_JW_JW_J_JK‹šœÞ
-KØÚ[™[Žˆ•HXYÜ˜[H™\™\Ù[ÈHØÝ[Y[YÜÙÛÛ˜[›YKÜÝÚ]Ú\œ˜[™Ù[Y[›ÝH^XÝØX›H\ÜÚYÛ›Y[ˆŸJW_J_ZYŠÏOOH˜›YHŠ^ÒXÛÛ\]H›YH	ÞJÌ_Nˆ	Ü›œŸH›Ù\È
-ÛXÚÈH›ÙJXØÛÛœÝMLŒÜ›œŽÕOY‹šœÞÊ‹‘œ˜YÛY[ØÚ[™[Ž–Ù‹šœÞ
-œ™XÝ‹ÞNŒLÚYMŒZYÚŒÌÌžš[œœÛÙÝ›ÚÙNœ˜ÛÛÝ›ÚÙUÚYŒŸJK\œ˜^K™œ›ÛJÛ[™Ýœ›œŸK
-ËJOOžØÛÛœÝÏMŒ
-ÜJ•‹ÏU‹LŒÜ™]\›ˆ‹šœÞÊ™È‹ØÛ\ÜÓ˜[YNˆš]‹™]K]\ÝYŽ˜›ÙKIÜ_XÛÛXÚÎŠ
-OOšJÊK‹‹œJ“Ü[ˆH›ÙHXYÜ˜[HŠKÚ[™[Ž–Ù‹šœÞ
-œ™XÝ‹Þ—ËNŒÌÚYšËZYÚŒŽLžŒËš[‘Kœ\\‹Ý›ÚÙNœ˜ÛÛÝ›ÚÙUÚYŒK_JK‹šœÞÊ^‹Þ—ÊÚËÌ‹NL‹›ÛÚ^™NŒL‹K›ÛÙZYÚŒ^[˜ÚÜŽˆ›ZYH‹š[œ˜ÛÛÚ[™[Ž–È“›ÙH‹JÌW_JKÏOOH™ÜHÙ‹šœÞÊ‹‘œ˜YÛY[ØÚ[™[Ž–Ù‹šœÞ
-œ™XÝ‹Þ—ÊÌŒN‹ÚYšËMZYÚžŒ‹š[‘K˜ÜTËÝ›ÚÙN‘K˜Ü_JK‹šœÞ
-^‹Þ—ÊÚËÌ‹NŽLK›ÛÚ^™NŒLK^[˜ÚÜŽˆ›ZYH‹š[‘Kš[šËÚ[™[ŽˆŒpåÈTPÈÍÍŒÈŸJKÌK‹×K›X\
-OžØÛÛœÝJËM
-KÌ‹M]WÊÌŒ
-Ö‰LŠŠ
-Î
-KOLLŒ
-ÓX]™›ÛÜŠ‹ÌŠJLÜ™]\›ˆ‹šœÞÊ™È‹ØÚ[™[Ž–Ù‹šœÞ
-œ™XÝ‹Þ˜]N”KÚY›ZYÚ‹žŒ‹š[‘K™ÜTËÝ›ÚÙN‘K™Ü_JK‹šœÞ
-^‹Þ˜]
-ÛÌ‹N”JÌK›ÛÚ^™NŒLK^[˜ÚÜŽˆ›ZYH‹š[‘Kš[šËÚ[™[ŽˆLLŸJW_KŠ_JKÌK‹×K›X\
-O™‹šœÞ
-œ™XÝ‹Þ—ÊÌŒ
-ÖŠŠ
-ËM
-KÍ
-KNŒŒÌ‹ÚYŠËM
-KÍMKZYÚŒŒ‹žŒKš[‘K›™]ËÝ›ÚÙN‘K›™]KŠJK‹šœÞ
-^‹Þ—ÊÚËÌ‹NŒÍ›ÛÚ^™NŒLK^[˜ÚÜŽˆ›ZYH‹š[‘K›™]Ú[™[Žˆ0åÈÛ[™ÜÚÝ’PÈŸJW_JN™‹šœÞÊ‹‘œ˜YÛY[ØÚ[™[Ž–ÖÌWK›X\
-O™‹šœÞÊ™È‹ØÚ[™[Ž–Ù‹šœÞ
-œ™XÝ‹Þ—ÊÌLNŠÖŠÌÚYšËLŒZYÚNžŒ‹š[‘K˜ÜTËÝ›ÚÙN‘K˜Ü_JK‹šœÞ
-^‹Þ—ÊÚËÌ‹NŽNJÖŠÌ›ÛÚ^™NŒL^[˜ÚÜŽˆ›ZYH‹š[‘Kš[šËÚ[™[Žˆ‘TPÈÍÍŒÈŸJW_KŠJK‹šœÞ
-œ™XÝ‹Þ—ÊÌM‹NŒŒÌ‹ÚYšËLÌ‹ZYÚŒŒ‹žŒKš[‘K›™]ËÝ›ÚÙN‘K›™]JK‹šœÞ
-^‹Þ—ÊÚËÌ‹NŒÍ›ÛÚ^™NŒLK^[˜ÚÜŽˆ›ZYH‹š[‘K›™]Ú[™[ŽˆŒpåÈ’PÈŸJW_JW_KJ_JW_JKÏY‹šœÞÊ‹‘œ˜YÛY[ØÚ[™[Ž–Ù‹šœÞ
-YKÚÚXÚÙ\Žˆ›]™[È‹Ú[™[ŽˆÛÛ\]H›YHŸJK‹šœÞ
-œ‹ØÚ[™[ŽœÏOOH™ÜHÈ‘XXÚÔH›YHÛÛZ[œÈˆÔKXXØÙ[\˜]Y›Ù\ËˆŽˆ‘XXÚÔK[Û›H›YHÛÛZ[œÈÔH›Ù\ËˆŸJK‹šœÞ
-X›H‹ØÛ\ÜÓ˜[YNˆœÜXÈ‹Ú[™[Ž™‹šœÞÊ›ÙH‹ØÚ[™[Ž–Ù‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ“›Ù\ÈŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[Žœ›œŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ“’PÜÈ\ˆ›ÙHŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[Žœ›šXßJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞÊ‹ØÚ[™[Ž–È’[š™XÝ[Ûˆ˜[™ÚY\ˆ›ÙH‹‹šœÞ
-‹ßJW_JK‹šœÞÊ‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[Ž–Ü›šXËˆ0åÈHÐ‹ÜÈH‹›šXÊŒKˆÐ‹ÜÈ—_JW_JW_J_JK‹šœÞ
-œ‹ØÛ\ÜÓ˜[YNˆ›]Lˆ‹Ú[™[ŽˆÛXÚÈH›ÙHÈÙYH]ÈÔKÔKY[[ÜžK[™’PÈ^[Ý]ˆŸJW_J_\™]\›ˆ‹šœÞ
-œËÛXZ[Ž™‹šœÞÊ‹‘œ˜YÛY[ØÚ[™[Ž–Ù‹šœÞÊ™]ˆ‹ØÛ\ÜÓ˜[YNˆ›X‹Lˆ›^›^]Ü˜\][\ËXÙ[\ˆØ\Lˆ‹Ú[™[Ž–Ù‹šœÞ
-\ËÚYˆ˜ØXš[™]]\H‹˜[YNœËÛÚ[™ÙN•OžÜŠŠKÊ˜ØXš[™]Š_KÜ[ÛœÎ–ÞÝŽˆ™ÜH‹X™[ˆ‘ÔHØXš[™]‹ÛÛÜŽ‘K™Ü_KÝŽˆ˜ÜH‹X™[ˆÔK[Û›HØXš[™]‹ÛÛÜŽ‘K˜Ü_W_JK‹šœÞ
-œÜ[ˆ‹ØÛ\ÜÓ˜[YNˆ^VÌLœH^[]]YY›Ü™YÜ›Ý[™‹Ú[™[ŽˆÛXÚÈ[ˆ[[Y[Èš[ÝÛ‹ˆŸJW_JK‹šœÞ
-›˜]ˆ‹ØÛ\ÜÓ˜[YNˆ›X‹Lˆ›^›^]Ü˜\][\ËXÙ[\ˆØ\LH›Û[[Û›È^VÌLK\H‹˜\šXK[X™[Žˆ’Y\˜\˜ÚH‹Ú[™[Ž‹œÛXÙJ
-ÌJK›X\
-
-‹ÊOO™‹šœÞÊœÜ[ˆ‹ØÛ\ÜÓ˜[YNˆ™›^][\ËXÙ[\ˆØ\LH‹Ú[™[Ž–ÑÏŒ	‰™‹šœÞ
-ÐKØÛ\ÜÓ˜[YNˆšLÈËLÈ^[]]YY›Ü™YÜ›Ý[™ŸJKÏÙ‹šœÞ
-˜]Ûˆ‹È™]K]\ÝYŽ˜Ü[X‹IÕŸXÛ\ÜÓ˜[YNˆ^VÈÌØ˜WH[™\›[™K[Ù™œÙ]LˆÝ™\Ž[™\›[™H‹ÛÛXÚÎŠ
-OO˜ÊŠKÚ[™[Ž˜–Õ—_JN™‹šœÞ
-œÜ[ˆ‹ØÛ\ÜÓ˜[YNˆœ›Ý[™YVÌœH™Ë\ÙXÛÛ™\žHLKHKLH›Û\Ù[ZX›Û‹Ú[™[Ž˜–Õ—_JW_KŠJ_JK‹šœÞ
-™]ˆ‹ØÛ\ÜÓ˜[YNˆ›X‹LH^VÌL‹\H›Û\Ù[ZX›Û‹Ú[™[Ž’JK‹šœÞ
-‹Û[ÙNˆØZ]‹Ú[™[Ž™‹šœÞ
-œ‹œÝ™ËÝšY]Ð›ÞˆŒÍÌ‹Û\ÜÓ˜[YNˆËY[‹[š]X[žÛÜXÚ]NŒØØ[N‹ŽNK[š[X]NžÛÜXÚ]NŒKØØ[NŒ_K^]žÛÜXÚ]NŒØØ[NŒKŒŸK˜[œÚ][ÛŽžÙ\˜][ÛŽ‹ŒŒŸKÚ[™[Ž•_KÊÜÊÙ
-ÞJ_JW_JKÚYN™‹šœÞ
-™]ˆ‹ØÚ[™[ŽßKÊÜÊ_J_XÛÛœÝ[MÏZOOšOŽÈ™ÜHŽˆ˜ÜH‹ZOOšOOOH™ÜHÑK™ÜN‘K˜ÜKOZOOšOOOH™ÜHÑK™ÜTÎ‘K˜ÜTËXO^Û›ˆ“‹Î‘K›™]K˜Ï^Û›ˆ“H‹Î‘K›_KO^Û›ˆ“ˆ‹Î‘K›ŸNÙ[˜Ý[ÛˆÐJKË‹Ê^ØÛÛœÝÏJK
-OOŠÚÎˆ››ÙH‹šžKÎžJKJJOOŠÚÎˆœÝÈ‹šÎž_JNÜ™]\›ˆOOOHœÝÚ]ÚÞÛ›Ù\Î–ØÊËœÜ˜È›ÙHŠK
-œÝÚ]ÚH‹Ü›Ý\	ÜŠÌ_X
-KÊË™Ý›ÙHŠWK[šÜÎ–ØXKXWKÜÎŒ^–È“›ÙH8¡¤ˆÝÚ]ÚHÝ™\ˆ[ˆÛÜ\ˆÜÝ[šËˆ‹”ÝÚ]ÚH[]™\œÈ\™XÝHÈ[›Ý\ˆ›ÙHÛˆHØ[YHÝÚ]ÚÝ™\ˆˆ‹”ÝÚ]Ú]Ë\ÝÚ]ÚÜÎˆˆ—_NšOOOH™Ü›Ý\ÞÛ›Ù\Î–ØÊËœÜ˜È›ÙHŠK
-œÝÚ]ÚH‹Ü›Ý\	ÜŠÌ_X
-K
-œÝÚ]Úˆ‹Ü›Ý\	ÜŠÌ_X
-KÊË™Ý›ÙHŠWK[šÜÎ–ØXK˜ËXWKÜÎŒK^–È“›ÙH8¡¤ˆÝÚ]ÚHÝ™\ˆˆ‹”ÝÚ]ÚH8¡¤ˆÝÚ]ÚŽˆÛ™HHÛÜ\ˆÜˆ]™\žHÝÚ]Ú[ˆHM‹\ÝÚ]ÚÜ›Ý\ÛÛ›™XÝÈ\™XÝHÈ]™\žHÝ\‹ˆ‹”ÝÚ]Úˆ8¡¤ˆ\Ý[˜][Ûˆ›ÙHÝ™\ˆˆ‹”ÝÚ]Ú]Ë\ÝÚ]ÚÜÎˆKˆ—_NžÛ›Ù\Î–ØÊËœÜ˜È›ÙHŠK
-œÝÚ]ÚH‹Ü›Ý\	ÜŠÌ_X
-K
-œÝÚ]Úˆ‹Ü›Ý\	ÜŠÌ_X
-K
-œÝÚ]ÚÈ‹Ü›Ý\	ÛÊÌ_X
-K
-œÝÚ]Ú‹Ü›Ý\	ÛÊÌ_X
-KÊÊÊK™Ý›ÙHŠWK[šÜÎ–ØXK˜ËK˜ËXWKÜÎŒË^–Ø›ÙH8¡¤ˆÝÚ]ÚH[ˆÜ›Ý\	ÜŠÌ_HÝ™\ˆ˜H8¡¤ˆˆÝ™\ˆNˆ[Ý™HÈHÝÚ]Ú]\ÈHÛØ˜[[šÈÝØ\™H\Ý[˜][ÛˆÜ›Ý\ˆ‹ˆ8¡¤ˆÈÝ™\ˆ[ˆÜXØ[ˆÛØ˜[[šÎˆÜ›Ý\	ÜŠÌ_H8¡¤ˆÜ›Ý\	ÛÊÌ_K˜È8¡¤ˆÝ™\ˆH[œÚYHH\Ý[˜][ÛˆÜ›Ý\ˆ‹‘8¡¤ˆ\Ý[˜][Ûˆ›ÙHÝ™\ˆˆ‹”ÝÚ]Ú]Ë\ÝÚ]ÚÜÈ[ˆ\ÈZ[š[X[[\Ý˜]Y]ˆÈ
-H8¡¤ˆˆ8¡¤ˆJKˆ—__Y[˜Ý[ÛˆJ
-^ØÛÛœÝÚK×ORË\ÙTÝ]J™ÛØ˜[ŠKÜ‹×ORË\ÙTÝ]J™ÜHŠKØËORË\ÙTÝ]JÊKÚWORË\ÙTÝ]JÌJKÞORË\ÙTÝ]JL
-KÝ‹—ORË\ÙTÝ]JL
-KÕWORË\ÙTÝ]JœÜ˜ÈŠKÐËORË\ÙTÝ]J[
-KÕ‹×ORË\ÙTÝ]JLJKORË\ÙT™YŠ
-KÏTÐJK‹Ë
-KÏWË››Ù\Ë›[™ÝLKPÏO[[ËLN“X]›Z[ŠX]™›ÛÜŠÊKËLJKPÏO[[ÌÏZÏ×Ë^›[™Ý“X]›Z[ŠX]™›ÛÜŠÊJÌKË^›[™Ý
-NÒË\ÙQY™™XÝ
-
-
-OOŠ
-OO˜Ø[˜Ù[[š[X][Û‘œ˜[YJK˜Ý\œ™[
-K×JNØÛÛœÝ]J
-OOžØØ[˜Ù[[š[X][Û‘œ˜[YJK˜Ý\œ™[
-KOOOH™ÛØ˜[‰‰šOOXÉ‰žJ
-ÊÌLJI^[ŠKÊL
-NØÛÛœÝÏNL
-šÎÛ][[ØÛÛœÝOIOžÐO[[	‰ŠI
-NØÛÛœÝSX]›Z[Š
-	PŠKÓÊšËÊNÒ
-
-KÉ‰ŠK˜Ý\œ™[\™\]Y\Ý[š[X][Û‘œ˜[YJJJ_NÜK˜Ý\œ™[\™\]Y\Ý[š[X][Û‘œ˜[YJJ_KOJ
-OOžØØ[˜Ù[[š[X][Û‘œ˜[YJK˜Ý\œ™[
-K
-[
-KÊLJ_KJ
-OOžÔJ
-NØÛÛœÝÏSX]™›ÛÜŠX]œ˜[™ÛJ
-Jž[ŠNÛ]SÎÙ›ÜŠÐOOSÎÊPSX]™›ÛÜŠX]œ˜[™ÛJ
-Jž[ŠNÙ
-ÊKJŠKÊ™ÛØ˜[ŠKÊÊÊJ_K]JËŠOOžÔJ
-NØÛÛœÝOPŸOOH™ÝŽÛ]	XËZÒOÕSÎŠ	SËÊÊÊJJK	OOU	‰ŠOÉJÊÍÊI^[Ž•JÊÍÊI^[ŠK
-	
-KJ
-_K]WË››Ù\Ë›X\
-
-ËŠOOŒÌ
-ÐŠNÚÊNÛ][[ÚYŠÈO[[
-^ØÛÛœÝÏSX]›Z[ŠX]™›ÛÜŠÊKËLJKPËSÎÚ]]Ó×JÊ]ÓÊÌWK]]Ó×JJŸXÛÛœÝPÈO[[	‰ÏZËÝJËLLN
-OOžØÛÛœÝOKSX]”KÌŠÓÊŒŠ“X]”KÞ[ŽÜ™]\›–ÌMŒ
-ÐŠ“X]˜ÛÜÊJKMŒ
-ÐŠ“X]œÚ[ŠJW_K]V×NÚYŠŠY›ÜŠ]ÏLÓÏ[ŽÓÊÊÊY›ÜŠ]SÊÌNÐ[ŽÐŠÊÊ^ØÛÛœÝÒK	OVÓÝ
-ÊKÝ
-ŠWNÐ]œ\Ú
-‹šœÞ
-›[™H‹ÞN’VÌKLN’VÌWKŽ‰ÌKLŽ‰ÌWKÝ›ÚÙN‘K›‹Ý›ÚÙUÚY‹KÜXÚ]N‹ŒK	ÓßKIÐŸX
-J_XÛÛœÝZOOOH™ÛØ˜[‰‰•‹^‰‰–L‹JËLLL
-OOžØÛÛœÝOKSX]”KÌŠÓÊŒŠ“X]”KÌMŽÜ™]\›–ÌMŒ
-ÐŠ“X]˜ÛÜÊJKMŒ
-ÐŠ“X]œÚ[ŠJW_K^ÊÊKOV×NÚYŠ
-Y›ÜŠ]ÏLÓÏMŽÓÊÊÊY›ÜŠ]SÊÌNÐMŽÐŠÊÊ^ØÛÛœÝÒK	OVÒŠÊKŠŠWNÐKœ\Ú
-‹šœÞ
-›[™H‹ÞN’VÌKLN’VÌWKŽ‰ÌKLŽ‰ÌWKÝ›ÚÙN‘K›KÝ›ÚÙUÚY‹ËÜXÚ]N‹ŒŸK	ÓßKIÐŸX
-J_XÛÛœÝZOOOHœÝÚ]ÚÖÌ—N–Ì‹WKÏU‰‰šHOOHœÝÚ]ÚŽÜ™]\›ˆ‹šœÞ
-œËÛXZ[Ž™‹šœÞÊ‹‘œ˜YÛY[ØÚ[™[Ž–Ù‹šœÞ
-YKÚÚXÚÙ\ŽˆŒÈÈ˜YÛÛ™›H‹Ú[™[Žˆ”Ù[™HY\ÜØYÙHXÜ›ÜÜÈH˜YÛÛ™›HŸJK‹šœÞÊ™]ˆ‹ØÛ\ÜÓ˜[YNˆ›^KLˆ›^›^]Ü˜\][\ËXÙ[\ˆØ\Lˆ‹Ú[™[Ž–Ù‹šœÞ
-\ËÚYˆ™\Ý‹˜[YNšKÛÚ[™ÙN“ÏOžÔJ
-KÊÊ_KÜ[ÛœÎ–ÞÝŽˆœÝÚ]Ú‹X™[ˆ”Ø[YHÝÚ]ÚŸKÝŽˆ™Ü›Ý\‹X™[ˆ”Ø[YHÜ›Ý\ŸKÝŽˆ™ÛØ˜[‹X™[ˆ“Ý\ˆÜ›Ý\ŸW_JK‹šœÞ
-\ËÚYˆœÜ˜Ë]\H‹˜[YNœ‹ÛÚ[™ÙN“ÏOžÔJ
-KÊÊ_KÜ[ÛœÎ–ÞÝŽˆ™ÜH‹X™[ˆ‘ÔHÜ˜È‹ÛÛÜŽ‘K™Ü_KÝŽˆ˜ÜH‹X™[ˆÔHÜ˜È‹ÛÛÜŽ‘K˜Ü_W_JK‹šœÞÊ˜]Ûˆ‹È™]K]\ÝYŽˆ˜]Û‹\Ù[™‹ÛÛXÚÎ˜]Û\ÜÓ˜[YNˆ™›^][\ËXÙ[\ˆØ\LKH›Ý[™YVÌÜH™ËVÈÙŒHLÈKLKH^VÌLœH›Û\Ù[ZX›Û^VÈÌMŒŒ˜×H˜[œÚ][Û‹]˜[œÙ›Ü›HÝ™\Ž˜œšYÚ™\ÜËNMHXÝ]™N˜[œÛ]K^K\‹Ú[™[Ž–Ù‹šœÞ
-ÐKØÛ\ÜÓ˜[YNˆšLËHËLËHš[XÝ\œ™[ŸJKˆÙ[™XÚÙ]—_JK‹šœÞÊ˜]Ûˆ‹È™]K]\ÝYŽˆ˜]Û‹\˜[™ÛH‹ÛÛXÚÎ›Û\ÜÓ˜[YNˆ™›^][\ËXÙ[\ˆØ\LKH›Ý[™YVÌÜH›Ü™\ˆ›Ü™\‹Z[œ]™ËXØ\™L‹HKLKH^VÌLœH^[]]YY›Ü™YÜ›Ý[™Ý™\Ž^Y›Ü™YÜ›Ý[™‹Ú[™[Ž–Ù‹šœÞ
-KØÛ\ÜÓ˜[YNˆšLËHËLËHŸJKˆ˜[™ÛHÜ›Ý\È—_JW_JK‹šœÞ
-™]ˆ‹ØÛ\ÜÓ˜[YNˆ›Ý™\™›ÝË^X]]È›Ý[™YVÌÜH›Ü™\ˆ›Ü™\‹X›Ü™\ˆ™ËVÈÙÙYY—H‹Ú[™[Ž™‹šœÞÊœÝ™È‹ÝšY]Ð›ÞˆŒLN‹Û\ÜÓ˜[YNˆ›Z[‹]ËVÍLŒH‹Ú[™[Ž–×Ë›[šÜË›X\
-
-ËŠOOžØÛÛœÝOPÈO[[	‰ŠŸ
-NÜ™]\›ˆ‹šœÞÊ™È‹ØÚ[™[Ž–Ù‹šœÞ
-›[™H‹ÞN]Ð—KLNL‹Ž]ÐŠÌWKLŽL‹Ý›ÚÙN“Ë˜ËÝ›ÚÙUÚY“Ë››OOH“ˆÍŒËÝ›ÚÙQ\Ú\œ˜^N“Ë››OOH“ˆÈÈŽ›ÚYÜXÚ]N’_OOPÌN‹_JK‹šœÞ
-œ™XÝ‹ÞŠ]Ð—JÝ]ÐŠÌWJKÌ‹LL‹NŒÌÚYŒZYÚŒLËžŒ‹š[“Ë˜ßJK‹šœÞ
-^‹ÞŠ]Ð—JÝ]ÐŠÌWJKÌ‹N›ÛÚ^™NŽKK^[˜ÚÜŽˆ›ZYH‹›ÛÙZYÚŒš[ˆˆÙ™™ˆ‹›Û˜[Z[Nˆ’P“H^[Û›È‹Ú[™[Ž“Ë››JW_KŠ_JKË››Ù\Ë›X\
-
-ËŠOO™‹šœÞÊ™È‹ØÚ[™[Ž–ÓËšÏOOH››ÙHÙ‹šœÞ
-œ™XÝ‹Þ]Ð—KLM‹NŒÎÚYŒÌ‹ZYÚŒŽžŒ‹š[JË
-KÝ›ÚÙNŠË
-KÝ›ÚÙUÚYŒK_JN™‹šœÞ
-œ™XÝ‹Þ]Ð—KLLKNKÚYŒŒ‹ZYÚŒŒ‹žŒ‹š[‘Kš[šËÝ›ÚÙNšO[[	‰“X]˜XœÊ]]Ð—JOÑKœÝ‘Kš[šËÝ›ÚÙUÚYŒŸJK‹šœÞ
-^‹Þ]Ð—KNŽ‹›ÛÚ^™NŒLK^[˜ÚÜŽˆ›ZYH‹š[‘Kš[šËÚ[™[Ž“Ë›JKË™É‰™‹šœÞ
-^‹Þ]Ð—KNŽNK›ÛÚ^™NŽKK^[˜ÚÜŽˆ›ZYH‹š[‘K›]]›Û˜[Z[Nˆ’P“H^[Û›È‹Ú[™[Ž“Ë™ßJW_KŠJKO[[	‰™‹šœÞÊ™È‹ØÚ[™[Ž–Ù‹šœÞ
-˜Ú\˜ÛH‹ØÞšÞNL‹ŽŒLKš[‘KœÝÜXÚ]N‹Œ_JK‹šœÞ
-˜Ú\˜ÛH‹ØÞšÞNL‹Ž‹Kš[‘KœÝÝ›ÚÙN‘Kš[šËÝ›ÚÙUÚYŒK_JW_JW_J_JK‹šœÞÊ™]ˆ‹ØÛ\ÜÓ˜[YNˆ›]LKH›^›^]Ü˜\Ø\LÈ^VÌLK\H^[]]YY›Ü™YÜ›Ý[™‹Ú[™[Ž–Ù‹šœÞÊœÜ[ˆ‹ØÛ\ÜÓ˜[YNˆ™›^][\ËXÙ[\ˆØ\LKH‹Ú[™[Ž–Ù‹šœÞ
-œÜ[ˆ‹ØÛ\ÜÓ˜[YNˆšVÌÜHËM‹Ý[NžØ˜XÚÙÜ›Ý[™‘K›™]_JK“ÜÝÙYÙH[šÈ
-ÛÜ\ŠH—_JK‹šœÞÊœÜ[ˆ‹ØÛ\ÜÓ˜[YNˆ™›^][\ËXÙ[\ˆØ\LKH‹Ú[™[Ž–Ù‹šœÞ
-œÜ[ˆ‹ØÛ\ÜÓ˜[YNˆšVÌÜHËM‹Ý[NžØ˜XÚÙÜ›Ý[™‘K›__JK“HÜ›Ý\ÛØØ[[šÈ
-ÛÜ\ŠH—_JK‹šœÞÊœÜ[ˆ‹ØÛ\ÜÓ˜[YNˆ™›^][\ËXÙ[\ˆØ\LKH‹Ú[™[Ž–Ù‹šœÞ
-œÜ[ˆ‹ØÛ\ÜÓ˜[YNˆšVÌÜHËM‹Ý[NžØ˜XÚÙÜ›Ý[™˜™\X][™Ë[[™X\‹YÜ˜YY[
-LYË	ÑK›ŸH\˜[œÜ\™[\
-X_JK“ˆÛØ˜[[šÈ
-ÜXØ[
-H—_JW_JK‹šœÞÊ™]ˆ‹ØÛ\ÜÓ˜[YNˆ›]LÈ›^›^]Ü˜\][\ËXÙ[\ˆØ\Lˆ›Ü™\‹]›Ü™\‹X›Ü™\ˆL‹H‹Ú[™[Ž–Ù‹šœÞ
-œÜ[ˆ‹ØÛ\ÜÓ˜[YNˆ™›Û[[Û›È^VÌL\H\\˜Ø\ÙH˜XÚÚ[™Ë]ÚY\ˆ^[]]YY›Ü™YÜ›Ý[™‹Ú[™[Žˆ“^Y\œÈŸJKÖÈ›H‹“H[œÚYHÜ›Ý\‹K›WKÈ›ˆ‹“ˆ™]ÙY[ˆÜ›Ý\È‹‹‹K›—WK›X\
-
-ÓË‹K	JOO™‹šœÞÊ˜]Ûˆ‹È™]K]\ÝYŽ˜ÙÙÛKIÓßXÛÛXÚÎŠ
-OO‰
-RJKÛ\ÜÓ˜[YN˜›^][\ËXÙ[\ˆØ\LKH›Ý[™YVÌÜH›Ü™\ˆL‹HKLH^VÌLœH˜[œÚ][Û‹XÛÛÜœÈ	ÒOÈ˜›Ü™\‹]˜[œÜ\™[^]Ú]HŽˆ˜›Ü™\‹Z[œ]™ËXØ\™^[]]YY›Ü™YÜ›Ý[™ŸXÝ[N’OÞØ˜XÚÙÜ›Ý[™•N›ÚYÚ[™[Ž–Ù‹šœÞ
-œÜ[ˆ‹ØÛ\ÜÓ˜[YN˜LˆËLˆ›Ý[™YVÌ\H›Ü™\ˆ	ÒOÈ˜›Ü™\‹]Ú]H™Ë]Ú]HŽˆ˜›Ü™\‹XÝ\œ™[ŸXJK—_KÊJK‹šœÞÊœÜ[ˆ‹ØÛ\ÜÓ˜[YNˆ›[X]]È›^][\ËXÙ[\ˆØ\Lˆ^VÌLK\H^[]]YY›Ü™YÜ›Ý[™‹Ú[™[Ž–È”š[™ÈÛXÚÈÙ]È‹‹šœÞ
-\ËÚYˆœXÚÈ‹˜[YN•ÛÚ[™ÙN“ÏO•JÊKÜ[ÛœÎ–ÞÝŽˆœÜ˜È‹X™[ˆ”ÛÝ\˜ÙHŸKÝŽˆ™Ý‹X™[ˆ‘\Ý[˜][ÛˆŸW_JW_JW_JK‹šœÞÊ™]ˆ‹ØÛ\ÜÓ˜[YNˆ›]LˆÜšYØ\LÈÛN™ÜšYXÛÛËLˆ‹Ú[™[Ž–Ù‹šœÞÊ™]ˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[ŽˆÛÛ\]HÝXœÞ\Ý[H0­ÈÜ›Ý\ÈŸJK‹šœÞÊœÝ™È‹ÝšY]Ð›ÞˆŒÌŒÌŒ‹Û\ÜÓ˜[YNˆËY[‹Ú[™[Ž–Ð]‹šœÞ
-œ]‹Ùˆ“HLŒHMMHMMHLŒÌL‹š[ˆ››Û™H‹Ý›ÚÙN‘KœÝËÝ›ÚÙUÚY‹ÜXÚ]N‹_JK‹šœÞ
-^‹ÞNŒÌM‹›ÛÚ^™NŒLš[‘KœÝËÚ[™[Žˆ’KÓÈÝXœÞ\Ý[HŸJK‹šœÞ
-œ]‹Ùˆ“HŒÌLHMMHMMHÌLŒ‹š[ˆ››Û™H‹Ý›ÚÙN‘KœÝ˜ËÝ›ÚÙUÚY‹ÜXÚ]N‹_JK‹šœÞ
-^‹ÞŒŒŽNŒÌM‹›ÛÚ^™NŒLš[‘KœÝ˜ËÚ[™[Žˆ”Ù\šXÙHÝXœÞ\Ý[HŸJK‰‰‰‰Š
-
-OOžØÛÛœÝÓË—OVÓÝ
-ÊKÝ
-
-WNÜ™]\›ˆ‹šœÞ
-›[™H‹ÞN“ÖÌKLN“ÖÌWKŽ–ÌKLŽ–ÌWKÝ›ÚÙN‘K›‹Ý›ÚÙUÚY‘ÌËŒŽŒK‹ÜXÚ]N‘ÌN‹KÛ\ÜÓ˜[YNˆ™›ÝÈŸJ_JJ
-K\œ˜^K™œ›ÛJÛ[™Ýž[ŸK
-ËŠOOžØÛÛœÝÒK	OSÝ
-ŠK^ÊŠKPOOXË	ZOOOH™ÛØ˜[‰‰OOZÜ™]\›ˆ‹šœÞÊ™È‹ØÛ\ÜÓ˜[YNˆš]‹™]K]\ÝYŽ˜Ü›Ý\IÐŸXÛÛXÚÎžXOOš]
-‹XKœÚYÙ^JK‹‹œJ‹šœÞÊ‹‘œ˜YÛY[ØÚ[™[Ž–ÕÕ\\Ø\ÙJ
-KˆÜ›Ý\‹ŠÌK	‰ˆˆ0­ÈÛÝ\˜ÙH‹		‰ˆˆ0­È\Ý[˜][Ûˆ‹‹šœÞ
-˜œˆ‹ßJKÛXÚÎˆÙ]‹OOHœÜ˜ÈÈœÛÝ\˜ÙHŽˆ™\Ý[˜][Ûˆ‹ˆ0­ÈÚYXÛXÚÎˆÙ]\Ý[˜][Ûˆ—_JJKÚ[™[Ž–Ù‹šœÞ
-˜Ú\˜ÛH‹ØÞ’KÞN‰ŽŒLKš[ˆ˜[œÜ\™[ŸJK‹šœÞ
-˜Ú\˜ÛH‹ØÞ’KÞN‰Žž	ÎNKKš[ž	ÑKœ\\ŽŠ
-KÝ›ÚÙNŠ
-KÝ›ÚÙUÚYž	ÌÎŒ_JK
-	
-I‰™‹šœÞ
-^‹Þ“Ý
-‹M
-VÌKN“Ý
-‹M
-VÌWJÌË›ÛÚ^™NŽK^[˜ÚÜŽˆ›ZYH‹›ÛÙZYÚÌš[‘Kš[šË›Û˜[Z[Nˆ’P“H^[Û›È‹Ú[™[ŽžÈ”ÔÈŽˆ‘ÕŸJW_KŠ_JK‹šœÞ
-^‹ÞŒMŒNŒMM^[˜ÚÜŽˆ›ZYH‹›ÛÚ^™NŒLKK›ÛÙZYÚŒš[‘Kš[šËÚ[™[ŽˆÛÛ\]HÜ›Ý\ÈŸJK‹šœÞ
-^‹ÞŒMŒNŒMŽK^[˜ÚÜŽˆ›ZYH‹›ÛÚ^™NŒLš[‘K›]]Ú[™[ŽˆŒŽÔH0­ÈLˆÔH
-\š]™Y
-HŸJK‹šœÞ
-^‹ÞŒMŒNŒNË^[˜ÚÜŽˆ›ZYH‹›ÛÚ^™NŽKKš[‘K›]]Ú[™[Žˆ˜ÛXÚÈÈÚYXÛXÚÈÜ›Ý\ÈŸJW_JW_JK‹šœÞÊ™]ˆ‹ØÚ[™[Ž–Ù‹šœÞÊ‹ØÚ[™[Ž–È”ÛÝ\˜ÙHÜ›Ý\‹ÊÌKˆ
-‹Õ\\Ø\ÙJ
-KŠH0­ÈMˆÝÚ]Ú\È—_JK‹šœÞÊœÝ™È‹ÝšY]Ð›ÞˆŒÌŒÌŒ‹Û\ÜÓ˜[YNˆËY[‹Ú[™[Ž–ÐKÉ‰Š
-
-OOžØÛÛœÝÓË—OVÒŠŠKŠJWKOVLNÜ™]\›ˆ‹šœÞ
-›[™H‹ÞN“ÖÌKLN“ÖÌWKŽ–ÌKLŽ–ÌWKÝ›ÚÙN‘KœÝÝ›ÚÙUÚYŒËÜXÚ]N’OÌN‹Û\ÜÓ˜[YNˆ™›ÝÈŸJ_JJ
-K\œ˜^K™œ›ÛJÛ[™ÝŒMŸK
-ËŠOOžØÛÛœÝÒK	ORŠŠKÕORŠ‹LÍŠK	U‰‰”š[˜ÛY\ÊŠNÜ™]\›ˆ‹šœÞÊ™È‹Ë‹‹œJÝÚ]Ú	ÐŠÌ_NˆHÛÜ\ˆÈ[MHÝ\ˆÝÚ]Ú\ÎÈ[šÜÈÈ›Ù\ÎÈÛÛYHÜÈØ\œžHˆÛØ˜[[šÜØ
-KÚ[™[Ž–Ù‹šœÞ
-›[™H‹ÞN’KLN‰Ž•LŽžÝ›ÚÙN‘K›™]Ý›ÚÙUÚYŒKÜXÚ]N‹M_JK‹šœÞ
-˜Ú\˜ÛH‹ØÞ•ÞNžŽŒËš[Š
-_JK‹šœÞ
-œ™XÝ‹Þ’KNN‰NÚYŒM‹ZYÚŒM‹žŒ‹š[‰ÑKœÝ‘Kš[šËÝ›ÚÙN‰ÑKš[šÎˆ››Û™HŸJW_KŠ_JK‹šœÞ
-^‹ÞŒMŒNŒMM‹^[˜ÚÜŽˆ›ZYH‹›ÛÚ^™NŒLKK›ÛÙZYÚŒš[‘Kš[šËÚ[™[Žˆ˜[]ËX[HŸJK‹šœÞ
-^‹ÞŒMŒNŒMÌK^[˜ÚÜŽˆ›ZYH‹›ÛÚ^™NŒLš[‘K›]]Ú[™[ŽˆŒLŒÝÚ]ÚZ\œÈ0­È[šÜÈXXÚŸJW_JW_JW_JW_JKÚYN™‹šœÞÊ‹‘œ˜YÛY[ØÚ[™[Ž–Ù‹šœÞ
-YKÚÚXÚÙ\Žˆ˜XÙH‹Ú[™[Žˆ•Ú]\[™YŸJK‹šœÞ
-™]ˆ‹È™]K]\ÝYŽˆ›ÙÈ‹Û\ÜÓ˜[YNˆ›Z[‹ZVÌLH›Ý[™YVÌÜH™ËVÈÌMŒŒ˜×HL‹H›Û[[Û›È^VÌLK\HXY[™Ë\™[^Y^VÈÙNMH‹Ú[™[ŽÏO[[Ù‹šœÞÊœÜ[ˆ‹ØÛ\ÜÓ˜[YNˆ^VÈÎŽLØLH‹Ú[™[Ž–ÉÉ™\ÜÈ”Ù[™XÚÙ]‰Ë‹šœÞ
-œÜ[ˆ‹ØÛ\ÜÓ˜[YNˆ›[LH[›[™KX›ØÚÈLÈËLKH[š[X]K\[ÙH™ËVÈÙŒH[YÛ‹[ZYHŸJW_JN—Ë^œÛXÙJ
-K›X\
-
-ËŠOO™‹šœÞÊ™]ˆ‹ØÛ\ÜÓ˜[YNˆ˜[š[X]KZ[ˆ˜YKZ[ˆÛYKZ[‹Yœ›ÛK[YLH\˜][Û‹LÌ‹Ú[™[Ž–Ù‹šœÞ
-œÜ[ˆ‹ØÛ\ÜÓ˜[YNˆ^VÈÙŒH‹Ú[™[Ž”Ýš[™ÊŠÌJKœYÝ\
-‹ŒŠ_JKˆ‹×_KŠJ_JK‹šœÞÊ™]ˆ‹ØÛ\ÜÓ˜[YNˆ›]Lˆ›^][\ËX˜\Ù[[™HØ\Lˆ‹Ú[™[Ž–Ù‹šœÞ
-œÜ[ˆ‹ØÛ\ÜÓ˜[YNˆ™›Û[[Û›È^VÌL\H\\˜Ø\ÙH˜XÚÚ[™Ë]ÚY\ˆ^[]]YY›Ü™YÜ›Ý[™‹Ú[™[ŽˆœÝÚ]Ú]Ë\ÝÚ]ÚÜÈŸJK‹šœÞ
-œÜ[ˆ‹ØÛ\ÜÓ˜[YNˆ›[H^VÌŒH›Û\Ù[ZX›Û‹Ú[™[Ž—ËšÜßJW_JK‹šœÞ
-‹ØÚ[™[Žˆ“[šÈ]™[ÈŸJK‹šœÞ
-X›H‹ØÛ\ÜÓ˜[YNˆœÜXÈ‹Ú[™[Ž™‹šœÞÊ›ÙH‹ØÚ[™[Ž–Ù‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Ž™‹šœÞ
-ØKØÎˆˆÙ™™ˆ‹™Î‘K›™]Ú[™[Žˆ“ŸJ_JK‹šœÞ
-‹ØÚ[™[Ž‰ÐÛÜ\‹ˆ›ÙH8¡¥ÝÚ]ÚˆXXÚØX›HØ\œšY\Èˆ[šÜËÜ][ÈÛÈÚ[™ÛK[[šÈ›ÙHÛÛ›™XÝ[ÛœÈ
-šÜÝˆÜˆ™YÙHˆ[šÜÊK‰ßJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Ž™‹šœÞ
-ØKØÎˆˆÙ™™ˆ‹™Î‘K›KÚ[™[Žˆ“HŸJ_JK‹šœÞ
-‹ØÚ[™[Ž‰ÐÛÜ\‹ˆÝÚ]Ú8¡¥ÝÚ]Ú[œÚYHHM‹\ÝÚ]ÚÜ›Ý\È[[]ËX[ˆØX›\È
-[šÜÊH\ˆÝÚ]ÚZ\ˆ
-™Ü›Ý\ˆÜˆ›ØØ[ˆ[šÜÊK‰ßJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Ž™‹šœÞ
-ØKØÎˆˆÙ™™ˆ‹™Î‘K›‹Ú[™[Žˆ“ˆŸJ_JK‹šœÞ
-‹ØÚ[™[Ž‰ÓÜXØ[ˆÜ›Ý\8¡¥Ü›Ý\[™™]ÙY[ˆHÛÛ\]KKÓË[™Ù\šXÙHÝXœÞ\Ý[\ËˆXXÚØX›HØ\œšY\Èˆ[šÜÈ\ˆ\™XÝ[Ûˆ
-™ÛØ˜[ˆ[šÜÊK‰ßJW_JW_J_JK‹šœÞ
-‹ØÚ[™[Žˆ•ÚH˜YÛÛ™›HŸJK‹šœÞ
-œ‹ØÚ[™[Žˆ‘[œÙK[™^[œÚ]™HÛÜ\ˆÛÛ›™XÝÈÝÚ]Ú\ÈÚ][ˆHÜ›Ý\È™]Ù\ˆÛ™ÈÜXØ[ØX›\ÈÛÛ›™XÝÜ›Ý\ËˆHYÙH\ØÜšX™\ÈHËZÜ˜YÛÛ™›HÜÛÙÞK[\Ý˜]Y\™H\ÈØØ[8¡¤ˆÛØ˜[8¡¤ˆØØ[ÝÚ]Ú]Ë\ÝÚ]ÚÜËˆŸJK‹šœÞÊ‹ØÚ[™[Ž–È‘Ü›Ý\È‹‹šœÞ
-‹ßJW_JK‹šœÞ
-X›H‹ØÛ\ÜÓ˜[YNˆœÜXÈ‹Ú[™[Ž™‹šœÞÊ›ÙH‹ØÚ[™[Ž–Ù‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ‘ÔHØXš[™]ŸJK‹šœÞ
-‹ØÚ[™[ŽˆŒˆÜ›Ý\È
-ÌˆÝÚ]Ú›Y\ÊHŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[ŽˆÔHØXš[™]ŸJK‹šœÞ
-‹ØÚ[™[ŽˆŒHÜ›Ý\
-MˆÝÚ]Ú›Y\ÊHŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ‘ÔHØXš[™]ÈŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽˆŒKÎLˆ0íÈLŽ›Ù\ÈHM8¡¤ˆŽÜ›Ý\ÈŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[ŽˆÔHØXš[™]ÈŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽˆŒËÌˆ0íÈMˆ›Ù\ÈHLˆ8¡¤ˆLˆÜ›Ý\ÈŸJW_JW_J_JK‹šœÞ
-KØÚ[™[Žˆ•Hš[™È[™›Ý]H\™HØÚ[X]XËˆ‘T”ÐÉÜÈYÙHÙ\È›ÝX›\ÚÚXÚÝÚ]Ú\ÈÝÛˆXXÚÛØ˜[[šËH^XÝ[\‹YÜ›Ý\Ú\š[™Ë›Ý][™ÈÛXÞKÜˆKÓÈ[™Ù\šXÙHÜ›Ý\ÛÝ[ËˆŸJW_J_J_Y[˜Ý[ÛˆXJÞšKNœËÎœ‹›Ëš[˜ËÝ›ÚÙN™X™[šÝXŽžKžJ^Ü™]\›ˆ‹šœÞÊ™È‹Ë‹‹žÜJ
-NžßKÚ[™[Ž–Ù‹šœÞ
-œ™XÝ‹ÞšKNœËÚYœ‹ZYÚ›ËžŒËš[˜ËÝ›ÚÙN™Ý›ÚÙUÚYŒK_JK‹šœÞ
-^‹ÞšJÜ‹Ì‹NœÊÛËÌŠÊOËLÎ
-K^[˜ÚÜŽˆ›ZYH‹›ÛÚ^™NŒL‹›ÛÙZYÚŒš[‘Kš[šËÚ[™[ŽšJKI‰™‹šœÞ
-^‹ÞšJÜ‹Ì‹NœÊÛËÌŠÌL‹^[˜ÚÜŽˆ›ZYH‹›ÛÚ^™NŒLš[‘K›]]Ú[™[Žž_JW_J_Y[˜Ý[ÛˆœÊÞNšKLNœËŽœ‹LŽ›ËÛÛ˜ËÎ™L‹›šJ^Ü™]\›ˆ‹šœÞÊ‹‘œ˜YÛY[ØÚ[™[Ž–Ù‹šœÞ
-›[™H‹ÞNšKLNœËŽœ‹LŽ›ËÝ›ÚÙN˜ËÝ›ÚÙUÚY™Û\ÜÓ˜[YNˆ™›ÝÈŸJK	‰™‹šœÞ
-^‹ÞŠJÜŠKÌŠÍNŠÊÛÊKÌ‹LË›ÛÚ^™NŽKKš[˜ËÚ[™[ŽšJW_J_Y[˜Ý[ÛˆPJ
-^ØÛÛœÝOVÍŒŒÍKÏLMÌZK›X\
-ÏO–ØÊÍLÊÍWJKÏV×NÙ›ÜŠ]ÏLØÏØÊÊÊY›ÜŠ]XÊÌNÙÙ
-ÊÊ[Ëœ\Ú
-ØËJNÜ™]\›ˆ‹šœÞÊ‹‘œ˜YÛY[ØÚ[™[Ž–Ù‹šœÞ
-^‹ÞŒNŒM‹›ÛÚ^™NŒLË›ÛÙZYÚŒš[‘Kš[šËÚ[™[Žˆ‘ÔKXXØÙ[\˜]Y›ÙHŸJK‹šœÞ
-XKÞŒŒNÎŒMŒš[‘K˜XÚËÝ›ÚÙN‘K›]]X™[ˆ‘0­ÈMˆÐˆ‹ÝXŽˆŒŒŽÐ‹ÜÈ‹ˆÔHY[[ÜžNˆMˆÐˆŒŽÐ‹ÜÈŸJK‹šœÞ
-œËÞNŒMŒLNÌŽŒŒÌLŽÌÛÛ‘K›]]ÎŒßJK‹šœÞ
-XKÞŒŒÌNŒÍKÎŒNÌš[‘K˜ÜTËÝ›ÚÙN‘K˜ÜKX™[ˆSQTPÈÍÍŒÈ‹ÝXŽˆÛÜ™\È0­ÈZ[[ˆ‹ˆŒpåÈSQTPÈÍÍŒÈ
-Z[[ŠKÛÜ™\ÈŸJKË›X\
-
-ØËJOOžØÛÛœÝ\–Ø×KO\–ÙKM
-ÊXÊJŒŒŽÜ™]\›ˆ‹šœÞ
-œ]‹Ù˜H	ÚÌ_H	ÚÌWJÍ_HH	ÊÌJÞVÌJKÌŸH	ÚÌWJÍJÞH	ÞVÌ_H	ÞVÌWJÍ_Xš[ˆ››Û™H‹Ý›ÚÙN‘K™ÜKÝ›ÚÙUÚYŒ‹Û\ÜÓ˜[YNˆ™›ÝÈ]‹‹‹œJ‹šœÞÊ‹‘œ˜YÛY[ØÚ[™[Ž–È“•“[šÈÈ™]ÙY[ˆÔH‹ÊÌKˆ[™ÔH‹
-ÌKŽˆ[šÜÈ0åÈHÐ‹ÜÈ\ˆ\™XÝ[ÛˆHLÐ‹ÜÈ\ˆ\™XÝ[Ûˆ‹‹šœÞ
-šH‹ØÚ[™[ŽˆŠ\š]™Y
-HŸJW_JJ_K	ØßIÙX
-_JKK›X\
-
-Ë
-OO™‹šœÞÊ™È‹ØÚ[™[Ž–Ù‹šœÞ
-œËÞNŒÌŒLNŒLKŽ˜ÊÍLLŽœËÛÛ‘K˜ÜKÎŒK‹›™OOLÈ”ÒYHŒŽ›ÚYJK‹šœÞ
-XKÞ˜ËNœËÎŒLŽLš[‘K™ÜTËÝ›ÚÙN‘K™ÜKX™[˜LLÉÙ
-Ì_XÝXŽˆÜˆÐˆ“H‹™‹šœÞÊ‹‘œ˜YÛY[ØÚ[™[Ž–È“•’QPHLL‹‹šœÞ
-˜œˆ‹ßJKÐˆ“LŽˆKMMHÐ‹ÜÈ‹‹šœÞ
-˜œˆ‹ßJKŽÐˆ“L™Nˆ‹ÎHÐ‹ÜÈ‹‹šœÞ
-˜œˆ‹ßJK‘”KÈˆ0­È”[œÛÜˆNKHˆ—_J_JW_K
-JK‹šœÞ
-^‹ÞŒÌŒNœÊÌMK^[˜ÚÜŽˆ›ZYH‹›ÛÚ^™NŒLKš[‘K™ÜKÚ[™[Žˆ“•“[šÈÎˆ]™\žHÔHZ\ˆ\™XÝHÛÛ›™XÝY0­È[šÜÈ0åÈHÐ‹ÜËÙ\™XÝ[ÛˆŸJKÌK‹×K›X\
-ÏOžØÛÛœÝM
-ØÊÜ™]\›ˆ‹šœÞÊ™È‹ØÚ[™[Ž–Ù‹šœÞ
-œËÞNLLNŒŽ™
-ÌŒLŽŒÍLÛÛ‘K›™]ÎŒKŒŸJK‹šœÞ
-XKÞ™NŒÍLÎ‹ŒÍš[‘K›™]ËÝ›ÚÙN‘K›™]X™[ˆ“’PÈ‹ÝXŽˆŒHÐ‹ÜÈ‹™‹šœÞÊ‹‘œ˜YÛY[ØÚ[™[Ž–È’HÛ[™ÜÚÝLH
-Ø\ÜÚ[šJH’PÈ‹‹šœÞ
-˜œˆ‹ßJKŒŒØ‹ÜÈHHÐ‹ÜÈ0­ÈÒYHŒÈ›ÙH—_J_JW_KÊ_JK‹šœÞ
-^‹ÞŒÌNŒÍÌ‹^[˜ÚÜŽˆ™[™‹›ÛÚ^™NŒLKš[‘K›™]Ú[™[Žˆ’PÜÈ8¡¤ˆLÐ‹ÜÈ[š™XÝ[Ûˆ
-\š]™Y
-HŸJW_J_Y[˜Ý[ÛˆJ
-^Ü™]\›ˆ‹šœÞÊ‹‘œ˜YÛY[ØÚ[™[Ž–Ù‹šœÞ
-^‹ÞŒNŒM‹›ÛÚ^™NŒLË›ÛÙZYÚŒš[‘Kš[šËÚ[™[ŽˆÔK[Û›H›ÙNˆˆÛØÚÙ]Ë•SPHÛXZ[œÈ\ˆÛØÚÙ]
-”ÏM
-HŸJKÌWK›X\
-OOžØÛÛœÝÏLÌ
-ÚJŒÌLÜ™]\›ˆ‹šœÞÊ™È‹ØÚ[™[Ž–Ù‹šœÞ
-XKÞœËNÎŒÌLš[‘K˜XÚËÝ›ÚÙN‘K›]]X™[˜0­ÈÛØÚÙ]	ÚJÌ_XÝXŽˆŒŒŽÐ‹ÜÈ\ˆÛØÚÙ]‹ˆLLˆÐˆ[ˆÝ[ÈŒŽÐ‹ÜÈY[[ÜžH˜[™ÚY\ˆÔHŸJK‹šœÞ
-œËÞNœÊÌLÍKLNŽLŽœÊÌLÍKLŽŒLŒÛÛ‘K›]]ÎŒßJK‹šœÞ
-œ™XÝ‹ÞœËNŒLŒÚYŒÌZYÚŒNLžš[‘K˜ÜTËÝ›ÚÙN‘K˜ÜKÝ›ÚÙUÚYŒKŽJK‹šœÞÊ^‹ÞœÊÌLÍKNŒM^[˜ÚÜŽˆ›ZYH‹›ÛÚ^™NŒL‹›ÛÙZYÚŒš[‘Kš[šËÚ[™[Ž–È‘TPÈÍÍŒÈ0­ÈÛØÚÙ]‹JÌKˆ0­ÈÛÜ™\È—_JKÌK‹×K›X\
-OžØÛÛœÝÏ\ÊÌLŠÜ‰LŠŒLŽÏLMLŠÓX]™›ÛÜŠ‹ÌŠJÍŽÜ™]\›ˆ‹šœÞÊ™È‹ØÛ\ÜÓ˜[YNˆš]‹‹‹œJ‹šœÞÊ‹‘œ˜YÛY[ØÚ[™[Ž–È“•SPHÛXZ[ˆ‹J
-Ü‹ŽˆMˆÛÜ™\È
-\š]™Yˆ0íÈ
-H‹‹šœÞ
-˜œˆ‹ßJK’ÙY\[™ÈH›ØÙ\ÜÉÜÈY[[ÜžHØØ[È]È•SPHÛXZ[ˆ™YXÙ\ÈXØÙ\ÜÈ][˜ÞKˆ—_JJKÚ[™[Ž–Ù‹šœÞ
-œ™XÝ‹Þ›ËN˜ËÚYŒLNZYÚŽžŒ‹š[‘Kœ\\‹Ý›ÚÙN‘K˜ÜKÝ›ÚÙQ\Ú\œ˜^NˆÈŸJK‹šœÞÊ^‹Þ›ÊÍNKN˜ÊÌLË^[˜ÚÜŽˆ›ZYH‹›ÛÚ^™NŽKKš[‘K˜ÜK›Û˜[Z[Nˆ’P“H^[Û›È‹Ú[™[Ž–È“•SPH‹J
-Ü—_JK\œ˜^K™œ›ÛJÛ[™ÝŒMŸK
-
-OO™‹šœÞ
-œ™XÝ‹Þ›ÊÎ
-Ú	N
-ŒLËKN˜ÊÌŒ
-ÓX]™›ÛÜŠÎ
-JŒŒ‹ÚYŒLZYÚŒM‹žŒKš[‘K˜ÜKÜXÚ]N‹_K
-JW_KŠ_JW_KJ_JK‹šœÞ
-›[™H‹ÞNŒÌLNŒŒMKŽŒÍLŽŒŒMKÝ›ÚÙN‘K˜ÜKÝ›ÚÙUÚYJK‹šœÞ
-^‹ÞŒÌŒNŒŒK^[˜ÚÜŽˆ›ZYH‹›ÛÚ^™NŽKKš[‘K˜ÜKÚ[™[Žˆš[\‹\ÛØÚÙ]ŸJK‹šœÞ
-œËÞNŒÌŒLNŒÌLŽŒÌŒLŽŒÍKÛÛ‘K›™]JK‹šœÞ
-XKÞŒLNŒÍKÎŒMš[‘K›™]ËÝ›ÚÙN‘K›™]X™[ˆŒpåÈÛ[™ÜÚÝ’PÈ‹ÝXŽˆŒHÐ‹ÜÈ0­ÈÒYHŒ‹ˆ’HÛ[™ÜÚÝLH’PËŒØ‹ÜÈ
-HÐ‹ÜÊKÒYHŒŸJW_J_XÛÛœÝPOVÖÈ‘”‹K×KÈ‘”Ìˆ‹NKWKÈ‘”[œÛÜˆ‹NKWKÈ•ŒÌˆ[œÛÜˆ‹MMKŽWKÈ‘”Mˆ[œÛÜˆ‹ÌLKŽWWNÙ[˜Ý[ÛˆPJÝ\NšKÙ]\NœßJ^Ü™]\›ˆ‹šœÞ
-œËÛXZ[Ž™‹šœÞÊ‹‘œ˜YÛY[ØÚ[™[Ž–Ù‹šœÞÊ™]ˆ‹ØÛ\ÜÓ˜[YNˆ›X‹Lˆ›^›^]Ü˜\][\ËXÙ[\ˆØ\Lˆ‹Ú[™[Ž–Ù‹šœÞ
-\ËÚYˆ››ÙK]\H‹˜[YNšKÛÚ[™ÙNœËÜ[ÛœÎ–ÞÝŽˆ™ÜH‹X™[ˆ‘ÔH›ÙH‹ÛÛÜŽ‘K™Ü_KÝŽˆ˜ÜH‹X™[ˆÔH›ÙH‹ÛÛÜŽ‘K˜Ü_W_JK‹šœÞ
-œÜ[ˆ‹ØÛ\ÜÓ˜[YNˆ^VÌLœH^[]]YY›Ü™YÜ›Ý[™‹Ú[™[Žˆ’Ý™\ˆÛÛ\Û™[ÎÈ[š[X]Y[™\ÈÚÝÈ]H]ËˆŸJW_JK‹šœÞ
-™]ˆ‹ØÛ\ÜÓ˜[YNˆ›Ý™\™›ÝË^X]]È‹Ú[™[Ž™‹šœÞ
-‹Û[ÙNˆØZ]‹Ú[™[Ž™‹šœÞ
-œ‹œÝ™ËÝšY]Ð›ÞˆŒ‹Û\ÜÓ˜[YNˆ›Z[‹]ËVÍLŒH‹[š]X[žÛÜXÚ]NŒNŸK[š[X]NžÛÜXÚ]NŒKNŒK^]žÛÜXÚ]NŒN‹MŸK˜[œÚ][ÛŽžÙ\˜][ÛŽ‹ŒŸKÚ[™[ŽšOOOH™ÜHÙ‹šœÞ
-PKßJN™‹šœÞ
-KßJ_KJ_J_JW_JKÚYNšOOOH™ÜHÙ‹šœÞÊ‹‘œ˜YÛY[ØÚ[™[Ž–Ù‹šœÞ
-YKÚÚXÚÙ\ŽˆŒÈ›ÙH‹Ú[™[Žˆ‘ÔH›ÙHŸJK‹šœÞ
-X›H‹ØÛ\ÜÓ˜[YNˆœÜXÈ‹Ú[™[Ž™‹šœÞÊ›ÙH‹ØÚ[™[Ž–Ù‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[ŽˆÔHŸJK‹šœÞ
-‹ØÚ[™[ŽˆŒpåÈSQTPÈÍÍŒËÛÜ™\ÈŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ‘Ô\ÈŸJK‹šœÞ
-‹ØÚ[™[Žˆ0åÈ•’QPHLL
-ÐˆÜˆÐŠHŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[ŽˆÔHY[[ÜžHŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽˆŒMˆÐˆ0­ÈŒŽÐ‹ÜÈŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ‘ÔHY[[ÜžH˜[™ÚYŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽˆŒKMMHÐ‹ÜÈ
-ÐŠH0­È‹ÎHÐ‹ÜÈ
-ÐŠH\ˆÔHŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ‘Ôx $ÐÔHÈ’Pø $ÐÔHŸJK‹šœÞ
-‹ØÚ[™[Žˆ”ÒYHŒŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ‘Ôx $ÑÔHŸJK‹šœÞ
-‹ØÚ[™[Žˆ•“[šÈÈ[šÜÈ\ˆZ\ˆ0­ÈHÐ‹ÜËÙ\™XÝ[ÛˆXXÚŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ“™]ÛÜšÈŸJK‹šœÞ
-‹ØÚ[™[Žˆ0åÈÛ[™ÜÚÝLH’PÜÈ0­ÈHÐ‹ÜÈXXÚŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞÊ‹ØÚ[™[Ž–È’[š™XÝ[Ûˆ‹‹šœÞ
-‹ßJW_JK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[Žˆ0åÈHÐ‹ÜÈHLÐ‹ÜÈŸJW_JW_J_JK‹šœÞ
-‹ØÚ[™[Žˆ”\‹QÔHXZÈ›ÝYÚ]
-“ÔÊHŸJK‹šœÞÊœÝ™È‹ÝšY]Ð›ÞˆŒÌM‹Û\ÜÓ˜[YNˆËY[‹Ú[™[Ž–ÑPK›X\
-
-Ü‹×KÊOO™‹šœÞÊ™È‹ØÚ[™[Ž–Ù‹šœÞ
-^‹ÞŒNŒŒ
-ØÊŒË›ÛÚ^™NŒLKš[‘K›]]Ú[™[ŽœŸJK‹šœÞ
-œ™XÝ‹ÞŽNŽ
-ØÊŒËÚYŒNZYÚŒM‹š[‘K˜XÚßJK‹šœÞ
-œ™XÝ‹ÞŽNŽ
-ØÊŒËÚYŒN
-›ËÌÌLKŽKZYÚŒM‹š[‘K™ÜKÝ[NžÝ˜[œÙ›Ü›P›Þˆ™š[X›Þ‹˜[œÙ›Ü›SÜšYÚ[Žˆ›Y‹[š[X][ÛŽ˜Ü›ÝÈŽÈÝXšXËX™^šY\ŠŒ‹ËŒ‹JH	ØÊ‹ŒŸ\È›Ý_JK‹šœÞ
-^‹ÞŽ
-ÌN
-›ËÌÌLKŽKNŒŒ
-ØÊŒË›ÛÚ^™NŒLK›ÛÙZYÚŒš[‘Kš[šË›Û˜[Z[Nˆ’P“H^[Û›È‹Ú[™[Ž›ßJW_KŠJK‹šœÞ
-œÝ[H‹ØÚ[™[ŽˆÙ^Yœ˜[Y\ÈÜ›ÝÞÙœ›Û^Ý˜[œÙ›Ü›NœØØ[V
-
-_]ÞÝ˜[œÙ›Ü›NœØØ[V
-J__HŸJW_JK‹šœÞ
-KØÚ[™[Žˆ•H˜[™ÚYY\˜\˜ÚH\ÈHÙ^HÚ[ˆ“H[œÚYHHÔH\È˜\ˆ˜\Ý\ˆ[ˆ•“[šÈ™]ÙY[ˆÔ\ËÚXÚ\È˜\Ý\ˆ[ˆHÚ[™ÛH™]ÛÜšÈ’PËˆ]HXÙ[Y[Ù[ˆ]\›Z[™\È\XØ][Ûˆ\™›Ü›X[˜ÙKˆŸJW_JN™‹šœÞÊ‹‘œ˜YÛY[ØÚ[™[Ž–Ù‹šœÞ
-YKÚÚXÚÙ\ŽˆŒÈ›ÙH‹Ú[™[ŽˆÔK[Û›H›ÙHŸJK‹šœÞ
-X›H‹ØÛ\ÜÓ˜[YNˆœÜXÈ‹Ú[™[Ž™‹šœÞÊ›ÙH‹ØÚ[™[Ž–Ù‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[ŽˆÔ\ÈŸJK‹šœÞ
-‹ØÚ[™[ŽˆŒ°åÈSQTPÈÍÍŒÈ
-Z[[ŠHŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[ŽˆÛÜ™\ÈŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[Žˆ\ˆÔH0­ÈLŽ\ˆ›ÙHŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ“Y[[ÜžHŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽˆLLˆÐˆÝ[0­ÈŒŽÐ‹ÜÈ\ˆÔHŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ“•SPHŸJK‹šœÞ
-‹ØÚ[™[ŽˆÛXZ[œÈ\ˆÛØÚÙ]
-”ÏM
-HŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ•™XÝÜˆTÐHŸJK‹šœÞ
-‹ØÚ[™[ŽˆU–ˆŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ”XZÈŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽˆŒÎKŒˆÑ“ÔËØÛÜ™H0­È‹LH“ÔËÜÛØÚÙ]ŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ“™]ÛÜšÈŸJK‹šœÞ
-‹ØÚ[™[ŽˆŒpåÈÛ[™ÜÚÝLH’PÈ0­ÈHÐ‹ÜÈŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞÊ‹ØÚ[™[Ž–È’[š™XÝ[Ûˆ‹‹šœÞ
-‹ßJW_JK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽˆŒH0åÈHÐ‹ÜÈHHÐ‹ÜÈŸJW_JW_J_JK‹šœÞ
-‹ØÚ[™[Žˆ•ÚH•SPHX]\œÈŸJK‹šœÞ
-œ‹ØÚ[™[Žˆ•Ú]”ÏMXXÚÛØÚÙ]\X\œÈ\È›Ý\ˆY[[ÜžHÛXZ[œËˆš[™[™ÈTH˜[šÜÈÜˆ™XYÈ™X\ˆZ\ˆY[[ÜžH\ÝX[H[\›Ý™\È˜[™ÚY[™][˜ÞH›ÜˆY[[ÜžKZ[[œÚ]™HÛÙ\ËˆŸJK‹šœÞ
-KØÚ[™[Žˆ’[\‹\ÛØÚÙ][šÈ˜[™ÚY\È›ÝÝ]YÛˆH‘T”ÐÈYÙKÛÈ]\ÈÚÝÛˆÚ]Ý]H˜[YKˆŸJW_J_J_Y[˜Ý[ÛˆJ
-^Ü™]\›ˆ‹šœÞ
-œËÛXZ[Ž™‹šœÞÊ‹‘œ˜YÛY[ØÚ[™[Ž–Ù‹šœÞ
-YKÚÚXÚÙ\ŽˆŒHÈÝÜ˜YÙH‹Ú[™[Žˆ”\›]]\ˆØÜ˜]Úš[HÞ\Ý[HŸJK‹šœÞ
-™]ˆ‹ØÛ\ÜÓ˜[YNˆ›Ý™\™›ÝË^X]]È‹Ú[™[Ž™‹šœÞÊœÝ™È‹ÝšY]Ð›ÞˆŒÌÌ‹Û\ÜÓ˜[YNˆ›Z[‹]ËVÍLŒH‹Ú[™[Ž–Ù‹šœÞÊ™È‹Ë‹‹œJ‘ÔH[™ÔHÛÛ\]H›Ù\ÈŠKÚ[™[Ž–Ù‹šœÞ
-œ™XÝ‹ÞŒLNŒÌÚYŒMLZYÚŒLLžŒËš[‘K™ÜTËÝ›ÚÙN‘K™ÜKÝ›ÚÙUÚYŒK_JK‹šœÞ
-œ™XÝ‹ÞŒLNŽKÚYŒMLZYÚMKžŒš[‘K˜ÜTßJK‹šœÞ
-œ™XÝ‹ÞŒLNŒÌÚYŒMLZYÚŒLLžŒËš[ˆ››Û™H‹Ý›ÚÙN‘Kš[šËÝ›ÚÙUÚYŒKÜXÚ]N‹ŒßJK‹šœÞ
-^‹ÞŽKNŒ‹^[˜ÚÜŽˆ›ZYH‹›ÛÚ^™NŒL‹›ÛÙZYÚŒš[‘Kš[šËÚ[™[ŽˆÛÛ\]HÝXœÞ\Ý[HŸJK‹šœÞ
-^‹ÞŽKNŒL^[˜ÚÜŽˆ›ZYH‹›ÛÚ^™NŒLš[‘K›]]Ú[™[Žˆ‘ÔH
-ÈÔH›Ù\ÈŸJW_JK‹šœÞ
-œ™XÝ‹ÞŒLNŒMÌÚYŒMLZYÚŒžŒËš[‘KœÝ˜ÔËÝ›ÚÙN‘KœÝ˜ËÝ›ÚÙUÚYŒK_JK‹šœÞ
-^‹ÞŽKNŒŒ^[˜ÚÜŽˆ›ZYH‹›ÛÚ^™NŒL‹›ÛÙZYÚŒš[‘Kš[šËÚ[™[Žˆ”Ù\šXÙHÝXœÞ\Ý[HŸJK‹šœÞ
-›[™H‹ÞNŒMŒLNŽKŽŒLLŽŒMÝ›ÚÙN‘K›‹Ý›ÚÙUÚYŒËÛ\ÜÓ˜[YNˆ™›ÝÈŸJK‹šœÞ
-^‹ÞŒNNŒL›ÛÚ^™NŽKKš[‘K›‹Ú[™[Žˆ“ˆÜXØ[ŸJK‹šœÞ
-›[™H‹ÞNŒMŒLNŒŒŽŒLLŽŒMŒÝ›ÚÙN‘K›‹Ý›ÚÙUÚYŒ‹Û\ÜÓ˜[YNˆ™›ÝÈŸJK‹šœÞ
-œ™XÝ‹ÞŒLNŒLLÚYŒLLZYÚÌžŒËš[‘K›”ËÝ›ÚÙN‘K›‹Ý›ÚÙUÚYŒK_JK‹šœÞ
-^‹ÞŒÌKNŒM‹^[˜ÚÜŽˆ›ZYH‹›ÛÚ^™NŒL‹›ÛÙZYÚŒš[‘Kš[šËÚ[™[Žˆ”Û[™ÜÚÝŸJK‹šœÞ
-^‹ÞŒÌKNŒMMË^[˜ÚÜŽˆ›ZYH‹›ÛÚ^™NŒLš[‘K›]]Ú[™[Žˆ™˜YÛÛ™›H˜XœšXÈŸJK‹šœÞ
-›[™H‹ÞNŒÍŒLNŒLÌŽÌLŽŽÝ›ÚÙN‘KœÝËÝ›ÚÙUÚYŒËÛ\ÜÓ˜[YNˆ™›ÝÈŸJK‹šœÞ
-›[™H‹ÞNŒÍŒLNŒMŒŽÌLŽŒŒŒÝ›ÚÙN‘KœÝËÝ›ÚÙUÚYŒËÛ\ÜÓ˜[YNˆ™›ÝÈŸJK‹šœÞÊ™È‹ØÛ\ÜÓ˜[YNˆš]‹‹‹œJ“Y]Y]HÙ\™\œÈ[™Hš[HÜ[œËÜ™X]\ËÝ]Ë[™\™XÝÜžHÜ\˜][ÛœÈŠKÚ[™[Ž–Ù‹šœÞ
-œ™XÝ‹ÞÌNÚYŒŒZYÚŽžŒËš[‘KœÝÔËÝ›ÚÙN‘KœÝËÝ›ÚÙUÚYŒK_JK‹šœÞ
-^‹ÞLÌNN^[˜ÚÜŽˆ›ZYH‹›ÛÚ^™NŒL‹›ÛÙZYÚŒš[‘Kš[šËÚ[™[ŽˆŒMˆY]Y]HÙ\™\œÈ
-QÊHŸJK\œ˜^K™œ›ÛJÛ[™ÝŒMŸK
-KÊOO™‹šœÞ
-œ™XÝ‹ÞŠÜÊŒLKKNÌ‹ÚYŽZYÚŒÌžŒKš[‘KœÝËÜXÚ]N‹ŽKÊJW_JK‹šœÞÊ™È‹ØÛ\ÜÓ˜[YNˆš]‹‹‹œJŒÍÌÔÔÜÈÙ\™Hš[H]H[ˆ\˜[[0­ÈËŽ‹ÜÈYÙÜ™YØ]H™XY0­È‹ˆ‹ÜÈÜš]HŠKÚ[™[Ž–Ù‹šœÞ
-œ™XÝ‹ÞÌNŒMLÚYŒŒZYÚŒLÌžŒËš[‘KœÝÔËÝ›ÚÙN‘KœÝËÝ›ÚÙUÚYŒK_JK‹šœÞ
-^‹ÞLÌNŒMŽ^[˜ÚÜŽˆ›ZYH‹›ÛÚ^™NŒL‹›ÛÙZYÚŒš[‘Kš[šËÚ[™[ŽˆŒÍÌØš™XÝÝÜ˜YÙHÙ\™\œÈ
-ÔÔÊHŸJK\œ˜^K™œ›ÛJÛ[™ÝŒÍÌK
-KÊOO™‹šœÞ
-œ™XÝ‹Þ
-ÜÉLÍÊKNŒMÎ
-ÓX]™›ÛÜŠËÌÍÊJŽKÚYŒËKZYÚËš[‘KœÝËÜXÚ]N‹ÌŸKÊJW_JK‹šœÞ
-^‹ÞLÌNŒÌ^[˜ÚÜŽˆ›ZYH‹›ÛÚ^™NŒLKK›ÛÙZYÚŒš[‘KœÝËÚ[™[Žˆˆ[Y›\Ú0­ÈHSÔÈ
-ÚPˆ˜[™ÛJHŸJKÖÈ”™XY‹ËŽKÈ•Üš]H‹‹—WK›X\
-
-ÚK×KŠOO™‹šœÞÊ™È‹ØÚ[™[Ž–Ù‹šœÞ
-^‹ÞŒLNŒÌ
-ÜŠŒŒ‹›ÛÚ^™NŒLKš[‘K›]]Ú[™[Žš_JK‹šœÞ
-œ™XÝ‹ÞLNŒNJÜŠŒŒ‹ÚYŒÌZYÚŒMKš[‘K˜XÚßJK‹šœÞ
-œ™XÝ‹ÞLNŒNJÜŠŒŒ‹ÚYŒÌ
-œËÎZYÚŒMKš[‘KœÝËÝ[NžÝ˜[œÙ›Ü›P›Þˆ™š[X›Þ‹˜[œÙ›Ü›SÜšYÚ[Žˆ›Y‹[š[X][ÛŽ˜Ü›ÝÈŽ\ÈÝXšXËX™^šY\ŠŒ‹ËŒ‹JH	ÜŠ‹Œ_\È›Ý_JK‹šœÞÊ^‹ÞMŠÌÌ
-œËÎNŒÌJÜŠŒŒ‹›ÛÚ^™NŒLK›ÛÙZYÚŒš[‘Kš[šË›Û˜[Z[Nˆ’P“H^[Û›È‹Ú[™[Ž–ÜËˆ‹ÜÈ—_JW_KJJK‹šœÞ
-œÝ[H‹ØÚ[™[ŽˆÙ^Yœ˜[Y\ÈÜ›ÝÞÙœ›Û^Ý˜[œÙ›Ü›NœØØ[V
-
-_]ÞÝ˜[œÙ›Ü›NœØØ[V
-J__HŸJW_J_JW_JKÚYN™‹šœÞÊ‹‘œ˜YÛY[ØÚ[™[Ž–Ù‹šœÞÊX›H‹ØÛ\ÜÓ˜[YNˆœÜXÈ‹Ú[™[Ž–Ù‹šœÞ
-XY‹ØÚ[™[Ž™‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ“Y]šXÈŸJK‹šœÞ
-‹ØÚ[™[Žˆ•˜[YHŸJW_J_JK‹šœÞÊ›ÙH‹ØÚ[™[Ž–Ù‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ“YYXHŸJK‹šœÞ
-‹ØÚ[™[Žˆ[Y›\ÚŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[ŽˆØ\XÚ]HŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽˆˆŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[ŽˆYÙÜ™YØ]H™XYŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽˆËŽ‹ÜÈŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[ŽˆYÙÜ™YØ]HÜš]HŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[Žˆ‹ˆ‹ÜÈŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ”˜[™ÛHKÓÈŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽˆZ[[ÛˆSÔÈ
-ÚPŠHŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ“Y]Y]HÙ\™\œÈ
-QÊHŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽˆŒMˆŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞ
-‹ØÚ[™[Žˆ“Øš™XÝÝÜ˜YÙHÙ\™\œÈ
-ÔÔÊHŸJK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[ŽˆŒÍÌŸJW_JK‹šœÞÊˆ‹ØÚ[™[Ž–Ù‹šœÞÊ‹ØÚ[™[Ž–È]™È™XY\ˆÔÔÈ‹‹šœÞ
-‹ßJW_JK‹šœÞ
-‹ØÛ\ÜÓ˜[YNˆ›[H‹Ú[™[Žˆ¸¢bŒHÐ‹ÜÈŸJW_JW_JW_JK‹šœÞ
-‹ØÚ[™[Žˆ’ÝÈÈ™XY]ŸJK‹šœÞÊœ‹ØÚ[™[Ž–Ù‹šœÞ
-˜ˆ‹ØÚ[™[Žˆ“Y]Y]HÙ\™\œÈŸJKˆ[™H˜[Y\ÜXÙHÛÜšÈÝXÚ\ÈÜ[š[™Èš[\È[™\Ý[™È\™XÝÜšY\Ëˆ‹‹šœÞ
-˜ˆ‹ØÚ[™[Žˆ“ÔÔÜÈŸJKˆ[Ý™Hš[H]Kˆ\™ÙH\˜[[™XYÈ[™Üš]\È\™HÜ™XYXÜ›ÜÜÈX[žHÔÔÜÎÈÛÜšÛØYÈÛZ[˜]YžHZ[[ÛœÈÙˆÛX[š[\ÈÝ™\ÜÈY]Y]H[œÝXYˆ—_JK‹šœÞ
-œ‹ØÚ[™[Žˆ•H\˜Ú]XÝ\™HYÙHØ^\ÈˆØX›\È[ÛÈÛÛ›™XÝHÛÛ\]KKÓË[™Ù\šXÙHÝXœÞ\Ý[\ÎÈ\ÈXYÜ˜[HÚÝÜÈ]™[][ÛœÚ\ØÚ[X]XØ[KˆŸJK‹šœÞ
-KØÚ[™[Žˆ”›ÝYÚ\š]™YÛÛ\\š\ÛÛŽˆËŽ‹ÜÈ0íÈÍÌÔÔÜÈ8¢bŒHÐ‹ÜÈ\ˆÔÔÈÛˆ]™\˜YÙKˆ]\È[ˆYÙÜ™YØ]H]™\˜YÙK›ÝHX›\ÚY\‹\Ù\™\ˆ[Z]ˆŸJW_J_J_XÛÛœÝÐOVÞÚYˆ›Ý™\šY]È‹X™[ˆ“Ý™\šY]È‹Î‘Kš[šßKÚYˆšY\ˆ‹X™[ˆ”\ÚXØ[Y\˜\˜ÚH‹Î‘K™Ü_KÚYˆ›™]‹X™[ˆ‘˜YÛÛ™›H™]ÛÜšÈ‹Î‘K›ŸKÚYˆ››ÙH‹X™[ˆ’[œÚYHH›ÙH‹Î‘K˜Ü_KÚYˆœÝÈ‹X™[ˆ”ÝÜ˜YÙH‹Î‘KœÝßWKÐOVÞÝŽˆŒKÎLˆ‹ˆ‘ÔKXXØÙ[\˜]Y›Ù\È‹Î‘K™Ü_KÝŽˆŒËÌˆ‹ˆÔK[Û›H›Ù\È‹Î‘K˜Ü_KÝŽˆËMŽ‹ˆ“•’QPHLLÔ\È‹Î‘K™ÜKˆ™\š]™YˆKÎLˆ0åÈŸKÝŽˆŽKHˆ‹ˆ‘ÔHXZÈ”0­ÈMˆ”[œÛÜˆ‹Î‘K™Ü_KÝŽˆŒMKˆ‹ˆÔH\][ÛˆXZÈ”‹Î‘K˜Ü_KÝŽˆˆ‹ˆ˜[Y›\ÚØÜ˜]Ú0­ÈËŽ‹ÜÈ™XY‹Î‘KœÝßWNÙ[˜Ý[ÛˆJ
-^ØÛÛœÝÚK×ORË\ÙTÝ]J›Ý™\šY]ÈŠKÜ‹×ORË\ÙTÝ]J™ÜHŠNÜ™]\›ˆ‹šœÞÊ™]ˆ‹ØÛ\ÜÓ˜[YNˆ›Z[‹ZVÌLšH‹Ú[™[Ž–Ù‹šœÞ
-šXY\ˆ‹ØÛ\ÜÓ˜[YNˆ˜™Ë\ÚYX˜\ˆ^\ÚYX˜\‹Y›Ü™YÜ›Ý[™‹Ú[™[Ž™‹šœÞÊ™]ˆ‹ØÛ\ÜÓ˜[YNˆ›^X]]È›^X^]ËVÌMH›^]Ü˜\][\ËXÙ[\ˆØ\^MØ\^KLHMKL‹H‹Ú[™[Ž–Ù‹šœÞÊ™]ˆ‹ØÛ\ÜÓ˜[YNˆ™›^][\ËXÙ[\ˆØ\L‹H‹Ú[™[Ž–Ù‹šœÞÊœÝ™È‹ÝÚYˆŒŒˆ‹ZYÚˆŒŒˆ‹šY]Ð›ÞˆŒŒˆŒˆ‹˜\šXKZY[ˆŽˆLÚ[™[Ž–Ù‹šœÞ
-œ™XÝ‹ÞˆŒH‹NˆŒH‹ÚYˆŽH‹ZYÚˆŽH‹š[‘K™Ü_JK‹šœÞ
-œ™XÝ‹ÞˆŒLˆ‹NˆŒH‹ÚYˆŽH‹ZYÚˆŽH‹š[‘K˜Ü_JK‹šœÞ
-œ™XÝ‹ÞˆŒH‹NˆŒLˆ‹ÚYˆŽH‹ZYÚˆŽH‹š[‘K›ŸJK‹šœÞ
-œ™XÝ‹ÞˆŒLˆ‹NˆŒLˆ‹ÚYˆŽH‹ZYÚˆŽH‹š[‘KœÝJW_JK‹šœÞÊšH‹ØÛ\ÜÓ˜[YNˆ™›ÛXÛÛ™^VÌMÜH›Û\Ù[ZX›Û˜XÚÚ[™Ë]YÚ‹Ú[™[Ž–È”\›]]\ˆ‹‹šœÞ
-œÜ[ˆ‹ØÛ\ÜÓ˜[YNˆ™›Û[›Ü›X[^VÈØNXŒ˜WH‹Ú[™[Žˆ‘šY[ÝZYHŸJW_JW_JK‹šœÞ
-œÜ[ˆ‹ØÛ\ÜÓ˜[YNˆ^VÌLœH^VÈØNXŒ˜WH‹Ú[™[Žˆ’HÜ˜^HV
-Ú\ÝJH]‘T”ÐÈ0­È]\›ÙÙ[™[Ý\ÈÔH
-ÈÔH0­ÈÛ[™ÜÚÝLH˜YÛÛ™›HŸJK‹šœÞÊ˜H‹È™]K]\ÝYŽˆ›[šË\ÛÝ\˜ÙH‹™YŽžK\™Ù]ˆ—Ø›[šÈ‹™[ˆ››ÛÜ[™\ˆ›Ü™Y™\œ™\ˆ‹Û\ÜÓ˜[YNˆ›[X]]È›^][\ËXÙ[\ˆØ\LH›Û[[Û›È^VÌLK\H^VÈÙŒHÝ™\Ž[™\›[™H‹Ú[™[Ž–È”ÛÝ\˜ÙNˆ‘T”ÐÈØÜÈ‹‹šœÞ
-KØÛ\ÜÓ˜[YNˆšLËHËLËHŸJW_JW_J_JK‹šœÞÊ™]ˆ‹ØÛ\ÜÓ˜[YNˆ›^X]]ÈX^]ËVÌMHLÈÛNœM‹Ú[™[Ž–Ù‹šœÞ
-™]ˆ‹ØÛ\ÜÓ˜[YNˆ›]LÈÜšYÜšYXÛÛËLˆØ\\Ý™\™›ÝËZY[ˆ›Ý[™YVÍH›Ü™\ˆ›Ü™\‹XØ\™X›Ü™\ˆ™ËXØ\™X›Ü™\ˆÛN™ÜšYXÛÛËLÈÎ™ÜšYXÛÛËMˆ‹Ú[™[ŽÐK›X\
-
-Ë
-OO™‹šœÞÊ™]ˆ‹È™]K]\ÝYŽ˜Ý]IÙXÛ\ÜÓ˜[YNˆœ™[]]™H™ËXØ\™LÈKLˆ‹Ú[™[Ž–Ù‹šœÞ
-œÜ[ˆ‹ØÛ\ÜÓ˜[YNˆ˜XœÛÛ]HYLÜLY[ËVÌÜH‹Ý[NžØ˜XÚÙÜ›Ý[™˜Ë˜ß_JK‹šœÞ
-™]ˆ‹ØÛ\ÜÓ˜[YNˆ›[H^VÌN\H›Û\Ù[ZX›ÛXY[™Ë]YÚ‹Ú[™[Ž˜ËŸJK‹šœÞ
-™]ˆ‹ØÛ\ÜÓ˜[YNˆ^VÌLK\HXY[™Ë\ÛYÈ^[]]YY›Ü™YÜ›Ý[™‹Ú[™[Ž˜Ë›JKË™	‰™‹šœÞÊ™]ˆ‹ØÛ\ÜÓ˜[YNˆ™›Û[[Û›È^VÌLH^VÈÎMH‹Ú[™[Ž–ÈŠ‹Ë™ŠH—_JW_K
-J_JK‹šœÞ
-›˜]ˆ‹ØÛ\ÜÓ˜[YNˆœÝXÚÞHÜL‹LŒ[^LÈ]LÈÝ™\™›ÝË^X]]È™ËX˜XÚÙÜ›Ý[™ÎLLÈ˜XÚÙ›ÜX›\ˆÛN‹[^MÛNœM‹Ú[™[Ž™‹šœÞ
-™]ˆ‹ØÛ\ÜÓ˜[YNˆ™›^Z[‹]Ë[X^Ø\L›Ü™\‹Xˆ›Ü™\‹X›Ü™\ˆ‹Ú[™[ŽÐK›X\
-
-Ë
-OOžØÛÛœÝZOOOXËšYÜ™]\›ˆ‹šœÞÊ˜]Ûˆ‹È™]K]\ÝYŽ˜X‹IØËšYXÛÛXÚÎŠ
-OOœÊËšY
-KÛ\ÜÓ˜[YN˜™[]]™H›^][\ËXÙ[\ˆØ\LˆLÈKLˆ^VÌL‹\H˜[œÚ][Û‹XÛÛÜœÈ	ÚÈ™›Û\Ù[ZX›Û^Y›Ü™YÜ›Ý[™Žˆ^[]]YY›Ü™YÜ›Ý[™Ý™\Ž^Y›Ü™YÜ›Ý[™ŸXÚ[™[Ž–Ù‹šœÞ
-œÜ[ˆ‹ØÛ\ÜÓ˜[YNˆ™›Û[[Û›È^VÌL\HÜXÚ]KMŒ‹Ú[™[Ž”Ýš[™Ê
-ÌJKœYÝ\
-‹ŒŠ_JKË›X™[	‰™‹šœÞ
-œ‹œÜ[‹Û^[Ý]YˆX˜˜\ˆ‹Û\ÜÓ˜[YNˆ˜XœÛÛ]H[œÙ]^LX›ÝÛK\VÌœH‹Ý[NžØ˜XÚÙÜ›Ý[™˜Ë˜ß_JW_KËšY
-_J_J_JK‹šœÞ
-›XZ[ˆ‹ØÛ\ÜÓ˜[YNˆœKLÈ‹Ú[™[Ž™‹šœÞ
-‹Û[ÙNˆØZ]‹Ú[™[Ž™‹šœÞÊœ‹™]‹Ú[š]X[žÛÜXÚ]NŒNK[š[X]NžÛÜXÚ]NŒKNŒK^]žÛÜXÚ]NŒK˜[œÚ][ÛŽžÙ\˜][ÛŽ‹ŒMŸKÚ[™[Ž–ÚOOOH›Ý™\šY]È‰‰™‹šœÞ
-ÐKßJKOOOHšY\ˆ‰‰™‹šœÞ
-KÛÜ[“›ÙN˜ÏOžÛÊÊKÊ››ÙHŠ__JKOOOH›™]‰‰™‹šœÞ
-KßJKOOOH››ÙH‰‰™‹šœÞ
-PKÝ\Nœ‹Ù]\N›ßJKOOOHœÝÈ‰‰™‹šœÞ
-KßJW_KJ_J_JK‹šœÞÊ™›ÛÝ\ˆ‹ØÛ\ÜÓ˜[YNˆ™›^›^]Ü˜\Ø\^MØ\^KLH›Ü™\‹]›Ü™\‹X›Ü™\ˆ‹MHL‹H^VÌLK\H^[]]YY›Ü™YÜ›Ý[™‹Ú[™[Ž–Ù‹šœÞ
-œÜ[ˆ‹ØÚ[™[Ž‰ÐZ[œ›ÛHHX›XÈ‘T”ÐÈ”\›]]\ˆ\˜Ú]XÝ\™HˆYÙKˆXYÜ˜[\È\™HYXØ][Û˜[ØÚ[X]XÜË›Ý[™Ú[™Y\š[™È˜]Ú[™ÜË‰ßJK‹šœÞ
-œÜ[ˆ‹ØÚ[™[Žˆ’[\‹YÜ›Ý\Ú\š[™Ë›Ý][™ÈÛXÞK[™KÓÈ[™Ù\šXÙHÜ›Ý\ÛÝ[È\™H›ÝX›\ÚYÈÜÙH\È\™HØÚ[X]XËˆŸJK‹šœÞ
-˜H‹Ú™YŽžK\™Ù]ˆ—Ø›[šÈ‹™[ˆ››ÛÜ[™\ˆ›Ü™Y™\œ™\ˆ‹Û\ÜÓ˜[YNˆ^VÈÌØ˜WHÝ™\Ž[™\›[™H‹™]K]\ÝYŽˆ›[šË\ÛÝ\˜ÙKY›ÛÝ\ˆ‹Ú[™[Žˆ™ØÜË›™\œØË™ÛÝ‹ÜÞ\Ý[\ËÜ\›]]\‹Ø\˜Ú]XÝ\™HŸJW_JW_JK‹šœÞ
-KßJW_J_Y[˜Ý[ÛˆÞJJ^ÚYŠH[œÝ[˜Ù[Ùˆ\œ›ÜŠ\™]\›ˆNÚYŠ\[ÙˆOOHœÝš[™ÈŠ\™]\›ˆ™]È\œ›ÜŠJNÝž^Ü™]\›ˆ™]È\œ›ÜŠ”ÓÓ‹œÝš[™ÚYžJJJ_XØ]ÚÜ™]\›ˆ™]È\œ›ÜŠÝš[™ÊJJ__Y[˜Ý[ÛˆJÙ\œ›ÜŽšK™\Ù]\œ›ÜŽœßJ^Ü™]\›ˆ‹šœÞ
-™]ˆ‹ØÛ\ÜÓ˜[YNˆ›Z[‹Z\ØÜ™Y[ˆËY[›^][\ËXÙ[\ˆ\ÝYžKXÙ[\ˆ™ËYÜ˜^KMLMˆ‹Ú[™[Ž™‹šœÞÊ™]ˆ‹ØÛ\ÜÓ˜[YNˆ›X^]Ë[ÈËY[^XÙ[\ˆ‹Ú[™[Ž–Ù‹šœÞ
-šH‹ØÛ\ÜÓ˜[YNˆ^^›Û\Ù[ZX›Û^YÜ˜^KNL‹Ú[™[Žˆ”ÛÛY][™ÈÙ[Ü›Û™ÈŸJK‹šœÞ
-œ‹ØÛ\ÜÓ˜[YNˆ›]Lˆ^\ÛH^YÜ˜^KMŒ‹Ú[™[Žˆ•\È\ÙˆH\][ˆ\œ›Ü‹ˆH™\ÝÙˆH\\ÈÝ[[›š[™ËˆŸJK[‹šœÞ
-˜]Ûˆ‹Ý\Nˆ˜]Ûˆ‹ÛÛXÚÎœËÛ\ÜÓ˜[YNˆ›]M›Ý[™Y™ËYÜ˜^KNLMKLˆ^\ÛH^]Ú]HÝ™\Ž˜™ËYÜ˜^KMÌ‹Ú[™[Žˆ•žHYØZ[ˆŸJW_J_J_XÛ\ÜÈÐH^[™ÈËÛÛ\Û™[ÜÝ]O^Ù\œ›ÜŽ›[NÜÝ]XÈÙ]\š]™YÝ]Qœ›ÛQ\œ›ÜŠÊ^Ü™]\›žÙ\œ›ÜŽ‘ÞJÊ__XÛÛ\Û™[YØ]Ú
-ËŠ^ØÛÛœÛÛK™\œ›ÜŠ‘\œ›Ü›Ý[™\žHØ]YÚ[ˆ\œ›ÜŽˆ‹ÞJÊK‹˜ÛÛ\Û™[ÝXÚÊ_XÛÛ\Û™[Y\]JÊ^Ý\ËœÝ]K™\œ›ÜˆOO[[	‰œËœ™\Ù]Ù^HOO]\Ëœ›ÜËœ™\Ù]Ù^I‰\Ëœ™\Ù]\œ›ÜŠ
-_\™\Ù]\œ›ÜJ
-OOžÝ\ËœÙ]Ý]JÙ\œ›ÜŽ›[J_NÜ™[™\Š
-^ØÛÛœÝÙ\œ›ÜŽœßO]\ËœÝ]NÚYŠÏOO[[
-\™]\›ˆ\Ëœ›ÜË˜Ú[™[ŽØÛÛœÝ]\Ëœ›ÜË‘˜[˜XÚÐÛÛ\Û™[ÏÓNÜ™]\›ˆ‹šœÞ
-‹Ù\œ›ÜŽœË™\Ù]\œ›ÜŽ\Ëœ™\Ù]\œ›ÜŸJ__[ŒK˜Ü™X]T›ÛÝ
-ØÝ[Y[™Ù][[Y[žRY
-œ›ÛÝŠKÛÛØ]YÚ\œ›ÜŽŠKÊOOžØÛÛœÛÛK™\œ›ÜŠKË˜ÛÛ\Û™[ÝXÚÊ__JKœ™[™\Š‹šœÞ
-ÐKØÚ[™[Ž™‹šœÞ
-KßJ_JJNÂ
+`+n.stack}}function Me(t){switch(typeof t){case"bigint":case"boolean":case"number":case"string":case"undefined":return t;case"object":return t;default:return""}}function Of(t){var e=t.type;return(t=t.nodeName)&&t.toLowerCase()==="input"&&(e==="checkbox"||e==="radio")}function Y0(t){var e=Of(t)?"checked":"value",n=Object.getOwnPropertyDescriptor(t.constructor.prototype,e),a=""+t[e];if(!t.hasOwnProperty(e)&&typeof n<"u"&&typeof n.get=="function"&&typeof n.set=="function"){var l=n.get,u=n.set;return Object.defineProperty(t,e,{configurable:!0,get:function(){return l.call(this)},set:function(m){a=""+m,u.call(this,m)}}),Object.defineProperty(t,e,{enumerable:n.enumerable}),{getValue:function(){return a},setValue:function(m){a=""+m},stopTracking:function(){t._valueTracker=null,delete t[e]}}}}function ks(t){t._valueTracker||(t._valueTracker=Y0(t))}function zf(t){if(!t)return!1;var e=t._valueTracker;if(!e)return!0;var n=e.getValue(),a="";return t&&(a=Of(t)?t.checked?"true":"false":t.value),t=a,t!==n?(e.setValue(t),!0):!1}function Ys(t){if(t=t||(typeof document<"u"?document:void 0),typeof t>"u")return null;try{return t.activeElement||t.body}catch{return t.body}}var q0=/[\n"\\]/g;function De(t){return t.replace(q0,function(e){return"\\"+e.charCodeAt(0).toString(16)+" "})}function Gr(t,e,n,a,l,u,m,g){t.name="",m!=null&&typeof m!="function"&&typeof m!="symbol"&&typeof m!="boolean"?t.type=m:t.removeAttribute("type"),e!=null?m==="number"?(e===0&&t.value===""||t.value!=e)&&(t.value=""+Me(e)):t.value!==""+Me(e)&&(t.value=""+Me(e)):m!=="submit"&&m!=="reset"||t.removeAttribute("value"),e!=null?Hr(t,m,Me(e)):n!=null?Hr(t,m,Me(n)):a!=null&&t.removeAttribute("value"),l==null&&u!=null&&(t.defaultChecked=!!u),l!=null&&(t.checked=l&&typeof l!="function"&&typeof l!="symbol"),g!=null&&typeof g!="function"&&typeof g!="symbol"&&typeof g!="boolean"?t.name=""+Me(g):t.removeAttribute("name")}function Uf(t,e,n,a,l,u,m,g){if(u!=null&&typeof u!="function"&&typeof u!="symbol"&&typeof u!="boolean"&&(t.type=u),e!=null||n!=null){if(!(u!=="submit"&&u!=="reset"||e!=null))return;n=n!=null?""+Me(n):"",e=e!=null?""+Me(e):n,g||e===t.value||(t.value=e),t.defaultValue=e}a=a??l,a=typeof a!="function"&&typeof a!="symbol"&&!!a,t.checked=g?t.checked:!!a,t.defaultChecked=!!a,m!=null&&typeof m!="function"&&typeof m!="symbol"&&typeof m!="boolean"&&(t.name=m)}function Hr(t,e,n){e==="number"&&Ys(t.ownerDocument)===t||t.defaultValue===""+n||(t.defaultValue=""+n)}function Ei(t,e,n,a){if(t=t.options,e){e={};for(var l=0;l<n.length;l++)e["$"+n[l]]=!0;for(n=0;n<t.length;n++)l=e.hasOwnProperty("$"+t[n].value),t[n].selected!==l&&(t[n].selected=l),l&&a&&(t[n].defaultSelected=!0)}else{for(n=""+Me(n),e=null,l=0;l<t.length;l++){if(t[l].value===n){t[l].selected=!0,a&&(t[l].defaultSelected=!0);return}e!==null||t[l].disabled||(e=t[l])}e!==null&&(e.selected=!0)}}function Vf(t,e,n){if(e!=null&&(e=""+Me(e),e!==t.value&&(t.value=e),n==null)){t.defaultValue!==e&&(t.defaultValue=e);return}t.defaultValue=n!=null?""+Me(n):""}function Bf(t,e,n,a){if(e==null){if(a!=null){if(n!=null)throw Error(o(92));if(At(a)){if(1<a.length)throw Error(o(93));a=a[0]}n=a}n==null&&(n=""),e=n}n=Me(e),t.defaultValue=n,a=t.textContent,a===n&&a!==""&&a!==null&&(t.value=a)}function Mi(t,e){if(e){var n=t.firstChild;if(n&&n===t.lastChild&&n.nodeType===3){n.nodeValue=e;return}}t.textContent=e}var X0=new Set("animationIterationCount aspectRatio borderImageOutset borderImageSlice borderImageWidth boxFlex boxFlexGroup boxOrdinalGroup columnCount columns flex flexGrow flexPositive flexShrink flexNegative flexOrder gridArea gridRow gridRowEnd gridRowSpan gridRowStart gridColumn gridColumnEnd gridColumnSpan gridColumnStart fontWeight lineClamp lineHeight opacity order orphans scale tabSize widows zIndex zoom fillOpacity floodOpacity stopOpacity strokeDasharray strokeDashoffset strokeMiterlimit strokeOpacity strokeWidth MozAnimationIterationCount MozBoxFlex MozBoxFlexGroup MozLineClamp msAnimationIterationCount msFlex msZoom msFlexGrow msFlexNegative msFlexOrder msFlexPositive msFlexShrink msGridColumn msGridColumnSpan msGridRow msGridRowSpan WebkitAnimationIterationCount WebkitBoxFlex WebKitBoxFlexGroup WebkitBoxOrdinalGroup WebkitColumnCount WebkitColumns WebkitFlex WebkitFlexGrow WebkitFlexPositive WebkitFlexShrink WebkitLineClamp".split(" "));function _f(t,e,n){var a=e.indexOf("--")===0;n==null||typeof n=="boolean"||n===""?a?t.setProperty(e,""):e==="float"?t.cssFloat="":t[e]="":a?t.setProperty(e,n):typeof n!="number"||n===0||X0.has(e)?e==="float"?t.cssFloat=n:t[e]=(""+n).trim():t[e]=n+"px"}function Lf(t,e,n){if(e!=null&&typeof e!="object")throw Error(o(62));if(t=t.style,n!=null){for(var a in n)!n.hasOwnProperty(a)||e!=null&&e.hasOwnProperty(a)||(a.indexOf("--")===0?t.setProperty(a,""):a==="float"?t.cssFloat="":t[a]="");for(var l in e)a=e[l],e.hasOwnProperty(l)&&n[l]!==a&&_f(t,l,a)}else for(var u in e)e.hasOwnProperty(u)&&_f(t,u,e[u])}function kr(t){if(t.indexOf("-")===-1)return!1;switch(t){case"annotation-xml":case"color-profile":case"font-face":case"font-face-src":case"font-face-uri":case"font-face-format":case"font-face-name":case"missing-glyph":return!1;default:return!0}}var P0=new Map([["acceptCharset","accept-charset"],["htmlFor","for"],["httpEquiv","http-equiv"],["crossOrigin","crossorigin"],["accentHeight","accent-height"],["alignmentBaseline","alignment-baseline"],["arabicForm","arabic-form"],["baselineShift","baseline-shift"],["capHeight","cap-height"],["clipPath","clip-path"],["clipRule","clip-rule"],["colorInterpolation","color-interpolation"],["colorInterpolationFilters","color-interpolation-filters"],["colorProfile","color-profile"],["colorRendering","color-rendering"],["dominantBaseline","dominant-baseline"],["enableBackground","enable-background"],["fillOpacity","fill-opacity"],["fillRule","fill-rule"],["floodColor","flood-color"],["floodOpacity","flood-opacity"],["fontFamily","font-family"],["fontSize","font-size"],["fontSizeAdjust","font-size-adjust"],["fontStretch","font-stretch"],["fontStyle","font-style"],["fontVariant","font-variant"],["fontWeight","font-weight"],["glyphName","glyph-name"],["glyphOrientationHorizontal","glyph-orientation-horizontal"],["glyphOrientationVertical","glyph-orientation-vertical"],["horizAdvX","horiz-adv-x"],["horizOriginX","horiz-origin-x"],["imageRendering","image-rendering"],["letterSpacing","letter-spacing"],["lightingColor","lighting-color"],["markerEnd","marker-end"],["markerMid","marker-mid"],["markerStart","marker-start"],["overlinePosition","overline-position"],["overlineThickness","overline-thickness"],["paintOrder","paint-order"],["panose-1","panose-1"],["pointerEvents","pointer-events"],["renderingIntent","rendering-intent"],["shapeRendering","shape-rendering"],["stopColor","stop-color"],["stopOpacity","stop-opacity"],["strikethroughPosition","strikethrough-position"],["strikethroughThickness","strikethrough-thickness"],["strokeDasharray","stroke-dasharray"],["strokeDashoffset","stroke-dashoffset"],["strokeLinecap","stroke-linecap"],["strokeLinejoin","stroke-linejoin"],["strokeMiterlimit","stroke-miterlimit"],["strokeOpacity","stroke-opacity"],["strokeWidth","stroke-width"],["textAnchor","text-anchor"],["textDecoration","text-decoration"],["textRendering","text-rendering"],["transformOrigin","transform-origin"],["underlinePosition","underline-position"],["underlineThickness","underline-thickness"],["unicodeBidi","unicode-bidi"],["unicodeRange","unicode-range"],["unitsPerEm","units-per-em"],["vAlphabetic","v-alphabetic"],["vHanging","v-hanging"],["vIdeographic","v-ideographic"],["vMathematical","v-mathematical"],["vectorEffect","vector-effect"],["vertAdvY","vert-adv-y"],["vertOriginX","vert-origin-x"],["vertOriginY","vert-origin-y"],["wordSpacing","word-spacing"],["writingMode","writing-mode"],["xmlnsXlink","xmlns:xlink"],["xHeight","x-height"]]),Z0=/^[\u0000-\u001F ]*j[\r\n\t]*a[\r\n\t]*v[\r\n\t]*a[\r\n\t]*s[\r\n\t]*c[\r\n\t]*r[\r\n\t]*i[\r\n\t]*p[\r\n\t]*t[\r\n\t]*:/i;function qs(t){return Z0.test(""+t)?"javascript:throw new Error('React has blocked a javascript: URL as a security precaution.')":t}var Yr=null;function qr(t){return t=t.target||t.srcElement||window,t.correspondingUseElement&&(t=t.correspondingUseElement),t.nodeType===3?t.parentNode:t}var Di=null,Ci=null;function Gf(t){var e=Si(t);if(e&&(t=e.stateNode)){var n=t[ce]||null;t:switch(t=e.stateNode,e.type){case"input":if(Gr(t,n.value,n.defaultValue,n.defaultValue,n.checked,n.defaultChecked,n.type,n.name),e=n.name,n.type==="radio"&&e!=null){for(n=t;n.parentNode;)n=n.parentNode;for(n=n.querySelectorAll('input[name="'+De(""+e)+'"][type="radio"]'),e=0;e<n.length;e++){var a=n[e];if(a!==t&&a.form===t.form){var l=a[ce]||null;if(!l)throw Error(o(90));Gr(a,l.value,l.defaultValue,l.defaultValue,l.checked,l.defaultChecked,l.type,l.name)}}for(e=0;e<n.length;e++)a=n[e],a.form===t.form&&zf(a)}break t;case"textarea":Vf(t,n.value,n.defaultValue);break t;case"select":e=n.value,e!=null&&Ei(t,!!n.multiple,e,!1)}}}var Xr=!1;function Hf(t,e,n){if(Xr)return t(e,n);Xr=!0;try{var a=t(e);return a}finally{if(Xr=!1,(Di!==null||Ci!==null)&&(Cl(),Di&&(e=Di,t=Ci,Ci=Di=null,Gf(e),t)))for(e=0;e<t.length;e++)Gf(t[e])}}function Ta(t,e){var n=t.stateNode;if(n===null)return null;var a=n[ce]||null;if(a===null)return null;n=a[e];t:switch(e){case"onClick":case"onClickCapture":case"onDoubleClick":case"onDoubleClickCapture":case"onMouseDown":case"onMouseDownCapture":case"onMouseMove":case"onMouseMoveCapture":case"onMouseUp":case"onMouseUpCapture":case"onMouseEnter":(a=!a.disabled)||(t=t.type,a=!(t==="button"||t==="input"||t==="select"||t==="textarea")),t=!a;break t;default:t=!1}if(t)return null;if(n&&typeof n!="function")throw Error(o(231,e,typeof n));return n}var en=!(typeof window>"u"||typeof window.document>"u"||typeof window.document.createElement>"u"),Pr=!1;if(en)try{var Aa={};Object.defineProperty(Aa,"passive",{get:function(){Pr=!0}}),window.addEventListener("test",Aa,Aa),window.removeEventListener("test",Aa,Aa)}catch{Pr=!1}var Sn=null,Zr=null,Xs=null;function kf(){if(Xs)return Xs;var t,e=Zr,n=e.length,a,l="value"in Sn?Sn.value:Sn.textContent,u=l.length;for(t=0;t<n&&e[t]===l[t];t++);var m=n-t;for(a=1;a<=m&&e[n-a]===l[u-a];a++);return Xs=l.slice(t,1<a?1-a:void 0)}function Ps(t){var e=t.keyCode;return"charCode"in t?(t=t.charCode,t===0&&e===13&&(t=13)):t=e,t===10&&(t=13),32<=t||t===13?t:0}function Zs(){return!0}function Yf(){return!1}function fe(t){function e(n,a,l,u,m){this._reactName=n,this._targetInst=l,this.type=a,this.nativeEvent=u,this.target=m,this.currentTarget=null;for(var g in t)t.hasOwnProperty(g)&&(n=t[g],this[g]=n?n(u):u[g]);return this.isDefaultPrevented=(u.defaultPrevented!=null?u.defaultPrevented:u.returnValue===!1)?Zs:Yf,this.isPropagationStopped=Yf,this}return v(e.prototype,{preventDefault:function(){this.defaultPrevented=!0;var n=this.nativeEvent;n&&(n.preventDefault?n.preventDefault():typeof n.returnValue!="unknown"&&(n.returnValue=!1),this.isDefaultPrevented=Zs)},stopPropagation:function(){var n=this.nativeEvent;n&&(n.stopPropagation?n.stopPropagation():typeof n.cancelBubble!="unknown"&&(n.cancelBubble=!0),this.isPropagationStopped=Zs)},persist:function(){},isPersistent:Zs}),e}var Jn={eventPhase:0,bubbles:0,cancelable:0,timeStamp:function(t){return t.timeStamp||Date.now()},defaultPrevented:0,isTrusted:0},Ks=fe(Jn),ja=v({},Jn,{view:0,detail:0}),K0=fe(ja),Kr,Qr,Ea,Qs=v({},ja,{screenX:0,screenY:0,clientX:0,clientY:0,pageX:0,pageY:0,ctrlKey:0,shiftKey:0,altKey:0,metaKey:0,getModifierState:Jr,button:0,buttons:0,relatedTarget:function(t){return t.relatedTarget===void 0?t.fromElement===t.srcElement?t.toElement:t.fromElement:t.relatedTarget},movementX:function(t){return"movementX"in t?t.movementX:(t!==Ea&&(Ea&&t.type==="mousemove"?(Kr=t.screenX-Ea.screenX,Qr=t.screenY-Ea.screenY):Qr=Kr=0,Ea=t),Kr)},movementY:function(t){return"movementY"in t?t.movementY:Qr}}),qf=fe(Qs),Q0=v({},Qs,{dataTransfer:0}),F0=fe(Q0),J0=v({},ja,{relatedTarget:0}),Fr=fe(J0),W0=v({},Jn,{animationName:0,elapsedTime:0,pseudoElement:0}),$0=fe(W0),I0=v({},Jn,{clipboardData:function(t){return"clipboardData"in t?t.clipboardData:window.clipboardData}}),tx=fe(I0),ex=v({},Jn,{data:0}),Xf=fe(ex),nx={Esc:"Escape",Spacebar:" ",Left:"ArrowLeft",Up:"ArrowUp",Right:"ArrowRight",Down:"ArrowDown",Del:"Delete",Win:"OS",Menu:"ContextMenu",Apps:"ContextMenu",Scroll:"ScrollLock",MozPrintableKey:"Unidentified"},ix={8:"Backspace",9:"Tab",12:"Clear",13:"Enter",16:"Shift",17:"Control",18:"Alt",19:"Pause",20:"CapsLock",27:"Escape",32:" ",33:"PageUp",34:"PageDown",35:"End",36:"Home",37:"ArrowLeft",38:"ArrowUp",39:"ArrowRight",40:"ArrowDown",45:"Insert",46:"Delete",112:"F1",113:"F2",114:"F3",115:"F4",116:"F5",117:"F6",118:"F7",119:"F8",120:"F9",121:"F10",122:"F11",123:"F12",144:"NumLock",145:"ScrollLock",224:"Meta"},ax={Alt:"altKey",Control:"ctrlKey",Meta:"metaKey",Shift:"shiftKey"};function sx(t){var e=this.nativeEvent;return e.getModifierState?e.getModifierState(t):(t=ax[t])?!!e[t]:!1}function Jr(){return sx}var lx=v({},ja,{key:function(t){if(t.key){var e=nx[t.key]||t.key;if(e!=="Unidentified")return e}return t.type==="keypress"?(t=Ps(t),t===13?"Enter":String.fromCharCode(t)):t.type==="keydown"||t.type==="keyup"?ix[t.keyCode]||"Unidentified":""},code:0,location:0,ctrlKey:0,shiftKey:0,altKey:0,metaKey:0,repeat:0,locale:0,getModifierState:Jr,charCode:function(t){return t.type==="keypress"?Ps(t):0},keyCode:function(t){return t.type==="keydown"||t.type==="keyup"?t.keyCode:0},which:function(t){return t.type==="keypress"?Ps(t):t.type==="keydown"||t.type==="keyup"?t.keyCode:0}}),rx=fe(lx),ox=v({},Qs,{pointerId:0,width:0,height:0,pressure:0,tangentialPressure:0,tiltX:0,tiltY:0,twist:0,pointerType:0,isPrimary:0}),Pf=fe(ox),ux=v({},ja,{touches:0,targetTouches:0,changedTouches:0,altKey:0,metaKey:0,ctrlKey:0,shiftKey:0,getModifierState:Jr}),cx=fe(ux),fx=v({},Jn,{propertyName:0,elapsedTime:0,pseudoElement:0}),hx=fe(fx),dx=v({},Qs,{deltaX:function(t){return"deltaX"in t?t.deltaX:"wheelDeltaX"in t?-t.wheelDeltaX:0},deltaY:function(t){return"deltaY"in t?t.deltaY:"wheelDeltaY"in t?-t.wheelDeltaY:"wheelDelta"in t?-t.wheelDelta:0},deltaZ:0,deltaMode:0}),mx=fe(dx),px=v({},Jn,{newState:0,oldState:0}),yx=fe(px),gx=[9,13,27,32],Wr=en&&"CompositionEvent"in window,Ma=null;en&&"documentMode"in document&&(Ma=document.documentMode);var xx=en&&"TextEvent"in window&&!Ma,Zf=en&&(!Wr||Ma&&8<Ma&&11>=Ma),Kf=" ",Qf=!1;function Ff(t,e){switch(t){case"keyup":return gx.indexOf(e.keyCode)!==-1;case"keydown":return e.keyCode!==229;case"keypress":case"mousedown":case"focusout":return!0;default:return!1}}function Jf(t){return t=t.detail,typeof t=="object"&&"data"in t?t.data:null}var wi=!1;function vx(t,e){switch(t){case"compositionend":return Jf(e);case"keypress":return e.which!==32?null:(Qf=!0,Kf);case"textInput":return t=e.data,t===Kf&&Qf?null:t;default:return null}}function bx(t,e){if(wi)return t==="compositionend"||!Wr&&Ff(t,e)?(t=kf(),Xs=Zr=Sn=null,wi=!1,t):null;switch(t){case"paste":return null;case"keypress":if(!(e.ctrlKey||e.altKey||e.metaKey)||e.ctrlKey&&e.altKey){if(e.char&&1<e.char.length)return e.char;if(e.which)return String.fromCharCode(e.which)}return null;case"compositionend":return Zf&&e.locale!=="ko"?null:e.data;default:return null}}var Sx={color:!0,date:!0,datetime:!0,"datetime-local":!0,email:!0,month:!0,number:!0,password:!0,range:!0,search:!0,tel:!0,text:!0,time:!0,url:!0,week:!0};function Wf(t){var e=t&&t.nodeName&&t.nodeName.toLowerCase();return e==="input"?!!Sx[t.type]:e==="textarea"}function $f(t,e,n,a){Di?Ci?Ci.push(a):Ci=[a]:Di=a,e=Ul(e,"onChange"),0<e.length&&(n=new Ks("onChange","change",null,n,a),t.push({event:n,listeners:e}))}var Da=null,Ca=null;function Tx(t){Om(t,0)}function Fs(t){var e=Sa(t);if(zf(e))return t}function If(t,e){if(t==="change")return e}var th=!1;if(en){var $r;if(en){var Ir="oninput"in document;if(!Ir){var eh=document.createElement("div");eh.setAttribute("oninput","return;"),Ir=typeof eh.oninput=="function"}$r=Ir}else $r=!1;th=$r&&(!document.documentMode||9<document.documentMode)}function nh(){Da&&(Da.detachEvent("onpropertychange",ih),Ca=Da=null)}function ih(t){if(t.propertyName==="value"&&Fs(Ca)){var e=[];$f(e,Ca,t,qr(t)),Hf(Tx,e)}}function Ax(t,e,n){t==="focusin"?(nh(),Da=e,Ca=n,Da.attachEvent("onpropertychange",ih)):t==="focusout"&&nh()}function jx(t){if(t==="selectionchange"||t==="keyup"||t==="keydown")return Fs(Ca)}function Ex(t,e){if(t==="click")return Fs(e)}function Mx(t,e){if(t==="input"||t==="change")return Fs(e)}function Dx(t,e){return t===e&&(t!==0||1/t===1/e)||t!==t&&e!==e}var xe=typeof Object.is=="function"?Object.is:Dx;function wa(t,e){if(xe(t,e))return!0;if(typeof t!="object"||t===null||typeof e!="object"||e===null)return!1;var n=Object.keys(t),a=Object.keys(e);if(n.length!==a.length)return!1;for(a=0;a<n.length;a++){var l=n[a];if(!Cr.call(e,l)||!xe(t[l],e[l]))return!1}return!0}function ah(t){for(;t&&t.firstChild;)t=t.firstChild;return t}function sh(t,e){var n=ah(t);t=0;for(var a;n;){if(n.nodeType===3){if(a=t+n.textContent.length,t<=e&&a>=e)return{node:n,offset:e-t};t=a}t:{for(;n;){if(n.nextSibling){n=n.nextSibling;break t}n=n.parentNode}n=void 0}n=ah(n)}}function lh(t,e){return t&&e?t===e?!0:t&&t.nodeType===3?!1:e&&e.nodeType===3?lh(t,e.parentNode):"contains"in t?t.contains(e):t.compareDocumentPosition?!!(t.compareDocumentPosition(e)&16):!1:!1}function rh(t){t=t!=null&&t.ownerDocument!=null&&t.ownerDocument.defaultView!=null?t.ownerDocument.defaultView:window;for(var e=Ys(t.document);e instanceof t.HTMLIFrameElement;){try{var n=typeof e.contentWindow.location.href=="string"}catch{n=!1}if(n)t=e.contentWindow;else break;e=Ys(t.document)}return e}function to(t){var e=t&&t.nodeName&&t.nodeName.toLowerCase();return e&&(e==="input"&&(t.type==="text"||t.type==="search"||t.type==="tel"||t.type==="url"||t.type==="password")||e==="textarea"||t.contentEditable==="true")}var Cx=en&&"documentMode"in document&&11>=document.documentMode,Ri=null,eo=null,Ra=null,no=!1;function oh(t,e,n){var a=n.window===n?n.document:n.nodeType===9?n:n.ownerDocument;no||Ri==null||Ri!==Ys(a)||(a=Ri,"selectionStart"in a&&to(a)?a={start:a.selectionStart,end:a.selectionEnd}:(a=(a.ownerDocument&&a.ownerDocument.defaultView||window).getSelection(),a={anchorNode:a.anchorNode,anchorOffset:a.anchorOffset,focusNode:a.focusNode,focusOffset:a.focusOffset}),Ra&&wa(Ra,a)||(Ra=a,a=Ul(eo,"onSelect"),0<a.length&&(e=new Ks("onSelect","select",null,e,n),t.push({event:e,listeners:a}),e.target=Ri)))}function Wn(t,e){var n={};return n[t.toLowerCase()]=e.toLowerCase(),n["Webkit"+t]="webkit"+e,n["Moz"+t]="moz"+e,n}var Ni={animationend:Wn("Animation","AnimationEnd"),animationiteration:Wn("Animation","AnimationIteration"),animationstart:Wn("Animation","AnimationStart"),transitionrun:Wn("Transition","TransitionRun"),transitionstart:Wn("Transition","TransitionStart"),transitioncancel:Wn("Transition","TransitionCancel"),transitionend:Wn("Transition","TransitionEnd")},io={},uh={};en&&(uh=document.createElement("div").style,"AnimationEvent"in window||(delete Ni.animationend.animation,delete Ni.animationiteration.animation,delete Ni.animationstart.animation),"TransitionEvent"in window||delete Ni.transitionend.transition);function $n(t){if(io[t])return io[t];if(!Ni[t])return t;var e=Ni[t],n;for(n in e)if(e.hasOwnProperty(n)&&n in uh)return io[t]=e[n];return t}var ch=$n("animationend"),fh=$n("animationiteration"),hh=$n("animationstart"),wx=$n("transitionrun"),Rx=$n("transitionstart"),Nx=$n("transitioncancel"),dh=$n("transitionend"),mh=new Map,ao="abort auxClick beforeToggle cancel canPlay canPlayThrough click close contextMenu copy cut drag dragEnd dragEnter dragExit dragLeave dragOver dragStart drop durationChange emptied encrypted ended error gotPointerCapture input invalid keyDown keyPress keyUp load loadedData loadedMetadata loadStart lostPointerCapture mouseDown mouseMove mouseOut mouseOver mouseUp paste pause play playing pointerCancel pointerDown pointerMove pointerOut pointerOver pointerUp progress rateChange reset resize seeked seeking stalled submit suspend timeUpdate touchCancel touchEnd touchStart volumeChange scroll toggle touchMove waiting wheel".split(" ");ao.push("scrollEnd");function _e(t,e){mh.set(t,e),Fn(e,[t])}var ph=new WeakMap;function Ce(t,e){if(typeof t=="object"&&t!==null){var n=ph.get(t);return n!==void 0?n:(e={value:t,source:e,stack:Nf(e)},ph.set(t,e),e)}return{value:t,source:e,stack:Nf(e)}}var we=[],Oi=0,so=0;function Js(){for(var t=Oi,e=so=Oi=0;e<t;){var n=we[e];we[e++]=null;var a=we[e];we[e++]=null;var l=we[e];we[e++]=null;var u=we[e];if(we[e++]=null,a!==null&&l!==null){var m=a.pending;m===null?l.next=l:(l.next=m.next,m.next=l),a.pending=l}u!==0&&yh(n,l,u)}}function Ws(t,e,n,a){we[Oi++]=t,we[Oi++]=e,we[Oi++]=n,we[Oi++]=a,so|=a,t.lanes|=a,t=t.alternate,t!==null&&(t.lanes|=a)}function lo(t,e,n,a){return Ws(t,e,n,a),$s(t)}function zi(t,e){return Ws(t,null,null,e),$s(t)}function yh(t,e,n){t.lanes|=n;var a=t.alternate;a!==null&&(a.lanes|=n);for(var l=!1,u=t.return;u!==null;)u.childLanes|=n,a=u.alternate,a!==null&&(a.childLanes|=n),u.tag===22&&(t=u.stateNode,t===null||t._visibility&1||(l=!0)),t=u,u=u.return;return t.tag===3?(u=t.stateNode,l&&e!==null&&(l=31-ge(n),t=u.hiddenUpdates,a=t[l],a===null?t[l]=[e]:a.push(e),e.lane=n|536870912),u):null}function $s(t){if(50<es)throw es=0,du=null,Error(o(185));for(var e=t.return;e!==null;)t=e,e=t.return;return t.tag===3?t.stateNode:null}var Ui={};function Ox(t,e,n,a){this.tag=t,this.key=n,this.sibling=this.child=this.return=this.stateNode=this.type=this.elementType=null,this.index=0,this.refCleanup=this.ref=null,this.pendingProps=e,this.dependencies=this.memoizedState=this.updateQueue=this.memoizedProps=null,this.mode=a,this.subtreeFlags=this.flags=0,this.deletions=null,this.childLanes=this.lanes=0,this.alternate=null}function ve(t,e,n,a){return new Ox(t,e,n,a)}function ro(t){return t=t.prototype,!(!t||!t.isReactComponent)}function nn(t,e){var n=t.alternate;return n===null?(n=ve(t.tag,e,t.key,t.mode),n.elementType=t.elementType,n.type=t.type,n.stateNode=t.stateNode,n.alternate=t,t.alternate=n):(n.pendingProps=e,n.type=t.type,n.flags=0,n.subtreeFlags=0,n.deletions=null),n.flags=t.flags&65011712,n.childLanes=t.childLanes,n.lanes=t.lanes,n.child=t.child,n.memoizedProps=t.memoizedProps,n.memoizedState=t.memoizedState,n.updateQueue=t.updateQueue,e=t.dependencies,n.dependencies=e===null?null:{lanes:e.lanes,firstContext:e.firstContext},n.sibling=t.sibling,n.index=t.index,n.ref=t.ref,n.refCleanup=t.refCleanup,n}function gh(t,e){t.flags&=65011714;var n=t.alternate;return n===null?(t.childLanes=0,t.lanes=e,t.child=null,t.subtreeFlags=0,t.memoizedProps=null,t.memoizedState=null,t.updateQueue=null,t.dependencies=null,t.stateNode=null):(t.childLanes=n.childLanes,t.lanes=n.lanes,t.child=n.child,t.subtreeFlags=0,t.deletions=null,t.memoizedProps=n.memoizedProps,t.memoizedState=n.memoizedState,t.updateQueue=n.updateQueue,t.type=n.type,e=n.dependencies,t.dependencies=e===null?null:{lanes:e.lanes,firstContext:e.firstContext}),t}function Is(t,e,n,a,l,u){var m=0;if(a=t,typeof t=="function")ro(t)&&(m=1);else if(typeof t=="string")m=Uv(t,n,B.current)?26:t==="html"||t==="head"||t==="body"?27:5;else t:switch(t){case lt:return t=ve(31,n,e,l),t.elementType=lt,t.lanes=u,t;case C:return In(n.children,l,u,e);case H:m=8,l|=24;break;case V:return t=ve(12,n,e,l|2),t.elementType=V,t.lanes=u,t;case Z:return t=ve(13,n,e,l),t.elementType=Z,t.lanes=u,t;case nt:return t=ve(19,n,e,l),t.elementType=nt,t.lanes=u,t;default:if(typeof t=="object"&&t!==null)switch(t.$$typeof){case G:case _:m=10;break t;case q:m=9;break t;case k:m=11;break t;case at:m=14;break t;case Q:m=16,a=null;break t}m=29,n=Error(o(130,t===null?"null":typeof t,"")),a=null}return e=ve(m,n,e,l),e.elementType=t,e.type=a,e.lanes=u,e}function In(t,e,n,a){return t=ve(7,t,a,e),t.lanes=n,t}function oo(t,e,n){return t=ve(6,t,null,e),t.lanes=n,t}function uo(t,e,n){return e=ve(4,t.children!==null?t.children:[],t.key,e),e.lanes=n,e.stateNode={containerInfo:t.containerInfo,pendingChildren:null,implementation:t.implementation},e}var Vi=[],Bi=0,tl=null,el=0,Re=[],Ne=0,ti=null,an=1,sn="";function ei(t,e){Vi[Bi++]=el,Vi[Bi++]=tl,tl=t,el=e}function xh(t,e,n){Re[Ne++]=an,Re[Ne++]=sn,Re[Ne++]=ti,ti=t;var a=an;t=sn;var l=32-ge(a)-1;a&=~(1<<l),n+=1;var u=32-ge(e)+l;if(30<u){var m=l-l%5;u=(a&(1<<m)-1).toString(32),a>>=m,l-=m,an=1<<32-ge(e)+l|n<<l|a,sn=u+t}else an=1<<u|n<<l|a,sn=t}function co(t){t.return!==null&&(ei(t,1),xh(t,1,0))}function fo(t){for(;t===tl;)tl=Vi[--Bi],Vi[Bi]=null,el=Vi[--Bi],Vi[Bi]=null;for(;t===ti;)ti=Re[--Ne],Re[Ne]=null,sn=Re[--Ne],Re[Ne]=null,an=Re[--Ne],Re[Ne]=null}var re=null,Bt=null,St=!1,ni=null,Pe=!1,ho=Error(o(519));function ii(t){var e=Error(o(418,""));throw za(Ce(e,t)),ho}function vh(t){var e=t.stateNode,n=t.type,a=t.memoizedProps;switch(e[ae]=t,e[ce]=a,n){case"dialog":gt("cancel",e),gt("close",e);break;case"iframe":case"object":case"embed":gt("load",e);break;case"video":case"audio":for(n=0;n<is.length;n++)gt(is[n],e);break;case"source":gt("error",e);break;case"img":case"image":case"link":gt("error",e),gt("load",e);break;case"details":gt("toggle",e);break;case"input":gt("invalid",e),Uf(e,a.value,a.defaultValue,a.checked,a.defaultChecked,a.type,a.name,!0),ks(e);break;case"select":gt("invalid",e);break;case"textarea":gt("invalid",e),Bf(e,a.value,a.defaultValue,a.children),ks(e)}n=a.children,typeof n!="string"&&typeof n!="number"&&typeof n!="bigint"||e.textContent===""+n||a.suppressHydrationWarning===!0||Bm(e.textContent,n)?(a.popover!=null&&(gt("beforetoggle",e),gt("toggle",e)),a.onScroll!=null&&gt("scroll",e),a.onScrollEnd!=null&&gt("scrollend",e),a.onClick!=null&&(e.onclick=Vl),e=!0):e=!1,e||ii(t)}function bh(t){for(re=t.return;re;)switch(re.tag){case 5:case 13:Pe=!1;return;case 27:case 3:Pe=!0;return;default:re=re.return}}function Na(t){if(t!==re)return!1;if(!St)return bh(t),St=!0,!1;var e=t.tag,n;if((n=e!==3&&e!==27)&&((n=e===5)&&(n=t.type,n=!(n!=="form"&&n!=="button")||wu(t.type,t.memoizedProps)),n=!n),n&&Bt&&ii(t),bh(t),e===13){if(t=t.memoizedState,t=t!==null?t.dehydrated:null,!t)throw Error(o(317));t:{for(t=t.nextSibling,e=0;t;){if(t.nodeType===8)if(n=t.data,n==="/$"){if(e===0){Bt=Ge(t.nextSibling);break t}e--}else n!=="$"&&n!=="$!"&&n!=="$?"||e++;t=t.nextSibling}Bt=null}}else e===27?(e=Bt,_n(t.type)?(t=zu,zu=null,Bt=t):Bt=e):Bt=re?Ge(t.stateNode.nextSibling):null;return!0}function Oa(){Bt=re=null,St=!1}function Sh(){var t=ni;return t!==null&&(me===null?me=t:me.push.apply(me,t),ni=null),t}function za(t){ni===null?ni=[t]:ni.push(t)}var mo=P(null),ai=null,ln=null;function Tn(t,e,n){O(mo,e._currentValue),e._currentValue=n}function rn(t){t._currentValue=mo.current,W(mo)}function po(t,e,n){for(;t!==null;){var a=t.alternate;if((t.childLanes&e)!==e?(t.childLanes|=e,a!==null&&(a.childLanes|=e)):a!==null&&(a.childLanes&e)!==e&&(a.childLanes|=e),t===n)break;t=t.return}}function yo(t,e,n,a){var l=t.child;for(l!==null&&(l.return=t);l!==null;){var u=l.dependencies;if(u!==null){var m=l.child;u=u.firstContext;t:for(;u!==null;){var g=u;u=l;for(var S=0;S<e.length;S++)if(g.context===e[S]){u.lanes|=n,g=u.alternate,g!==null&&(g.lanes|=n),po(u.return,n,t),a||(m=null);break t}u=g.next}}else if(l.tag===18){if(m=l.return,m===null)throw Error(o(341));m.lanes|=n,u=m.alternate,u!==null&&(u.lanes|=n),po(m,n,t),m=null}else m=l.child;if(m!==null)m.return=l;else for(m=l;m!==null;){if(m===t){m=null;break}if(l=m.sibling,l!==null){l.return=m.return,m=l;break}m=m.return}l=m}}function Ua(t,e,n,a){t=null;for(var l=e,u=!1;l!==null;){if(!u){if((l.flags&524288)!==0)u=!0;else if((l.flags&262144)!==0)break}if(l.tag===10){var m=l.alternate;if(m===null)throw Error(o(387));if(m=m.memoizedProps,m!==null){var g=l.type;xe(l.pendingProps.value,m.value)||(t!==null?t.push(g):t=[g])}}else if(l===Tt.current){if(m=l.alternate,m===null)throw Error(o(387));m.memoizedState.memoizedState!==l.memoizedState.memoizedState&&(t!==null?t.push(us):t=[us])}l=l.return}t!==null&&yo(e,t,n,a),e.flags|=262144}function nl(t){for(t=t.firstContext;t!==null;){if(!xe(t.context._currentValue,t.memoizedValue))return!0;t=t.next}return!1}function si(t){ai=t,ln=null,t=t.dependencies,t!==null&&(t.firstContext=null)}function se(t){return Th(ai,t)}function il(t,e){return ai===null&&si(t),Th(t,e)}function Th(t,e){var n=e._currentValue;if(e={context:e,memoizedValue:n,next:null},ln===null){if(t===null)throw Error(o(308));ln=e,t.dependencies={lanes:0,firstContext:e},t.flags|=524288}else ln=ln.next=e;return n}var zx=typeof AbortController<"u"?AbortController:function(){var t=[],e=this.signal={aborted:!1,addEventListener:function(n,a){t.push(a)}};this.abort=function(){e.aborted=!0,t.forEach(function(n){return n()})}},Ux=i.unstable_scheduleCallback,Vx=i.unstable_NormalPriority,Pt={$$typeof:_,Consumer:null,Provider:null,_currentValue:null,_currentValue2:null,_threadCount:0};function go(){return{controller:new zx,data:new Map,refCount:0}}function Va(t){t.refCount--,t.refCount===0&&Ux(Vx,function(){t.controller.abort()})}var Ba=null,xo=0,_i=0,Li=null;function Bx(t,e){if(Ba===null){var n=Ba=[];xo=0,_i=bu(),Li={status:"pending",value:void 0,then:function(a){n.push(a)}}}return xo++,e.then(Ah,Ah),e}function Ah(){if(--xo===0&&Ba!==null){Li!==null&&(Li.status="fulfilled");var t=Ba;Ba=null,_i=0,Li=null;for(var e=0;e<t.length;e++)(0,t[e])()}}function _x(t,e){var n=[],a={status:"pending",value:null,reason:null,then:function(l){n.push(l)}};return t.then(function(){a.status="fulfilled",a.value=e;for(var l=0;l<n.length;l++)(0,n[l])(e)},function(l){for(a.status="rejected",a.reason=l,l=0;l<n.length;l++)(0,n[l])(void 0)}),a}var jh=z.S;z.S=function(t,e){typeof e=="object"&&e!==null&&typeof e.then=="function"&&Bx(t,e),jh!==null&&jh(t,e)};var li=P(null);function vo(){var t=li.current;return t!==null?t:zt.pooledCache}function al(t,e){e===null?O(li,li.current):O(li,e.pool)}function Eh(){var t=vo();return t===null?null:{parent:Pt._currentValue,pool:t}}var _a=Error(o(460)),Mh=Error(o(474)),sl=Error(o(542)),bo={then:function(){}};function Dh(t){return t=t.status,t==="fulfilled"||t==="rejected"}function ll(){}function Ch(t,e,n){switch(n=t[n],n===void 0?t.push(e):n!==e&&(e.then(ll,ll),e=n),e.status){case"fulfilled":return e.value;case"rejected":throw t=e.reason,Rh(t),t;default:if(typeof e.status=="string")e.then(ll,ll);else{if(t=zt,t!==null&&100<t.shellSuspendCounter)throw Error(o(482));t=e,t.status="pending",t.then(function(a){if(e.status==="pending"){var l=e;l.status="fulfilled",l.value=a}},function(a){if(e.status==="pending"){var l=e;l.status="rejected",l.reason=a}})}switch(e.status){case"fulfilled":return e.value;case"rejected":throw t=e.reason,Rh(t),t}throw La=e,_a}}var La=null;function wh(){if(La===null)throw Error(o(459));var t=La;return La=null,t}function Rh(t){if(t===_a||t===sl)throw Error(o(483))}var An=!1;function So(t){t.updateQueue={baseState:t.memoizedState,firstBaseUpdate:null,lastBaseUpdate:null,shared:{pending:null,lanes:0,hiddenCallbacks:null},callbacks:null}}function To(t,e){t=t.updateQueue,e.updateQueue===t&&(e.updateQueue={baseState:t.baseState,firstBaseUpdate:t.firstBaseUpdate,lastBaseUpdate:t.lastBaseUpdate,shared:t.shared,callbacks:null})}function jn(t){return{lane:t,tag:0,payload:null,callback:null,next:null}}function En(t,e,n){var a=t.updateQueue;if(a===null)return null;if(a=a.shared,(jt&2)!==0){var l=a.pending;return l===null?e.next=e:(e.next=l.next,l.next=e),a.pending=e,e=$s(t),yh(t,null,n),e}return Ws(t,a,e,n),$s(t)}function Ga(t,e,n){if(e=e.updateQueue,e!==null&&(e=e.shared,(n&4194048)!==0)){var a=e.lanes;a&=t.pendingLanes,n|=a,e.lanes=n,Af(t,n)}}function Ao(t,e){var n=t.updateQueue,a=t.alternate;if(a!==null&&(a=a.updateQueue,n===a)){var l=null,u=null;if(n=n.firstBaseUpdate,n!==null){do{var m={lane:n.lane,tag:n.tag,payload:n.payload,callback:null,next:null};u===null?l=u=m:u=u.next=m,n=n.next}while(n!==null);u===null?l=u=e:u=u.next=e}else l=u=e;n={baseState:a.baseState,firstBaseUpdate:l,lastBaseUpdate:u,shared:a.shared,callbacks:a.callbacks},t.updateQueue=n;return}t=n.lastBaseUpdate,t===null?n.firstBaseUpdate=e:t.next=e,n.lastBaseUpdate=e}var jo=!1;function Ha(){if(jo){var t=Li;if(t!==null)throw t}}function ka(t,e,n,a){jo=!1;var l=t.updateQueue;An=!1;var u=l.firstBaseUpdate,m=l.lastBaseUpdate,g=l.shared.pending;if(g!==null){l.shared.pending=null;var S=g,w=S.next;S.next=null,m===null?u=w:m.next=w,m=S;var L=t.alternate;L!==null&&(L=L.updateQueue,g=L.lastBaseUpdate,g!==m&&(g===null?L.firstBaseUpdate=w:g.next=w,L.lastBaseUpdate=S))}if(u!==null){var X=l.baseState;m=0,L=w=S=null,g=u;do{var R=g.lane&-536870913,N=R!==g.lane;if(N?(vt&R)===R:(a&R)===R){R!==0&&R===_i&&(jo=!0),L!==null&&(L=L.next={lane:0,tag:g.tag,payload:g.payload,callback:null,next:null});t:{var ct=t,rt=g;R=e;var Ct=n;switch(rt.tag){case 1:if(ct=rt.payload,typeof ct=="function"){X=ct.call(Ct,X,R);break t}X=ct;break t;case 3:ct.flags=ct.flags&-65537|128;case 0:if(ct=rt.payload,R=typeof ct=="function"?ct.call(Ct,X,R):ct,R==null)break t;X=v({},X,R);break t;case 2:An=!0}}R=g.callback,R!==null&&(t.flags|=64,N&&(t.flags|=8192),N=l.callbacks,N===null?l.callbacks=[R]:N.push(R))}else N={lane:R,tag:g.tag,payload:g.payload,callback:g.callback,next:null},L===null?(w=L=N,S=X):L=L.next=N,m|=R;if(g=g.next,g===null){if(g=l.shared.pending,g===null)break;N=g,g=N.next,N.next=null,l.lastBaseUpdate=N,l.shared.pending=null}}while(!0);L===null&&(S=X),l.baseState=S,l.firstBaseUpdate=w,l.lastBaseUpdate=L,u===null&&(l.shared.lanes=0),zn|=m,t.lanes=m,t.memoizedState=X}}function Nh(t,e){if(typeof t!="function")throw Error(o(191,t));t.call(e)}function Oh(t,e){var n=t.callbacks;if(n!==null)for(t.callbacks=null,t=0;t<n.length;t++)Nh(n[t],e)}var Gi=P(null),rl=P(0);function zh(t,e){t=mn,O(rl,t),O(Gi,e),mn=t|e.baseLanes}function Eo(){O(rl,mn),O(Gi,Gi.current)}function Mo(){mn=rl.current,W(Gi),W(rl)}var Mn=0,mt=null,Mt=null,kt=null,ol=!1,Hi=!1,ri=!1,ul=0,Ya=0,ki=null,Lx=0;function Gt(){throw Error(o(321))}function Do(t,e){if(e===null)return!1;for(var n=0;n<e.length&&n<t.length;n++)if(!xe(t[n],e[n]))return!1;return!0}function Co(t,e,n,a,l,u){return Mn=u,mt=e,e.memoizedState=null,e.updateQueue=null,e.lanes=0,z.H=t===null||t.memoizedState===null?yd:gd,ri=!1,u=n(a,l),ri=!1,Hi&&(u=Vh(e,n,a,l)),Uh(t),u}function Uh(t){z.H=pl;var e=Mt!==null&&Mt.next!==null;if(Mn=0,kt=Mt=mt=null,ol=!1,Ya=0,ki=null,e)throw Error(o(300));t===null||Ft||(t=t.dependencies,t!==null&&nl(t)&&(Ft=!0))}function Vh(t,e,n,a){mt=t;var l=0;do{if(Hi&&(ki=null),Ya=0,Hi=!1,25<=l)throw Error(o(301));if(l+=1,kt=Mt=null,t.updateQueue!=null){var u=t.updateQueue;u.lastEffect=null,u.events=null,u.stores=null,u.memoCache!=null&&(u.memoCache.index=0)}z.H=Px,u=e(n,a)}while(Hi);return u}function Gx(){var t=z.H,e=t.useState()[0];return e=typeof e.then=="function"?qa(e):e,t=t.useState()[0],(Mt!==null?Mt.memoizedState:null)!==t&&(mt.flags|=1024),e}function wo(){var t=ul!==0;return ul=0,t}function Ro(t,e,n){e.updateQueue=t.updateQueue,e.flags&=-2053,t.lanes&=~n}function No(t){if(ol){for(t=t.memoizedState;t!==null;){var e=t.queue;e!==null&&(e.pending=null),t=t.next}ol=!1}Mn=0,kt=Mt=mt=null,Hi=!1,Ya=ul=0,ki=null}function he(){var t={memoizedState:null,baseState:null,baseQueue:null,queue:null,next:null};return kt===null?mt.memoizedState=kt=t:kt=kt.next=t,kt}function Yt(){if(Mt===null){var t=mt.alternate;t=t!==null?t.memoizedState:null}else t=Mt.next;var e=kt===null?mt.memoizedState:kt.next;if(e!==null)kt=e,Mt=t;else{if(t===null)throw mt.alternate===null?Error(o(467)):Error(o(310));Mt=t,t={memoizedState:Mt.memoizedState,baseState:Mt.baseState,baseQueue:Mt.baseQueue,queue:Mt.queue,next:null},kt===null?mt.memoizedState=kt=t:kt=kt.next=t}return kt}function Oo(){return{lastEffect:null,events:null,stores:null,memoCache:null}}function qa(t){var e=Ya;return Ya+=1,ki===null&&(ki=[]),t=Ch(ki,t,e),e=mt,(kt===null?e.memoizedState:kt.next)===null&&(e=e.alternate,z.H=e===null||e.memoizedState===null?yd:gd),t}function cl(t){if(t!==null&&typeof t=="object"){if(typeof t.then=="function")return qa(t);if(t.$$typeof===_)return se(t)}throw Error(o(438,String(t)))}function zo(t){var e=null,n=mt.updateQueue;if(n!==null&&(e=n.memoCache),e==null){var a=mt.alternate;a!==null&&(a=a.updateQueue,a!==null&&(a=a.memoCache,a!=null&&(e={data:a.data.map(function(l){return l.slice()}),index:0})))}if(e==null&&(e={data:[],index:0}),n===null&&(n=Oo(),mt.updateQueue=n),n.memoCache=e,n=e.data[e.index],n===void 0)for(n=e.data[e.index]=Array(t),a=0;a<t;a++)n[a]=it;return e.index++,n}function on(t,e){return typeof e=="function"?e(t):e}function fl(t){var e=Yt();return Uo(e,Mt,t)}function Uo(t,e,n){var a=t.queue;if(a===null)throw Error(o(311));a.lastRenderedReducer=n;var l=t.baseQueue,u=a.pending;if(u!==null){if(l!==null){var m=l.next;l.next=u.next,u.next=m}e.baseQueue=l=u,a.pending=null}if(u=t.baseState,l===null)t.memoizedState=u;else{e=l.next;var g=m=null,S=null,w=e,L=!1;do{var X=w.lane&-536870913;if(X!==w.lane?(vt&X)===X:(Mn&X)===X){var R=w.revertLane;if(R===0)S!==null&&(S=S.next={lane:0,revertLane:0,action:w.action,hasEagerState:w.hasEagerState,eagerState:w.eagerState,next:null}),X===_i&&(L=!0);else if((Mn&R)===R){w=w.next,R===_i&&(L=!0);continue}else X={lane:0,revertLane:w.revertLane,action:w.action,hasEagerState:w.hasEagerState,eagerState:w.eagerState,next:null},S===null?(g=S=X,m=u):S=S.next=X,mt.lanes|=R,zn|=R;X=w.action,ri&&n(u,X),u=w.hasEagerState?w.eagerState:n(u,X)}else R={lane:X,revertLane:w.revertLane,action:w.action,hasEagerState:w.hasEagerState,eagerState:w.eagerState,next:null},S===null?(g=S=R,m=u):S=S.next=R,mt.lanes|=X,zn|=X;w=w.next}while(w!==null&&w!==e);if(S===null?m=u:S.next=g,!xe(u,t.memoizedState)&&(Ft=!0,L&&(n=Li,n!==null)))throw n;t.memoizedState=u,t.baseState=m,t.baseQueue=S,a.lastRenderedState=u}return l===null&&(a.lanes=0),[t.memoizedState,a.dispatch]}function Vo(t){var e=Yt(),n=e.queue;if(n===null)throw Error(o(311));n.lastRenderedReducer=t;var a=n.dispatch,l=n.pending,u=e.memoizedState;if(l!==null){n.pending=null;var m=l=l.next;do u=t(u,m.action),m=m.next;while(m!==l);xe(u,e.memoizedState)||(Ft=!0),e.memoizedState=u,e.baseQueue===null&&(e.baseState=u),n.lastRenderedState=u}return[u,a]}function Bh(t,e,n){var a=mt,l=Yt(),u=St;if(u){if(n===void 0)throw Error(o(407));n=n()}else n=e();var m=!xe((Mt||l).memoizedState,n);m&&(l.memoizedState=n,Ft=!0),l=l.queue;var g=Gh.bind(null,a,l,t);if(Xa(2048,8,g,[t]),l.getSnapshot!==e||m||kt!==null&&kt.memoizedState.tag&1){if(a.flags|=2048,Yi(9,hl(),Lh.bind(null,a,l,n,e),null),zt===null)throw Error(o(349));u||(Mn&124)!==0||_h(a,e,n)}return n}function _h(t,e,n){t.flags|=16384,t={getSnapshot:e,value:n},e=mt.updateQueue,e===null?(e=Oo(),mt.updateQueue=e,e.stores=[t]):(n=e.stores,n===null?e.stores=[t]:n.push(t))}function Lh(t,e,n,a){e.value=n,e.getSnapshot=a,Hh(e)&&kh(t)}function Gh(t,e,n){return n(function(){Hh(e)&&kh(t)})}function Hh(t){var e=t.getSnapshot;t=t.value;try{var n=e();return!xe(t,n)}catch{return!0}}function kh(t){var e=zi(t,2);e!==null&&je(e,t,2)}function Bo(t){var e=he();if(typeof t=="function"){var n=t;if(t=n(),ri){vn(!0);try{n()}finally{vn(!1)}}}return e.memoizedState=e.baseState=t,e.queue={pending:null,lanes:0,dispatch:null,lastRenderedReducer:on,lastRenderedState:t},e}function Yh(t,e,n,a){return t.baseState=n,Uo(t,Mt,typeof a=="function"?a:on)}function Hx(t,e,n,a,l){if(ml(t))throw Error(o(485));if(t=e.action,t!==null){var u={payload:l,action:t,next:null,isTransition:!0,status:"pending",value:null,reason:null,listeners:[],then:function(m){u.listeners.push(m)}};z.T!==null?n(!0):u.isTransition=!1,a(u),n=e.pending,n===null?(u.next=e.pending=u,qh(e,u)):(u.next=n.next,e.pending=n.next=u)}}function qh(t,e){var n=e.action,a=e.payload,l=t.state;if(e.isTransition){var u=z.T,m={};z.T=m;try{var g=n(l,a),S=z.S;S!==null&&S(m,g),Xh(t,e,g)}catch(w){_o(t,e,w)}finally{z.T=u}}else try{u=n(l,a),Xh(t,e,u)}catch(w){_o(t,e,w)}}function Xh(t,e,n){n!==null&&typeof n=="object"&&typeof n.then=="function"?n.then(function(a){Ph(t,e,a)},function(a){return _o(t,e,a)}):Ph(t,e,n)}function Ph(t,e,n){e.status="fulfilled",e.value=n,Zh(e),t.state=n,e=t.pending,e!==null&&(n=e.next,n===e?t.pending=null:(n=n.next,e.next=n,qh(t,n)))}function _o(t,e,n){var a=t.pending;if(t.pending=null,a!==null){a=a.next;do e.status="rejected",e.reason=n,Zh(e),e=e.next;while(e!==a)}t.action=null}function Zh(t){t=t.listeners;for(var e=0;e<t.length;e++)(0,t[e])()}function Kh(t,e){return e}function Qh(t,e){if(St){var n=zt.formState;if(n!==null){t:{var a=mt;if(St){if(Bt){e:{for(var l=Bt,u=Pe;l.nodeType!==8;){if(!u){l=null;break e}if(l=Ge(l.nextSibling),l===null){l=null;break e}}u=l.data,l=u==="F!"||u==="F"?l:null}if(l){Bt=Ge(l.nextSibling),a=l.data==="F!";break t}}ii(a)}a=!1}a&&(e=n[0])}}return n=he(),n.memoizedState=n.baseState=e,a={pending:null,lanes:0,dispatch:null,lastRenderedReducer:Kh,lastRenderedState:e},n.queue=a,n=dd.bind(null,mt,a),a.dispatch=n,a=Bo(!1),u=Yo.bind(null,mt,!1,a.queue),a=he(),l={state:e,dispatch:null,action:t,pending:null},a.queue=l,n=Hx.bind(null,mt,l,u,n),l.dispatch=n,a.memoizedState=t,[e,n,!1]}function Fh(t){var e=Yt();return Jh(e,Mt,t)}function Jh(t,e,n){if(e=Uo(t,e,Kh)[0],t=fl(on)[0],typeof e=="object"&&e!==null&&typeof e.then=="function")try{var a=qa(e)}catch(m){throw m===_a?sl:m}else a=e;e=Yt();var l=e.queue,u=l.dispatch;return n!==e.memoizedState&&(mt.flags|=2048,Yi(9,hl(),kx.bind(null,l,n),null)),[a,u,t]}function kx(t,e){t.action=e}function Wh(t){var e=Yt(),n=Mt;if(n!==null)return Jh(e,n,t);Yt(),e=e.memoizedState,n=Yt();var a=n.queue.dispatch;return n.memoizedState=t,[e,a,!1]}function Yi(t,e,n,a){return t={tag:t,create:n,deps:a,inst:e,next:null},e=mt.updateQueue,e===null&&(e=Oo(),mt.updateQueue=e),n=e.lastEffect,n===null?e.lastEffect=t.next=t:(a=n.next,n.next=t,t.next=a,e.lastEffect=t),t}function hl(){return{destroy:void 0,resource:void 0}}function $h(){return Yt().memoizedState}function dl(t,e,n,a){var l=he();a=a===void 0?null:a,mt.flags|=t,l.memoizedState=Yi(1|e,hl(),n,a)}function Xa(t,e,n,a){var l=Yt();a=a===void 0?null:a;var u=l.memoizedState.inst;Mt!==null&&a!==null&&Do(a,Mt.memoizedState.deps)?l.memoizedState=Yi(e,u,n,a):(mt.flags|=t,l.memoizedState=Yi(1|e,u,n,a))}function Ih(t,e){dl(8390656,8,t,e)}function td(t,e){Xa(2048,8,t,e)}function ed(t,e){return Xa(4,2,t,e)}function nd(t,e){return Xa(4,4,t,e)}function id(t,e){if(typeof e=="function"){t=t();var n=e(t);return function(){typeof n=="function"?n():e(null)}}if(e!=null)return t=t(),e.current=t,function(){e.current=null}}function ad(t,e,n){n=n!=null?n.concat([t]):null,Xa(4,4,id.bind(null,e,t),n)}function Lo(){}function sd(t,e){var n=Yt();e=e===void 0?null:e;var a=n.memoizedState;return e!==null&&Do(e,a[1])?a[0]:(n.memoizedState=[t,e],t)}function ld(t,e){var n=Yt();e=e===void 0?null:e;var a=n.memoizedState;if(e!==null&&Do(e,a[1]))return a[0];if(a=t(),ri){vn(!0);try{t()}finally{vn(!1)}}return n.memoizedState=[a,e],a}function Go(t,e,n){return n===void 0||(Mn&1073741824)!==0?t.memoizedState=e:(t.memoizedState=n,t=um(),mt.lanes|=t,zn|=t,n)}function rd(t,e,n,a){return xe(n,e)?n:Gi.current!==null?(t=Go(t,n,a),xe(t,e)||(Ft=!0),t):(Mn&42)===0?(Ft=!0,t.memoizedState=n):(t=um(),mt.lanes|=t,zn|=t,e)}function od(t,e,n,a,l){var u=F.p;F.p=u!==0&&8>u?u:8;var m=z.T,g={};z.T=g,Yo(t,!1,e,n);try{var S=l(),w=z.S;if(w!==null&&w(g,S),S!==null&&typeof S=="object"&&typeof S.then=="function"){var L=_x(S,a);Pa(t,e,L,Ae(t))}else Pa(t,e,a,Ae(t))}catch(X){Pa(t,e,{then:function(){},status:"rejected",reason:X},Ae())}finally{F.p=u,z.T=m}}function Yx(){}function Ho(t,e,n,a){if(t.tag!==5)throw Error(o(476));var l=ud(t).queue;od(t,l,e,J,n===null?Yx:function(){return cd(t),n(a)})}function ud(t){var e=t.memoizedState;if(e!==null)return e;e={memoizedState:J,baseState:J,baseQueue:null,queue:{pending:null,lanes:0,dispatch:null,lastRenderedReducer:on,lastRenderedState:J},next:null};var n={};return e.next={memoizedState:n,baseState:n,baseQueue:null,queue:{pending:null,lanes:0,dispatch:null,lastRenderedReducer:on,lastRenderedState:n},next:null},t.memoizedState=e,t=t.alternate,t!==null&&(t.memoizedState=e),e}function cd(t){var e=ud(t).next.queue;Pa(t,e,{},Ae())}function ko(){return se(us)}function fd(){return Yt().memoizedState}function hd(){return Yt().memoizedState}function qx(t){for(var e=t.return;e!==null;){switch(e.tag){case 24:case 3:var n=Ae();t=jn(n);var a=En(e,t,n);a!==null&&(je(a,e,n),Ga(a,e,n)),e={cache:go()},t.payload=e;return}e=e.return}}function Xx(t,e,n){var a=Ae();n={lane:a,revertLane:0,action:n,hasEagerState:!1,eagerState:null,next:null},ml(t)?md(e,n):(n=lo(t,e,n,a),n!==null&&(je(n,t,a),pd(n,e,a)))}function dd(t,e,n){var a=Ae();Pa(t,e,n,a)}function Pa(t,e,n,a){var l={lane:a,revertLane:0,action:n,hasEagerState:!1,eagerState:null,next:null};if(ml(t))md(e,l);else{var u=t.alternate;if(t.lanes===0&&(u===null||u.lanes===0)&&(u=e.lastRenderedReducer,u!==null))try{var m=e.lastRenderedState,g=u(m,n);if(l.hasEagerState=!0,l.eagerState=g,xe(g,m))return Ws(t,e,l,0),zt===null&&Js(),!1}catch{}if(n=lo(t,e,l,a),n!==null)return je(n,t,a),pd(n,e,a),!0}return!1}function Yo(t,e,n,a){if(a={lane:2,revertLane:bu(),action:a,hasEagerState:!1,eagerState:null,next:null},ml(t)){if(e)throw Error(o(479))}else e=lo(t,n,a,2),e!==null&&je(e,t,2)}function ml(t){var e=t.alternate;return t===mt||e!==null&&e===mt}function md(t,e){Hi=ol=!0;var n=t.pending;n===null?e.next=e:(e.next=n.next,n.next=e),t.pending=e}function pd(t,e,n){if((n&4194048)!==0){var a=e.lanes;a&=t.pendingLanes,n|=a,e.lanes=n,Af(t,n)}}var pl={readContext:se,use:cl,useCallback:Gt,useContext:Gt,useEffect:Gt,useImperativeHandle:Gt,useLayoutEffect:Gt,useInsertionEffect:Gt,useMemo:Gt,useReducer:Gt,useRef:Gt,useState:Gt,useDebugValue:Gt,useDeferredValue:Gt,useTransition:Gt,useSyncExternalStore:Gt,useId:Gt,useHostTransitionStatus:Gt,useFormState:Gt,useActionState:Gt,useOptimistic:Gt,useMemoCache:Gt,useCacheRefresh:Gt},yd={readContext:se,use:cl,useCallback:function(t,e){return he().memoizedState=[t,e===void 0?null:e],t},useContext:se,useEffect:Ih,useImperativeHandle:function(t,e,n){n=n!=null?n.concat([t]):null,dl(4194308,4,id.bind(null,e,t),n)},useLayoutEffect:function(t,e){return dl(4194308,4,t,e)},useInsertionEffect:function(t,e){dl(4,2,t,e)},useMemo:function(t,e){var n=he();e=e===void 0?null:e;var a=t();if(ri){vn(!0);try{t()}finally{vn(!1)}}return n.memoizedState=[a,e],a},useReducer:function(t,e,n){var a=he();if(n!==void 0){var l=n(e);if(ri){vn(!0);try{n(e)}finally{vn(!1)}}}else l=e;return a.memoizedState=a.baseState=l,t={pending:null,lanes:0,dispatch:null,lastRenderedReducer:t,lastRenderedState:l},a.queue=t,t=t.dispatch=Xx.bind(null,mt,t),[a.memoizedState,t]},useRef:function(t){var e=he();return t={current:t},e.memoizedState=t},useState:function(t){t=Bo(t);var e=t.queue,n=dd.bind(null,mt,e);return e.dispatch=n,[t.memoizedState,n]},useDebugValue:Lo,useDeferredValue:function(t,e){var n=he();return Go(n,t,e)},useTransition:function(){var t=Bo(!1);return t=od.bind(null,mt,t.queue,!0,!1),he().memoizedState=t,[!1,t]},useSyncExternalStore:function(t,e,n){var a=mt,l=he();if(St){if(n===void 0)throw Error(o(407));n=n()}else{if(n=e(),zt===null)throw Error(o(349));(vt&124)!==0||_h(a,e,n)}l.memoizedState=n;var u={value:n,getSnapshot:e};return l.queue=u,Ih(Gh.bind(null,a,u,t),[t]),a.flags|=2048,Yi(9,hl(),Lh.bind(null,a,u,n,e),null),n},useId:function(){var t=he(),e=zt.identifierPrefix;if(St){var n=sn,a=an;n=(a&~(1<<32-ge(a)-1)).toString(32)+n,e="Â«"+e+"R"+n,n=ul++,0<n&&(e+="H"+n.toString(32)),e+="Â»"}else n=Lx++,e="Â«"+e+"r"+n.toString(32)+"Â»";return t.memoizedState=e},useHostTransitionStatus:ko,useFormState:Qh,useActionState:Qh,useOptimistic:function(t){var e=he();e.memoizedState=e.baseState=t;var n={pending:null,lanes:0,dispatch:null,lastRenderedReducer:null,lastRenderedState:null};return e.queue=n,e=Yo.bind(null,mt,!0,n),n.dispatch=e,[t,e]},useMemoCache:zo,useCacheRefresh:function(){return he().memoizedState=qx.bind(null,mt)}},gd={readContext:se,use:cl,useCallback:sd,useContext:se,useEffect:td,useImperativeHandle:ad,useInsertionEffect:ed,useLayoutEffect:nd,useMemo:ld,useReducer:fl,useRef:$h,useState:function(){return fl(on)},useDebugValue:Lo,useDeferredValue:function(t,e){var n=Yt();return rd(n,Mt.memoizedState,t,e)},useTransition:function(){var t=fl(on)[0],e=Yt().memoizedState;return[typeof t=="boolean"?t:qa(t),e]},useSyncExternalStore:Bh,useId:fd,useHostTransitionStatus:ko,useFormState:Fh,useActionState:Fh,useOptimistic:function(t,e){var n=Yt();return Yh(n,Mt,t,e)},useMemoCache:zo,useCacheRefresh:hd},Px={readContext:se,use:cl,useCallback:sd,useContext:se,useEffect:td,useImperativeHandle:ad,useInsertionEffect:ed,useLayoutEffect:nd,useMemo:ld,useReducer:Vo,useRef:$h,useState:function(){return Vo(on)},useDebugValue:Lo,useDeferredValue:function(t,e){var n=Yt();return Mt===null?Go(n,t,e):rd(n,Mt.memoizedState,t,e)},useTransition:function(){var t=Vo(on)[0],e=Yt().memoizedState;return[typeof t=="boolean"?t:qa(t),e]},useSyncExternalStore:Bh,useId:fd,useHostTransitionStatus:ko,useFormState:Wh,useActionState:Wh,useOptimistic:function(t,e){var n=Yt();return Mt!==null?Yh(n,Mt,t,e):(n.baseState=t,[t,n.queue.dispatch])},useMemoCache:zo,useCacheRefresh:hd},qi=null,Za=0;function yl(t){var e=Za;return Za+=1,qi===null&&(qi=[]),Ch(qi,t,e)}function Ka(t,e){e=e.props.ref,t.ref=e!==void 0?e:null}function gl(t,e){throw e.$$typeof===b?Error(o(525)):(t=Object.prototype.toString.call(e),Error(o(31,t==="[object Object]"?"object with keys {"+Object.keys(e).join(", ")+"}":t)))}function xd(t){var e=t._init;return e(t._payload)}function vd(t){function e(M,j){if(t){var D=M.deletions;D===null?(M.deletions=[j],M.flags|=16):D.push(j)}}function n(M,j){if(!t)return null;for(;j!==null;)e(M,j),j=j.sibling;return null}function a(M){for(var j=new Map;M!==null;)M.key!==null?j.set(M.key,M):j.set(M.index,M),M=M.sibling;return j}function l(M,j){return M=nn(M,j),M.index=0,M.sibling=null,M}function u(M,j,D){return M.index=D,t?(D=M.alternate,D!==null?(D=D.index,D<j?(M.flags|=67108866,j):D):(M.flags|=67108866,j)):(M.flags|=1048576,j)}function m(M){return t&&M.alternate===null&&(M.flags|=67108866),M}function g(M,j,D,Y){return j===null||j.tag!==6?(j=oo(D,M.mode,Y),j.return=M,j):(j=l(j,D),j.return=M,j)}function S(M,j,D,Y){var tt=D.type;return tt===C?L(M,j,D.props.children,Y,D.key):j!==null&&(j.elementType===tt||typeof tt=="object"&&tt!==null&&tt.$$typeof===Q&&xd(tt)===j.type)?(j=l(j,D.props),Ka(j,D),j.return=M,j):(j=Is(D.type,D.key,D.props,null,M.mode,Y),Ka(j,D),j.return=M,j)}function w(M,j,D,Y){return j===null||j.tag!==4||j.stateNode.containerInfo!==D.containerInfo||j.stateNode.implementation!==D.implementation?(j=uo(D,M.mode,Y),j.return=M,j):(j=l(j,D.children||[]),j.return=M,j)}function L(M,j,D,Y,tt){return j===null||j.tag!==7?(j=In(D,M.mode,Y,tt),j.return=M,j):(j=l(j,D),j.return=M,j)}function X(M,j,D){if(typeof j=="string"&&j!==""||typeof j=="number"||typeof j=="bigint")return j=oo(""+j,M.mode,D),j.return=M,j;if(typeof j=="object"&&j!==null){switch(j.$$typeof){case T:return D=Is(j.type,j.key,j.props,null,M.mode,D),Ka(D,j),D.return=M,D;case U:return j=uo(j,M.mode,D),j.return=M,j;case Q:var Y=j._init;return j=Y(j._payload),X(M,j,D)}if(At(j)||ht(j))return j=In(j,M.mode,D,null),j.return=M,j;if(typeof j.then=="function")return X(M,yl(j),D);if(j.$$typeof===_)return X(M,il(M,j),D);gl(M,j)}return null}function R(M,j,D,Y){var tt=j!==null?j.key:null;if(typeof D=="string"&&D!==""||typeof D=="number"||typeof D=="bigint")return tt!==null?null:g(M,j,""+D,Y);if(typeof D=="object"&&D!==null){switch(D.$$typeof){case T:return D.key===tt?S(M,j,D,Y):null;case U:return D.key===tt?w(M,j,D,Y):null;case Q:return tt=D._init,D=tt(D._payload),R(M,j,D,Y)}if(At(D)||ht(D))return tt!==null?null:L(M,j,D,Y,null);if(typeof D.then=="function")return R(M,j,yl(D),Y);if(D.$$typeof===_)return R(M,j,il(M,D),Y);gl(M,D)}return null}function N(M,j,D,Y,tt){if(typeof Y=="string"&&Y!==""||typeof Y=="number"||typeof Y=="bigint")return M=M.get(D)||null,g(j,M,""+Y,tt);if(typeof Y=="object"&&Y!==null){switch(Y.$$typeof){case T:return M=M.get(Y.key===null?D:Y.key)||null,S(j,M,Y,tt);case U:return M=M.get(Y.key===null?D:Y.key)||null,w(j,M,Y,tt);case Q:var pt=Y._init;return Y=pt(Y._payload),N(M,j,D,Y,tt)}if(At(Y)||ht(Y))return M=M.get(D)||null,L(j,M,Y,tt,null);if(typeof Y.then=="function")return N(M,j,D,yl(Y),tt);if(Y.$$typeof===_)return N(M,j,D,il(j,Y),tt);gl(j,Y)}return null}function ct(M,j,D,Y){for(var tt=null,pt=null,st=j,ot=j=0,Wt=null;st!==null&&ot<D.length;ot++){st.index>ot?(Wt=st,st=null):Wt=st.sibling;var bt=R(M,st,D[ot],Y);if(bt===null){st===null&&(st=Wt);break}t&&st&&bt.alternate===null&&e(M,st),j=u(bt,j,ot),pt===null?tt=bt:pt.sibling=bt,pt=bt,st=Wt}if(ot===D.length)return n(M,st),St&&ei(M,ot),tt;if(st===null){for(;ot<D.length;ot++)st=X(M,D[ot],Y),st!==null&&(j=u(st,j,ot),pt===null?tt=st:pt.sibling=st,pt=st);return St&&ei(M,ot),tt}for(st=a(st);ot<D.length;ot++)Wt=N(st,M,ot,D[ot],Y),Wt!==null&&(t&&Wt.alternate!==null&&st.delete(Wt.key===null?ot:Wt.key),j=u(Wt,j,ot),pt===null?tt=Wt:pt.sibling=Wt,pt=Wt);return t&&st.forEach(function(Yn){return e(M,Yn)}),St&&ei(M,ot),tt}function rt(M,j,D,Y){if(D==null)throw Error(o(151));for(var tt=null,pt=null,st=j,ot=j=0,Wt=null,bt=D.next();st!==null&&!bt.done;ot++,bt=D.next()){st.index>ot?(Wt=st,st=null):Wt=st.sibling;var Yn=R(M,st,bt.value,Y);if(Yn===null){st===null&&(st=Wt);break}t&&st&&Yn.alternate===null&&e(M,st),j=u(Yn,j,ot),pt===null?tt=Yn:pt.sibling=Yn,pt=Yn,st=Wt}if(bt.done)return n(M,st),St&&ei(M,ot),tt;if(st===null){for(;!bt.done;ot++,bt=D.next())bt=X(M,bt.value,Y),bt!==null&&(j=u(bt,j,ot),pt===null?tt=bt:pt.sibling=bt,pt=bt);return St&&ei(M,ot),tt}for(st=a(st);!bt.done;ot++,bt=D.next())bt=N(st,M,ot,bt.value,Y),bt!==null&&(t&&bt.alternate!==null&&st.delete(bt.key===null?ot:bt.key),j=u(bt,j,ot),pt===null?tt=bt:pt.sibling=bt,pt=bt);return t&&st.forEach(function(Zv){return e(M,Zv)}),St&&ei(M,ot),tt}function Ct(M,j,D,Y){if(typeof D=="object"&&D!==null&&D.type===C&&D.key===null&&(D=D.props.children),typeof D=="object"&&D!==null){switch(D.$$typeof){case T:t:{for(var tt=D.key;j!==null;){if(j.key===tt){if(tt=D.type,tt===C){if(j.tag===7){n(M,j.sibling),Y=l(j,D.props.children),Y.return=M,M=Y;break t}}else if(j.elementType===tt||typeof tt=="object"&&tt!==null&&tt.$$typeof===Q&&xd(tt)===j.type){n(M,j.sibling),Y=l(j,D.props),Ka(Y,D),Y.return=M,M=Y;break t}n(M,j);break}else e(M,j);j=j.sibling}D.type===C?(Y=In(D.props.children,M.mode,Y,D.key),Y.return=M,M=Y):(Y=Is(D.type,D.key,D.props,null,M.mode,Y),Ka(Y,D),Y.return=M,M=Y)}return m(M);case U:t:{for(tt=D.key;j!==null;){if(j.key===tt)if(j.tag===4&&j.stateNode.containerInfo===D.containerInfo&&j.stateNode.implementation===D.implementation){n(M,j.sibling),Y=l(j,D.children||[]),Y.return=M,M=Y;break t}else{n(M,j);break}else e(M,j);j=j.sibling}Y=uo(D,M.mode,Y),Y.return=M,M=Y}return m(M);case Q:return tt=D._init,D=tt(D._payload),Ct(M,j,D,Y)}if(At(D))return ct(M,j,D,Y);if(ht(D)){if(tt=ht(D),typeof tt!="function")throw Error(o(150));return D=tt.call(D),rt(M,j,D,Y)}if(typeof D.then=="function")return Ct(M,j,yl(D),Y);if(D.$$typeof===_)return Ct(M,j,il(M,D),Y);gl(M,D)}return typeof D=="string"&&D!==""||typeof D=="number"||typeof D=="bigint"?(D=""+D,j!==null&&j.tag===6?(n(M,j.sibling),Y=l(j,D),Y.return=M,M=Y):(n(M,j),Y=oo(D,M.mode,Y),Y.return=M,M=Y),m(M)):n(M,j)}return function(M,j,D,Y){try{Za=0;var tt=Ct(M,j,D,Y);return qi=null,tt}catch(st){if(st===_a||st===sl)throw st;var pt=ve(29,st,null,M.mode);return pt.lanes=Y,pt.return=M,pt}}}var Xi=vd(!0),bd=vd(!1),Oe=P(null),Ze=null;function Dn(t){var e=t.alternate;O(Zt,Zt.current&1),O(Oe,t),Ze===null&&(e===null||Gi.current!==null||e.memoizedState!==null)&&(Ze=t)}function Sd(t){if(t.tag===22){if(O(Zt,Zt.current),O(Oe,t),Ze===null){var e=t.alternate;e!==null&&e.memoizedState!==null&&(Ze=t)}}else Cn()}function Cn(){O(Zt,Zt.current),O(Oe,Oe.current)}function un(t){W(Oe),Ze===t&&(Ze=null),W(Zt)}var Zt=P(0);function xl(t){for(var e=t;e!==null;){if(e.tag===13){var n=e.memoizedState;if(n!==null&&(n=n.dehydrated,n===null||n.data==="$?"||Ou(n)))return e}else if(e.tag===19&&e.memoizedProps.revealOrder!==void 0){if((e.flags&128)!==0)return e}else if(e.child!==null){e.child.return=e,e=e.child;continue}if(e===t)break;for(;e.sibling===null;){if(e.return===null||e.return===t)return null;e=e.return}e.sibling.return=e.return,e=e.sibling}return null}function qo(t,e,n,a){e=t.memoizedState,n=n(a,e),n=n==null?e:v({},e,n),t.memoizedState=n,t.lanes===0&&(t.updateQueue.baseState=n)}var Xo={enqueueSetState:function(t,e,n){t=t._reactInternals;var a=Ae(),l=jn(a);l.payload=e,n!=null&&(l.callback=n),e=En(t,l,a),e!==null&&(je(e,t,a),Ga(e,t,a))},enqueueReplaceState:function(t,e,n){t=t._reactInternals;var a=Ae(),l=jn(a);l.tag=1,l.payload=e,n!=null&&(l.callback=n),e=En(t,l,a),e!==null&&(je(e,t,a),Ga(e,t,a))},enqueueForceUpdate:function(t,e){t=t._reactInternals;var n=Ae(),a=jn(n);a.tag=2,e!=null&&(a.callback=e),e=En(t,a,n),e!==null&&(je(e,t,n),Ga(e,t,n))}};function Td(t,e,n,a,l,u,m){return t=t.stateNode,typeof t.shouldComponentUpdate=="function"?t.shouldComponentUpdate(a,u,m):e.prototype&&e.prototype.isPureReactComponent?!wa(n,a)||!wa(l,u):!0}function Ad(t,e,n,a){t=e.state,typeof e.componentWillReceiveProps=="function"&&e.componentWillReceiveProps(n,a),typeof e.UNSAFE_componentWillReceiveProps=="function"&&e.UNSAFE_componentWillReceiveProps(n,a),e.state!==t&&Xo.enqueueReplaceState(e,e.state,null)}function oi(t,e){var n=e;if("ref"in e){n={};for(var a in e)a!=="ref"&&(n[a]=e[a])}if(t=t.defaultProps){n===e&&(n=v({},n));for(var l in t)n[l]===void 0&&(n[l]=t[l])}return n}var vl=typeof reportError=="function"?reportError:function(t){if(typeof window=="object"&&typeof window.ErrorEvent=="function"){var e=new window.ErrorEvent("error",{bubbles:!0,cancelable:!0,message:typeof t=="object"&&t!==null&&typeof t.message=="string"?String(t.message):String(t),error:t});if(!window.dispatchEvent(e))return}else if(typeof process=="object"&&typeof process.emit=="function"){process.emit("uncaughtException",t);return}console.error(t)};function jd(t){vl(t)}function Ed(t){console.error(t)}function Md(t){vl(t)}function bl(t,e){try{var n=t.onUncaughtError;n(e.value,{componentStack:e.stack})}catch(a){setTimeout(function(){throw a})}}function Dd(t,e,n){try{var a=t.onCaughtError;a(n.value,{componentStack:n.stack,errorBoundary:e.tag===1?e.stateNode:null})}catch(l){setTimeout(function(){throw l})}}function Po(t,e,n){return n=jn(n),n.tag=3,n.payload={element:null},n.callback=function(){bl(t,e)},n}function Cd(t){return t=jn(t),t.tag=3,t}function wd(t,e,n,a){var l=n.type.getDerivedStateFromError;if(typeof l=="function"){var u=a.value;t.payload=function(){return l(u)},t.callback=function(){Dd(e,n,a)}}var m=n.stateNode;m!==null&&typeof m.componentDidCatch=="function"&&(t.callback=function(){Dd(e,n,a),typeof l!="function"&&(Un===null?Un=new Set([this]):Un.add(this));var g=a.stack;this.componentDidCatch(a.value,{componentStack:g!==null?g:""})})}function Zx(t,e,n,a,l){if(n.flags|=32768,a!==null&&typeof a=="object"&&typeof a.then=="function"){if(e=n.alternate,e!==null&&Ua(e,n,l,!0),n=Oe.current,n!==null){switch(n.tag){case 13:return Ze===null?pu():n.alternate===null&&_t===0&&(_t=3),n.flags&=-257,n.flags|=65536,n.lanes=l,a===bo?n.flags|=16384:(e=n.updateQueue,e===null?n.updateQueue=new Set([a]):e.add(a),gu(t,a,l)),!1;case 22:return n.flags|=65536,a===bo?n.flags|=16384:(e=n.updateQueue,e===null?(e={transitions:null,markerInstances:null,retryQueue:new Set([a])},n.updateQueue=e):(n=e.retryQueue,n===null?e.retryQueue=new Set([a]):n.add(a)),gu(t,a,l)),!1}throw Error(o(435,n.tag))}return gu(t,a,l),pu(),!1}if(St)return e=Oe.current,e!==null?((e.flags&65536)===0&&(e.flags|=256),e.flags|=65536,e.lanes=l,a!==ho&&(t=Error(o(422),{cause:a}),za(Ce(t,n)))):(a!==ho&&(e=Error(o(423),{cause:a}),za(Ce(e,n))),t=t.current.alternate,t.flags|=65536,l&=-l,t.lanes|=l,a=Ce(a,n),l=Po(t.stateNode,a,l),Ao(t,l),_t!==4&&(_t=2)),!1;var u=Error(o(520),{cause:a});if(u=Ce(u,n),ts===null?ts=[u]:ts.push(u),_t!==4&&(_t=2),e===null)return!0;a=Ce(a,n),n=e;do{switch(n.tag){case 3:return n.flags|=65536,t=l&-l,n.lanes|=t,t=Po(n.stateNode,a,t),Ao(n,t),!1;case 1:if(e=n.type,u=n.stateNode,(n.flags&128)===0&&(typeof e.getDerivedStateFromError=="function"||u!==null&&typeof u.componentDidCatch=="function"&&(Un===null||!Un.has(u))))return n.flags|=65536,l&=-l,n.lanes|=l,l=Cd(l),wd(l,t,n,a),Ao(n,l),!1}n=n.return}while(n!==null);return!1}var Rd=Error(o(461)),Ft=!1;function It(t,e,n,a){e.child=t===null?bd(e,null,n,a):Xi(e,t.child,n,a)}function Nd(t,e,n,a,l){n=n.render;var u=e.ref;if("ref"in a){var m={};for(var g in a)g!=="ref"&&(m[g]=a[g])}else m=a;return si(e),a=Co(t,e,n,m,u,l),g=wo(),t!==null&&!Ft?(Ro(t,e,l),cn(t,e,l)):(St&&g&&co(e),e.flags|=1,It(t,e,a,l),e.child)}function Od(t,e,n,a,l){if(t===null){var u=n.type;return typeof u=="function"&&!ro(u)&&u.defaultProps===void 0&&n.compare===null?(e.tag=15,e.type=u,zd(t,e,u,a,l)):(t=Is(n.type,null,a,e,e.mode,l),t.ref=e.ref,t.return=e,e.child=t)}if(u=t.child,!Io(t,l)){var m=u.memoizedProps;if(n=n.compare,n=n!==null?n:wa,n(m,a)&&t.ref===e.ref)return cn(t,e,l)}return e.flags|=1,t=nn(u,a),t.ref=e.ref,t.return=e,e.child=t}function zd(t,e,n,a,l){if(t!==null){var u=t.memoizedProps;if(wa(u,a)&&t.ref===e.ref)if(Ft=!1,e.pendingProps=a=u,Io(t,l))(t.flags&131072)!==0&&(Ft=!0);else return e.lanes=t.lanes,cn(t,e,l)}return Zo(t,e,n,a,l)}function Ud(t,e,n){var a=e.pendingProps,l=a.children,u=t!==null?t.memoizedState:null;if(a.mode==="hidden"){if((e.flags&128)!==0){if(a=u!==null?u.baseLanes|n:n,t!==null){for(l=e.child=t.child,u=0;l!==null;)u=u|l.lanes|l.childLanes,l=l.sibling;e.childLanes=u&~a}else e.childLanes=0,e.child=null;return Vd(t,e,a,n)}if((n&536870912)!==0)e.memoizedState={baseLanes:0,cachePool:null},t!==null&&al(e,u!==null?u.cachePool:null),u!==null?zh(e,u):Eo(),Sd(e);else return e.lanes=e.childLanes=536870912,Vd(t,e,u!==null?u.baseLanes|n:n,n)}else u!==null?(al(e,u.cachePool),zh(e,u),Cn(),e.memoizedState=null):(t!==null&&al(e,null),Eo(),Cn());return It(t,e,l,n),e.child}function Vd(t,e,n,a){var l=vo();return l=l===null?null:{parent:Pt._currentValue,pool:l},e.memoizedState={baseLanes:n,cachePool:l},t!==null&&al(e,null),Eo(),Sd(e),t!==null&&Ua(t,e,a,!0),null}function Sl(t,e){var n=e.ref;if(n===null)t!==null&&t.ref!==null&&(e.flags|=4194816);else{if(typeof n!="function"&&typeof n!="object")throw Error(o(284));(t===null||t.ref!==n)&&(e.flags|=4194816)}}function Zo(t,e,n,a,l){return si(e),n=Co(t,e,n,a,void 0,l),a=wo(),t!==null&&!Ft?(Ro(t,e,l),cn(t,e,l)):(St&&a&&co(e),e.flags|=1,It(t,e,n,l),e.child)}function Bd(t,e,n,a,l,u){return si(e),e.updateQueue=null,n=Vh(e,a,n,l),Uh(t),a=wo(),t!==null&&!Ft?(Ro(t,e,u),cn(t,e,u)):(St&&a&&co(e),e.flags|=1,It(t,e,n,u),e.child)}function _d(t,e,n,a,l){if(si(e),e.stateNode===null){var u=Ui,m=n.contextType;typeof m=="object"&&m!==null&&(u=se(m)),u=new n(a,u),e.memoizedState=u.state!==null&&u.state!==void 0?u.state:null,u.updater=Xo,e.stateNode=u,u._reactInternals=e,u=e.stateNode,u.props=a,u.state=e.memoizedState,u.refs={},So(e),m=n.contextType,u.context=typeof m=="object"&&m!==null?se(m):Ui,u.state=e.memoizedState,m=n.getDerivedStateFromProps,typeof m=="function"&&(qo(e,n,m,a),u.state=e.memoizedState),typeof n.getDerivedStateFromProps=="function"||typeof u.getSnapshotBeforeUpdate=="function"||typeof u.UNSAFE_componentWillMount!="function"&&typeof u.componentWillMount!="function"||(m=u.state,typeof u.componentWillMount=="function"&&u.componentWillMount(),typeof u.UNSAFE_componentWillMount=="function"&&u.UNSAFE_componentWillMount(),m!==u.state&&Xo.enqueueReplaceState(u,u.state,null),ka(e,a,u,l),Ha(),u.state=e.memoizedState),typeof u.componentDidMount=="function"&&(e.flags|=4194308),a=!0}else if(t===null){u=e.stateNode;var g=e.memoizedProps,S=oi(n,g);u.props=S;var w=u.context,L=n.contextType;m=Ui,typeof L=="object"&&L!==null&&(m=se(L));var X=n.getDerivedStateFromProps;L=typeof X=="function"||typeof u.getSnapshotBeforeUpdate=="function",g=e.pendingProps!==g,L||typeof u.UNSAFE_componentWillReceiveProps!="function"&&typeof u.componentWillReceiveProps!="function"||(g||w!==m)&&Ad(e,u,a,m),An=!1;var R=e.memoizedState;u.state=R,ka(e,a,u,l),Ha(),w=e.memoizedState,g||R!==w||An?(typeof X=="function"&&(qo(e,n,X,a),w=e.memoizedState),(S=An||Td(e,n,S,a,R,w,m))?(L||typeof u.UNSAFE_componentWillMount!="function"&&typeof u.componentWillMount!="function"||(typeof u.componentWillMount=="function"&&u.componentWillMount(),typeof u.UNSAFE_componentWillMount=="function"&&u.UNSAFE_componentWillMount()),typeof u.componentDidMount=="function"&&(e.flags|=4194308)):(typeof u.componentDidMount=="function"&&(e.flags|=4194308),e.memoizedProps=a,e.memoizedState=w),u.props=a,u.state=w,u.context=m,a=S):(typeof u.componentDidMount=="function"&&(e.flags|=4194308),a=!1)}else{u=e.stateNode,To(t,e),m=e.memoizedProps,L=oi(n,m),u.props=L,X=e.pendingProps,R=u.context,w=n.contextType,S=Ui,typeof w=="object"&&w!==null&&(S=se(w)),g=n.getDerivedStateFromProps,(w=typeof g=="function"||typeof u.getSnapshotBeforeUpdate=="function")||typeof u.UNSAFE_componentWillReceiveProps!="function"&&typeof u.componentWillReceiveProps!="function"||(m!==X||R!==S)&&Ad(e,u,a,S),An=!1,R=e.memoizedState,u.state=R,ka(e,a,u,l),Ha();var N=e.memoizedState;m!==X||R!==N||An||t!==null&&t.dependencies!==null&&nl(t.dependencies)?(typeof g=="function"&&(qo(e,n,g,a),N=e.memoizedState),(L=An||Td(e,n,L,a,R,N,S)||t!==null&&t.dependencies!==null&&nl(t.dependencies))?(w||typeof u.UNSAFE_componentWillUpdate!="function"&&typeof u.componentWillUpdate!="function"||(typeof u.componentWillUpdate=="function"&&u.componentWillUpdate(a,N,S),typeof u.UNSAFE_componentWillUpdate=="function"&&u.UNSAFE_componentWillUpdate(a,N,S)),typeof u.componentDidUpdate=="function"&&(e.flags|=4),typeof u.getSnapshotBeforeUpdate=="function"&&(e.flags|=1024)):(typeof u.componentDidUpdate!="function"||m===t.memoizedProps&&R===t.memoizedState||(e.flags|=4),typeof u.getSnapshotBeforeUpdate!="function"||m===t.memoizedProps&&R===t.memoizedState||(e.flags|=1024),e.memoizedProps=a,e.memoizedState=N),u.props=a,u.state=N,u.context=S,a=L):(typeof u.componentDidUpdate!="function"||m===t.memoizedProps&&R===t.memoizedState||(e.flags|=4),typeof u.getSnapshotBeforeUpdate!="function"||m===t.memoizedProps&&R===t.memoizedState||(e.flags|=1024),a=!1)}return u=a,Sl(t,e),a=(e.flags&128)!==0,u||a?(u=e.stateNode,n=a&&typeof n.getDerivedStateFromError!="function"?null:u.render(),e.flags|=1,t!==null&&a?(e.child=Xi(e,t.child,null,l),e.child=Xi(e,null,n,l)):It(t,e,n,l),e.memoizedState=u.state,t=e.child):t=cn(t,e,l),t}function Ld(t,e,n,a){return Oa(),e.flags|=256,It(t,e,n,a),e.child}var Ko={dehydrated:null,treeContext:null,retryLane:0,hydrationErrors:null};function Qo(t){return{baseLanes:t,cachePool:Eh()}}function Fo(t,e,n){return t=t!==null?t.childLanes&~n:0,e&&(t|=ze),t}function Gd(t,e,n){var a=e.pendingProps,l=!1,u=(e.flags&128)!==0,m;if((m=u)||(m=t!==null&&t.memoizedState===null?!1:(Zt.current&2)!==0),m&&(l=!0,e.flags&=-129),m=(e.flags&32)!==0,e.flags&=-33,t===null){if(St){if(l?Dn(e):Cn(),St){var g=Bt,S;if(S=g){t:{for(S=g,g=Pe;S.nodeType!==8;){if(!g){g=null;break t}if(S=Ge(S.nextSibling),S===null){g=null;break t}}g=S}g!==null?(e.memoizedState={dehydrated:g,treeContext:ti!==null?{id:an,overflow:sn}:null,retryLane:536870912,hydrationErrors:null},S=ve(18,null,null,0),S.stateNode=g,S.return=e,e.child=S,re=e,Bt=null,S=!0):S=!1}S||ii(e)}if(g=e.memoizedState,g!==null&&(g=g.dehydrated,g!==null))return Ou(g)?e.lanes=32:e.lanes=536870912,null;un(e)}return g=a.children,a=a.fallback,l?(Cn(),l=e.mode,g=Tl({mode:"hidden",children:g},l),a=In(a,l,n,null),g.return=e,a.return=e,g.sibling=a,e.child=g,l=e.child,l.memoizedState=Qo(n),l.childLanes=Fo(t,m,n),e.memoizedState=Ko,a):(Dn(e),Jo(e,g))}if(S=t.memoizedState,S!==null&&(g=S.dehydrated,g!==null)){if(u)e.flags&256?(Dn(e),e.flags&=-257,e=Wo(t,e,n)):e.memoizedState!==null?(Cn(),e.child=t.child,e.flags|=128,e=null):(Cn(),l=a.fallback,g=e.mode,a=Tl({mode:"visible",children:a.children},g),l=In(l,g,n,null),l.flags|=2,a.return=e,l.return=e,a.sibling=l,e.child=a,Xi(e,t.child,null,n),a=e.child,a.memoizedState=Qo(n),a.childLanes=Fo(t,m,n),e.memoizedState=Ko,e=l);else if(Dn(e),Ou(g)){if(m=g.nextSibling&&g.nextSibling.dataset,m)var w=m.dgst;m=w,a=Error(o(419)),a.stack="",a.digest=m,za({value:a,source:null,stack:null}),e=Wo(t,e,n)}else if(Ft||Ua(t,e,n,!1),m=(n&t.childLanes)!==0,Ft||m){if(m=zt,m!==null&&(a=n&-n,a=(a&42)!==0?1:Or(a),a=(a&(m.suspendedLanes|n))!==0?0:a,a!==0&&a!==S.retryLane))throw S.retryLane=a,zi(t,a),je(m,t,a),Rd;g.data==="$?"||pu(),e=Wo(t,e,n)}else g.data==="$?"?(e.flags|=192,e.child=t.child,e=null):(t=S.treeContext,Bt=Ge(g.nextSibling),re=e,St=!0,ni=null,Pe=!1,t!==null&&(Re[Ne++]=an,Re[Ne++]=sn,Re[Ne++]=ti,an=t.id,sn=t.overflow,ti=e),e=Jo(e,a.children),e.flags|=4096);return e}return l?(Cn(),l=a.fallback,g=e.mode,S=t.child,w=S.sibling,a=nn(S,{mode:"hidden",children:a.children}),a.subtreeFlags=S.subtreeFlags&65011712,w!==null?l=nn(w,l):(l=In(l,g,n,null),l.flags|=2),l.return=e,a.return=e,a.sibling=l,e.child=a,a=l,l=e.child,g=t.child.memoizedState,g===null?g=Qo(n):(S=g.cachePool,S!==null?(w=Pt._currentValue,S=S.parent!==w?{parent:w,pool:w}:S):S=Eh(),g={baseLanes:g.baseLanes|n,cachePool:S}),l.memoizedState=g,l.childLanes=Fo(t,m,n),e.memoizedState=Ko,a):(Dn(e),n=t.child,t=n.sibling,n=nn(n,{mode:"visible",children:a.children}),n.return=e,n.sibling=null,t!==null&&(m=e.deletions,m===null?(e.deletions=[t],e.flags|=16):m.push(t)),e.child=n,e.memoizedState=null,n)}function Jo(t,e){return e=Tl({mode:"visible",children:e},t.mode),e.return=t,t.child=e}function Tl(t,e){return t=ve(22,t,null,e),t.lanes=0,t.stateNode={_visibility:1,_pendingMarkers:null,_retryCache:null,_transitions:null},t}function Wo(t,e,n){return Xi(e,t.child,null,n),t=Jo(e,e.pendingProps.children),t.flags|=2,e.memoizedState=null,t}function Hd(t,e,n){t.lanes|=e;var a=t.alternate;a!==null&&(a.lanes|=e),po(t.return,e,n)}function $o(t,e,n,a,l){var u=t.memoizedState;u===null?t.memoizedState={isBackwards:e,rendering:null,renderingStartTime:0,last:a,tail:n,tailMode:l}:(u.isBackwards=e,u.rendering=null,u.renderingStartTime=0,u.last=a,u.tail=n,u.tailMode=l)}function kd(t,e,n){var a=e.pendingProps,l=a.revealOrder,u=a.tail;if(It(t,e,a.children,n),a=Zt.current,(a&2)!==0)a=a&1|2,e.flags|=128;else{if(t!==null&&(t.flags&128)!==0)t:for(t=e.child;t!==null;){if(t.tag===13)t.memoizedState!==null&&Hd(t,n,e);else if(t.tag===19)Hd(t,n,e);else if(t.child!==null){t.child.return=t,t=t.child;continue}if(t===e)break t;for(;t.sibling===null;){if(t.return===null||t.return===e)break t;t=t.return}t.sibling.return=t.return,t=t.sibling}a&=1}switch(O(Zt,a),l){case"forwards":for(n=e.child,l=null;n!==null;)t=n.alternate,t!==null&&xl(t)===null&&(l=n),n=n.sibling;n=l,n===null?(l=e.child,e.child=null):(l=n.sibling,n.sibling=null),$o(e,!1,l,n,u);break;case"backwards":for(n=null,l=e.child,e.child=null;l!==null;){if(t=l.alternate,t!==null&&xl(t)===null){e.child=l;break}t=l.sibling,l.sibling=n,n=l,l=t}$o(e,!0,n,null,u);break;case"together":$o(e,!1,null,null,void 0);break;default:e.memoizedState=null}return e.child}function cn(t,e,n){if(t!==null&&(e.dependencies=t.dependencies),zn|=e.lanes,(n&e.childLanes)===0)if(t!==null){if(Ua(t,e,n,!1),(n&e.childLanes)===0)return null}else return null;if(t!==null&&e.child!==t.child)throw Error(o(153));if(e.child!==null){for(t=e.child,n=nn(t,t.pendingProps),e.child=n,n.return=e;t.sibling!==null;)t=t.sibling,n=n.sibling=nn(t,t.pendingProps),n.return=e;n.sibling=null}return e.child}function Io(t,e){return(t.lanes&e)!==0?!0:(t=t.dependencies,!!(t!==null&&nl(t)))}function Kx(t,e,n){switch(e.tag){case 3:xt(e,e.stateNode.containerInfo),Tn(e,Pt,t.memoizedState.cache),Oa();break;case 27:case 5:ya(e);break;case 4:xt(e,e.stateNode.containerInfo);break;case 10:Tn(e,e.type,e.memoizedProps.value);break;case 13:var a=e.memoizedState;if(a!==null)return a.dehydrated!==null?(Dn(e),e.flags|=128,null):(n&e.child.childLanes)!==0?Gd(t,e,n):(Dn(e),t=cn(t,e,n),t!==null?t.sibling:null);Dn(e);break;case 19:var l=(t.flags&128)!==0;if(a=(n&e.childLanes)!==0,a||(Ua(t,e,n,!1),a=(n&e.childLanes)!==0),l){if(a)return kd(t,e,n);e.flags|=128}if(l=e.memoizedState,l!==null&&(l.rendering=null,l.tail=null,l.lastEffect=null),O(Zt,Zt.current),a)break;return null;case 22:case 23:return e.lanes=0,Ud(t,e,n);case 24:Tn(e,Pt,t.memoizedState.cache)}return cn(t,e,n)}function Yd(t,e,n){if(t!==null)if(t.memoizedProps!==e.pendingProps)Ft=!0;else{if(!Io(t,n)&&(e.flags&128)===0)return Ft=!1,Kx(t,e,n);Ft=(t.flags&131072)!==0}else Ft=!1,St&&(e.flags&1048576)!==0&&xh(e,el,e.index);switch(e.lanes=0,e.tag){case 16:t:{t=e.pendingProps;var a=e.elementType,l=a._init;if(a=l(a._payload),e.type=a,typeof a=="function")ro(a)?(t=oi(a,t),e.tag=1,e=_d(null,e,a,t,n)):(e.tag=0,e=Zo(null,e,a,t,n));else{if(a!=null){if(l=a.$$typeof,l===k){e.tag=11,e=Nd(null,e,a,t,n);break t}else if(l===at){e.tag=14,e=Od(null,e,a,t,n);break t}}throw e=Ot(a)||a,Error(o(306,e,""))}}return e;case 0:return Zo(t,e,e.type,e.pendingProps,n);case 1:return a=e.type,l=oi(a,e.pendingProps),_d(t,e,a,l,n);case 3:t:{if(xt(e,e.stateNode.containerInfo),t===null)throw Error(o(387));a=e.pendingProps;var u=e.memoizedState;l=u.element,To(t,e),ka(e,a,null,n);var m=e.memoizedState;if(a=m.cache,Tn(e,Pt,a),a!==u.cache&&yo(e,[Pt],n,!0),Ha(),a=m.element,u.isDehydrated)if(u={element:a,isDehydrated:!1,cache:m.cache},e.updateQueue.baseState=u,e.memoizedState=u,e.flags&256){e=Ld(t,e,a,n);break t}else if(a!==l){l=Ce(Error(o(424)),e),za(l),e=Ld(t,e,a,n);break t}else for(t=e.stateNode.containerInfo,t.nodeType===9?t=t.body:t=t.nodeName==="HTML"?t.ownerDocument.body:t,Bt=Ge(t.firstChild),re=e,St=!0,ni=null,Pe=!0,n=bd(e,null,a,n),e.child=n;n;)n.flags=n.flags&-3|4096,n=n.sibling;else{if(Oa(),a===l){e=cn(t,e,n);break t}It(t,e,a,n)}e=e.child}return e;case 26:return Sl(t,e),t===null?(n=Zm(e.type,null,e.pendingProps,null))?e.memoizedState=n:St||(n=e.type,t=e.pendingProps,a=Bl($.current).createElement(n),a[ae]=e,a[ce]=t,ee(a,n,t),Qt(a),e.stateNode=a):e.memoizedState=Zm(e.type,t.memoizedProps,e.pendingProps,t.memoizedState),null;case 27:return ya(e),t===null&&St&&(a=e.stateNode=qm(e.type,e.pendingProps,$.current),re=e,Pe=!0,l=Bt,_n(e.type)?(zu=l,Bt=Ge(a.firstChild)):Bt=l),It(t,e,e.pendingProps.children,n),Sl(t,e),t===null&&(e.flags|=4194304),e.child;case 5:return t===null&&St&&((l=a=Bt)&&(a=Sv(a,e.type,e.pendingProps,Pe),a!==null?(e.stateNode=a,re=e,Bt=Ge(a.firstChild),Pe=!1,l=!0):l=!1),l||ii(e)),ya(e),l=e.type,u=e.pendingProps,m=t!==null?t.memoizedProps:null,a=u.children,wu(l,u)?a=null:m!==null&&wu(l,m)&&(e.flags|=32),e.memoizedState!==null&&(l=Co(t,e,Gx,null,null,n),us._currentValue=l),Sl(t,e),It(t,e,a,n),e.child;case 6:return t===null&&St&&((t=n=Bt)&&(n=Tv(n,e.pendingProps,Pe),n!==null?(e.stateNode=n,re=e,Bt=null,t=!0):t=!1),t||ii(e)),null;case 13:return Gd(t,e,n);case 4:return xt(e,e.stateNode.containerInfo),a=e.pendingProps,t===null?e.child=Xi(e,null,a,n):It(t,e,a,n),e.child;case 11:return Nd(t,e,e.type,e.pendingProps,n);case 7:return It(t,e,e.pendingProps,n),e.child;case 8:return It(t,e,e.pendingProps.children,n),e.child;case 12:return It(t,e,e.pendingProps.children,n),e.child;case 10:return a=e.pendingProps,Tn(e,e.type,a.value),It(t,e,a.children,n),e.child;case 9:return l=e.type._context,a=e.pendingProps.children,si(e),l=se(l),a=a(l),e.flags|=1,It(t,e,a,n),e.child;case 14:return Od(t,e,e.type,e.pendingProps,n);case 15:return zd(t,e,e.type,e.pendingProps,n);case 19:return kd(t,e,n);case 31:return a=e.pendingProps,n=e.mode,a={mode:a.mode,children:a.children},t===null?(n=Tl(a,n),n.ref=e.ref,e.child=n,n.return=e,e=n):(n=nn(t.child,a),n.ref=e.ref,e.child=n,n.return=e,e=n),e;case 22:return Ud(t,e,n);case 24:return si(e),a=se(Pt),t===null?(l=vo(),l===null&&(l=zt,u=go(),l.pooledCache=u,u.refCount++,u!==null&&(l.pooledCacheLanes|=n),l=u),e.memoizedState={parent:a,cache:l},So(e),Tn(e,Pt,l)):((t.lanes&n)!==0&&(To(t,e),ka(e,null,null,n),Ha()),l=t.memoizedState,u=e.memoizedState,l.parent!==a?(l={parent:a,cache:a},e.memoizedState=l,e.lanes===0&&(e.memoizedState=e.updateQueue.baseState=l),Tn(e,Pt,a)):(a=u.cache,Tn(e,Pt,a),a!==l.cache&&yo(e,[Pt],n,!0))),It(t,e,e.pendingProps.children,n),e.child;case 29:throw e.pendingProps}throw Error(o(156,e.tag))}function fn(t){t.flags|=4}function qd(t,e){if(e.type!=="stylesheet"||(e.state.loading&4)!==0)t.flags&=-16777217;else if(t.flags|=16777216,!Wm(e)){if(e=Oe.current,e!==null&&((vt&4194048)===vt?Ze!==null:(vt&62914560)!==vt&&(vt&536870912)===0||e!==Ze))throw La=bo,Mh;t.flags|=8192}}function Al(t,e){e!==null&&(t.flags|=4),t.flags&16384&&(e=t.tag!==22?Sf():536870912,t.lanes|=e,Qi|=e)}function Qa(t,e){if(!St)switch(t.tailMode){case"hidden":e=t.tail;for(var n=null;e!==null;)e.alternate!==null&&(n=e),e=e.sibling;n===null?t.tail=null:n.sibling=null;break;case"collapsed":n=t.tail;for(var a=null;n!==null;)n.alternate!==null&&(a=n),n=n.sibling;a===null?e||t.tail===null?t.tail=null:t.tail.sibling=null:a.sibling=null}}function Vt(t){var e=t.alternate!==null&&t.alternate.child===t.child,n=0,a=0;if(e)for(var l=t.child;l!==null;)n|=l.lanes|l.childLanes,a|=l.subtreeFlags&65011712,a|=l.flags&65011712,l.return=t,l=l.sibling;else for(l=t.child;l!==null;)n|=l.lanes|l.childLanes,a|=l.subtreeFlags,a|=l.flags,l.return=t,l=l.sibling;return t.subtreeFlags|=a,t.childLanes=n,e}function Qx(t,e,n){var a=e.pendingProps;switch(fo(e),e.tag){case 31:case 16:case 15:case 0:case 11:case 7:case 8:case 12:case 9:case 14:return Vt(e),null;case 1:return Vt(e),null;case 3:return n=e.stateNode,a=null,t!==null&&(a=t.memoizedState.cache),e.memoizedState.cache!==a&&(e.flags|=2048),rn(Pt),$t(),n.pendingContext&&(n.context=n.pendingContext,n.pendingContext=null),(t===null||t.child===null)&&(Na(e)?fn(e):t===null||t.memoizedState.isDehydrated&&(e.flags&256)===0||(e.flags|=1024,Sh())),Vt(e),null;case 26:return n=e.memoizedState,t===null?(fn(e),n!==null?(Vt(e),qd(e,n)):(Vt(e),e.flags&=-16777217)):n?n!==t.memoizedState?(fn(e),Vt(e),qd(e,n)):(Vt(e),e.flags&=-16777217):(t.memoizedProps!==a&&fn(e),Vt(e),e.flags&=-16777217),null;case 27:Us(e),n=$.current;var l=e.type;if(t!==null&&e.stateNode!=null)t.memoizedProps!==a&&fn(e);else{if(!a){if(e.stateNode===null)throw Error(o(166));return Vt(e),null}t=B.current,Na(e)?vh(e):(t=qm(l,a,n),e.stateNode=t,fn(e))}return Vt(e),null;case 5:if(Us(e),n=e.type,t!==null&&e.stateNode!=null)t.memoizedProps!==a&&fn(e);else{if(!a){if(e.stateNode===null)throw Error(o(166));return Vt(e),null}if(t=B.current,Na(e))vh(e);else{switch(l=Bl($.current),t){case 1:t=l.createElementNS("http://www.w3.org/2000/svg",n);break;case 2:t=l.createElementNS("http://www.w3.org/1998/Math/MathML",n);break;default:switch(n){case"svg":t=l.createElementNS("http://www.w3.org/2000/svg",n);break;case"math":t=l.createElementNS("http://www.w3.org/1998/Math/MathML",n);break;case"script":t=l.createElement("div"),t.innerHTML="<script><\/script>",t=t.removeChild(t.firstChild);break;case"select":t=typeof a.is=="string"?l.createElement("select",{is:a.is}):l.createElement("select"),a.multiple?t.multiple=!0:a.size&&(t.size=a.size);break;default:t=typeof a.is=="string"?l.createElement(n,{is:a.is}):l.createElement(n)}}t[ae]=e,t[ce]=a;t:for(l=e.child;l!==null;){if(l.tag===5||l.tag===6)t.appendChild(l.stateNode);else if(l.tag!==4&&l.tag!==27&&l.child!==null){l.child.return=l,l=l.child;continue}if(l===e)break t;for(;l.sibling===null;){if(l.return===null||l.return===e)break t;l=l.return}l.sibling.return=l.return,l=l.sibling}e.stateNode=t;t:switch(ee(t,n,a),n){case"button":case"input":case"select":case"textarea":t=!!a.autoFocus;break t;case"img":t=!0;break t;default:t=!1}t&&fn(e)}}return Vt(e),e.flags&=-16777217,null;case 6:if(t&&e.stateNode!=null)t.memoizedProps!==a&&fn(e);else{if(typeof a!="string"&&e.stateNode===null)throw Error(o(166));if(t=$.current,Na(e)){if(t=e.stateNode,n=e.memoizedProps,a=null,l=re,l!==null)switch(l.tag){case 27:case 5:a=l.memoizedProps}t[ae]=e,t=!!(t.nodeValue===n||a!==null&&a.suppressHydrationWarning===!0||Bm(t.nodeValue,n)),t||ii(e)}else t=Bl(t).createTextNode(a),t[ae]=e,e.stateNode=t}return Vt(e),null;case 13:if(a=e.memoizedState,t===null||t.memoizedState!==null&&t.memoizedState.dehydrated!==null){if(l=Na(e),a!==null&&a.dehydrated!==null){if(t===null){if(!l)throw Error(o(318));if(l=e.memoizedState,l=l!==null?l.dehydrated:null,!l)throw Error(o(317));l[ae]=e}else Oa(),(e.flags&128)===0&&(e.memoizedState=null),e.flags|=4;Vt(e),l=!1}else l=Sh(),t!==null&&t.memoizedState!==null&&(t.memoizedState.hydrationErrors=l),l=!0;if(!l)return e.flags&256?(un(e),e):(un(e),null)}if(un(e),(e.flags&128)!==0)return e.lanes=n,e;if(n=a!==null,t=t!==null&&t.memoizedState!==null,n){a=e.child,l=null,a.alternate!==null&&a.alternate.memoizedState!==null&&a.alternate.memoizedState.cachePool!==null&&(l=a.alternate.memoizedState.cachePool.pool);var u=null;a.memoizedState!==null&&a.memoizedState.cachePool!==null&&(u=a.memoizedState.cachePool.pool),u!==l&&(a.flags|=2048)}return n!==t&&n&&(e.child.flags|=8192),Al(e,e.updateQueue),Vt(e),null;case 4:return $t(),t===null&&ju(e.stateNode.containerInfo),Vt(e),null;case 10:return rn(e.type),Vt(e),null;case 19:if(W(Zt),l=e.memoizedState,l===null)return Vt(e),null;if(a=(e.flags&128)!==0,u=l.rendering,u===null)if(a)Qa(l,!1);else{if(_t!==0||t!==null&&(t.flags&128)!==0)for(t=e.child;t!==null;){if(u=xl(t),u!==null){for(e.flags|=128,Qa(l,!1),t=u.updateQueue,e.updateQueue=t,Al(e,t),e.subtreeFlags=0,t=n,n=e.child;n!==null;)gh(n,t),n=n.sibling;return O(Zt,Zt.current&1|2),e.child}t=t.sibling}l.tail!==null&&Xe()>Ml&&(e.flags|=128,a=!0,Qa(l,!1),e.lanes=4194304)}else{if(!a)if(t=xl(u),t!==null){if(e.flags|=128,a=!0,t=t.updateQueue,e.updateQueue=t,Al(e,t),Qa(l,!0),l.tail===null&&l.tailMode==="hidden"&&!u.alternate&&!St)return Vt(e),null}else 2*Xe()-l.renderingStartTime>Ml&&n!==536870912&&(e.flags|=128,a=!0,Qa(l,!1),e.lanes=4194304);l.isBackwards?(u.sibling=e.child,e.child=u):(t=l.last,t!==null?t.sibling=u:e.child=u,l.last=u)}return l.tail!==null?(e=l.tail,l.rendering=e,l.tail=e.sibling,l.renderingStartTime=Xe(),e.sibling=null,t=Zt.current,O(Zt,a?t&1|2:t&1),e):(Vt(e),null);case 22:case 23:return un(e),Mo(),a=e.memoizedState!==null,t!==null?t.memoizedState!==null!==a&&(e.flags|=8192):a&&(e.flags|=8192),a?(n&536870912)!==0&&(e.flags&128)===0&&(Vt(e),e.subtreeFlags&6&&(e.flags|=8192)):Vt(e),n=e.updateQueue,n!==null&&Al(e,n.retryQueue),n=null,t!==null&&t.memoizedState!==null&&t.memoizedState.cachePool!==null&&(n=t.memoizedState.cachePool.pool),a=null,e.memoizedState!==null&&e.memoizedState.cachePool!==null&&(a=e.memoizedState.cachePool.pool),a!==n&&(e.flags|=2048),t!==null&&W(li),null;case 24:return n=null,t!==null&&(n=t.memoizedState.cache),e.memoizedState.cache!==n&&(e.flags|=2048),rn(Pt),Vt(e),null;case 25:return null;case 30:return null}throw Error(o(156,e.tag))}function Fx(t,e){switch(fo(e),e.tag){case 1:return t=e.flags,t&65536?(e.flags=t&-65537|128,e):null;case 3:return rn(Pt),$t(),t=e.flags,(t&65536)!==0&&(t&128)===0?(e.flags=t&-65537|128,e):null;case 26:case 27:case 5:return Us(e),null;case 13:if(un(e),t=e.memoizedState,t!==null&&t.dehydrated!==null){if(e.alternate===null)throw Error(o(340));Oa()}return t=e.flags,t&65536?(e.flags=t&-65537|128,e):null;case 19:return W(Zt),null;case 4:return $t(),null;case 10:return rn(e.type),null;case 22:case 23:return un(e),Mo(),t!==null&&W(li),t=e.flags,t&65536?(e.flags=t&-65537|128,e):null;case 24:return rn(Pt),null;case 25:return null;default:return null}}function Xd(t,e){switch(fo(e),e.tag){case 3:rn(Pt),$t();break;case 26:case 27:case 5:Us(e);break;case 4:$t();break;case 13:un(e);break;case 19:W(Zt);break;case 10:rn(e.type);break;case 22:case 23:un(e),Mo(),t!==null&&W(li);break;case 24:rn(Pt)}}function Fa(t,e){try{var n=e.updateQueue,a=n!==null?n.lastEffect:null;if(a!==null){var l=a.next;n=l;do{if((n.tag&t)===t){a=void 0;var u=n.create,m=n.inst;a=u(),m.destroy=a}n=n.next}while(n!==l)}}catch(g){wt(e,e.return,g)}}function wn(t,e,n){try{var a=e.updateQueue,l=a!==null?a.lastEffect:null;if(l!==null){var u=l.next;a=u;do{if((a.tag&t)===t){var m=a.inst,g=m.destroy;if(g!==void 0){m.destroy=void 0,l=e;var S=n,w=g;try{w()}catch(L){wt(l,S,L)}}}a=a.next}while(a!==u)}}catch(L){wt(e,e.return,L)}}function Pd(t){var e=t.updateQueue;if(e!==null){var n=t.stateNode;try{Oh(e,n)}catch(a){wt(t,t.return,a)}}}function Zd(t,e,n){n.props=oi(t.type,t.memoizedProps),n.state=t.memoizedState;try{n.componentWillUnmount()}catch(a){wt(t,e,a)}}function Ja(t,e){try{var n=t.ref;if(n!==null){switch(t.tag){case 26:case 27:case 5:var a=t.stateNode;break;case 30:a=t.stateNode;break;default:a=t.stateNode}typeof n=="function"?t.refCleanup=n(a):n.current=a}}catch(l){wt(t,e,l)}}function Ke(t,e){var n=t.ref,a=t.refCleanup;if(n!==null)if(typeof a=="function")try{a()}catch(l){wt(t,e,l)}finally{t.refCleanup=null,t=t.alternate,t!=null&&(t.refCleanup=null)}else if(typeof n=="function")try{n(null)}catch(l){wt(t,e,l)}else n.current=null}function Kd(t){var e=t.type,n=t.memoizedProps,a=t.stateNode;try{t:switch(e){case"button":case"input":case"select":case"textarea":n.autoFocus&&a.focus();break t;case"img":n.src?a.src=n.src:n.srcSet&&(a.srcset=n.srcSet)}}catch(l){wt(t,t.return,l)}}function tu(t,e,n){try{var a=t.stateNode;yv(a,t.type,n,e),a[ce]=e}catch(l){wt(t,t.return,l)}}function Qd(t){return t.tag===5||t.tag===3||t.tag===26||t.tag===27&&_n(t.type)||t.tag===4}function eu(t){t:for(;;){for(;t.sibling===null;){if(t.return===null||Qd(t.return))return null;t=t.return}for(t.sibling.return=t.return,t=t.sibling;t.tag!==5&&t.tag!==6&&t.tag!==18;){if(t.tag===27&&_n(t.type)||t.flags&2||t.child===null||t.tag===4)continue t;t.child.return=t,t=t.child}if(!(t.flags&2))return t.stateNode}}function nu(t,e,n){var a=t.tag;if(a===5||a===6)t=t.stateNode,e?(n.nodeType===9?n.body:n.nodeName==="HTML"?n.ownerDocument.body:n).insertBefore(t,e):(e=n.nodeType===9?n.body:n.nodeName==="HTML"?n.ownerDocument.body:n,e.appendChild(t),n=n._reactRootContainer,n!=null||e.onclick!==null||(e.onclick=Vl));else if(a!==4&&(a===27&&_n(t.type)&&(n=t.stateNode,e=null),t=t.child,t!==null))for(nu(t,e,n),t=t.sibling;t!==null;)nu(t,e,n),t=t.sibling}function jl(t,e,n){var a=t.tag;if(a===5||a===6)t=t.stateNode,e?n.insertBefore(t,e):n.appendChild(t);else if(a!==4&&(a===27&&_n(t.type)&&(n=t.stateNode),t=t.child,t!==null))for(jl(t,e,n),t=t.sibling;t!==null;)jl(t,e,n),t=t.sibling}function Fd(t){var e=t.stateNode,n=t.memoizedProps;try{for(var a=t.type,l=e.attributes;l.length;)e.removeAttributeNode(l[0]);ee(e,a,n),e[ae]=t,e[ce]=n}catch(u){wt(t,t.return,u)}}var hn=!1,Ht=!1,iu=!1,Jd=typeof WeakSet=="function"?WeakSet:Set,Jt=null;function Jx(t,e){if(t=t.containerInfo,Du=Yl,t=rh(t),to(t)){if("selectionStart"in t)var n={start:t.selectionStart,end:t.selectionEnd};else t:{n=(n=t.ownerDocument)&&n.defaultView||window;var a=n.getSelection&&n.getSelection();if(a&&a.rangeCount!==0){n=a.anchorNode;var l=a.anchorOffset,u=a.focusNode;a=a.focusOffset;try{n.nodeType,u.nodeType}catch{n=null;break t}var m=0,g=-1,S=-1,w=0,L=0,X=t,R=null;e:for(;;){for(var N;X!==n||l!==0&&X.nodeType!==3||(g=m+l),X!==u||a!==0&&X.nodeType!==3||(S=m+a),X.nodeType===3&&(m+=X.nodeValue.length),(N=X.firstChild)!==null;)R=X,X=N;for(;;){if(X===t)break e;if(R===n&&++w===l&&(g=m),R===u&&++L===a&&(S=m),(N=X.nextSibling)!==null)break;X=R,R=X.parentNode}X=N}n=g===-1||S===-1?null:{start:g,end:S}}else n=null}n=n||{start:0,end:0}}else n=null;for(Cu={focusedElem:t,selectionRange:n},Yl=!1,Jt=e;Jt!==null;)if(e=Jt,t=e.child,(e.subtreeFlags&1024)!==0&&t!==null)t.return=e,Jt=t;else for(;Jt!==null;){switch(e=Jt,u=e.alternate,t=e.flags,e.tag){case 0:break;case 11:case 15:break;case 1:if((t&1024)!==0&&u!==null){t=void 0,n=e,l=u.memoizedProps,u=u.memoizedState,a=n.stateNode;try{var ct=oi(n.type,l,n.elementType===n.type);t=a.getSnapshotBeforeUpdate(ct,u),a.__reactInternalSnapshotBeforeUpdate=t}catch(rt){wt(n,n.return,rt)}}break;case 3:if((t&1024)!==0){if(t=e.stateNode.containerInfo,n=t.nodeType,n===9)Nu(t);else if(n===1)switch(t.nodeName){case"HEAD":case"HTML":case"BODY":Nu(t);break;default:t.textContent=""}}break;case 5:case 26:case 27:case 6:case 4:case 17:break;default:if((t&1024)!==0)throw Error(o(163))}if(t=e.sibling,t!==null){t.return=e.return,Jt=t;break}Jt=e.return}}function Wd(t,e,n){var a=n.flags;switch(n.tag){case 0:case 11:case 15:Rn(t,n),a&4&&Fa(5,n);break;case 1:if(Rn(t,n),a&4)if(t=n.stateNode,e===null)try{t.componentDidMount()}catch(m){wt(n,n.return,m)}else{var l=oi(n.type,e.memoizedProps);e=e.memoizedState;try{t.componentDidUpdate(l,e,t.__reactInternalSnapshotBeforeUpdate)}catch(m){wt(n,n.return,m)}}a&64&&Pd(n),a&512&&Ja(n,n.return);break;case 3:if(Rn(t,n),a&64&&(t=n.updateQueue,t!==null)){if(e=null,n.child!==null)switch(n.child.tag){case 27:case 5:e=n.child.stateNode;break;case 1:e=n.child.stateNode}try{Oh(t,e)}catch(m){wt(n,n.return,m)}}break;case 27:e===null&&a&4&&Fd(n);case 26:case 5:Rn(t,n),e===null&&a&4&&Kd(n),a&512&&Ja(n,n.return);break;case 12:Rn(t,n);break;case 13:Rn(t,n),a&4&&tm(t,n),a&64&&(t=n.memoizedState,t!==null&&(t=t.dehydrated,t!==null&&(n=sv.bind(null,n),Av(t,n))));break;case 22:if(a=n.memoizedState!==null||hn,!a){e=e!==null&&e.memoizedState!==null||Ht,l=hn;var u=Ht;hn=a,(Ht=e)&&!u?Nn(t,n,(n.subtreeFlags&8772)!==0):Rn(t,n),hn=l,Ht=u}break;case 30:break;default:Rn(t,n)}}function $d(t){var e=t.alternate;e!==null&&(t.alternate=null,$d(e)),t.child=null,t.deletions=null,t.sibling=null,t.tag===5&&(e=t.stateNode,e!==null&&Vr(e)),t.stateNode=null,t.return=null,t.dependencies=null,t.memoizedProps=null,t.memoizedState=null,t.pendingProps=null,t.stateNode=null,t.updateQueue=null}var Ut=null,de=!1;function dn(t,e,n){for(n=n.child;n!==null;)Id(t,e,n),n=n.sibling}function Id(t,e,n){if(ye&&typeof ye.onCommitFiberUnmount=="function")try{ye.onCommitFiberUnmount(ga,n)}catch{}switch(n.tag){case 26:Ht||Ke(n,e),dn(t,e,n),n.memoizedState?n.memoizedState.count--:n.stateNode&&(n=n.stateNode,n.parentNode.removeChild(n));break;case 27:Ht||Ke(n,e);var a=Ut,l=de;_n(n.type)&&(Ut=n.stateNode,de=!1),dn(t,e,n),ss(n.stateNode),Ut=a,de=l;break;case 5:Ht||Ke(n,e);case 6:if(a=Ut,l=de,Ut=null,dn(t,e,n),Ut=a,de=l,Ut!==null)if(de)try{(Ut.nodeType===9?Ut.body:Ut.nodeName==="HTML"?Ut.ownerDocument.body:Ut).removeChild(n.stateNode)}catch(u){wt(n,e,u)}else try{Ut.removeChild(n.stateNode)}catch(u){wt(n,e,u)}break;case 18:Ut!==null&&(de?(t=Ut,km(t.nodeType===9?t.body:t.nodeName==="HTML"?t.ownerDocument.body:t,n.stateNode),ds(t)):km(Ut,n.stateNode));break;case 4:a=Ut,l=de,Ut=n.stateNode.containerInfo,de=!0,dn(t,e,n),Ut=a,de=l;break;case 0:case 11:case 14:case 15:Ht||wn(2,n,e),Ht||wn(4,n,e),dn(t,e,n);break;case 1:Ht||(Ke(n,e),a=n.stateNode,typeof a.componentWillUnmount=="function"&&Zd(n,e,a)),dn(t,e,n);break;case 21:dn(t,e,n);break;case 22:Ht=(a=Ht)||n.memoizedState!==null,dn(t,e,n),Ht=a;break;default:dn(t,e,n)}}function tm(t,e){if(e.memoizedState===null&&(t=e.alternate,t!==null&&(t=t.memoizedState,t!==null&&(t=t.dehydrated,t!==null))))try{ds(t)}catch(n){wt(e,e.return,n)}}function Wx(t){switch(t.tag){case 13:case 19:var e=t.stateNode;return e===null&&(e=t.stateNode=new Jd),e;case 22:return t=t.stateNode,e=t._retryCache,e===null&&(e=t._retryCache=new Jd),e;default:throw Error(o(435,t.tag))}}function au(t,e){var n=Wx(t);e.forEach(function(a){var l=lv.bind(null,t,a);n.has(a)||(n.add(a),a.then(l,l))})}function be(t,e){var n=e.deletions;if(n!==null)for(var a=0;a<n.length;a++){var l=n[a],u=t,m=e,g=m;t:for(;g!==null;){switch(g.tag){case 27:if(_n(g.type)){Ut=g.stateNode,de=!1;break t}break;case 5:Ut=g.stateNode,de=!1;break t;case 3:case 4:Ut=g.stateNode.containerInfo,de=!0;break t}g=g.return}if(Ut===null)throw Error(o(160));Id(u,m,l),Ut=null,de=!1,u=l.alternate,u!==null&&(u.return=null),l.return=null}if(e.subtreeFlags&13878)for(e=e.child;e!==null;)em(e,t),e=e.sibling}var Le=null;function em(t,e){var n=t.alternate,a=t.flags;switch(t.tag){case 0:case 11:case 14:case 15:be(e,t),Se(t),a&4&&(wn(3,t,t.return),Fa(3,t),wn(5,t,t.return));break;case 1:be(e,t),Se(t),a&512&&(Ht||n===null||Ke(n,n.return)),a&64&&hn&&(t=t.updateQueue,t!==null&&(a=t.callbacks,a!==null&&(n=t.shared.hiddenCallbacks,t.shared.hiddenCallbacks=n===null?a:n.concat(a))));break;case 26:var l=Le;if(be(e,t),Se(t),a&512&&(Ht||n===null||Ke(n,n.return)),a&4){var u=n!==null?n.memoizedState:null;if(a=t.memoizedState,n===null)if(a===null)if(t.stateNode===null){t:{a=t.type,n=t.memoizedProps,l=l.ownerDocument||l;e:switch(a){case"title":u=l.getElementsByTagName("title")[0],(!u||u[ba]||u[ae]||u.namespaceURI==="http://www.w3.org/2000/svg"||u.hasAttribute("itemprop"))&&(u=l.createElement(a),l.head.insertBefore(u,l.querySelector("head > title"))),ee(u,a,n),u[ae]=t,Qt(u),a=u;break t;case"link":var m=Fm("link","href",l).get(a+(n.href||""));if(m){for(var g=0;g<m.length;g++)if(u=m[g],u.getAttribute("href")===(n.href==null||n.href===""?null:n.href)&&u.getAttribute("rel")===(n.rel==null?null:n.rel)&&u.getAttribute("title")===(n.title==null?null:n.title)&&u.getAttribute("crossorigin")===(n.crossOrigin==null?null:n.crossOrigin)){m.splice(g,1);break e}}u=l.createElement(a),ee(u,a,n),l.head.appendChild(u);break;case"meta":if(m=Fm("meta","content",l).get(a+(n.content||""))){for(g=0;g<m.length;g++)if(u=m[g],u.getAttribute("content")===(n.content==null?null:""+n.content)&&u.getAttribute("name")===(n.name==null?null:n.name)&&u.getAttribute("property")===(n.property==null?null:n.property)&&u.getAttribute("http-equiv")===(n.httpEquiv==null?null:n.httpEquiv)&&u.getAttribute("charset")===(n.charSet==null?null:n.charSet)){m.splice(g,1);break e}}u=l.createElement(a),ee(u,a,n),l.head.appendChild(u);break;default:throw Error(o(468,a))}u[ae]=t,Qt(u),a=u}t.stateNode=a}else Jm(l,t.type,t.stateNode);else t.stateNode=Qm(l,a,t.memoizedProps);else u!==a?(u===null?n.stateNode!==null&&(n=n.stateNode,n.parentNode.removeChild(n)):u.count--,a===null?Jm(l,t.type,t.stateNode):Qm(l,a,t.memoizedProps)):a===null&&t.stateNode!==null&&tu(t,t.memoizedProps,n.memoizedProps)}break;case 27:be(e,t),Se(t),a&512&&(Ht||n===null||Ke(n,n.return)),n!==null&&a&4&&tu(t,t.memoizedProps,n.memoizedProps);break;case 5:if(be(e,t),Se(t),a&512&&(Ht||n===null||Ke(n,n.return)),t.flags&32){l=t.stateNode;try{Mi(l,"")}catch(N){wt(t,t.return,N)}}a&4&&t.stateNode!=null&&(l=t.memoizedProps,tu(t,l,n!==null?n.memoizedProps:l)),a&1024&&(iu=!0);break;case 6:if(be(e,t),Se(t),a&4){if(t.stateNode===null)throw Error(o(162));a=t.memoizedProps,n=t.stateNode;try{n.nodeValue=a}catch(N){wt(t,t.return,N)}}break;case 3:if(Gl=null,l=Le,Le=_l(e.containerInfo),be(e,t),Le=l,Se(t),a&4&&n!==null&&n.memoizedState.isDehydrated)try{ds(e.containerInfo)}catch(N){wt(t,t.return,N)}iu&&(iu=!1,nm(t));break;case 4:a=Le,Le=_l(t.stateNode.containerInfo),be(e,t),Se(t),Le=a;break;case 12:be(e,t),Se(t);break;case 13:be(e,t),Se(t),t.child.flags&8192&&t.memoizedState!==null!=(n!==null&&n.memoizedState!==null)&&(cu=Xe()),a&4&&(a=t.updateQueue,a!==null&&(t.updateQueue=null,au(t,a)));break;case 22:l=t.memoizedState!==null;var S=n!==null&&n.memoizedState!==null,w=hn,L=Ht;if(hn=w||l,Ht=L||S,be(e,t),Ht=L,hn=w,Se(t),a&8192)t:for(e=t.stateNode,e._visibility=l?e._visibility&-2:e._visibility|1,l&&(n===null||S||hn||Ht||ui(t)),n=null,e=t;;){if(e.tag===5||e.tag===26){if(n===null){S=n=e;try{if(u=S.stateNode,l)m=u.style,typeof m.setProperty=="function"?m.setProperty("display","none","important"):m.display="none";else{g=S.stateNode;var X=S.memoizedProps.style,R=X!=null&&X.hasOwnProperty("display")?X.display:null;g.style.display=R==null||typeof R=="boolean"?"":(""+R).trim()}}catch(N){wt(S,S.return,N)}}}else if(e.tag===6){if(n===null){S=e;try{S.stateNode.nodeValue=l?"":S.memoizedProps}catch(N){wt(S,S.return,N)}}}else if((e.tag!==22&&e.tag!==23||e.memoizedState===null||e===t)&&e.child!==null){e.child.return=e,e=e.child;continue}if(e===t)break t;for(;e.sibling===null;){if(e.return===null||e.return===t)break t;n===e&&(n=null),e=e.return}n===e&&(n=null),e.sibling.return=e.return,e=e.sibling}a&4&&(a=t.updateQueue,a!==null&&(n=a.retryQueue,n!==null&&(a.retryQueue=null,au(t,n))));break;case 19:be(e,t),Se(t),a&4&&(a=t.updateQueue,a!==null&&(t.updateQueue=null,au(t,a)));break;case 30:break;case 21:break;default:be(e,t),Se(t)}}function Se(t){var e=t.flags;if(e&2){try{for(var n,a=t.return;a!==null;){if(Qd(a)){n=a;break}a=a.return}if(n==null)throw Error(o(160));switch(n.tag){case 27:var l=n.stateNode,u=eu(t);jl(t,u,l);break;case 5:var m=n.stateNode;n.flags&32&&(Mi(m,""),n.flags&=-33);var g=eu(t);jl(t,g,m);break;case 3:case 4:var S=n.stateNode.containerInfo,w=eu(t);nu(t,w,S);break;default:throw Error(o(161))}}catch(L){wt(t,t.return,L)}t.flags&=-3}e&4096&&(t.flags&=-4097)}function nm(t){if(t.subtreeFlags&1024)for(t=t.child;t!==null;){var e=t;nm(e),e.tag===5&&e.flags&1024&&e.stateNode.reset(),t=t.sibling}}function Rn(t,e){if(e.subtreeFlags&8772)for(e=e.child;e!==null;)Wd(t,e.alternate,e),e=e.sibling}function ui(t){for(t=t.child;t!==null;){var e=t;switch(e.tag){case 0:case 11:case 14:case 15:wn(4,e,e.return),ui(e);break;case 1:Ke(e,e.return);var n=e.stateNode;typeof n.componentWillUnmount=="function"&&Zd(e,e.return,n),ui(e);break;case 27:ss(e.stateNode);case 26:case 5:Ke(e,e.return),ui(e);break;case 22:e.memoizedState===null&&ui(e);break;case 30:ui(e);break;default:ui(e)}t=t.sibling}}function Nn(t,e,n){for(n=n&&(e.subtreeFlags&8772)!==0,e=e.child;e!==null;){var a=e.alternate,l=t,u=e,m=u.flags;switch(u.tag){case 0:case 11:case 15:Nn(l,u,n),Fa(4,u);break;case 1:if(Nn(l,u,n),a=u,l=a.stateNode,typeof l.componentDidMount=="function")try{l.componentDidMount()}catch(w){wt(a,a.return,w)}if(a=u,l=a.updateQueue,l!==null){var g=a.stateNode;try{var S=l.shared.hiddenCallbacks;if(S!==null)for(l.shared.hiddenCallbacks=null,l=0;l<S.length;l++)Nh(S[l],g)}catch(w){wt(a,a.return,w)}}n&&m&64&&Pd(u),Ja(u,u.return);break;case 27:Fd(u);case 26:case 5:Nn(l,u,n),n&&a===null&&m&4&&Kd(u),Ja(u,u.return);break;case 12:Nn(l,u,n);break;case 13:Nn(l,u,n),n&&m&4&&tm(l,u);break;case 22:u.memoizedState===null&&Nn(l,u,n),Ja(u,u.return);break;case 30:break;default:Nn(l,u,n)}e=e.sibling}}function su(t,e){var n=null;t!==null&&t.memoizedState!==null&&t.memoizedState.cachePool!==null&&(n=t.memoizedState.cachePool.pool),t=null,e.memoizedState!==null&&e.memoizedState.cachePool!==null&&(t=e.memoizedState.cachePool.pool),t!==n&&(t!=null&&t.refCount++,n!=null&&Va(n))}function lu(t,e){t=null,e.alternate!==null&&(t=e.alternate.memoizedState.cache),e=e.memoizedState.cache,e!==t&&(e.refCount++,t!=null&&Va(t))}function Qe(t,e,n,a){if(e.subtreeFlags&10256)for(e=e.child;e!==null;)im(t,e,n,a),e=e.sibling}function im(t,e,n,a){var l=e.flags;switch(e.tag){case 0:case 11:case 15:Qe(t,e,n,a),l&2048&&Fa(9,e);break;case 1:Qe(t,e,n,a);break;case 3:Qe(t,e,n,a),l&2048&&(t=null,e.alternate!==null&&(t=e.alternate.memoizedState.cache),e=e.memoizedState.cache,e!==t&&(e.refCount++,t!=null&&Va(t)));break;case 12:if(l&2048){Qe(t,e,n,a),t=e.stateNode;try{var u=e.memoizedProps,m=u.id,g=u.onPostCommit;typeof g=="function"&&g(m,e.alternate===null?"mount":"update",t.passiveEffectDuration,-0)}catch(S){wt(e,e.return,S)}}else Qe(t,e,n,a);break;case 13:Qe(t,e,n,a);break;case 23:break;case 22:u=e.stateNode,m=e.alternate,e.memoizedState!==null?u._visibility&2?Qe(t,e,n,a):Wa(t,e):u._visibility&2?Qe(t,e,n,a):(u._visibility|=2,Pi(t,e,n,a,(e.subtreeFlags&10256)!==0)),l&2048&&su(m,e);break;case 24:Qe(t,e,n,a),l&2048&&lu(e.alternate,e);break;default:Qe(t,e,n,a)}}function Pi(t,e,n,a,l){for(l=l&&(e.subtreeFlags&10256)!==0,e=e.child;e!==null;){var u=t,m=e,g=n,S=a,w=m.flags;switch(m.tag){case 0:case 11:case 15:Pi(u,m,g,S,l),Fa(8,m);break;case 23:break;case 22:var L=m.stateNode;m.memoizedState!==null?L._visibility&2?Pi(u,m,g,S,l):Wa(u,m):(L._visibility|=2,Pi(u,m,g,S,l)),l&&w&2048&&su(m.alternate,m);break;case 24:Pi(u,m,g,S,l),l&&w&2048&&lu(m.alternate,m);break;default:Pi(u,m,g,S,l)}e=e.sibling}}function Wa(t,e){if(e.subtreeFlags&10256)for(e=e.child;e!==null;){var n=t,a=e,l=a.flags;switch(a.tag){case 22:Wa(n,a),l&2048&&su(a.alternate,a);break;case 24:Wa(n,a),l&2048&&lu(a.alternate,a);break;default:Wa(n,a)}e=e.sibling}}var $a=8192;function Zi(t){if(t.subtreeFlags&$a)for(t=t.child;t!==null;)am(t),t=t.sibling}function am(t){switch(t.tag){case 26:Zi(t),t.flags&$a&&t.memoizedState!==null&&Bv(Le,t.memoizedState,t.memoizedProps);break;case 5:Zi(t);break;case 3:case 4:var e=Le;Le=_l(t.stateNode.containerInfo),Zi(t),Le=e;break;case 22:t.memoizedState===null&&(e=t.alternate,e!==null&&e.memoizedState!==null?(e=$a,$a=16777216,Zi(t),$a=e):Zi(t));break;default:Zi(t)}}function sm(t){var e=t.alternate;if(e!==null&&(t=e.child,t!==null)){e.child=null;do e=t.sibling,t.sibling=null,t=e;while(t!==null)}}function Ia(t){var e=t.deletions;if((t.flags&16)!==0){if(e!==null)for(var n=0;n<e.length;n++){var a=e[n];Jt=a,rm(a,t)}sm(t)}if(t.subtreeFlags&10256)for(t=t.child;t!==null;)lm(t),t=t.sibling}function lm(t){switch(t.tag){case 0:case 11:case 15:Ia(t),t.flags&2048&&wn(9,t,t.return);break;case 3:Ia(t);break;case 12:Ia(t);break;case 22:var e=t.stateNode;t.memoizedState!==null&&e._visibility&2&&(t.return===null||t.return.tag!==13)?(e._visibility&=-3,El(t)):Ia(t);break;default:Ia(t)}}function El(t){var e=t.deletions;if((t.flags&16)!==0){if(e!==null)for(var n=0;n<e.length;n++){var a=e[n];Jt=a,rm(a,t)}sm(t)}for(t=t.child;t!==null;){switch(e=t,e.tag){case 0:case 11:case 15:wn(8,e,e.return),El(e);break;case 22:n=e.stateNode,n._visibility&2&&(n._visibility&=-3,El(e));break;default:El(e)}t=t.sibling}}function rm(t,e){for(;Jt!==null;){var n=Jt;switch(n.tag){case 0:case 11:case 15:wn(8,n,e);break;case 23:case 22:if(n.memoizedState!==null&&n.memoizedState.cachePool!==null){var a=n.memoizedState.cachePool.pool;a!=null&&a.refCount++}break;case 24:Va(n.memoizedState.cache)}if(a=n.child,a!==null)a.return=n,Jt=a;else t:for(n=t;Jt!==null;){a=Jt;var l=a.sibling,u=a.return;if($d(a),a===n){Jt=null;break t}if(l!==null){l.return=u,Jt=l;break t}Jt=u}}}var $x={getCacheForType:function(t){var e=se(Pt),n=e.data.get(t);return n===void 0&&(n=t(),e.data.set(t,n)),n}},Ix=typeof WeakMap=="function"?WeakMap:Map,jt=0,zt=null,yt=null,vt=0,Et=0,Te=null,On=!1,Ki=!1,ru=!1,mn=0,_t=0,zn=0,ci=0,ou=0,ze=0,Qi=0,ts=null,me=null,uu=!1,cu=0,Ml=1/0,Dl=null,Un=null,te=0,Vn=null,Fi=null,Ji=0,fu=0,hu=null,om=null,es=0,du=null;function Ae(){if((jt&2)!==0&&vt!==0)return vt&-vt;if(z.T!==null){var t=_i;return t!==0?t:bu()}return jf()}function um(){ze===0&&(ze=(vt&536870912)===0||St?bf():536870912);var t=Oe.current;return t!==null&&(t.flags|=32),ze}function je(t,e,n){(t===zt&&(Et===2||Et===9)||t.cancelPendingCommit!==null)&&(Wi(t,0),Bn(t,vt,ze,!1)),va(t,n),((jt&2)===0||t!==zt)&&(t===zt&&((jt&2)===0&&(ci|=n),_t===4&&Bn(t,vt,ze,!1)),Fe(t))}function cm(t,e,n){if((jt&6)!==0)throw Error(o(327));var a=!n&&(e&124)===0&&(e&t.expiredLanes)===0||xa(t,e),l=a?nv(t,e):yu(t,e,!0),u=a;do{if(l===0){Ki&&!a&&Bn(t,e,0,!1);break}else{if(n=t.current.alternate,u&&!tv(n)){l=yu(t,e,!1),u=!1;continue}if(l===2){if(u=e,t.errorRecoveryDisabledLanes&u)var m=0;else m=t.pendingLanes&-536870913,m=m!==0?m:m&536870912?536870912:0;if(m!==0){e=m;t:{var g=t;l=ts;var S=g.current.memoizedState.isDehydrated;if(S&&(Wi(g,m).flags|=256),m=yu(g,m,!1),m!==2){if(ru&&!S){g.errorRecoveryDisabledLanes|=u,ci|=u,l=4;break t}u=me,me=l,u!==null&&(me===null?me=u:me.push.apply(me,u))}l=m}if(u=!1,l!==2)continue}}if(l===1){Wi(t,0),Bn(t,e,0,!0);break}t:{switch(a=t,u=l,u){case 0:case 1:throw Error(o(345));case 4:if((e&4194048)!==e)break;case 6:Bn(a,e,ze,!On);break t;case 2:me=null;break;case 3:case 5:break;default:throw Error(o(329))}if((e&62914560)===e&&(l=cu+300-Xe(),10<l)){if(Bn(a,e,ze,!On),Ls(a,0,!0)!==0)break t;a.timeoutHandle=Gm(fm.bind(null,a,n,me,Dl,uu,e,ze,ci,Qi,On,u,2,-0,0),l);break t}fm(a,n,me,Dl,uu,e,ze,ci,Qi,On,u,0,-0,0)}}break}while(!0);Fe(t)}function fm(t,e,n,a,l,u,m,g,S,w,L,X,R,N){if(t.timeoutHandle=-1,X=e.subtreeFlags,(X&8192||(X&16785408)===16785408)&&(os={stylesheets:null,count:0,unsuspend:Vv},am(e),X=_v(),X!==null)){t.cancelPendingCommit=X(xm.bind(null,t,e,u,n,a,l,m,g,S,L,1,R,N)),Bn(t,u,m,!w);return}xm(t,e,u,n,a,l,m,g,S)}function tv(t){for(var e=t;;){var n=e.tag;if((n===0||n===11||n===15)&&e.flags&16384&&(n=e.updateQueue,n!==null&&(n=n.stores,n!==null)))for(var a=0;a<n.length;a++){var l=n[a],u=l.getSnapshot;l=l.value;try{if(!xe(u(),l))return!1}catch{return!1}}if(n=e.child,e.subtreeFlags&16384&&n!==null)n.return=e,e=n;else{if(e===t)break;for(;e.sibling===null;){if(e.return===null||e.return===t)return!0;e=e.return}e.sibling.return=e.return,e=e.sibling}}return!0}function Bn(t,e,n,a){e&=~ou,e&=~ci,t.suspendedLanes|=e,t.pingedLanes&=~e,a&&(t.warmLanes|=e),a=t.expirationTimes;for(var l=e;0<l;){var u=31-ge(l),m=1<<u;a[u]=-1,l&=~m}n!==0&&Tf(t,n,e)}function Cl(){return(jt&6)===0?(ns(0),!1):!0}function mu(){if(yt!==null){if(Et===0)var t=yt.return;else t=yt,ln=ai=null,No(t),qi=null,Za=0,t=yt;for(;t!==null;)Xd(t.alternate,t),t=t.return;yt=null}}function Wi(t,e){var n=t.timeoutHandle;n!==-1&&(t.timeoutHandle=-1,xv(n)),n=t.cancelPendingCommit,n!==null&&(t.cancelPendingCommit=null,n()),mu(),zt=t,yt=n=nn(t.current,null),vt=e,Et=0,Te=null,On=!1,Ki=xa(t,e),ru=!1,Qi=ze=ou=ci=zn=_t=0,me=ts=null,uu=!1,(e&8)!==0&&(e|=e&32);var a=t.entangledLanes;if(a!==0)for(t=t.entanglements,a&=e;0<a;){var l=31-ge(a),u=1<<l;e|=t[l],a&=~u}return mn=e,Js(),n}function hm(t,e){mt=null,z.H=pl,e===_a||e===sl?(e=wh(),Et=3):e===Mh?(e=wh(),Et=4):Et=e===Rd?8:e!==null&&typeof e=="object"&&typeof e.then=="function"?6:1,Te=e,yt===null&&(_t=1,bl(t,Ce(e,t.current)))}function dm(){var t=z.H;return z.H=pl,t===null?pl:t}function mm(){var t=z.A;return z.A=$x,t}function pu(){_t=4,On||(vt&4194048)!==vt&&Oe.current!==null||(Ki=!0),(zn&134217727)===0&&(ci&134217727)===0||zt===null||Bn(zt,vt,ze,!1)}function yu(t,e,n){var a=jt;jt|=2;var l=dm(),u=mm();(zt!==t||vt!==e)&&(Dl=null,Wi(t,e)),e=!1;var m=_t;t:do try{if(Et!==0&&yt!==null){var g=yt,S=Te;switch(Et){case 8:mu(),m=6;break t;case 3:case 2:case 9:case 6:Oe.current===null&&(e=!0);var w=Et;if(Et=0,Te=null,$i(t,g,S,w),n&&Ki){m=0;break t}break;default:w=Et,Et=0,Te=null,$i(t,g,S,w)}}ev(),m=_t;break}catch(L){hm(t,L)}while(!0);return e&&t.shellSuspendCounter++,ln=ai=null,jt=a,z.H=l,z.A=u,yt===null&&(zt=null,vt=0,Js()),m}function ev(){for(;yt!==null;)pm(yt)}function nv(t,e){var n=jt;jt|=2;var a=dm(),l=mm();zt!==t||vt!==e?(Dl=null,Ml=Xe()+500,Wi(t,e)):Ki=xa(t,e);t:do try{if(Et!==0&&yt!==null){e=yt;var u=Te;e:switch(Et){case 1:Et=0,Te=null,$i(t,e,u,1);break;case 2:case 9:if(Dh(u)){Et=0,Te=null,ym(e);break}e=function(){Et!==2&&Et!==9||zt!==t||(Et=7),Fe(t)},u.then(e,e);break t;case 3:Et=7;break t;case 4:Et=5;break t;case 7:Dh(u)?(Et=0,Te=null,ym(e)):(Et=0,Te=null,$i(t,e,u,7));break;case 5:var m=null;switch(yt.tag){case 26:m=yt.memoizedState;case 5:case 27:var g=yt;if(!m||Wm(m)){Et=0,Te=null;var S=g.sibling;if(S!==null)yt=S;else{var w=g.return;w!==null?(yt=w,wl(w)):yt=null}break e}}Et=0,Te=null,$i(t,e,u,5);break;case 6:Et=0,Te=null,$i(t,e,u,6);break;case 8:mu(),_t=6;break t;default:throw Error(o(462))}}iv();break}catch(L){hm(t,L)}while(!0);return ln=ai=null,z.H=a,z.A=l,jt=n,yt!==null?0:(zt=null,vt=0,Js(),_t)}function iv(){for(;yt!==null&&!E0();)pm(yt)}function pm(t){var e=Yd(t.alternate,t,mn);t.memoizedProps=t.pendingProps,e===null?wl(t):yt=e}function ym(t){var e=t,n=e.alternate;switch(e.tag){case 15:case 0:e=Bd(n,e,e.pendingProps,e.type,void 0,vt);break;case 11:e=Bd(n,e,e.pendingProps,e.type.render,e.ref,vt);break;case 5:No(e);default:Xd(n,e),e=yt=gh(e,mn),e=Yd(n,e,mn)}t.memoizedProps=t.pendingProps,e===null?wl(t):yt=e}function $i(t,e,n,a){ln=ai=null,No(e),qi=null,Za=0;var l=e.return;try{if(Zx(t,l,e,n,vt)){_t=1,bl(t,Ce(n,t.current)),yt=null;return}}catch(u){if(l!==null)throw yt=l,u;_t=1,bl(t,Ce(n,t.current)),yt=null;return}e.flags&32768?(St||a===1?t=!0:Ki||(vt&536870912)!==0?t=!1:(On=t=!0,(a===2||a===9||a===3||a===6)&&(a=Oe.current,a!==null&&a.tag===13&&(a.flags|=16384))),gm(e,t)):wl(e)}function wl(t){var e=t;do{if((e.flags&32768)!==0){gm(e,On);return}t=e.return;var n=Qx(e.alternate,e,mn);if(n!==null){yt=n;return}if(e=e.sibling,e!==null){yt=e;return}yt=e=t}while(e!==null);_t===0&&(_t=5)}function gm(t,e){do{var n=Fx(t.alternate,t);if(n!==null){n.flags&=32767,yt=n;return}if(n=t.return,n!==null&&(n.flags|=32768,n.subtreeFlags=0,n.deletions=null),!e&&(t=t.sibling,t!==null)){yt=t;return}yt=t=n}while(t!==null);_t=6,yt=null}function xm(t,e,n,a,l,u,m,g,S){t.cancelPendingCommit=null;do Rl();while(te!==0);if((jt&6)!==0)throw Error(o(327));if(e!==null){if(e===t.current)throw Error(o(177));if(u=e.lanes|e.childLanes,u|=so,V0(t,n,u,m,g,S),t===zt&&(yt=zt=null,vt=0),Fi=e,Vn=t,Ji=n,fu=u,hu=l,om=a,(e.subtreeFlags&10256)!==0||(e.flags&10256)!==0?(t.callbackNode=null,t.callbackPriority=0,rv(Vs,function(){return Am(),null})):(t.callbackNode=null,t.callbackPriority=0),a=(e.flags&13878)!==0,(e.subtreeFlags&13878)!==0||a){a=z.T,z.T=null,l=F.p,F.p=2,m=jt,jt|=4;try{Jx(t,e,n)}finally{jt=m,F.p=l,z.T=a}}te=1,vm(),bm(),Sm()}}function vm(){if(te===1){te=0;var t=Vn,e=Fi,n=(e.flags&13878)!==0;if((e.subtreeFlags&13878)!==0||n){n=z.T,z.T=null;var a=F.p;F.p=2;var l=jt;jt|=4;try{em(e,t);var u=Cu,m=rh(t.containerInfo),g=u.focusedElem,S=u.selectionRange;if(m!==g&&g&&g.ownerDocument&&lh(g.ownerDocument.documentElement,g)){if(S!==null&&to(g)){var w=S.start,L=S.end;if(L===void 0&&(L=w),"selectionStart"in g)g.selectionStart=w,g.selectionEnd=Math.min(L,g.value.length);else{var X=g.ownerDocument||document,R=X&&X.defaultView||window;if(R.getSelection){var N=R.getSelection(),ct=g.textContent.length,rt=Math.min(S.start,ct),Ct=S.end===void 0?rt:Math.min(S.end,ct);!N.extend&&rt>Ct&&(m=Ct,Ct=rt,rt=m);var M=sh(g,rt),j=sh(g,Ct);if(M&&j&&(N.rangeCount!==1||N.anchorNode!==M.node||N.anchorOffset!==M.offset||N.focusNode!==j.node||N.focusOffset!==j.offset)){var D=X.createRange();D.setStart(M.node,M.offset),N.removeAllRanges(),rt>Ct?(N.addRange(D),N.extend(j.node,j.offset)):(D.setEnd(j.node,j.offset),N.addRange(D))}}}}for(X=[],N=g;N=N.parentNode;)N.nodeType===1&&X.push({element:N,left:N.scrollLeft,top:N.scrollTop});for(typeof g.focus=="function"&&g.focus(),g=0;g<X.length;g++){var Y=X[g];Y.element.scrollLeft=Y.left,Y.element.scrollTop=Y.top}}Yl=!!Du,Cu=Du=null}finally{jt=l,F.p=a,z.T=n}}t.current=e,te=2}}function bm(){if(te===2){te=0;var t=Vn,e=Fi,n=(e.flags&8772)!==0;if((e.subtreeFlags&8772)!==0||n){n=z.T,z.T=null;var a=F.p;F.p=2;var l=jt;jt|=4;try{Wd(t,e.alternate,e)}finally{jt=l,F.p=a,z.T=n}}te=3}}function Sm(){if(te===4||te===3){te=0,M0();var t=Vn,e=Fi,n=Ji,a=om;(e.subtreeFlags&10256)!==0||(e.flags&10256)!==0?te=5:(te=0,Fi=Vn=null,Tm(t,t.pendingLanes));var l=t.pendingLanes;if(l===0&&(Un=null),zr(n),e=e.stateNode,ye&&typeof ye.onCommitFiberRoot=="function")try{ye.onCommitFiberRoot(ga,e,void 0,(e.current.flags&128)===128)}catch{}if(a!==null){e=z.T,l=F.p,F.p=2,z.T=null;try{for(var u=t.onRecoverableError,m=0;m<a.length;m++){var g=a[m];u(g.value,{componentStack:g.stack})}}finally{z.T=e,F.p=l}}(Ji&3)!==0&&Rl(),Fe(t),l=t.pendingLanes,(n&4194090)!==0&&(l&42)!==0?t===du?es++:(es=0,du=t):es=0,ns(0)}}function Tm(t,e){(t.pooledCacheLanes&=e)===0&&(e=t.pooledCache,e!=null&&(t.pooledCache=null,Va(e)))}function Rl(t){return vm(),bm(),Sm(),Am()}function Am(){if(te!==5)return!1;var t=Vn,e=fu;fu=0;var n=zr(Ji),a=z.T,l=F.p;try{F.p=32>n?32:n,z.T=null,n=hu,hu=null;var u=Vn,m=Ji;if(te=0,Fi=Vn=null,Ji=0,(jt&6)!==0)throw Error(o(331));var g=jt;if(jt|=4,lm(u.current),im(u,u.current,m,n),jt=g,ns(0,!1),ye&&typeof ye.onPostCommitFiberRoot=="function")try{ye.onPostCommitFiberRoot(ga,u)}catch{}return!0}finally{F.p=l,z.T=a,Tm(t,e)}}function jm(t,e,n){e=Ce(n,e),e=Po(t.stateNode,e,2),t=En(t,e,2),t!==null&&(va(t,2),Fe(t))}function wt(t,e,n){if(t.tag===3)jm(t,t,n);else for(;e!==null;){if(e.tag===3){jm(e,t,n);break}else if(e.tag===1){var a=e.stateNode;if(typeof e.type.getDerivedStateFromError=="function"||typeof a.componentDidCatch=="function"&&(Un===null||!Un.has(a))){t=Ce(n,t),n=Cd(2),a=En(e,n,2),a!==null&&(wd(n,a,e,t),va(a,2),Fe(a));break}}e=e.return}}function gu(t,e,n){var a=t.pingCache;if(a===null){a=t.pingCache=new Ix;var l=new Set;a.set(e,l)}else l=a.get(e),l===void 0&&(l=new Set,a.set(e,l));l.has(n)||(ru=!0,l.add(n),t=av.bind(null,t,e,n),e.then(t,t))}function av(t,e,n){var a=t.pingCache;a!==null&&a.delete(e),t.pingedLanes|=t.suspendedLanes&n,t.warmLanes&=~n,zt===t&&(vt&n)===n&&(_t===4||_t===3&&(vt&62914560)===vt&&300>Xe()-cu?(jt&2)===0&&Wi(t,0):ou|=n,Qi===vt&&(Qi=0)),Fe(t)}function Em(t,e){e===0&&(e=Sf()),t=zi(t,e),t!==null&&(va(t,e),Fe(t))}function sv(t){var e=t.memoizedState,n=0;e!==null&&(n=e.retryLane),Em(t,n)}function lv(t,e){var n=0;switch(t.tag){case 13:var a=t.stateNode,l=t.memoizedState;l!==null&&(n=l.retryLane);break;case 19:a=t.stateNode;break;case 22:a=t.stateNode._retryCache;break;default:throw Error(o(314))}a!==null&&a.delete(e),Em(t,n)}function rv(t,e){return wr(t,e)}var Nl=null,Ii=null,xu=!1,Ol=!1,vu=!1,fi=0;function Fe(t){t!==Ii&&t.next===null&&(Ii===null?Nl=Ii=t:Ii=Ii.next=t),Ol=!0,xu||(xu=!0,uv())}function ns(t,e){if(!vu&&Ol){vu=!0;do for(var n=!1,a=Nl;a!==null;){if(t!==0){var l=a.pendingLanes;if(l===0)var u=0;else{var m=a.suspendedLanes,g=a.pingedLanes;u=(1<<31-ge(42|t)+1)-1,u&=l&~(m&~g),u=u&201326741?u&201326741|1:u?u|2:0}u!==0&&(n=!0,wm(a,u))}else u=vt,u=Ls(a,a===zt?u:0,a.cancelPendingCommit!==null||a.timeoutHandle!==-1),(u&3)===0||xa(a,u)||(n=!0,wm(a,u));a=a.next}while(n);vu=!1}}function ov(){Mm()}function Mm(){Ol=xu=!1;var t=0;fi!==0&&(gv()&&(t=fi),fi=0);for(var e=Xe(),n=null,a=Nl;a!==null;){var l=a.next,u=Dm(a,e);u===0?(a.next=null,n===null?Nl=l:n.next=l,l===null&&(Ii=n)):(n=a,(t!==0||(u&3)!==0)&&(Ol=!0)),a=l}ns(t)}function Dm(t,e){for(var n=t.suspendedLanes,a=t.pingedLanes,l=t.expirationTimes,u=t.pendingLanes&-62914561;0<u;){var m=31-ge(u),g=1<<m,S=l[m];S===-1?((g&n)===0||(g&a)!==0)&&(l[m]=U0(g,e)):S<=e&&(t.expiredLanes|=g),u&=~g}if(e=zt,n=vt,n=Ls(t,t===e?n:0,t.cancelPendingCommit!==null||t.timeoutHandle!==-1),a=t.callbackNode,n===0||t===e&&(Et===2||Et===9)||t.cancelPendingCommit!==null)return a!==null&&a!==null&&Rr(a),t.callbackNode=null,t.callbackPriority=0;if((n&3)===0||xa(t,n)){if(e=n&-n,e===t.callbackPriority)return e;switch(a!==null&&Rr(a),zr(n)){case 2:case 8:n=xf;break;case 32:n=Vs;break;case 268435456:n=vf;break;default:n=Vs}return a=Cm.bind(null,t),n=wr(n,a),t.callbackPriority=e,t.callbackNode=n,e}return a!==null&&a!==null&&Rr(a),t.callbackPriority=2,t.callbackNode=null,2}function Cm(t,e){if(te!==0&&te!==5)return t.callbackNode=null,t.callbackPriority=0,null;var n=t.callbackNode;if(Rl()&&t.callbackNode!==n)return null;var a=vt;return a=Ls(t,t===zt?a:0,t.cancelPendingCommit!==null||t.timeoutHandle!==-1),a===0?null:(cm(t,a,e),Dm(t,Xe()),t.callbackNode!=null&&t.callbackNode===n?Cm.bind(null,t):null)}function wm(t,e){if(Rl())return null;cm(t,e,!0)}function uv(){vv(function(){(jt&6)!==0?wr(gf,ov):Mm()})}function bu(){return fi===0&&(fi=bf()),fi}function Rm(t){return t==null||typeof t=="symbol"||typeof t=="boolean"?null:typeof t=="function"?t:qs(""+t)}function Nm(t,e){var n=e.ownerDocument.createElement("input");return n.name=e.name,n.value=e.value,t.id&&n.setAttribute("form",t.id),e.parentNode.insertBefore(n,e),t=new FormData(t),n.parentNode.removeChild(n),t}function cv(t,e,n,a,l){if(e==="submit"&&n&&n.stateNode===l){var u=Rm((l[ce]||null).action),m=a.submitter;m&&(e=(e=m[ce]||null)?Rm(e.formAction):m.getAttribute("formAction"),e!==null&&(u=e,m=null));var g=new Ks("action","action",null,a,l);t.push({event:g,listeners:[{instance:null,listener:function(){if(a.defaultPrevented){if(fi!==0){var S=m?Nm(l,m):new FormData(l);Ho(n,{pending:!0,data:S,method:l.method,action:u},null,S)}}else typeof u=="function"&&(g.preventDefault(),S=m?Nm(l,m):new FormData(l),Ho(n,{pending:!0,data:S,method:l.method,action:u},u,S))},currentTarget:l}]})}}for(var Su=0;Su<ao.length;Su++){var Tu=ao[Su],fv=Tu.toLowerCase(),hv=Tu[0].toUpperCase()+Tu.slice(1);_e(fv,"on"+hv)}_e(ch,"onAnimationEnd"),_e(fh,"onAnimationIteration"),_e(hh,"onAnimationStart"),_e("dblclick","onDoubleClick"),_e("focusin","onFocus"),_e("focusout","onBlur"),_e(wx,"onTransitionRun"),_e(Rx,"onTransitionStart"),_e(Nx,"onTransitionCancel"),_e(dh,"onTransitionEnd"),Ai("onMouseEnter",["mouseout","mouseover"]),Ai("onMouseLeave",["mouseout","mouseover"]),Ai("onPointerEnter",["pointerout","pointerover"]),Ai("onPointerLeave",["pointerout","pointerover"]),Fn("onChange","change click focusin focusout input keydown keyup selectionchange".split(" ")),Fn("onSelect","focusout contextmenu dragend focusin keydown keyup mousedown mouseup selectionchange".split(" ")),Fn("onBeforeInput",["compositionend","keypress","textInput","paste"]),Fn("onCompositionEnd","compositionend focusout keydown keypress keyup mousedown".split(" ")),Fn("onCompositionStart","compositionstart focusout keydown keypress keyup mousedown".split(" ")),Fn("onCompositionUpdate","compositionupdate focusout keydown keypress keyup mousedown".split(" "));var is="abort canplay canplaythrough durationchange emptied encrypted ended error loadeddata loadedmetadata loadstart pause play playing progress ratechange resize seeked seeking stalled suspend timeupdate volumechange waiting".split(" "),dv=new Set("beforetoggle cancel close invalid load scroll scrollend toggle".split(" ").concat(is));function Om(t,e){e=(e&4)!==0;for(var n=0;n<t.length;n++){var a=t[n],l=a.event;a=a.listeners;t:{var u=void 0;if(e)for(var m=a.length-1;0<=m;m--){var g=a[m],S=g.instance,w=g.currentTarget;if(g=g.listener,S!==u&&l.isPropagationStopped())break t;u=g,l.currentTarget=w;try{u(l)}catch(L){vl(L)}l.currentTarget=null,u=S}else for(m=0;m<a.length;m++){if(g=a[m],S=g.instance,w=g.currentTarget,g=g.listener,S!==u&&l.isPropagationStopped())break t;u=g,l.currentTarget=w;try{u(l)}catch(L){vl(L)}l.currentTarget=null,u=S}}}}function gt(t,e){var n=e[Ur];n===void 0&&(n=e[Ur]=new Set);var a=t+"__bubble";n.has(a)||(zm(e,t,2,!1),n.add(a))}function Au(t,e,n){var a=0;e&&(a|=4),zm(n,t,a,e)}var zl="_reactListening"+Math.random().toString(36).slice(2);function ju(t){if(!t[zl]){t[zl]=!0,Mf.forEach(function(n){n!=="selectionchange"&&(dv.has(n)||Au(n,!1,t),Au(n,!0,t))});var e=t.nodeType===9?t:t.ownerDocument;e===null||e[zl]||(e[zl]=!0,Au("selectionchange",!1,e))}}function zm(t,e,n,a){switch(ip(e)){case 2:var l=Hv;break;case 8:l=kv;break;default:l=Lu}n=l.bind(null,e,n,t),l=void 0,!Pr||e!=="touchstart"&&e!=="touchmove"&&e!=="wheel"||(l=!0),a?l!==void 0?t.addEventListener(e,n,{capture:!0,passive:l}):t.addEventListener(e,n,!0):l!==void 0?t.addEventListener(e,n,{passive:l}):t.addEventListener(e,n,!1)}function Eu(t,e,n,a,l){var u=a;if((e&1)===0&&(e&2)===0&&a!==null)t:for(;;){if(a===null)return;var m=a.tag;if(m===3||m===4){var g=a.stateNode.containerInfo;if(g===l)break;if(m===4)for(m=a.return;m!==null;){var S=m.tag;if((S===3||S===4)&&m.stateNode.containerInfo===l)return;m=m.return}for(;g!==null;){if(m=bi(g),m===null)return;if(S=m.tag,S===5||S===6||S===26||S===27){a=u=m;continue t}g=g.parentNode}}a=a.return}Hf(function(){var w=u,L=qr(n),X=[];t:{var R=mh.get(t);if(R!==void 0){var N=Ks,ct=t;switch(t){case"keypress":if(Ps(n)===0)break t;case"keydown":case"keyup":N=rx;break;case"focusin":ct="focus",N=Fr;break;case"focusout":ct="blur",N=Fr;break;case"beforeblur":case"afterblur":N=Fr;break;case"click":if(n.button===2)break t;case"auxclick":case"dblclick":case"mousedown":case"mousemove":case"mouseup":case"mouseout":case"mouseover":case"contextmenu":N=qf;break;case"drag":case"dragend":case"dragenter":case"dragexit":case"dragleave":case"dragover":case"dragstart":case"drop":N=F0;break;case"touchcancel":case"touchend":case"touchmove":case"touchstart":N=cx;break;case ch:case fh:case hh:N=$0;break;case dh:N=hx;break;case"scroll":case"scrollend":N=K0;break;case"wheel":N=mx;break;case"copy":case"cut":case"paste":N=tx;break;case"gotpointercapture":case"lostpointercapture":case"pointercancel":case"pointerdown":case"pointermove":case"pointerout":case"pointerover":case"pointerup":N=Pf;break;case"toggle":case"beforetoggle":N=yx}var rt=(e&4)!==0,Ct=!rt&&(t==="scroll"||t==="scrollend"),M=rt?R!==null?R+"Capture":null:R;rt=[];for(var j=w,D;j!==null;){var Y=j;if(D=Y.stateNode,Y=Y.tag,Y!==5&&Y!==26&&Y!==27||D===null||M===null||(Y=Ta(j,M),Y!=null&&rt.push(as(j,Y,D))),Ct)break;j=j.return}0<rt.length&&(R=new N(R,ct,null,n,L),X.push({event:R,listeners:rt}))}}if((e&7)===0){t:{if(R=t==="mouseover"||t==="pointerover",N=t==="mouseout"||t==="pointerout",R&&n!==Yr&&(ct=n.relatedTarget||n.fromElement)&&(bi(ct)||ct[vi]))break t;if((N||R)&&(R=L.window===L?L:(R=L.ownerDocument)?R.defaultView||R.parentWindow:window,N?(ct=n.relatedTarget||n.toElement,N=w,ct=ct?bi(ct):null,ct!==null&&(Ct=d(ct),rt=ct.tag,ct!==Ct||rt!==5&&rt!==27&&rt!==6)&&(ct=null)):(N=null,ct=w),N!==ct)){if(rt=qf,Y="onMouseLeave",M="onMouseEnter",j="mouse",(t==="pointerout"||t==="pointerover")&&(rt=Pf,Y="onPointerLeave",M="onPointerEnter",j="pointer"),Ct=N==null?R:Sa(N),D=ct==null?R:Sa(ct),R=new rt(Y,j+"leave",N,n,L),R.target=Ct,R.relatedTarget=D,Y=null,bi(L)===w&&(rt=new rt(M,j+"enter",ct,n,L),rt.target=D,rt.relatedTarget=Ct,Y=rt),Ct=Y,N&&ct)e:{for(rt=N,M=ct,j=0,D=rt;D;D=ta(D))j++;for(D=0,Y=M;Y;Y=ta(Y))D++;for(;0<j-D;)rt=ta(rt),j--;for(;0<D-j;)M=ta(M),D--;for(;j--;){if(rt===M||M!==null&&rt===M.alternate)break e;rt=ta(rt),M=ta(M)}rt=null}else rt=null;N!==null&&Um(X,R,N,rt,!1),ct!==null&&Ct!==null&&Um(X,Ct,ct,rt,!0)}}t:{if(R=w?Sa(w):window,N=R.nodeName&&R.nodeName.toLowerCase(),N==="select"||N==="input"&&R.type==="file")var tt=If;else if(Wf(R))if(th)tt=Mx;else{tt=jx;var pt=Ax}else N=R.nodeName,!N||N.toLowerCase()!=="input"||R.type!=="checkbox"&&R.type!=="radio"?w&&kr(w.elementType)&&(tt=If):tt=Ex;if(tt&&(tt=tt(t,w))){$f(X,tt,n,L);break t}pt&&pt(t,R,w),t==="focusout"&&w&&R.type==="number"&&w.memoizedProps.value!=null&&Hr(R,"number",R.value)}switch(pt=w?Sa(w):window,t){case"focusin":(Wf(pt)||pt.contentEditable==="true")&&(Ri=pt,eo=w,Ra=null);break;case"focusout":Ra=eo=Ri=null;break;case"mousedown":no=!0;break;case"contextmenu":case"mouseup":case"dragend":no=!1,oh(X,n,L);break;case"selectionchange":if(Cx)break;case"keydown":case"keyup":oh(X,n,L)}var st;if(Wr)t:{switch(t){case"compositionstart":var ot="onCompositionStart";break t;case"compositionend":ot="onCompositionEnd";break t;case"compositionupdate":ot="onCompositionUpdate";break t}ot=void 0}else wi?Ff(t,n)&&(ot="onCompositionEnd"):t==="keydown"&&n.keyCode===229&&(ot="onCompositionStart");ot&&(Zf&&n.locale!=="ko"&&(wi||ot!=="onCompositionStart"?ot==="onCompositionEnd"&&wi&&(st=kf()):(Sn=L,Zr="value"in Sn?Sn.value:Sn.textContent,wi=!0)),pt=Ul(w,ot),0<pt.length&&(ot=new Xf(ot,t,null,n,L),X.push({event:ot,listeners:pt}),st?ot.data=st:(st=Jf(n),st!==null&&(ot.data=st)))),(st=xx?vx(t,n):bx(t,n))&&(ot=Ul(w,"onBeforeInput"),0<ot.length&&(pt=new Xf("onBeforeInput","beforeinput",null,n,L),X.push({event:pt,listeners:ot}),pt.data=st)),cv(X,t,w,n,L)}Om(X,e)})}function as(t,e,n){return{instance:t,listener:e,currentTarget:n}}function Ul(t,e){for(var n=e+"Capture",a=[];t!==null;){var l=t,u=l.stateNode;if(l=l.tag,l!==5&&l!==26&&l!==27||u===null||(l=Ta(t,n),l!=null&&a.unshift(as(t,l,u)),l=Ta(t,e),l!=null&&a.push(as(t,l,u))),t.tag===3)return a;t=t.return}return[]}function ta(t){if(t===null)return null;do t=t.return;while(t&&t.tag!==5&&t.tag!==27);return t||null}function Um(t,e,n,a,l){for(var u=e._reactName,m=[];n!==null&&n!==a;){var g=n,S=g.alternate,w=g.stateNode;if(g=g.tag,S!==null&&S===a)break;g!==5&&g!==26&&g!==27||w===null||(S=w,l?(w=Ta(n,u),w!=null&&m.unshift(as(n,w,S))):l||(w=Ta(n,u),w!=null&&m.push(as(n,w,S)))),n=n.return}m.length!==0&&t.push({event:e,listeners:m})}var mv=/\r\n?/g,pv=/\u0000|\uFFFD/g;function Vm(t){return(typeof t=="string"?t:""+t).replace(mv,`
+`).replace(pv,"")}function Bm(t,e){return e=Vm(e),Vm(t)===e}function Vl(){}function Dt(t,e,n,a,l,u){switch(n){case"children":typeof a=="string"?e==="body"||e==="textarea"&&a===""||Mi(t,a):(typeof a=="number"||typeof a=="bigint")&&e!=="body"&&Mi(t,""+a);break;case"className":Hs(t,"class",a);break;case"tabIndex":Hs(t,"tabindex",a);break;case"dir":case"role":case"viewBox":case"width":case"height":Hs(t,n,a);break;case"style":Lf(t,a,u);break;case"data":if(e!=="object"){Hs(t,"data",a);break}case"src":case"href":if(a===""&&(e!=="a"||n!=="href")){t.removeAttribute(n);break}if(a==null||typeof a=="function"||typeof a=="symbol"||typeof a=="boolean"){t.removeAttribute(n);break}a=qs(""+a),t.setAttribute(n,a);break;case"action":case"formAction":if(typeof a=="function"){t.setAttribute(n,"javascript:throw new Error('A React form was unexpectedly submitted. If you called form.submit() manually, consider using form.requestSubmit() instead. If you\\'re trying to use event.stopPropagation() in a submit event handler, consider also calling event.preventDefault().')");break}else typeof u=="function"&&(n==="formAction"?(e!=="input"&&Dt(t,e,"name",l.name,l,null),Dt(t,e,"formEncType",l.formEncType,l,null),Dt(t,e,"formMethod",l.formMethod,l,null),Dt(t,e,"formTarget",l.formTarget,l,null)):(Dt(t,e,"encType",l.encType,l,null),Dt(t,e,"method",l.method,l,null),Dt(t,e,"target",l.target,l,null)));if(a==null||typeof a=="symbol"||typeof a=="boolean"){t.removeAttribute(n);break}a=qs(""+a),t.setAttribute(n,a);break;case"onClick":a!=null&&(t.onclick=Vl);break;case"onScroll":a!=null&&gt("scroll",t);break;case"onScrollEnd":a!=null&&gt("scrollend",t);break;case"dangerouslySetInnerHTML":if(a!=null){if(typeof a!="object"||!("__html"in a))throw Error(o(61));if(n=a.__html,n!=null){if(l.children!=null)throw Error(o(60));t.innerHTML=n}}break;case"multiple":t.multiple=a&&typeof a!="function"&&typeof a!="symbol";break;case"muted":t.muted=a&&typeof a!="function"&&typeof a!="symbol";break;case"suppressContentEditableWarning":case"suppressHydrationWarning":case"defaultValue":case"defaultChecked":case"innerHTML":case"ref":break;case"autoFocus":break;case"xlinkHref":if(a==null||typeof a=="function"||typeof a=="boolean"||typeof a=="symbol"){t.removeAttribute("xlink:href");break}n=qs(""+a),t.setAttributeNS("http://www.w3.org/1999/xlink","xlink:href",n);break;case"contentEditable":case"spellCheck":case"draggable":case"value":case"autoReverse":case"externalResourcesRequired":case"focusable":case"preserveAlpha":a!=null&&typeof a!="function"&&typeof a!="symbol"?t.setAttribute(n,""+a):t.removeAttribute(n);break;case"inert":case"allowFullScreen":case"async":case"autoPlay":case"controls":case"default":case"defer":case"disabled":case"disablePictureInPicture":case"disableRemotePlayback":case"formNoValidate":case"hidden":case"loop":case"noModule":case"noValidate":case"open":case"playsInline":case"readOnly":case"required":case"reversed":case"scoped":case"seamless":case"itemScope":a&&typeof a!="function"&&typeof a!="symbol"?t.setAttribute(n,""):t.removeAttribute(n);break;case"capture":case"download":a===!0?t.setAttribute(n,""):a!==!1&&a!=null&&typeof a!="function"&&typeof a!="symbol"?t.setAttribute(n,a):t.removeAttribute(n);break;case"cols":case"rows":case"size":case"span":a!=null&&typeof a!="function"&&typeof a!="symbol"&&!isNaN(a)&&1<=a?t.setAttribute(n,a):t.removeAttribute(n);break;case"rowSpan":case"start":a==null||typeof a=="function"||typeof a=="symbol"||isNaN(a)?t.removeAttribute(n):t.setAttribute(n,a);break;case"popover":gt("beforetoggle",t),gt("toggle",t),Gs(t,"popover",a);break;case"xlinkActuate":tn(t,"http://www.w3.org/1999/xlink","xlink:actuate",a);break;case"xlinkArcrole":tn(t,"http://www.w3.org/1999/xlink","xlink:arcrole",a);break;case"xlinkRole":tn(t,"http://www.w3.org/1999/xlink","xlink:role",a);break;case"xlinkShow":tn(t,"http://www.w3.org/1999/xlink","xlink:show",a);break;case"xlinkTitle":tn(t,"http://www.w3.org/1999/xlink","xlink:title",a);break;case"xlinkType":tn(t,"http://www.w3.org/1999/xlink","xlink:type",a);break;case"xmlBase":tn(t,"http://www.w3.org/XML/1998/namespace","xml:base",a);break;case"xmlLang":tn(t,"http://www.w3.org/XML/1998/namespace","xml:lang",a);break;case"xmlSpace":tn(t,"http://www.w3.org/XML/1998/namespace","xml:space",a);break;case"is":Gs(t,"is",a);break;case"innerText":case"textContent":break;default:(!(2<n.length)||n[0]!=="o"&&n[0]!=="O"||n[1]!=="n"&&n[1]!=="N")&&(n=P0.get(n)||n,Gs(t,n,a))}}function Mu(t,e,n,a,l,u){switch(n){case"style":Lf(t,a,u);break;case"dangerouslySetInnerHTML":if(a!=null){if(typeof a!="object"||!("__html"in a))throw Error(o(61));if(n=a.__html,n!=null){if(l.children!=null)throw Error(o(60));t.innerHTML=n}}break;case"children":typeof a=="string"?Mi(t,a):(typeof a=="number"||typeof a=="bigint")&&Mi(t,""+a);break;case"onScroll":a!=null&&gt("scroll",t);break;case"onScrollEnd":a!=null&&gt("scrollend",t);break;case"onClick":a!=null&&(t.onclick=Vl);break;case"suppressContentEditableWarning":case"suppressHydrationWarning":case"innerHTML":case"ref":break;case"innerText":case"textContent":break;default:if(!Df.hasOwnProperty(n))t:{if(n[0]==="o"&&n[1]==="n"&&(l=n.endsWith("Capture"),e=n.slice(2,l?n.length-7:void 0),u=t[ce]||null,u=u!=null?u[n]:null,typeof u=="function"&&t.removeEventListener(e,u,l),typeof a=="function")){typeof u!="function"&&u!==null&&(n in t?t[n]=null:t.hasAttribute(n)&&t.removeAttribute(n)),t.addEventListener(e,a,l);break t}n in t?t[n]=a:a===!0?t.setAttribute(n,""):Gs(t,n,a)}}}function ee(t,e,n){switch(e){case"div":case"span":case"svg":case"path":case"a":case"g":case"p":case"li":break;case"img":gt("error",t),gt("load",t);var a=!1,l=!1,u;for(u in n)if(n.hasOwnProperty(u)){var m=n[u];if(m!=null)switch(u){case"src":a=!0;break;case"srcSet":l=!0;break;case"children":case"dangerouslySetInnerHTML":throw Error(o(137,e));default:Dt(t,e,u,m,n,null)}}l&&Dt(t,e,"srcSet",n.srcSet,n,null),a&&Dt(t,e,"src",n.src,n,null);return;case"input":gt("invalid",t);var g=u=m=l=null,S=null,w=null;for(a in n)if(n.hasOwnProperty(a)){var L=n[a];if(L!=null)switch(a){case"name":l=L;break;case"type":m=L;break;case"checked":S=L;break;case"defaultChecked":w=L;break;case"value":u=L;break;case"defaultValue":g=L;break;case"children":case"dangerouslySetInnerHTML":if(L!=null)throw Error(o(137,e));break;default:Dt(t,e,a,L,n,null)}}Uf(t,u,g,S,w,m,l,!1),ks(t);return;case"select":gt("invalid",t),a=m=u=null;for(l in n)if(n.hasOwnProperty(l)&&(g=n[l],g!=null))switch(l){case"value":u=g;break;case"defaultValue":m=g;break;case"multiple":a=g;default:Dt(t,e,l,g,n,null)}e=u,n=m,t.multiple=!!a,e!=null?Ei(t,!!a,e,!1):n!=null&&Ei(t,!!a,n,!0);return;case"textarea":gt("invalid",t),u=l=a=null;for(m in n)if(n.hasOwnProperty(m)&&(g=n[m],g!=null))switch(m){case"value":a=g;break;case"defaultValue":l=g;break;case"children":u=g;break;case"dangerouslySetInnerHTML":if(g!=null)throw Error(o(91));break;default:Dt(t,e,m,g,n,null)}Bf(t,a,l,u),ks(t);return;case"option":for(S in n)n.hasOwnProperty(S)&&(a=n[S],a!=null)&&(S==="selected"?t.selected=a&&typeof a!="function"&&typeof a!="symbol":Dt(t,e,S,a,n,null));return;case"dialog":gt("beforetoggle",t),gt("toggle",t),gt("cancel",t),gt("close",t);break;case"iframe":case"object":gt("load",t);break;case"video":case"audio":for(a=0;a<is.length;a++)gt(is[a],t);break;case"image":gt("error",t),gt("load",t);break;case"details":gt("toggle",t);break;case"embed":case"source":case"link":gt("error",t),gt("load",t);case"area":case"base":case"br":case"col":case"hr":case"keygen":case"meta":case"param":case"track":case"wbr":case"menuitem":for(w in n)if(n.hasOwnProperty(w)&&(a=n[w],a!=null))switch(w){case"children":case"dangerouslySetInnerHTML":throw Error(o(137,e));default:Dt(t,e,w,a,n,null)}return;default:if(kr(e)){for(L in n)n.hasOwnProperty(L)&&(a=n[L],a!==void 0&&Mu(t,e,L,a,n,void 0));return}}for(g in n)n.hasOwnProperty(g)&&(a=n[g],a!=null&&Dt(t,e,g,a,n,null))}function yv(t,e,n,a){switch(e){case"div":case"span":case"svg":case"path":case"a":case"g":case"p":case"li":break;case"input":var l=null,u=null,m=null,g=null,S=null,w=null,L=null;for(N in n){var X=n[N];if(n.hasOwnProperty(N)&&X!=null)switch(N){case"checked":break;case"value":break;case"defaultValue":S=X;default:a.hasOwnProperty(N)||Dt(t,e,N,null,a,X)}}for(var R in a){var N=a[R];if(X=n[R],a.hasOwnProperty(R)&&(N!=null||X!=null))switch(R){case"type":u=N;break;case"name":l=N;break;case"checked":w=N;break;case"defaultChecked":L=N;break;case"value":m=N;break;case"defaultValue":g=N;break;case"children":case"dangerouslySetInnerHTML":if(N!=null)throw Error(o(137,e));break;default:N!==X&&Dt(t,e,R,N,a,X)}}Gr(t,m,g,S,w,L,u,l);return;case"select":N=m=g=R=null;for(u in n)if(S=n[u],n.hasOwnProperty(u)&&S!=null)switch(u){case"value":break;case"multiple":N=S;default:a.hasOwnProperty(u)||Dt(t,e,u,null,a,S)}for(l in a)if(u=a[l],S=n[l],a.hasOwnProperty(l)&&(u!=null||S!=null))switch(l){case"value":R=u;break;case"defaultValue":g=u;break;case"multiple":m=u;default:u!==S&&Dt(t,e,l,u,a,S)}e=g,n=m,a=N,R!=null?Ei(t,!!n,R,!1):!!a!=!!n&&(e!=null?Ei(t,!!n,e,!0):Ei(t,!!n,n?[]:"",!1));return;case"textarea":N=R=null;for(g in n)if(l=n[g],n.hasOwnProperty(g)&&l!=null&&!a.hasOwnProperty(g))switch(g){case"value":break;case"children":break;default:Dt(t,e,g,null,a,l)}for(m in a)if(l=a[m],u=n[m],a.hasOwnProperty(m)&&(l!=null||u!=null))switch(m){case"value":R=l;break;case"defaultValue":N=l;break;case"children":break;case"dangerouslySetInnerHTML":if(l!=null)throw Error(o(91));break;default:l!==u&&Dt(t,e,m,l,a,u)}Vf(t,R,N);return;case"option":for(var ct in n)R=n[ct],n.hasOwnProperty(ct)&&R!=null&&!a.hasOwnProperty(ct)&&(ct==="selected"?t.selected=!1:Dt(t,e,ct,null,a,R));for(S in a)R=a[S],N=n[S],a.hasOwnProperty(S)&&R!==N&&(R!=null||N!=null)&&(S==="selected"?t.selected=R&&typeof R!="function"&&typeof R!="symbol":Dt(t,e,S,R,a,N));return;case"img":case"link":case"area":case"base":case"br":case"col":case"embed":case"hr":case"keygen":case"meta":case"param":case"source":case"track":case"wbr":case"menuitem":for(var rt in n)R=n[rt],n.hasOwnProperty(rt)&&R!=null&&!a.hasOwnProperty(rt)&&Dt(t,e,rt,null,a,R);for(w in a)if(R=a[w],N=n[w],a.hasOwnProperty(w)&&R!==N&&(R!=null||N!=null))switch(w){case"children":case"dangerouslySetInnerHTML":if(R!=null)throw Error(o(137,e));break;default:Dt(t,e,w,R,a,N)}return;default:if(kr(e)){for(var Ct in n)R=n[Ct],n.hasOwnProperty(Ct)&&R!==void 0&&!a.hasOwnProperty(Ct)&&Mu(t,e,Ct,void 0,a,R);for(L in a)R=a[L],N=n[L],!a.hasOwnProperty(L)||R===N||R===void 0&&N===void 0||Mu(t,e,L,R,a,N);return}}for(var M in n)R=n[M],n.hasOwnProperty(M)&&R!=null&&!a.hasOwnProperty(M)&&Dt(t,e,M,null,a,R);for(X in a)R=a[X],N=n[X],!a.hasOwnProperty(X)||R===N||R==null&&N==null||Dt(t,e,X,R,a,N)}var Du=null,Cu=null;function Bl(t){return t.nodeType===9?t:t.ownerDocument}function _m(t){switch(t){case"http://www.w3.org/2000/svg":return 1;case"http://www.w3.org/1998/Math/MathML":return 2;default:return 0}}function Lm(t,e){if(t===0)switch(e){case"svg":return 1;case"math":return 2;default:return 0}return t===1&&e==="foreignObject"?0:t}function wu(t,e){return t==="textarea"||t==="noscript"||typeof e.children=="string"||typeof e.children=="number"||typeof e.children=="bigint"||typeof e.dangerouslySetInnerHTML=="object"&&e.dangerouslySetInnerHTML!==null&&e.dangerouslySetInnerHTML.__html!=null}var Ru=null;function gv(){var t=window.event;return t&&t.type==="popstate"?t===Ru?!1:(Ru=t,!0):(Ru=null,!1)}var Gm=typeof setTimeout=="function"?setTimeout:void 0,xv=typeof clearTimeout=="function"?clearTimeout:void 0,Hm=typeof Promise=="function"?Promise:void 0,vv=typeof queueMicrotask=="function"?queueMicrotask:typeof Hm<"u"?function(t){return Hm.resolve(null).then(t).catch(bv)}:Gm;function bv(t){setTimeout(function(){throw t})}function _n(t){return t==="head"}function km(t,e){var n=e,a=0,l=0;do{var u=n.nextSibling;if(t.removeChild(n),u&&u.nodeType===8)if(n=u.data,n==="/$"){if(0<a&&8>a){n=a;var m=t.ownerDocument;if(n&1&&ss(m.documentElement),n&2&&ss(m.body),n&4)for(n=m.head,ss(n),m=n.firstChild;m;){var g=m.nextSibling,S=m.nodeName;m[ba]||S==="SCRIPT"||S==="STYLE"||S==="LINK"&&m.rel.toLowerCase()==="stylesheet"||n.removeChild(m),m=g}}if(l===0){t.removeChild(u),ds(e);return}l--}else n==="$"||n==="$?"||n==="$!"?l++:a=n.charCodeAt(0)-48;else a=0;n=u}while(n);ds(e)}function Nu(t){var e=t.firstChild;for(e&&e.nodeType===10&&(e=e.nextSibling);e;){var n=e;switch(e=e.nextSibling,n.nodeName){case"HTML":case"HEAD":case"BODY":Nu(n),Vr(n);continue;case"SCRIPT":case"STYLE":continue;case"LINK":if(n.rel.toLowerCase()==="stylesheet")continue}t.removeChild(n)}}function Sv(t,e,n,a){for(;t.nodeType===1;){var l=n;if(t.nodeName.toLowerCase()!==e.toLowerCase()){if(!a&&(t.nodeName!=="INPUT"||t.type!=="hidden"))break}else if(a){if(!t[ba])switch(e){case"meta":if(!t.hasAttribute("itemprop"))break;return t;case"link":if(u=t.getAttribute("rel"),u==="stylesheet"&&t.hasAttribute("data-precedence"))break;if(u!==l.rel||t.getAttribute("href")!==(l.href==null||l.href===""?null:l.href)||t.getAttribute("crossorigin")!==(l.crossOrigin==null?null:l.crossOrigin)||t.getAttribute("title")!==(l.title==null?null:l.title))break;return t;case"style":if(t.hasAttribute("data-precedence"))break;return t;case"script":if(u=t.getAttribute("src"),(u!==(l.src==null?null:l.src)||t.getAttribute("type")!==(l.type==null?null:l.type)||t.getAttribute("crossorigin")!==(l.crossOrigin==null?null:l.crossOrigin))&&u&&t.hasAttribute("async")&&!t.hasAttribute("itemprop"))break;return t;default:return t}}else if(e==="input"&&t.type==="hidden"){var u=l.name==null?null:""+l.name;if(l.type==="hidden"&&t.getAttribute("name")===u)return t}else return t;if(t=Ge(t.nextSibling),t===null)break}return null}function Tv(t,e,n){if(e==="")return null;for(;t.nodeType!==3;)if((t.nodeType!==1||t.nodeName!=="INPUT"||t.type!=="hidden")&&!n||(t=Ge(t.nextSibling),t===null))return null;return t}function Ou(t){return t.data==="$!"||t.data==="$?"&&t.ownerDocument.readyState==="complete"}function Av(t,e){var n=t.ownerDocument;if(t.data!=="$?"||n.readyState==="complete")e();else{var a=function(){e(),n.removeEventListener("DOMContentLoaded",a)};n.addEventListener("DOMContentLoaded",a),t._reactRetry=a}}function Ge(t){for(;t!=null;t=t.nextSibling){var e=t.nodeType;if(e===1||e===3)break;if(e===8){if(e=t.data,e==="$"||e==="$!"||e==="$?"||e==="F!"||e==="F")break;if(e==="/$")return null}}return t}var zu=null;function Ym(t){t=t.previousSibling;for(var e=0;t;){if(t.nodeType===8){var n=t.data;if(n==="$"||n==="$!"||n==="$?"){if(e===0)return t;e--}else n==="/$"&&e++}t=t.previousSibling}return null}function qm(t,e,n){switch(e=Bl(n),t){case"html":if(t=e.documentElement,!t)throw Error(o(452));return t;case"head":if(t=e.head,!t)throw Error(o(453));return t;case"body":if(t=e.body,!t)throw Error(o(454));return t;default:throw Error(o(451))}}function ss(t){for(var e=t.attributes;e.length;)t.removeAttributeNode(e[0]);Vr(t)}var Ue=new Map,Xm=new Set;function _l(t){return typeof t.getRootNode=="function"?t.getRootNode():t.nodeType===9?t:t.ownerDocument}var pn=F.d;F.d={f:jv,r:Ev,D:Mv,C:Dv,L:Cv,m:wv,X:Nv,S:Rv,M:Ov};function jv(){var t=pn.f(),e=Cl();return t||e}function Ev(t){var e=Si(t);e!==null&&e.tag===5&&e.type==="form"?cd(e):pn.r(t)}var ea=typeof document>"u"?null:document;function Pm(t,e,n){var a=ea;if(a&&typeof e=="string"&&e){var l=De(e);l='link[rel="'+t+'"][href="'+l+'"]',typeof n=="string"&&(l+='[crossorigin="'+n+'"]'),Xm.has(l)||(Xm.add(l),t={rel:t,crossOrigin:n,href:e},a.querySelector(l)===null&&(e=a.createElement("link"),ee(e,"link",t),Qt(e),a.head.appendChild(e)))}}function Mv(t){pn.D(t),Pm("dns-prefetch",t,null)}function Dv(t,e){pn.C(t,e),Pm("preconnect",t,e)}function Cv(t,e,n){pn.L(t,e,n);var a=ea;if(a&&t&&e){var l='link[rel="preload"][as="'+De(e)+'"]';e==="image"&&n&&n.imageSrcSet?(l+='[imagesrcset="'+De(n.imageSrcSet)+'"]',typeof n.imageSizes=="string"&&(l+='[imagesizes="'+De(n.imageSizes)+'"]')):l+='[href="'+De(t)+'"]';var u=l;switch(e){case"style":u=na(t);break;case"script":u=ia(t)}Ue.has(u)||(t=v({rel:"preload",href:e==="image"&&n&&n.imageSrcSet?void 0:t,as:e},n),Ue.set(u,t),a.querySelector(l)!==null||e==="style"&&a.querySelector(ls(u))||e==="script"&&a.querySelector(rs(u))||(e=a.createElement("link"),ee(e,"link",t),Qt(e),a.head.appendChild(e)))}}function wv(t,e){pn.m(t,e);var n=ea;if(n&&t){var a=e&&typeof e.as=="string"?e.as:"script",l='link[rel="modulepreload"][as="'+De(a)+'"][href="'+De(t)+'"]',u=l;switch(a){case"audioworklet":case"paintworklet":case"serviceworker":case"sharedworker":case"worker":case"script":u=ia(t)}if(!Ue.has(u)&&(t=v({rel:"modulepreload",href:t},e),Ue.set(u,t),n.querySelector(l)===null)){switch(a){case"audioworklet":case"paintworklet":case"serviceworker":case"sharedworker":case"worker":case"script":if(n.querySelector(rs(u)))return}a=n.createElement("link"),ee(a,"link",t),Qt(a),n.head.appendChild(a)}}}function Rv(t,e,n){pn.S(t,e,n);var a=ea;if(a&&t){var l=Ti(a).hoistableStyles,u=na(t);e=e||"default";var m=l.get(u);if(!m){var g={loading:0,preload:null};if(m=a.querySelector(ls(u)))g.loading=5;else{t=v({rel:"stylesheet",href:t,"data-precedence":e},n),(n=Ue.get(u))&&Uu(t,n);var S=m=a.createElement("link");Qt(S),ee(S,"link",t),S._p=new Promise(function(w,L){S.onload=w,S.onerror=L}),S.addEventListener("load",function(){g.loading|=1}),S.addEventListener("error",function(){g.loading|=2}),g.loading|=4,Ll(m,e,a)}m={type:"stylesheet",instance:m,count:1,state:g},l.set(u,m)}}}function Nv(t,e){pn.X(t,e);var n=ea;if(n&&t){var a=Ti(n).hoistableScripts,l=ia(t),u=a.get(l);u||(u=n.querySelector(rs(l)),u||(t=v({src:t,async:!0},e),(e=Ue.get(l))&&Vu(t,e),u=n.createElement("script"),Qt(u),ee(u,"link",t),n.head.appendChild(u)),u={type:"script",instance:u,count:1,state:null},a.set(l,u))}}function Ov(t,e){pn.M(t,e);var n=ea;if(n&&t){var a=Ti(n).hoistableScripts,l=ia(t),u=a.get(l);u||(u=n.querySelector(rs(l)),u||(t=v({src:t,async:!0,type:"module"},e),(e=Ue.get(l))&&Vu(t,e),u=n.createElement("script"),Qt(u),ee(u,"link",t),n.head.appendChild(u)),u={type:"script",instance:u,count:1,state:null},a.set(l,u))}}function Zm(t,e,n,a){var l=(l=$.current)?_l(l):null;if(!l)throw Error(o(446));switch(t){case"meta":case"title":return null;case"style":return typeof n.precedence=="string"&&typeof n.href=="string"?(e=na(n.href),n=Ti(l).hoistableStyles,a=n.get(e),a||(a={type:"style",instance:null,count:0,state:null},n.set(e,a)),a):{type:"void",instance:null,count:0,state:null};case"link":if(n.rel==="stylesheet"&&typeof n.href=="string"&&typeof n.precedence=="string"){t=na(n.href);var u=Ti(l).hoistableStyles,m=u.get(t);if(m||(l=l.ownerDocument||l,m={type:"stylesheet",instance:null,count:0,state:{loading:0,preload:null}},u.set(t,m),(u=l.querySelector(ls(t)))&&!u._p&&(m.instance=u,m.state.loading=5),Ue.has(t)||(n={rel:"preload",as:"style",href:n.href,crossOrigin:n.crossOrigin,integrity:n.integrity,media:n.media,hrefLang:n.hrefLang,referrerPolicy:n.referrerPolicy},Ue.set(t,n),u||zv(l,t,n,m.state))),e&&a===null)throw Error(o(528,""));return m}if(e&&a!==null)throw Error(o(529,""));return null;case"script":return e=n.async,n=n.src,typeof n=="string"&&e&&typeof e!="function"&&typeof e!="symbol"?(e=ia(n),n=Ti(l).hoistableScripts,a=n.get(e),a||(a={type:"script",instance:null,count:0,state:null},n.set(e,a)),a):{type:"void",instance:null,count:0,state:null};default:throw Error(o(444,t))}}function na(t){return'href="'+De(t)+'"'}function ls(t){return'link[rel="stylesheet"]['+t+"]"}function Km(t){return v({},t,{"data-precedence":t.precedence,precedence:null})}function zv(t,e,n,a){t.querySelector('link[rel="preload"][as="style"]['+e+"]")?a.loading=1:(e=t.createElement("link"),a.preload=e,e.addEventListener("load",function(){return a.loading|=1}),e.addEventListener("error",function(){return a.loading|=2}),ee(e,"link",n),Qt(e),t.head.appendChild(e))}function ia(t){return'[src="'+De(t)+'"]'}function rs(t){return"script[async]"+t}function Qm(t,e,n){if(e.count++,e.instance===null)switch(e.type){case"style":var a=t.querySelector('style[data-href~="'+De(n.href)+'"]');if(a)return e.instance=a,Qt(a),a;var l=v({},n,{"data-href":n.href,"data-precedence":n.precedence,href:null,precedence:null});return a=(t.ownerDocument||t).createElement("style"),Qt(a),ee(a,"style",l),Ll(a,n.precedence,t),e.instance=a;case"stylesheet":l=na(n.href);var u=t.querySelector(ls(l));if(u)return e.state.loading|=4,e.instance=u,Qt(u),u;a=Km(n),(l=Ue.get(l))&&Uu(a,l),u=(t.ownerDocument||t).createElement("link"),Qt(u);var m=u;return m._p=new Promise(function(g,S){m.onload=g,m.onerror=S}),ee(u,"link",a),e.state.loading|=4,Ll(u,n.precedence,t),e.instance=u;case"script":return u=ia(n.src),(l=t.querySelector(rs(u)))?(e.instance=l,Qt(l),l):(a=n,(l=Ue.get(u))&&(a=v({},n),Vu(a,l)),t=t.ownerDocument||t,l=t.createElement("script"),Qt(l),ee(l,"link",a),t.head.appendChild(l),e.instance=l);case"void":return null;default:throw Error(o(443,e.type))}else e.type==="stylesheet"&&(e.state.loading&4)===0&&(a=e.instance,e.state.loading|=4,Ll(a,n.precedence,t));return e.instance}function Ll(t,e,n){for(var a=n.querySelectorAll('link[rel="stylesheet"][data-precedence],style[data-precedence]'),l=a.length?a[a.length-1]:null,u=l,m=0;m<a.length;m++){var g=a[m];if(g.dataset.precedence===e)u=g;else if(u!==l)break}u?u.parentNode.insertBefore(t,u.nextSibling):(e=n.nodeType===9?n.head:n,e.insertBefore(t,e.firstChild))}function Uu(t,e){t.crossOrigin==null&&(t.crossOrigin=e.crossOrigin),t.referrerPolicy==null&&(t.referrerPolicy=e.referrerPolicy),t.title==null&&(t.title=e.title)}function Vu(t,e){t.crossOrigin==null&&(t.crossOrigin=e.crossOrigin),t.referrerPolicy==null&&(t.referrerPolicy=e.referrerPolicy),t.integrity==null&&(t.integrity=e.integrity)}var Gl=null;function Fm(t,e,n){if(Gl===null){var a=new Map,l=Gl=new Map;l.set(n,a)}else l=Gl,a=l.get(n),a||(a=new Map,l.set(n,a));if(a.has(t))return a;for(a.set(t,null),n=n.getElementsByTagName(t),l=0;l<n.length;l++){var u=n[l];if(!(u[ba]||u[ae]||t==="link"&&u.getAttribute("rel")==="stylesheet")&&u.namespaceURI!=="http://www.w3.org/2000/svg"){var m=u.getAttribute(e)||"";m=t+m;var g=a.get(m);g?g.push(u):a.set(m,[u])}}return a}function Jm(t,e,n){t=t.ownerDocument||t,t.head.insertBefore(n,e==="title"?t.querySelector("head > title"):null)}function Uv(t,e,n){if(n===1||e.itemProp!=null)return!1;switch(t){case"meta":case"title":return!0;case"style":if(typeof e.precedence!="string"||typeof e.href!="string"||e.href==="")break;return!0;case"link":if(typeof e.rel!="string"||typeof e.href!="string"||e.href===""||e.onLoad||e.onError)break;return e.rel==="stylesheet"?(t=e.disabled,typeof e.precedence=="string"&&t==null):!0;case"script":if(e.async&&typeof e.async!="function"&&typeof e.async!="symbol"&&!e.onLoad&&!e.onError&&e.src&&typeof e.src=="string")return!0}return!1}function Wm(t){return!(t.type==="stylesheet"&&(t.state.loading&3)===0)}var os=null;function Vv(){}function Bv(t,e,n){if(os===null)throw Error(o(475));var a=os;if(e.type==="stylesheet"&&(typeof n.media!="string"||matchMedia(n.media).matches!==!1)&&(e.state.loading&4)===0){if(e.instance===null){var l=na(n.href),u=t.querySelector(ls(l));if(u){t=u._p,t!==null&&typeof t=="object"&&typeof t.then=="function"&&(a.count++,a=Hl.bind(a),t.then(a,a)),e.state.loading|=4,e.instance=u,Qt(u);return}u=t.ownerDocument||t,n=Km(n),(l=Ue.get(l))&&Uu(n,l),u=u.createElement("link"),Qt(u);var m=u;m._p=new Promise(function(g,S){m.onload=g,m.onerror=S}),ee(u,"link",n),e.instance=u}a.stylesheets===null&&(a.stylesheets=new Map),a.stylesheets.set(e,t),(t=e.state.preload)&&(e.state.loading&3)===0&&(a.count++,e=Hl.bind(a),t.addEventListener("load",e),t.addEventListener("error",e))}}function _v(){if(os===null)throw Error(o(475));var t=os;return t.stylesheets&&t.count===0&&Bu(t,t.stylesheets),0<t.count?function(e){var n=setTimeout(function(){if(t.stylesheets&&Bu(t,t.stylesheets),t.unsuspend){var a=t.unsuspend;t.unsuspend=null,a()}},6e4);return t.unsuspend=e,function(){t.unsuspend=null,clearTimeout(n)}}:null}function Hl(){if(this.count--,this.count===0){if(this.stylesheets)Bu(this,this.stylesheets);else if(this.unsuspend){var t=this.unsuspend;this.unsuspend=null,t()}}}var kl=null;function Bu(t,e){t.stylesheets=null,t.unsuspend!==null&&(t.count++,kl=new Map,e.forEach(Lv,t),kl=null,Hl.call(t))}function Lv(t,e){if(!(e.state.loading&4)){var n=kl.get(t);if(n)var a=n.get(null);else{n=new Map,kl.set(t,n);for(var l=t.querySelectorAll("link[data-precedence],style[data-precedence]"),u=0;u<l.length;u++){var m=l[u];(m.nodeName==="LINK"||m.getAttribute("media")!=="not all")&&(n.set(m.dataset.precedence,m),a=m)}a&&n.set(null,a)}l=e.instance,m=l.getAttribute("data-precedence"),u=n.get(m)||a,u===a&&n.set(null,l),n.set(m,l),this.count++,a=Hl.bind(this),l.addEventListener("load",a),l.addEventListener("error",a),u?u.parentNode.insertBefore(l,u.nextSibling):(t=t.nodeType===9?t.head:t,t.insertBefore(l,t.firstChild)),e.state.loading|=4}}var us={$$typeof:_,Provider:null,Consumer:null,_currentValue:J,_currentValue2:J,_threadCount:0};function Gv(t,e,n,a,l,u,m,g){this.tag=1,this.containerInfo=t,this.pingCache=this.current=this.pendingChildren=null,this.timeoutHandle=-1,this.callbackNode=this.next=this.pendingContext=this.context=this.cancelPendingCommit=null,this.callbackPriority=0,this.expirationTimes=Nr(-1),this.entangledLanes=this.shellSuspendCounter=this.errorRecoveryDisabledLanes=this.expiredLanes=this.warmLanes=this.pingedLanes=this.suspendedLanes=this.pendingLanes=0,this.entanglements=Nr(0),this.hiddenUpdates=Nr(null),this.identifierPrefix=a,this.onUncaughtError=l,this.onCaughtError=u,this.onRecoverableError=m,this.pooledCache=null,this.pooledCacheLanes=0,this.formState=g,this.incompleteTransitions=new Map}function $m(t,e,n,a,l,u,m,g,S,w,L,X){return t=new Gv(t,e,n,m,g,S,w,X),e=1,u===!0&&(e|=24),u=ve(3,null,null,e),t.current=u,u.stateNode=t,e=go(),e.refCount++,t.pooledCache=e,e.refCount++,u.memoizedState={element:a,isDehydrated:n,cache:e},So(u),t}function Im(t){return t?(t=Ui,t):Ui}function tp(t,e,n,a,l,u){l=Im(l),a.context===null?a.context=l:a.pendingContext=l,a=jn(e),a.payload={element:n},u=u===void 0?null:u,u!==null&&(a.callback=u),n=En(t,a,e),n!==null&&(je(n,t,e),Ga(n,t,e))}function ep(t,e){if(t=t.memoizedState,t!==null&&t.dehydrated!==null){var n=t.retryLane;t.retryLane=n!==0&&n<e?n:e}}function _u(t,e){ep(t,e),(t=t.alternate)&&ep(t,e)}function np(t){if(t.tag===13){var e=zi(t,67108864);e!==null&&je(e,t,67108864),_u(t,67108864)}}var Yl=!0;function Hv(t,e,n,a){var l=z.T;z.T=null;var u=F.p;try{F.p=2,Lu(t,e,n,a)}finally{F.p=u,z.T=l}}function kv(t,e,n,a){var l=z.T;z.T=null;var u=F.p;try{F.p=8,Lu(t,e,n,a)}finally{F.p=u,z.T=l}}function Lu(t,e,n,a){if(Yl){var l=Gu(a);if(l===null)Eu(t,e,a,ql,n),ap(t,a);else if(qv(l,t,e,n,a))a.stopPropagation();else if(ap(t,a),e&4&&-1<Yv.indexOf(t)){for(;l!==null;){var u=Si(l);if(u!==null)switch(u.tag){case 3:if(u=u.stateNode,u.current.memoizedState.isDehydrated){var m=Qn(u.pendingLanes);if(m!==0){var g=u;for(g.pendingLanes|=2,g.entangledLanes|=2;m;){var S=1<<31-ge(m);g.entanglements[1]|=S,m&=~S}Fe(u),(jt&6)===0&&(Ml=Xe()+500,ns(0))}}break;case 13:g=zi(u,2),g!==null&&je(g,u,2),Cl(),_u(u,2)}if(u=Gu(a),u===null&&Eu(t,e,a,ql,n),u===l)break;l=u}l!==null&&a.stopPropagation()}else Eu(t,e,a,null,n)}}function Gu(t){return t=qr(t),Hu(t)}var ql=null;function Hu(t){if(ql=null,t=bi(t),t!==null){var e=d(t);if(e===null)t=null;else{var n=e.tag;if(n===13){if(t=h(e),t!==null)return t;t=null}else if(n===3){if(e.stateNode.current.memoizedState.isDehydrated)return e.tag===3?e.stateNode.containerInfo:null;t=null}else e!==t&&(t=null)}}return ql=t,null}function ip(t){switch(t){case"beforetoggle":case"cancel":case"click":case"close":case"contextmenu":case"copy":case"cut":case"auxclick":case"dblclick":case"dragend":case"dragstart":case"drop":case"focusin":case"focusout":case"input":case"invalid":case"keydown":case"keypress":case"keyup":case"mousedown":case"mouseup":case"paste":case"pause":case"play":case"pointercancel":case"pointerdown":case"pointerup":case"ratechange":case"reset":case"resize":case"seeked":case"submit":case"toggle":case"touchcancel":case"touchend":case"touchstart":case"volumechange":case"change":case"selectionchange":case"textInput":case"compositionstart":case"compositionend":case"compositionupdate":case"beforeblur":case"afterblur":case"beforeinput":case"blur":case"fullscreenchange":case"focus":case"hashchange":case"popstate":case"select":case"selectstart":return 2;case"drag":case"dragenter":case"dragexit":case"dragleave":case"dragover":case"mousemove":case"mouseout":case"mouseover":case"pointermove":case"pointerout":case"pointerover":case"scroll":case"touchmove":case"wheel":case"mouseenter":case"mouseleave":case"pointerenter":case"pointerleave":return 8;case"message":switch(D0()){case gf:return 2;case xf:return 8;case Vs:case C0:return 32;case vf:return 268435456;default:return 32}default:return 32}}var ku=!1,Ln=null,Gn=null,Hn=null,cs=new Map,fs=new Map,kn=[],Yv="mousedown mouseup touchcancel touchend touchstart auxclick dblclick pointercancel pointerdown pointerup dragend dragstart drop compositionend compositionstart keydown keypress keyup input textInput copy cut paste click change contextmenu reset".split(" ");function ap(t,e){switch(t){case"focusin":case"focusout":Ln=null;break;case"dragenter":case"dragleave":Gn=null;break;case"mouseover":case"mouseout":Hn=null;break;case"pointerover":case"pointerout":cs.delete(e.pointerId);break;case"gotpointercapture":case"lostpointercapture":fs.delete(e.pointerId)}}function hs(t,e,n,a,l,u){return t===null||t.nativeEvent!==u?(t={blockedOn:e,domEventName:n,eventSystemFlags:a,nativeEvent:u,targetContainers:[l]},e!==null&&(e=Si(e),e!==null&&np(e)),t):(t.eventSystemFlags|=a,e=t.targetContainers,l!==null&&e.indexOf(l)===-1&&e.push(l),t)}function qv(t,e,n,a,l){switch(e){case"focusin":return Ln=hs(Ln,t,e,n,a,l),!0;case"dragenter":return Gn=hs(Gn,t,e,n,a,l),!0;case"mouseover":return Hn=hs(Hn,t,e,n,a,l),!0;case"pointerover":var u=l.pointerId;return cs.set(u,hs(cs.get(u)||null,t,e,n,a,l)),!0;case"gotpointercapture":return u=l.pointerId,fs.set(u,hs(fs.get(u)||null,t,e,n,a,l)),!0}return!1}function sp(t){var e=bi(t.target);if(e!==null){var n=d(e);if(n!==null){if(e=n.tag,e===13){if(e=h(n),e!==null){t.blockedOn=e,B0(t.priority,function(){if(n.tag===13){var a=Ae();a=Or(a);var l=zi(n,a);l!==null&&je(l,n,a),_u(n,a)}});return}}else if(e===3&&n.stateNode.current.memoizedState.isDehydrated){t.blockedOn=n.tag===3?n.stateNode.containerInfo:null;return}}}t.blockedOn=null}function Xl(t){if(t.blockedOn!==null)return!1;for(var e=t.targetContainers;0<e.length;){var n=Gu(t.nativeEvent);if(n===null){n=t.nativeEvent;var a=new n.constructor(n.type,n);Yr=a,n.target.dispatchEvent(a),Yr=null}else return e=Si(n),e!==null&&np(e),t.blockedOn=n,!1;e.shift()}return!0}function lp(t,e,n){Xl(t)&&n.delete(e)}function Xv(){ku=!1,Ln!==null&&Xl(Ln)&&(Ln=null),Gn!==null&&Xl(Gn)&&(Gn=null),Hn!==null&&Xl(Hn)&&(Hn=null),cs.forEach(lp),fs.forEach(lp)}function Pl(t,e){t.blockedOn===e&&(t.blockedOn=null,ku||(ku=!0,i.unstable_scheduleCallback(i.unstable_NormalPriority,Xv)))}var Zl=null;function rp(t){Zl!==t&&(Zl=t,i.unstable_scheduleCallback(i.unstable_NormalPriority,function(){Zl===t&&(Zl=null);for(var e=0;e<t.length;e+=3){var n=t[e],a=t[e+1],l=t[e+2];if(typeof a!="function"){if(Hu(a||n)===null)continue;break}var u=Si(n);u!==null&&(t.splice(e,3),e-=3,Ho(u,{pending:!0,data:l,method:n.method,action:a},a,l))}}))}function ds(t){function e(S){return Pl(S,t)}Ln!==null&&Pl(Ln,t),Gn!==null&&Pl(Gn,t),Hn!==null&&Pl(Hn,t),cs.forEach(e),fs.forEach(e);for(var n=0;n<kn.length;n++){var a=kn[n];a.blockedOn===t&&(a.blockedOn=null)}for(;0<kn.length&&(n=kn[0],n.blockedOn===null);)sp(n),n.blockedOn===null&&kn.shift();if(n=(t.ownerDocument||t).$$reactFormReplay,n!=null)for(a=0;a<n.length;a+=3){var l=n[a],u=n[a+1],m=l[ce]||null;if(typeof u=="function")m||rp(n);else if(m){var g=null;if(u&&u.hasAttribute("formAction")){if(l=u,m=u[ce]||null)g=m.formAction;else if(Hu(l)!==null)continue}else g=m.action;typeof g=="function"?n[a+1]=g:(n.splice(a,3),a-=3),rp(n)}}}function Yu(t){this._internalRoot=t}Kl.prototype.render=Yu.prototype.render=function(t){var e=this._internalRoot;if(e===null)throw Error(o(409));var n=e.current,a=Ae();tp(n,a,t,e,null,null)},Kl.prototype.unmount=Yu.prototype.unmount=function(){var t=this._internalRoot;if(t!==null){this._internalRoot=null;var e=t.containerInfo;tp(t.current,2,null,t,null,null),Cl(),e[vi]=null}};function Kl(t){this._internalRoot=t}Kl.prototype.unstable_scheduleHydration=function(t){if(t){var e=jf();t={blockedOn:null,target:t,priority:e};for(var n=0;n<kn.length&&e!==0&&e<kn[n].priority;n++);kn.splice(n,0,t),n===0&&sp(t)}};var op=s.version;if(op!=="19.1.0")throw Error(o(527,op,"19.1.0"));F.findDOMNode=function(t){var e=t._reactInternals;if(e===void 0)throw typeof t.render=="function"?Error(o(188)):(t=Object.keys(t).join(","),Error(o(268,t)));return t=x(e),t=t!==null?p(t):null,t=t===null?null:t.stateNode,t};var Pv={bundleType:0,version:"19.1.0",rendererPackageName:"react-dom",currentDispatcherRef:z,reconcilerVersion:"19.1.0"};if(typeof __REACT_DEVTOOLS_GLOBAL_HOOK__<"u"){var Ql=__REACT_DEVTOOLS_GLOBAL_HOOK__;if(!Ql.isDisabled&&Ql.supportsFiber)try{ga=Ql.inject(Pv),ye=Ql}catch{}}return ps.createRoot=function(t,e){if(!c(t))throw Error(o(299));var n=!1,a="",l=jd,u=Ed,m=Md,g=null;return e!=null&&(e.unstable_strictMode===!0&&(n=!0),e.identifierPrefix!==void 0&&(a=e.identifierPrefix),e.onUncaughtError!==void 0&&(l=e.onUncaughtError),e.onCaughtError!==void 0&&(u=e.onCaughtError),e.onRecoverableError!==void 0&&(m=e.onRecoverableError),e.unstable_transitionCallbacks!==void 0&&(g=e.unstable_transitionCallbacks)),e=$m(t,1,!1,null,null,n,a,l,u,m,g,null),t[vi]=e.current,ju(t),new Yu(e)},ps.hydrateRoot=function(t,e,n){if(!c(t))throw Error(o(299));var a=!1,l="",u=jd,m=Ed,g=Md,S=null,w=null;return n!=null&&(n.unstable_strictMode===!0&&(a=!0),n.identifierPrefix!==void 0&&(l=n.identifierPrefix),n.onUncaughtError!==void 0&&(u=n.onUncaughtError),n.onCaughtError!==void 0&&(m=n.onCaughtError),n.onRecoverableError!==void 0&&(g=n.onRecoverableError),n.unstable_transitionCallbacks!==void 0&&(S=n.unstable_transitionCallbacks),n.formState!==void 0&&(w=n.formState)),e=$m(t,1,!0,e,n??null,a,l,u,m,g,S,w),e.context=Im(null),n=e.current,a=Ae(),a=Or(a),l=jn(a),l.callback=null,En(n,l,a),n=a,e.current.lanes=n,va(e,n),Fe(e),t[vi]=e.current,ju(t),new Kl(e)},ps.version="19.1.0",ps}var xp;function e1(){if(xp)return Xu.exports;xp=1;function i(){if(!(typeof __REACT_DEVTOOLS_GLOBAL_HOOK__>"u"||typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE!="function"))try{__REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE(i)}catch(s){console.error(s)}}return i(),Xu.exports=t1(),Xu.exports}var n1=e1(),K=Lc();const Gc=K.createContext({});function Hc(i){const s=K.useRef(null);return s.current===null&&(s.current=i()),s.current}const i1=typeof window<"u",kc=i1?K.useLayoutEffect:K.useEffect,Sr=K.createContext(null);function Yc(i,s){i.indexOf(s)===-1&&i.push(s)}function cr(i,s){const r=i.indexOf(s);r>-1&&i.splice(r,1)}const Ie=(i,s,r)=>r>s?s:r<i?i:r;let Tr=()=>{};const Pn={},Hy=i=>/^-?(?:\d+(?:\.\d+)?|\.\d+)$/u.test(i),ky=i=>typeof i=="object"&&i!==null,Yy=i=>/^0[^.\s]+$/u.test(i);function qy(i){let s;return()=>(s===void 0&&(s=i()),s)}const Be=i=>i,ws=(...i)=>i.reduce((s,r)=>o=>r(s(o))),Es=(i,s,r)=>{const o=s-i;return o?(r-i)/o:1};class qc{constructor(){this.subscriptions=[]}add(s){return Yc(this.subscriptions,s),()=>cr(this.subscriptions,s)}notify(s,r,o){const c=this.subscriptions.length;if(c)if(c===1)this.subscriptions[0](s,r,o);else for(let d=0;d<c;d++){const h=this.subscriptions[d];h&&h(s,r,o)}}getSize(){return this.subscriptions.length}clear(){this.subscriptions.length=0}}const Ee=i=>i*1e3,Ve=i=>i/1e3,Xy=(i,s)=>s?i*(1e3/s):0,Py=(i,s,r)=>(((1-3*r+3*s)*i+(3*r-6*s))*i+3*s)*i,a1=1e-7,s1=12;function l1(i,s,r,o,c){let d,h,y=0;do h=s+(r-s)/2,d=Py(h,o,c)-i,d>0?r=h:s=h;while(Math.abs(d)>a1&&++y<s1);return h}function Rs(i,s,r,o){if(i===s&&r===o)return Be;const c=d=>l1(d,0,1,i,r);return d=>d===0||d===1?d:Py(c(d),s,o)}const Zy=i=>s=>s<=.5?i(2*s)/2:(2-i(2*(1-s)))/2,Ky=i=>s=>1-i(1-s),Qy=Rs(.33,1.53,.69,.99),Xc=Ky(Qy),Fy=Zy(Xc),Jy=i=>i>=1?1:(i*=2)<1?.5*Xc(i):.5*(2-Math.pow(2,-10*(i-1))),Pc=i=>1-Math.sin(Math.acos(i)),Wy=Ky(Pc),$y=Zy(Pc),r1=Rs(.42,0,1,1),o1=Rs(0,0,.58,1),Iy=Rs(.42,0,.58,1),u1=i=>Array.isArray(i)&&typeof i[0]!="number",tg=i=>Array.isArray(i)&&typeof i[0]=="number",c1={linear:Be,easeIn:r1,easeInOut:Iy,easeOut:o1,circIn:Pc,circInOut:$y,circOut:Wy,backIn:Xc,backInOut:Fy,backOut:Qy,anticipate:Jy},f1=i=>typeof i=="string",vp=i=>{if(tg(i)){Tr(i.length===4);const[s,r,o,c]=i;return Rs(s,r,o,c)}else if(f1(i))return c1[i];return i},Fl=["setup","read","resolveKeyframes","preUpdate","update","preRender","render","postRender"];function h1(i){let s=new Set,r=new Set,o=!1,c=!1;const d=new WeakSet;let h={delta:0,timestamp:0,isProcessing:!1};function y(p){d.has(p)&&(x.schedule(p),i()),p(h)}const x={schedule:(p,v=!1,b=!1)=>{const U=b&&o?s:r;return v&&d.add(p),U.add(p),p},cancel:p=>{r.delete(p),d.delete(p)},process:p=>{if(h=p,o){c=!0;return}o=!0;const v=s;s=r,r=v,s.forEach(y),s.clear(),o=!1,c&&(c=!1,x.process(p))}};return x}const d1=40;function eg(i,s){let r=!1,o=!0;const c={delta:0,timestamp:0,isProcessing:!1},d=()=>r=!0,h=Fl.reduce((_,k)=>(_[k]=h1(d),_),{}),{setup:y,read:x,resolveKeyframes:p,preUpdate:v,update:b,preRender:T,render:U,postRender:C}=h,H=()=>{const _=Pn.useManualTiming,k=_?c.timestamp:performance.now();r=!1,_||(c.delta=o?1e3/60:Math.max(Math.min(k-c.timestamp,d1),1)),c.timestamp=k,c.isProcessing=!0,y.process(c),x.process(c),p.process(c),v.process(c),b.process(c),T.process(c),U.process(c),C.process(c),c.isProcessing=!1,r&&s&&(o=!1,i(H))},V=()=>{r=!0,o=!0,c.isProcessing||i(H)};return{schedule:Fl.reduce((_,k)=>{const Z=h[k];return _[k]=(nt,at=!1,Q=!1)=>(r||V(),Z.schedule(nt,at,Q)),_},{}),cancel:_=>{for(let k=0;k<Fl.length;k++)h[Fl[k]].cancel(_)},state:c,steps:h}}const{schedule:Nt,cancel:Zn,state:ne,steps:Fu}=eg(typeof requestAnimationFrame<"u"?requestAnimationFrame:Be,!0);let er;function m1(){er=void 0}const oe={now:()=>(er===void 0&&oe.set(ne.isProcessing||Pn.useManualTiming?ne.timestamp:performance.now()),er),set:i=>{er=i,queueMicrotask(m1)}},ng=i=>s=>typeof s=="string"&&s.startsWith(i),ig=ng("--"),p1=ng("var(--"),Zc=i=>p1(i)?y1.test(i.split("/*")[0].trim()):!1,y1=/var\(--(?:[\w-]+\s*|[\w-]+\s*,(?:\s*[^)(\s]|\s*\((?:[^)(]|\([^)(]*\))*\))+\s*)\)$/iu;function bp(i){return typeof i!="string"?!1:i.split("/*")[0].includes("var(--")}const da={test:i=>typeof i=="number",parse:parseFloat,transform:i=>i},Ms={...da,transform:i=>Ie(0,1,i)},Jl={...da,default:1},vs=i=>Math.round(i*1e5)/1e5,Kc=/-?(?:\d+(?:\.\d+)?|\.\d+)/gu;function g1(i){return i==null}const x1=/^(?:#[\da-f]{3,8}|(?:rgb|hsl)a?\((?:-?[\d.]+%?[,\s]+){2}-?[\d.]+%?\s*(?:[,/]\s*)?(?:\b\d+(?:\.\d+)?|\.\d+)?%?\))$/iu,Qc=(i,s)=>r=>!!(typeof r=="string"&&x1.test(r)&&r.startsWith(i)||s&&!g1(r)&&Object.prototype.hasOwnProperty.call(r,s)),ag=(i,s,r)=>o=>{if(typeof o!="string")return o;const[c,d,h,y]=o.match(Kc);return{[i]:parseFloat(c),[s]:parseFloat(d),[r]:parseFloat(h),alpha:y!==void 0?parseFloat(y):1}},v1=i=>Ie(0,255,i),Ju={...da,transform:i=>Math.round(v1(i))},mi={test:Qc("rgb","red"),parse:ag("red","green","blue"),transform:({red:i,green:s,blue:r,alpha:o=1})=>"rgba("+Ju.transform(i)+", "+Ju.transform(s)+", "+Ju.transform(r)+", "+vs(Ms.transform(o))+")"};function b1(i){let s="",r="",o="",c="";return i.length>5?(s=i.substring(1,3),r=i.substring(3,5),o=i.substring(5,7),c=i.substring(7,9)):(s=i.substring(1,2),r=i.substring(2,3),o=i.substring(3,4),c=i.substring(4,5),s+=s,r+=r,o+=o,c+=c),{red:parseInt(s,16),green:parseInt(r,16),blue:parseInt(o,16),alpha:c?parseInt(c,16)/255:1}}const hc={test:Qc("#"),parse:b1,transform:mi.transform},Ns=i=>({test:s=>typeof s=="string"&&s.endsWith(i)&&s.split(" ").length===1,parse:parseFloat,transform:s=>`${s}${i}`}),gn=Ns("deg"),$e=Ns("%"),et=Ns("px"),S1=Ns("vh"),T1=Ns("vw"),Sp={...$e,parse:i=>$e.parse(i)/100,transform:i=>$e.transform(i*100)},la={test:Qc("hsl","hue"),parse:ag("hue","saturation","lightness"),transform:({hue:i,saturation:s,lightness:r,alpha:o=1})=>"hsla("+Math.round(i)+", "+$e.transform(vs(s))+", "+$e.transform(vs(r))+", "+vs(Ms.transform(o))+")"},qt={test:i=>mi.test(i)||hc.test(i)||la.test(i),parse:i=>mi.test(i)?mi.parse(i):la.test(i)?la.parse(i):hc.parse(i),transform:i=>typeof i=="string"?i:i.hasOwnProperty("red")?mi.transform(i):la.transform(i),getAnimatableNone:i=>{const s=qt.parse(i);return s.alpha=0,qt.transform(s)}},A1=/(?:#[\da-f]{3,8}|(?:rgb|hsl)a?\((?:-?[\d.]+%?[,\s]+){2}-?[\d.]+%?\s*(?:[,/]\s*)?(?:\b\d+(?:\.\d+)?|\.\d+)?%?\))/giu;function j1(i){return isNaN(i)&&typeof i=="string"&&(i.match(Kc)?.length||0)+(i.match(A1)?.length||0)>0}const sg="number",lg="color",E1="var",M1="var(",Tp="${}",D1=/var\s*\(\s*--(?:[\w-]+\s*|[\w-]+\s*,(?:\s*[^)(\s]|\s*\((?:[^)(]|\([^)(]*\))*\))+\s*)\)|#[\da-f]{3,8}|(?:rgb|hsl)a?\((?:-?[\d.]+%?[,\s]+){2}-?[\d.]+%?\s*(?:[,/]\s*)?(?:\b\d+(?:\.\d+)?|\.\d+)?%?\)|-?(?:\d+(?:\.\d+)?|\.\d+)/giu;function fa(i){const s=i.toString(),r=[],o={color:[],number:[],var:[]},c=[];let d=0;const y=s.replace(D1,x=>(qt.test(x)?(o.color.push(d),c.push(lg),r.push(qt.parse(x))):x.startsWith(M1)?(o.var.push(d),c.push(E1),r.push(x)):(o.number.push(d),c.push(sg),r.push(parseFloat(x))),++d,Tp)).split(Tp);return{values:r,split:y,indexes:o,types:c}}function C1(i){return fa(i).values}function rg({split:i,types:s}){const r=i.length;return o=>{let c="";for(let d=0;d<r;d++)if(c+=i[d],o[d]!==void 0){const h=s[d];h===sg?c+=vs(o[d]):h===lg?c+=qt.transform(o[d]):c+=o[d]}return c}}function w1(i){return rg(fa(i))}const R1=i=>typeof i=="number"?0:qt.test(i)?qt.getAnimatableNone(i):i,N1=(i,s)=>typeof i=="number"?s?.trim().endsWith("/")?i:0:R1(i);function O1(i){const s=fa(i);return rg(s)(s.values.map((o,c)=>N1(o,s.split[c])))}const qe={test:j1,parse:C1,createTransformer:w1,getAnimatableNone:O1};function Wu(i,s,r){return r<0&&(r+=1),r>1&&(r-=1),r<1/6?i+(s-i)*6*r:r<1/2?s:r<2/3?i+(s-i)*(2/3-r)*6:i}function z1({hue:i,saturation:s,lightness:r,alpha:o}){i/=360,s/=100,r/=100;let c=0,d=0,h=0;if(!s)c=d=h=r;else{const y=r<.5?r*(1+s):r+s-r*s,x=2*r-y;c=Wu(x,y,i+1/3),d=Wu(x,y,i),h=Wu(x,y,i-1/3)}return{red:Math.round(c*255),green:Math.round(d*255),blue:Math.round(h*255),alpha:o}}function fr(i,s){return r=>r>0?s:i}const Rt=(i,s,r)=>i+(s-i)*r,$u=(i,s,r)=>{const o=i*i,c=r*(s*s-o)+o;return c<0?0:Math.sqrt(c)},U1=[hc,mi,la],V1=i=>U1.find(s=>s.test(i));function Ap(i){const s=V1(i);if(!s)return!1;let r=s.parse(i);return s===la&&(r=z1(r)),r}const jp=(i,s)=>{const r=Ap(i),o=Ap(s);if(!r||!o)return fr(i,s);const c={...r};return d=>(c.red=$u(r.red,o.red,d),c.green=$u(r.green,o.green,d),c.blue=$u(r.blue,o.blue,d),c.alpha=Rt(r.alpha,o.alpha,d),mi.transform(c))},dc=new Set(["none","hidden"]);function B1(i,s){return dc.has(i)?r=>r<=0?i:s:r=>r>=1?s:i}function _1(i,s){return r=>Rt(i,s,r)}function Fc(i){return typeof i=="number"?_1:typeof i=="string"?Zc(i)?fr:qt.test(i)?jp:H1:Array.isArray(i)?og:typeof i=="object"?qt.test(i)?jp:L1:fr}function og(i,s){const r=[...i],o=r.length,c=i.map((d,h)=>Fc(d)(d,s[h]));return d=>{for(let h=0;h<o;h++)r[h]=c[h](d);return r}}function L1(i,s){const r={...i,...s},o={};for(const c in r)i[c]!==void 0&&s[c]!==void 0&&(o[c]=Fc(i[c])(i[c],s[c]));return c=>{for(const d in o)r[d]=o[d](c);return r}}function G1(i,s){const r=[],o={color:0,var:0,number:0};for(let c=0;c<s.values.length;c++){const d=s.types[c],h=i.indexes[d][o[d]],y=i.values[h]??0;r[c]=y,o[d]++}return r}const H1=(i,s)=>{const r=qe.createTransformer(s),o=fa(i),c=fa(s);return o.indexes.var.length===c.indexes.var.length&&o.indexes.color.length===c.indexes.color.length&&o.indexes.number.length>=c.indexes.number.length?dc.has(i)&&!c.values.length||dc.has(s)&&!o.values.length?B1(i,s):ws(og(G1(o,c),c.values),r):fr(i,s)};function ug(i,s,r){return typeof i=="number"&&typeof s=="number"&&typeof r=="number"?Rt(i,s,r):Fc(i)(i,s)}const k1=i=>{const s=({timestamp:r})=>i(r);return{start:(r=!0)=>Nt.update(s,r),stop:()=>Zn(s),now:()=>ne.isProcessing?ne.timestamp:oe.now()}},cg=(i,s,r=10)=>{let o="";const c=Math.max(Math.round(s/r),2);for(let d=0;d<c;d++)o+=Math.round(i(d/(c-1))*1e4)/1e4+", ";return`linear(${o.substring(0,o.length-2)})`},hr=2e4;function Jc(i){let s=0;const r=50;let o=i.next(s);for(;!o.done&&s<hr;)s+=r,o=i.next(s);return s>=hr?1/0:s}function Y1(i,s=100,r){const o=r({...i,keyframes:[0,s]}),c=Math.min(Jc(o),hr);return{type:"keyframes",ease:d=>o.next(c*d).value/s,duration:Ve(c)}}const Lt={stiffness:100,damping:10,mass:1,velocity:0,duration:800,bounce:.3,visualDuration:.3,restSpeed:{granular:.01,default:2},restDelta:{granular:.005,default:.5},minDuration:.01,maxDuration:10,minDamping:.05,maxDamping:1};function mc(i,s){return i*Math.sqrt(1-s*s)}const q1=12;function X1(i,s,r){let o=r;for(let c=1;c<q1;c++)o=o-i(o)/s(o);return o}const Iu=.001;function P1({duration:i=Lt.duration,bounce:s=Lt.bounce,velocity:r=Lt.velocity,mass:o=Lt.mass}){let c,d,h=1-s;h=Ie(Lt.minDamping,Lt.maxDamping,h),i=Ie(Lt.minDuration,Lt.maxDuration,Ve(i)),h<1?(c=p=>{const v=p*h,b=v*i,T=v-r,U=mc(p,h),C=Math.exp(-b);return Iu-T/U*C},d=p=>{const b=p*h*i,T=b*r+r,U=Math.pow(h,2)*Math.pow(p,2)*i,C=Math.exp(-b),H=mc(Math.pow(p,2),h);return(-c(p)+Iu>0?-1:1)*((T-U)*C)/H}):(c=p=>{const v=Math.exp(-p*i),b=(p-r)*i+1;return-Iu+v*b},d=p=>{const v=Math.exp(-p*i),b=(r-p)*(i*i);return v*b});const y=5/i,x=X1(c,d,y);if(i=Ee(i),isNaN(x))return{stiffness:Lt.stiffness,damping:Lt.damping,duration:i};{const p=Math.pow(x,2)*o;return{stiffness:p,damping:h*2*Math.sqrt(o*p),duration:i}}}const Z1=["duration","bounce"],K1=["stiffness","damping","mass"];function Ep(i,s){return s.some(r=>i[r]!==void 0)}function Q1(i){let s={velocity:Lt.velocity,stiffness:Lt.stiffness,damping:Lt.damping,mass:Lt.mass,isResolvedFromDuration:!1,...i};if(!Ep(i,K1)&&Ep(i,Z1))if(s.velocity=0,i.visualDuration){const r=i.visualDuration,o=2*Math.PI/(r*1.2),c=o*o,d=2*Ie(.05,1,1-(i.bounce||0))*Math.sqrt(c);s={...s,mass:Lt.mass,stiffness:c,damping:d}}else{const r=P1({...i,velocity:0});s={...s,...r,mass:Lt.mass},s.isResolvedFromDuration=!0}return s}function dr(i=Lt.visualDuration,s=Lt.bounce){const r=typeof i!="object"?{visualDuration:i,keyframes:[0,1],bounce:s}:i;let{restSpeed:o,restDelta:c}=r;const d=r.keyframes[0],h=r.keyframes[r.keyframes.length-1],y={done:!1,value:d},{stiffness:x,damping:p,mass:v,duration:b,velocity:T,isResolvedFromDuration:U}=Q1({...r,velocity:-Ve(r.velocity||0)}),C=T||0,H=p/(2*Math.sqrt(x*v)),V=h-d,G=Ve(Math.sqrt(x/v)),q=Math.abs(V)<5;o||(o=q?Lt.restSpeed.granular:Lt.restSpeed.default),c||(c=q?Lt.restDelta.granular:Lt.restDelta.default);let _,k,Z,nt,at,Q;if(H<1)Z=mc(G,H),nt=(C+H*G*V)/Z,_=it=>{const ut=Math.exp(-H*G*it);return h-ut*(nt*Math.sin(Z*it)+V*Math.cos(Z*it))},at=H*G*nt+V*Z,Q=H*G*V-nt*Z,k=it=>Math.exp(-H*G*it)*(at*Math.sin(Z*it)+Q*Math.cos(Z*it));else if(H===1){_=ut=>h-Math.exp(-G*ut)*(V+(C+G*V)*ut);const it=C+G*V;k=ut=>Math.exp(-G*ut)*(G*it*ut-C)}else{const it=G*Math.sqrt(H*H-1);_=Ot=>{const At=Math.exp(-H*G*Ot),z=Math.min(it*Ot,300);return h-At*((C+H*G*V)*Math.sinh(z)+it*V*Math.cosh(z))/it};const ut=(C+H*G*V)/it,ht=H*G*ut-V*it,Xt=H*G*V-ut*it;k=Ot=>{const At=Math.exp(-H*G*Ot),z=Math.min(it*Ot,300);return At*(ht*Math.sinh(z)+Xt*Math.cosh(z))}}const lt={calculatedDuration:U&&b||null,velocity:it=>Ee(k(it)),next:it=>{if(!U&&H<1){const ht=Math.exp(-H*G*it),Xt=Math.sin(Z*it),Ot=Math.cos(Z*it),At=h-ht*(nt*Xt+V*Ot),z=Ee(ht*(at*Xt+Q*Ot));return y.done=Math.abs(z)<=o&&Math.abs(h-At)<=c,y.value=y.done?h:At,y}const ut=_(it);if(U)y.done=it>=b;else{const ht=Ee(k(it));y.done=Math.abs(ht)<=o&&Math.abs(h-ut)<=c}return y.value=y.done?h:ut,y},toString:()=>{const it=Math.min(Jc(lt),hr),ut=cg(ht=>lt.next(it*ht).value,it,30);return it+"ms "+ut},toTransition:()=>{}};return lt}dr.applyToOptions=i=>{const s=Y1(i,100,dr);return i.ease=s.ease,i.duration=Ee(s.duration),i.type="keyframes",i};const F1=5;function fg(i,s,r){const o=Math.max(s-F1,0);return Xy(r-i(o),s-o)}function pc({keyframes:i,velocity:s=0,power:r=.8,timeConstant:o=325,bounceDamping:c=10,bounceStiffness:d=500,modifyTarget:h,min:y,max:x,restDelta:p=.5,restSpeed:v}){const b=i[0],T={done:!1,value:b},U=Q=>y!==void 0&&Q<y||x!==void 0&&Q>x,C=Q=>y===void 0?x:x===void 0||Math.abs(y-Q)<Math.abs(x-Q)?y:x;let H=r*s;const V=b+H,G=h===void 0?V:h(V);G!==V&&(H=G-b);const q=Q=>-H*Math.exp(-Q/o),_=Q=>G+q(Q),k=Q=>{const lt=q(Q),it=_(Q);T.done=Math.abs(lt)<=p,T.value=T.done?G:it};let Z,nt;const at=Q=>{U(T.value)&&(Z=Q,nt=dr({keyframes:[T.value,C(T.value)],velocity:fg(_,Q,T.value),damping:c,stiffness:d,restDelta:p,restSpeed:v}))};return at(0),{calculatedDuration:null,next:Q=>{let lt=!1;return!nt&&Z===void 0&&(lt=!0,k(Q),at(Q)),Z!==void 0&&Q>=Z?nt.next(Q-Z):(!lt&&k(Q),T)}}}function J1(i,s,r){const o=[],c=r||Pn.mix||ug,d=i.length-1;for(let h=0;h<d;h++){let y=c(i[h],i[h+1]);if(s){const x=Array.isArray(s)?s[h]||Be:s;y=ws(x,y)}o.push(y)}return o}function W1(i,s,{clamp:r=!0,ease:o,mixer:c}={}){const d=i.length;if(Tr(d===s.length),d===1)return()=>s[0];if(d===2&&s[0]===s[1])return()=>s[1];const h=i[0]===i[1];i[0]>i[d-1]&&(i=[...i].reverse(),s=[...s].reverse());const y=J1(s,o,c),x=y.length,p=v=>{if(h&&v<i[0])return s[0];let b=0;if(x>1)for(;b<i.length-2&&!(v<i[b+1]);b++);const T=Es(i[b],i[b+1],v);return y[b](T)};return r?v=>p(Ie(i[0],i[d-1],v)):p}function $1(i,s){const r=i[i.length-1];for(let o=1;o<=s;o++){const c=Es(0,s,o);i.push(Rt(r,1,c))}}function I1(i){const s=[0];return $1(s,i.length-1),s}function tb(i,s){return i.map(r=>r*s)}function eb(i,s){return i.map(()=>s||Iy).splice(0,i.length-1)}function bs({duration:i=300,keyframes:s,times:r,ease:o="easeInOut"}){const c=u1(o)?o.map(vp):vp(o),d={done:!1,value:s[0]},h=tb(r&&r.length===s.length?r:I1(s),i),y=W1(h,s,{ease:Array.isArray(c)?c:eb(s,c)});return{calculatedDuration:i,next:x=>(d.value=y(x),d.done=x>=i,d)}}const nb=i=>i!==null;function Ar(i,{repeat:s,repeatType:r="loop"},o,c=1){const d=i.filter(nb),y=c<0||s&&r!=="loop"&&s%2===1?0:d.length-1;return!y||o===void 0?d[y]:o}const ib={decay:pc,inertia:pc,tween:bs,keyframes:bs,spring:dr};function hg(i){typeof i.type=="string"&&(i.type=ib[i.type])}class Wc{constructor(){this.updateFinished()}get finished(){return this._finished}updateFinished(){this._finished=new Promise(s=>{this.resolve=s})}notifyFinished(){this.resolve()}then(s,r){return this.finished.then(s,r)}}const ab=i=>i/100;class mr extends Wc{constructor(s){super(),this.state="idle",this.startTime=null,this.isStopped=!1,this.currentTime=0,this.holdTime=null,this.playbackSpeed=1,this.delayState={done:!1,value:void 0},this.stop=()=>{const{motionValue:r}=this.options;r&&r.updatedAt!==oe.now()&&this.tick(oe.now()),this.isStopped=!0,this.state!=="idle"&&(this.teardown(),this.options.onStop?.())},this.options=s,this.initAnimation(),this.play(),s.autoplay===!1&&this.pause()}initAnimation(){const{options:s}=this;hg(s);const{type:r=bs,repeat:o=0,repeatDelay:c=0,repeatType:d,velocity:h=0}=s;let{keyframes:y}=s;const x=r||bs;x!==bs&&typeof y[0]!="number"&&(this.mixKeyframes=ws(ab,ug(y[0],y[1])),y=[0,100]);const p=x({...s,keyframes:y});d==="mirror"&&(this.mirroredGenerator=x({...s,keyframes:[...y].reverse(),velocity:-h})),p.calculatedDuration===null&&(p.calculatedDuration=Jc(p));const{calculatedDuration:v}=p;this.calculatedDuration=v,this.resolvedDuration=v+c,this.totalDuration=this.resolvedDuration*(o+1)-c,this.generator=p}updateTime(s){const r=Math.round(s-this.startTime)*this.playbackSpeed;this.holdTime!==null?this.currentTime=this.holdTime:this.currentTime=r}tick(s,r=!1){const{generator:o,totalDuration:c,mixKeyframes:d,mirroredGenerator:h,resolvedDuration:y,calculatedDuration:x}=this;if(this.startTime===null)return o.next(0);const{delay:p=0,keyframes:v,repeat:b,repeatType:T,repeatDelay:U,type:C,onUpdate:H,finalKeyframe:V}=this.options;this.speed>0?this.startTime=Math.min(this.startTime,s):this.speed<0&&(this.startTime=Math.min(s-c/this.speed,this.startTime)),r?this.currentTime=s:this.updateTime(s);const G=this.currentTime-p*(this.playbackSpeed>=0?1:-1),q=this.playbackSpeed>=0?G<0:G>c;this.currentTime=Math.max(G,0),this.state==="finished"&&this.holdTime===null&&(this.currentTime=c);let _=this.currentTime,k=o;if(b){const Q=Math.min(this.currentTime,c)/y;let lt=Math.floor(Q),it=Q%1;!it&&Q>=1&&(it=1),it===1&&lt--,lt=Math.min(lt,b+1),lt%2&&(T==="reverse"?(it=1-it,U&&(it-=U/y)):T==="mirror"&&(k=h)),_=Ie(0,1,it)*y}let Z;q?(this.delayState.value=v[0],Z=this.delayState):Z=k.next(_),d&&!q&&(Z.value=d(Z.value));let{done:nt}=Z;!q&&x!==null&&(nt=this.playbackSpeed>=0?this.currentTime>=c:this.currentTime<=0);const at=this.holdTime===null&&(this.state==="finished"||this.state==="running"&&nt);return at&&C!==pc&&(Z.value=Ar(v,this.options,V,this.speed)),H&&H(Z.value),at&&this.finish(),Z}then(s,r){return this.finished.then(s,r)}get duration(){return Ve(this.calculatedDuration)}get iterationDuration(){const{delay:s=0}=this.options||{};return this.duration+Ve(s)}get time(){return Ve(this.currentTime)}set time(s){s=Ee(s),this.currentTime=s,this.startTime===null||this.holdTime!==null||this.playbackSpeed===0?this.holdTime=s:this.driver&&(this.startTime=this.driver.now()-s/this.playbackSpeed),this.driver?this.driver.start(!1):(this.startTime=0,this.state="paused",this.holdTime=s,this.tick(s))}getGeneratorVelocity(){const s=this.currentTime;if(s<=0)return this.options.velocity||0;if(this.generator.velocity)return this.generator.velocity(s);const r=this.generator.next(s).value;return fg(o=>this.generator.next(o).value,s,r)}get speed(){return this.playbackSpeed}set speed(s){const r=this.playbackSpeed!==s;r&&this.driver&&this.updateTime(oe.now()),this.playbackSpeed=s,r&&this.driver&&(this.time=Ve(this.currentTime))}play(){if(this.isStopped)return;const{driver:s=k1,startTime:r}=this.options;this.driver||(this.driver=s(c=>this.tick(c))),this.options.onPlay?.();const o=this.driver.now();this.state==="finished"?(this.updateFinished(),this.startTime=o):this.holdTime!==null?this.startTime=o-this.holdTime:this.startTime||(this.startTime=r??o),this.state==="finished"&&this.speed<0&&(this.startTime+=this.calculatedDuration),this.holdTime=null,this.state="running",this.driver.start()}pause(){this.state="paused",this.updateTime(oe.now()),this.holdTime=this.currentTime}complete(){this.state!=="running"&&this.play(),this.state="finished",this.holdTime=null}finish(){this.notifyFinished(),this.teardown(),this.state="finished",this.options.onComplete?.()}cancel(){this.holdTime=null,this.startTime=0,this.tick(0),this.teardown(),this.options.onCancel?.()}teardown(){this.state="idle",this.stopDriver(),this.startTime=this.holdTime=null}stopDriver(){this.driver&&(this.driver.stop(),this.driver=void 0)}sample(s){return this.startTime=0,this.tick(s,!0)}attachTimeline(s){return this.options.allowFlatten&&(this.options.type="keyframes",this.options.ease="linear",this.initAnimation()),this.driver?.stop(),s.observe(this)}}function sb(i){for(let s=1;s<i.length;s++)i[s]??(i[s]=i[s-1])}const pi=i=>i*180/Math.PI,yc=i=>{const s=pi(Math.atan2(i[1],i[0]));return gc(s)},lb={x:4,y:5,translateX:4,translateY:5,scaleX:0,scaleY:3,scale:i=>(Math.abs(i[0])+Math.abs(i[3]))/2,rotate:yc,rotateZ:yc,skewX:i=>pi(Math.atan(i[1])),skewY:i=>pi(Math.atan(i[2])),skew:i=>(Math.abs(i[1])+Math.abs(i[2]))/2},gc=i=>(i=i%360,i<0&&(i+=360),i),Mp=yc,Dp=i=>Math.sqrt(i[0]*i[0]+i[1]*i[1]),Cp=i=>Math.sqrt(i[4]*i[4]+i[5]*i[5]),rb={x:12,y:13,z:14,translateX:12,translateY:13,translateZ:14,scaleX:Dp,scaleY:Cp,scale:i=>(Dp(i)+Cp(i))/2,rotateX:i=>gc(pi(Math.atan2(i[6],i[5]))),rotateY:i=>gc(pi(Math.atan2(-i[2],i[0]))),rotateZ:Mp,rotate:Mp,skewX:i=>pi(Math.atan(i[4])),skewY:i=>pi(Math.atan(i[1])),skew:i=>(Math.abs(i[1])+Math.abs(i[4]))/2};function xc(i){return i.includes("scale")?1:0}function vc(i,s){if(!i||i==="none")return xc(s);const r=i.match(/^matrix3d\(([-\d.e\s,]+)\)$/u);let o,c;if(r)o=rb,c=r;else{const y=i.match(/^matrix\(([-\d.e\s,]+)\)$/u);o=lb,c=y}if(!c)return xc(s);const d=o[s],h=c[1].split(",").map(ub);return typeof d=="function"?d(h):h[d]}const ob=(i,s)=>{const{transform:r="none"}=getComputedStyle(i);return vc(r,s)};function ub(i){return parseFloat(i.trim())}const ma=["transformPerspective","x","y","z","translateX","translateY","translateZ","scale","scaleX","scaleY","rotate","rotateX","rotateY","rotateZ","skew","skewX","skewY"],pa=new Set([...ma,"pathRotation"]),wp=i=>i===da||i===et,cb=new Set(["x","y","z"]),fb=ma.filter(i=>!cb.has(i));function hb(i){const s=[];return fb.forEach(r=>{const o=i.getValue(r);o!==void 0&&(s.push([r,o.get()]),o.set(r.startsWith("scale")?1:0))}),s}const qn={width:({x:i},{paddingLeft:s="0",paddingRight:r="0",boxSizing:o})=>{const c=i.max-i.min;return o==="border-box"?c:c-parseFloat(s)-parseFloat(r)},height:({y:i},{paddingTop:s="0",paddingBottom:r="0",boxSizing:o})=>{const c=i.max-i.min;return o==="border-box"?c:c-parseFloat(s)-parseFloat(r)},top:(i,{top:s})=>parseFloat(s),left:(i,{left:s})=>parseFloat(s),bottom:({y:i},{top:s})=>parseFloat(s)+(i.max-i.min),right:({x:i},{left:s})=>parseFloat(s)+(i.max-i.min),x:(i,{transform:s})=>vc(s,"x"),y:(i,{transform:s})=>vc(s,"y")};qn.translateX=qn.x;qn.translateY=qn.y;const yi=new Set;let bc=!1,Sc=!1,Tc=!1;function dg(){if(Sc){const i=Array.from(yi).filter(o=>o.needsMeasurement),s=new Set(i.map(o=>o.element)),r=new Map;s.forEach(o=>{const c=hb(o);c.length&&(r.set(o,c),o.render())}),i.forEach(o=>o.measureInitialState()),s.forEach(o=>{o.render();const c=r.get(o);c&&c.forEach(([d,h])=>{o.getValue(d)?.set(h)})}),i.forEach(o=>o.measureEndState()),i.forEach(o=>{o.suspendedScrollY!==void 0&&window.scrollTo(0,o.suspendedScrollY)})}Sc=!1,bc=!1,yi.forEach(i=>i.complete(Tc)),yi.clear()}function mg(){yi.forEach(i=>{i.readKeyframes(),i.needsMeasurement&&(Sc=!0)})}function db(){Tc=!0,mg(),dg(),Tc=!1}class $c{constructor(s,r,o,c,d,h=!1){this.state="pending",this.isAsync=!1,this.needsMeasurement=!1,this.unresolvedKeyframes=[...s],this.onComplete=r,this.name=o,this.motionValue=c,this.element=d,this.isAsync=h}scheduleResolve(){this.state="scheduled",this.isAsync?(yi.add(this),bc||(bc=!0,Nt.read(mg),Nt.resolveKeyframes(dg))):(this.readKeyframes(),this.complete())}readKeyframes(){const{unresolvedKeyframes:s,name:r,element:o,motionValue:c}=this;if(s[0]===null){const d=c?.get(),h=s[s.length-1];if(d!==void 0)s[0]=d;else if(o&&r){const y=o.readValue(r,h);y!=null&&(s[0]=y)}s[0]===void 0&&(s[0]=h),c&&d===void 0&&c.set(s[0])}sb(s)}setFinalKeyframe(){}measureInitialState(){}renderEndStyles(){}measureEndState(){}complete(s=!1){this.state="complete",this.onComplete(this.unresolvedKeyframes,this.finalKeyframe,s),yi.delete(this)}cancel(){this.state==="scheduled"&&(yi.delete(this),this.state="pending")}resume(){this.state==="pending"&&this.scheduleResolve()}}const mb=i=>i.startsWith("--");function pg(i,s,r){mb(s)?i.style.setProperty(s,r):i.style[s]=r}const pb={};function yg(i,s){const r=qy(i);return()=>pb[s]??r()}const yb=yg(()=>window.ScrollTimeline!==void 0,"scrollTimeline"),gg=yg(()=>{try{document.createElement("div").animate({opacity:0},{easing:"linear(0, 1)"})}catch{return!1}return!0},"linearEasing"),gs=([i,s,r,o])=>`cubic-bezier(${i}, ${s}, ${r}, ${o})`,Rp={linear:"linear",ease:"ease",easeIn:"ease-in",easeOut:"ease-out",easeInOut:"ease-in-out",circIn:gs([0,.65,.55,1]),circOut:gs([.55,0,1,.45]),backIn:gs([.31,.01,.66,-.59]),backOut:gs([.33,1.53,.69,.99])};function xg(i,s){if(i)return typeof i=="function"?gg()?cg(i,s):"ease-out":tg(i)?gs(i):Array.isArray(i)?i.map(r=>xg(r,s)||Rp.easeOut):Rp[i]}function gb(i,s,r,{delay:o=0,duration:c=300,repeat:d=0,repeatType:h="loop",ease:y="easeOut",times:x}={},p=void 0){const v={[s]:r};x&&(v.offset=x);const b=xg(y,c);Array.isArray(b)&&(v.easing=b);const T={delay:o,duration:c,easing:Array.isArray(b)?"linear":b,fill:"both",iterations:d+1,direction:h==="reverse"?"alternate":"normal"};return p&&(T.pseudoElement=p),i.animate(v,T)}function vg(i){return typeof i=="function"&&"applyToOptions"in i}function xb({type:i,...s}){return vg(i)&&gg()?i.applyToOptions(s):(s.duration??(s.duration=300),s.ease??(s.ease="easeOut"),s)}class bg extends Wc{constructor(s){if(super(),this.finishedTime=null,this.isStopped=!1,this.manualStartTime=null,!s)return;const{element:r,name:o,keyframes:c,pseudoElement:d,allowFlatten:h=!1,finalKeyframe:y,onComplete:x}=s;this.isPseudoElement=!!d,this.allowFlatten=h,this.options=s,Tr(typeof s.type!="string");const p=xb(s);this.animation=gb(r,o,c,p,d),p.autoplay===!1&&this.animation.pause(),this.animation.onfinish=()=>{if(this.finishedTime=this.time,!d){const v=Ar(c,this.options,y,this.speed);this.updateMotionValue&&this.updateMotionValue(v),pg(r,o,v),this.animation.cancel()}x?.(),this.notifyFinished()}}play(){this.isStopped||(this.manualStartTime=null,this.animation.play(),this.state==="finished"&&this.updateFinished())}pause(){this.animation.pause()}complete(){this.animation.finish?.()}cancel(){try{this.animation.cancel()}catch{}}stop(){if(this.isStopped)return;this.isStopped=!0;const{state:s}=this;s==="idle"||s==="finished"||(this.updateMotionValue?this.updateMotionValue():this.commitStyles(),this.isPseudoElement||this.cancel())}commitStyles(){const s=this.options?.element;!this.isPseudoElement&&s?.isConnected&&this.animation.commitStyles?.()}get duration(){const s=this.animation.effect?.getComputedTiming?.().duration||0;return Ve(Number(s))}get iterationDuration(){const{delay:s=0}=this.options||{};return this.duration+Ve(s)}get time(){return Ve(Number(this.animation.currentTime)||0)}set time(s){const r=this.finishedTime!==null;this.manualStartTime=null,this.finishedTime=null,this.animation.currentTime=Ee(s),r&&this.animation.pause()}get speed(){return this.animation.playbackRate}set speed(s){s<0&&(this.finishedTime=null),this.animation.playbackRate=s}get state(){return this.finishedTime!==null?"finished":this.animation.playState}get startTime(){return this.manualStartTime??Number(this.animation.startTime)}set startTime(s){this.manualStartTime=this.animation.startTime=s}attachTimeline({timeline:s,rangeStart:r,rangeEnd:o,observe:c}){return this.allowFlatten&&this.animation.effect?.updateTiming({easing:"linear"}),this.animation.onfinish=null,s&&yb()?(this.animation.timeline=s,r&&(this.animation.rangeStart=r),o&&(this.animation.rangeEnd=o),Be):c(this)}}const Sg={anticipate:Jy,backInOut:Fy,circInOut:$y};function vb(i){return i in Sg}function bb(i){typeof i.ease=="string"&&vb(i.ease)&&(i.ease=Sg[i.ease])}const tc=10;class Sb extends bg{constructor(s){bb(s),hg(s),super(s),s.startTime!==void 0&&s.autoplay!==!1&&(this.startTime=s.startTime),this.options=s}updateMotionValue(s){const{motionValue:r,onUpdate:o,onComplete:c,element:d,...h}=this.options;if(!r)return;if(s!==void 0){r.set(s);return}const y=new mr({...h,autoplay:!1}),x=Math.max(tc,oe.now()-this.startTime),p=Ie(0,tc,x-tc),v=y.sample(x).value,{name:b}=this.options;d&&b&&pg(d,b,v),r.setWithVelocity(y.sample(Math.max(0,x-p)).value,v,p),y.stop()}}const Np=(i,s)=>s==="zIndex"?!1:!!(typeof i=="number"||Array.isArray(i)||typeof i=="string"&&(qe.test(i)||i==="0")&&!i.startsWith("url("));function Tb(i){const s=i[0];if(i.length===1)return!0;for(let r=0;r<i.length;r++)if(i[r]!==s)return!0}function Ab(i,s,r,o){const c=i[0];if(c===null)return!1;if(s==="display"||s==="visibility")return!0;const d=i[i.length-1],h=Np(c,s),y=Np(d,s);return!h||!y?!1:Tb(i)||(r==="spring"||vg(r))&&o}function Ac(i){i.duration=0,i.type="keyframes"}const Tg=new Set(["opacity","clipPath","filter","transform","backgroundColor"]),jb=/^(?:oklch|oklab|lab|lch|color|color-mix|light-dark)\(/;function Eb(i){for(let s=0;s<i.length;s++)if(typeof i[s]=="string"&&jb.test(i[s]))return!0;return!1}const Mb=new Set(["color","backgroundColor","outlineColor","fill","stroke","borderColor","borderTopColor","borderRightColor","borderBottomColor","borderLeftColor"]),Db=qy(()=>Object.hasOwnProperty.call(Element.prototype,"animate"));function Cb(i){const{motionValue:s,name:r,repeatDelay:o,repeatType:c,damping:d,type:h,keyframes:y}=i,x=s?.owner?.current;if(!(x instanceof HTMLElement)&&!(x instanceof SVGElement))return!1;const{onUpdate:p,transformTemplate:v}=s.owner.getProps();return Db()&&r&&(Tg.has(r)||Mb.has(r)&&Eb(y))&&(r!=="transform"||!v)&&!p&&!o&&c!=="mirror"&&d!==0&&h!=="inertia"}const wb=40;class Rb extends Wc{constructor({autoplay:s=!0,delay:r=0,type:o="keyframes",repeat:c=0,repeatDelay:d=0,repeatType:h="loop",keyframes:y,name:x,motionValue:p,element:v,...b}){super(),this.stop=()=>{this._animation&&(this._animation.stop(),this.stopTimeline?.()),this.keyframeResolver?.cancel()},this.createdAt=oe.now();const T={autoplay:s,delay:r,type:o,repeat:c,repeatDelay:d,repeatType:h,name:x,motionValue:p,element:v,...b},U=v?.KeyframeResolver||$c;this.keyframeResolver=new U(y,(C,H,V)=>this.onKeyframesResolved(C,H,T,!V),x,p,v),this.keyframeResolver?.scheduleResolve()}onKeyframesResolved(s,r,o,c){this.keyframeResolver=void 0;const{name:d,type:h,velocity:y,delay:x,isHandoff:p,onUpdate:v}=o;this.resolvedAt=oe.now();let b=!0;Ab(s,d,h,y)||(b=!1,(Pn.instantAnimations||!x)&&v?.(Ar(s,o,r)),s[0]=s[s.length-1],Ac(o),o.repeat=0);const U={startTime:c?this.resolvedAt?this.resolvedAt-this.createdAt>wb?this.resolvedAt:this.createdAt:this.createdAt:void 0,finalKeyframe:r,...o,keyframes:s},C=b&&!p&&Cb(U),H=U.motionValue?.owner?.current;let V;if(C)try{V=new Sb({...U,element:H})}catch{V=new mr(U)}else V=new mr(U);V.finished.then(()=>{this.notifyFinished()}).catch(Be),this.pendingTimeline&&(this.stopTimeline=V.attachTimeline(this.pendingTimeline),this.pendingTimeline=void 0),this._animation=V}get finished(){return this._animation?this.animation.finished:this._finished}then(s,r){return this.finished.finally(s).then(()=>{})}get animation(){return this._animation||(this.keyframeResolver?.resume(),db()),this._animation}get duration(){return this.animation.duration}get iterationDuration(){return this.animation.iterationDuration}get time(){return this.animation.time}set time(s){this.animation.time=s}get speed(){return this.animation.speed}get state(){return this.animation.state}set speed(s){this.animation.speed=s}get startTime(){return this.animation.startTime}attachTimeline(s){return this._animation?this.stopTimeline=this.animation.attachTimeline(s):this.pendingTimeline=s,()=>this.stop()}play(){this.animation.play()}pause(){this.animation.pause()}complete(){this.animation.complete()}cancel(){this._animation&&this.animation.cancel(),this.keyframeResolver?.cancel()}}function Ag(i,s,r,o=0,c=1){const d=Array.from(i).sort((p,v)=>p.sortNodePosition(v)).indexOf(s),h=i.size,y=(h-1)*o;return typeof r=="function"?r(d,h):c===1?d*o:y-d*o}const Op=30,Nb=i=>!isNaN(parseFloat(i));class Ob{constructor(s,r={}){this.canTrackVelocity=null,this.events={},this.updateAndNotify=o=>{const c=oe.now();if(this.updatedAt!==c&&this.setPrevFrameValue(),this.prev=this.current,this.setCurrent(o),this.current!==this.prev&&(this.events.change?.notify(this.current),this.dependents))for(const d of this.dependents)d.dirty()},this.hasAnimated=!1,this.setCurrent(s),this.owner=r.owner}setCurrent(s){this.current=s,this.updatedAt=oe.now(),this.canTrackVelocity===null&&s!==void 0&&(this.canTrackVelocity=Nb(this.current))}setPrevFrameValue(s=this.current){this.prevFrameValue=s,this.prevUpdatedAt=this.updatedAt}onChange(s){return this.on("change",s)}on(s,r){this.events[s]||(this.events[s]=new qc);const o=this.events[s].add(r);return s==="change"?()=>{o(),Nt.read(()=>{this.events.change.getSize()||this.stop()})}:o}clearListeners(){for(const s in this.events)this.events[s].clear()}attach(s,r){this.passiveEffect=s,this.stopPassiveEffect=r}set(s){this.passiveEffect?this.passiveEffect(s,this.updateAndNotify):this.updateAndNotify(s)}setWithVelocity(s,r,o){this.set(r),this.prev=void 0,this.prevFrameValue=s,this.prevUpdatedAt=this.updatedAt-o}jump(s,r=!0){this.updateAndNotify(s),this.prev=s,this.prevUpdatedAt=this.prevFrameValue=void 0,r&&this.stop(),this.stopPassiveEffect&&this.stopPassiveEffect()}dirty(){this.events.change?.notify(this.current)}addDependent(s){this.dependents||(this.dependents=new Set),this.dependents.add(s)}removeDependent(s){this.dependents&&this.dependents.delete(s)}get(){return this.current}getPrevious(){return this.prev}getVelocity(){const s=oe.now();if(!this.canTrackVelocity||this.prevFrameValue===void 0||s-this.updatedAt>Op)return 0;const r=Math.min(this.updatedAt-this.prevUpdatedAt,Op);return Xy(parseFloat(this.current)-parseFloat(this.prevFrameValue),r)}start(s){return this.stop(),new Promise(r=>{this.hasAnimated=!0,this.animation=s(r),this.events.animationStart&&this.events.animationStart.notify()}).then(()=>{this.events.animationComplete&&this.events.animationComplete.notify(),this.clearAnimation()})}stop(){this.animation&&(this.animation.stop(),this.events.animationCancel&&this.events.animationCancel.notify()),this.clearAnimation()}isAnimating(){return!!this.animation}clearAnimation(){delete this.animation}destroy(){this.dependents?.clear(),this.events.destroy?.notify(),this.clearListeners(),this.stop(),this.stopPassiveEffect&&this.stopPassiveEffect()}}function ha(i,s){return new Ob(i,s)}function jg(i,s){if(i?.inherit&&s){const{inherit:r,...o}=i;return{...s,...o}}return i}function Ic(i,s){const r=i?.[s]??i?.default??i;return r!==i?jg(r,i):r}const zb={type:"spring",stiffness:500,damping:25,restSpeed:10},Ub=i=>({type:"spring",stiffness:550,damping:i===0?2*Math.sqrt(550):30,restSpeed:10}),Vb={type:"keyframes",duration:.8},Bb={type:"keyframes",ease:[.25,.1,.35,1],duration:.3},_b=(i,{keyframes:s})=>s.length>2?Vb:pa.has(i)?i.startsWith("scale")?Ub(s[1]):zb:Bb,Lb=new Set(["when","delay","delayChildren","staggerChildren","staggerDirection","repeat","repeatType","repeatDelay","from","elapsed"]);function Gb(i){for(const s in i)if(!Lb.has(s))return!0;return!1}const tf=(i,s,r,o={},c,d)=>h=>{const y=Ic(o,i)||{},x=y.delay||o.delay||0;let{elapsed:p=0}=o;p=p-Ee(x);const v={keyframes:Array.isArray(r)?r:[null,r],ease:"easeOut",velocity:s.getVelocity(),...y,delay:-p,onUpdate:T=>{s.set(T),y.onUpdate&&y.onUpdate(T)},onComplete:()=>{h(),y.onComplete&&y.onComplete()},name:i,motionValue:s,element:d?void 0:c};Gb(y)||Object.assign(v,_b(i,v)),v.duration&&(v.duration=Ee(v.duration)),v.repeatDelay&&(v.repeatDelay=Ee(v.repeatDelay)),v.from!==void 0&&(v.keyframes[0]=v.from);let b=!1;if((v.type===!1||v.duration===0&&!v.repeatDelay)&&(Ac(v),v.delay===0&&(b=!0)),(Pn.instantAnimations||Pn.skipAnimations||c?.shouldSkipAnimations||y.skipAnimations)&&(b=!0,Ac(v),v.delay=0),v.allowFlatten=!y.type&&!y.ease,b&&!d&&s.get()!==void 0){const T=Ar(v.keyframes,y);if(T!==void 0){Nt.update(()=>{v.onUpdate(T),v.onComplete()});return}}return y.isSync?new mr(v):new Rb(v)},Hb=/^var\(--(?:([\w-]+)|([\w-]+), ?([a-zA-Z\d ()%#.,-]+))\)/u;function kb(i){const s=Hb.exec(i);if(!s)return[,];const[,r,o,c]=s;return[`--${r??o}`,c]}function Eg(i,s,r=1){const[o,c]=kb(i);if(!o)return;const d=window.getComputedStyle(s).getPropertyValue(o);if(d){const h=d.trim();return Hy(h)?parseFloat(h):h}return Zc(c)?Eg(c,s,r+1):c}function zp(i){const s=[{},{}];return i?.values.forEach((r,o)=>{s[0][o]=r.get(),s[1][o]=r.getVelocity()}),s}function ef(i,s,r,o){if(typeof s=="function"){const[c,d]=zp(o);s=s(r!==void 0?r:i.custom,c,d)}if(typeof s=="string"&&(s=i.variants&&i.variants[s]),typeof s=="function"){const[c,d]=zp(o);s=s(r!==void 0?r:i.custom,c,d)}return s}function gi(i,s,r){const o=i.getProps();return ef(o,s,r!==void 0?r:o.custom,i)}const Mg=new Set(["width","height","top","left","right","bottom",...ma]),jc=i=>Array.isArray(i);function Yb(i,s,r){i.hasValue(s)?i.getValue(s).set(r):i.addValue(s,ha(r))}function qb(i){return jc(i)?i[i.length-1]||0:i}function Xb(i,s){const r=gi(i,s);let{transitionEnd:o={},transition:c={},...d}=r||{};d={...d,...o};for(const h in d){const y=qb(d[h]);Yb(i,h,y)}}const ie=i=>!!(i&&i.getVelocity);function Pb(i){return!!(ie(i)&&i.add)}function Ec(i,s){const r=i.getValue("willChange");if(Pb(r))return r.add(s);if(!r&&Pn.WillChange){const o=new Pn.WillChange("auto");i.addValue("willChange",o),o.add(s)}}function nf(i){return i.replace(/([A-Z])/g,s=>`-${s.toLowerCase()}`)}const Zb="framerAppearId",Dg="data-"+nf(Zb);function Cg(i){return i.props[Dg]}function Kb({protectedKeys:i,needsAnimating:s},r){const o=i.hasOwnProperty(r)&&s[r]!==!0;return s[r]=!1,o}function wg(i,s,{delay:r=0,transitionOverride:o,type:c}={}){let{transition:d,transitionEnd:h,...y}=s;const x=i.getDefaultTransition();d=d?jg(d,x):x;const p=d?.reduceMotion,v=d?.skipAnimations;o&&(d=o);const b=[],T=c&&i.animationState&&i.animationState.getState()[c],U=d?.path;U&&U.animateVisualElement(i,y,d,r,b);for(const C in y){const H=i.getValue(C,i.latestValues[C]??null),V=y[C];if(V===void 0||T&&Kb(T,C))continue;const G={delay:r,...Ic(d||{},C)};v&&(G.skipAnimations=!0);const q=H.get();if(q!==void 0&&!H.isAnimating()&&!Array.isArray(V)&&V===q&&!G.velocity){Nt.update(()=>H.set(V));continue}let _=!1;if(window.MotionHandoffAnimation){const nt=Cg(i);if(nt){const at=window.MotionHandoffAnimation(nt,C,Nt);at!==null&&(G.startTime=at,_=!0)}}Ec(i,C);const k=p??i.shouldReduceMotion;H.start(tf(C,H,V,k&&Mg.has(C)?{type:!1}:G,i,_));const Z=H.animation;Z&&b.push(Z)}if(h){const C=()=>Nt.update(()=>{h&&Xb(i,h)});b.length?Promise.all(b).then(C):C()}return b}function Mc(i,s,r={}){const o=gi(i,s,r.type==="exit"?i.presenceContext?.custom:void 0);let{transition:c=i.getDefaultTransition()||{}}=o||{};r.transitionOverride&&(c=r.transitionOverride);const d=o?()=>Promise.all(wg(i,o,r)):()=>Promise.resolve(),h=i.variantChildren&&i.variantChildren.size?(x=0)=>{const{delayChildren:p=0,staggerChildren:v,staggerDirection:b}=c;return Qb(i,s,x,p,v,b,r)}:()=>Promise.resolve(),{when:y}=c;if(y){const[x,p]=y==="beforeChildren"?[d,h]:[h,d];return x().then(()=>p())}else return Promise.all([d(),h(r.delay)])}function Qb(i,s,r=0,o=0,c=0,d=1,h){const y=[];for(const x of i.variantChildren)x.notify("AnimationStart",s),y.push(Mc(x,s,{...h,delay:r+(typeof o=="function"?0:o)+Ag(i.variantChildren,x,o,c,d)}).then(()=>x.notify("AnimationComplete",s)));return Promise.all(y)}function Fb(i,s,r={}){i.notify("AnimationStart",s);let o;if(Array.isArray(s)){const c=s.map(d=>Mc(i,d,r));o=Promise.all(c)}else if(typeof s=="string")o=Mc(i,s,r);else{const c=typeof s=="function"?gi(i,s,r.custom):s;o=Promise.all(wg(i,c,r))}return o.then(()=>{i.notify("AnimationComplete",s)})}const Jb={test:i=>i==="auto",parse:i=>i},Rg=i=>s=>s.test(i),Ng=[da,et,$e,gn,T1,S1,Jb],Up=i=>Ng.find(Rg(i));function Wb(i){return typeof i=="number"?i===0:i!==null?i==="none"||i==="0"||Yy(i):!0}const $b=new Set(["brightness","contrast","saturate","opacity"]);function Ib(i){const[s,r]=i.slice(0,-1).split("(");if(s==="drop-shadow")return i;const[o]=r.match(Kc)||[];if(!o)return i;const c=r.replace(o,"");let d=$b.has(s)?1:0;return o!==r&&(d*=100),s+"("+d+c+")"}const tS=/\b([a-z-]*)\(.*?\)/gu,Dc={...qe,getAnimatableNone:i=>{const s=i.match(tS);return s?s.map(Ib).join(" "):i}},Cc={...qe,getAnimatableNone:i=>{const s=qe.parse(i);return qe.createTransformer(i)(s.map(o=>typeof o=="number"?0:typeof o=="object"?{...o,alpha:1}:o))}},Vp={...da,transform:Math.round},eS={rotate:gn,pathRotation:gn,rotateX:gn,rotateY:gn,rotateZ:gn,scale:Jl,scaleX:Jl,scaleY:Jl,scaleZ:Jl,skew:gn,skewX:gn,skewY:gn,distance:et,translateX:et,translateY:et,translateZ:et,x:et,y:et,z:et,perspective:et,transformPerspective:et,opacity:Ms,originX:Sp,originY:Sp,originZ:et},pr={borderWidth:et,borderTopWidth:et,borderRightWidth:et,borderBottomWidth:et,borderLeftWidth:et,borderRadius:et,borderTopLeftRadius:et,borderTopRightRadius:et,borderBottomRightRadius:et,borderBottomLeftRadius:et,width:et,maxWidth:et,height:et,maxHeight:et,top:et,right:et,bottom:et,left:et,inset:et,insetBlock:et,insetBlockStart:et,insetBlockEnd:et,insetInline:et,insetInlineStart:et,insetInlineEnd:et,padding:et,paddingTop:et,paddingRight:et,paddingBottom:et,paddingLeft:et,paddingBlock:et,paddingBlockStart:et,paddingBlockEnd:et,paddingInline:et,paddingInlineStart:et,paddingInlineEnd:et,margin:et,marginTop:et,marginRight:et,marginBottom:et,marginLeft:et,marginBlock:et,marginBlockStart:et,marginBlockEnd:et,marginInline:et,marginInlineStart:et,marginInlineEnd:et,fontSize:et,backgroundPositionX:et,backgroundPositionY:et,...eS,zIndex:Vp,fillOpacity:Ms,strokeOpacity:Ms,numOctaves:Vp},nS={...pr,color:qt,backgroundColor:qt,outlineColor:qt,fill:qt,stroke:qt,borderColor:qt,borderTopColor:qt,borderRightColor:qt,borderBottomColor:qt,borderLeftColor:qt,filter:Dc,WebkitFilter:Dc,mask:Cc,WebkitMask:Cc},Og=i=>nS[i],iS=new Set([Dc,Cc]);function zg(i,s){let r=Og(i);return iS.has(r)||(r=qe),r.getAnimatableNone?r.getAnimatableNone(s):void 0}const aS=new Set(["auto","none","0"]);function sS(i,s,r){let o=0,c;for(;o<i.length&&!c;){const d=i[o];typeof d=="string"&&!aS.has(d)&&fa(d).values.length&&(c=i[o]),o++}if(c&&r)for(const d of s)i[d]=zg(r,c)}class lS extends $c{constructor(s,r,o,c,d){super(s,r,o,c,d,!0)}readKeyframes(){const{unresolvedKeyframes:s,element:r,name:o}=this;if(!r||!r.current)return;super.readKeyframes();for(let v=0;v<s.length;v++){let b=s[v];if(typeof b=="string"&&(b=b.trim(),Zc(b))){const T=Eg(b,r.current);T!==void 0&&(s[v]=T),v===s.length-1&&(this.finalKeyframe=b)}}if(this.resolveNoneKeyframes(),!Mg.has(o)||s.length!==2)return;const[c,d]=s,h=Up(c),y=Up(d),x=bp(c),p=bp(d);if(x!==p&&qn[o]){this.needsMeasurement=!0;return}if(h!==y)if(wp(h)&&wp(y))for(let v=0;v<s.length;v++){const b=s[v];typeof b=="string"&&(s[v]=parseFloat(b))}else qn[o]&&(this.needsMeasurement=!0)}resolveNoneKeyframes(){const{unresolvedKeyframes:s,name:r}=this,o=[];for(let c=0;c<s.length;c++)(s[c]===null||Wb(s[c]))&&o.push(c);o.length&&sS(s,o,r)}measureInitialState(){const{element:s,unresolvedKeyframes:r,name:o}=this;if(!s||!s.current)return;o==="height"&&(this.suspendedScrollY=window.pageYOffset),this.measuredOrigin=qn[o](s.measureViewportBox(),window.getComputedStyle(s.current)),r[0]=this.measuredOrigin;const c=r[r.length-1];c!==void 0&&s.getValue(o,c).jump(c,!1)}measureEndState(){const{element:s,name:r,unresolvedKeyframes:o}=this;if(!s||!s.current)return;const c=s.getValue(r);c&&c.jump(this.measuredOrigin,!1);const d=o.length-1,h=o[d];o[d]=qn[r](s.measureViewportBox(),window.getComputedStyle(s.current)),h!==null&&this.finalKeyframe===void 0&&(this.finalKeyframe=h),this.removedTransforms?.length&&this.removedTransforms.forEach(([y,x])=>{s.getValue(y).set(x)}),this.resolveNoneKeyframes()}}const af=["borderTopLeftRadius","borderTopRightRadius","borderBottomRightRadius","borderBottomLeftRadius"];function Ug(i,s,r){if(i==null)return[];if(i instanceof EventTarget)return[i];if(typeof i=="string"){let o=document;const c=r?.[i]??o.querySelectorAll(i);return c?Array.from(c):[]}return Array.from(i).filter(o=>o!=null)}const wc=(i,s)=>s&&typeof i=="number"?s.transform(i):i;function nr(i){return ky(i)&&"offsetHeight"in i&&!("ownerSVGElement"in i)}const{schedule:sf}=eg(queueMicrotask,!1),ke={x:!1,y:!1};function Vg(){return ke.x||ke.y}function rS(i){return i==="x"||i==="y"?ke[i]?null:(ke[i]=!0,()=>{ke[i]=!1}):ke.x||ke.y?null:(ke.x=ke.y=!0,()=>{ke.x=ke.y=!1})}function Bg(i,s){const r=Ug(i),o=new AbortController,c={passive:!0,...s,signal:o.signal};return[r,c,()=>o.abort()]}function oS(i){return!(i.pointerType==="touch"||Vg())}function uS(i,s,r={}){const[o,c,d]=Bg(i,r);return o.forEach(h=>{let y=!1,x=!1,p;const v=()=>{h.removeEventListener("pointerleave",C)},b=V=>{p&&(p(V),p=void 0),v()},T=V=>{y=!1,window.removeEventListener("pointerup",T),window.removeEventListener("pointercancel",T),x&&(x=!1,b(V))},U=()=>{y=!0,window.addEventListener("pointerup",T,c),window.addEventListener("pointercancel",T,c)},C=V=>{if(V.pointerType!=="touch"){if(y){x=!0;return}b(V)}},H=V=>{if(!oS(V))return;x=!1;const G=s(h,V);typeof G=="function"&&(p=G,h.addEventListener("pointerleave",C,c))};h.addEventListener("pointerenter",H,c),h.addEventListener("pointerdown",U,c)}),d}const _g=(i,s)=>s?i===s?!0:_g(i,s.parentElement):!1,lf=i=>i.pointerType==="mouse"?typeof i.button!="number"||i.button<=0:i.isPrimary!==!1,cS=new Set(["BUTTON","INPUT","SELECT","TEXTAREA","A"]);function fS(i){return cS.has(i.tagName)||i.isContentEditable===!0}const hS=new Set(["INPUT","SELECT","TEXTAREA"]);function dS(i){return hS.has(i.tagName)||i.isContentEditable===!0}const ir=new WeakSet;function Bp(i){return s=>{s.key==="Enter"&&i(s)}}function ec(i,s){i.dispatchEvent(new PointerEvent("pointer"+s,{isPrimary:!0,bubbles:!0}))}const mS=(i,s)=>{const r=i.currentTarget;if(!r)return;const o=Bp(()=>{if(ir.has(r))return;ec(r,"down");const c=Bp(()=>{ec(r,"up")}),d=()=>ec(r,"cancel");r.addEventListener("keyup",c,s),r.addEventListener("blur",d,s)});r.addEventListener("keydown",o,s),r.addEventListener("blur",()=>r.removeEventListener("keydown",o),s)};function _p(i){return lf(i)&&!Vg()}const Lp=new WeakSet;function pS(i,s,r={}){const[o,c,d]=Bg(i,r),h=y=>{const x=y.currentTarget;if(!_p(y)||Lp.has(y))return;ir.add(x),r.stopPropagation&&Lp.add(y);const p=s(x,y),v={...c,capture:!0},b=(C,H)=>{window.removeEventListener("pointerup",T,v),window.removeEventListener("pointercancel",U,v),ir.has(x)&&ir.delete(x),_p(C)&&typeof p=="function"&&p(C,{success:H})},T=C=>{b(C,x===window||x===document||r.useGlobalTarget||_g(x,C.target))},U=C=>{b(C,!1)};window.addEventListener("pointerup",T,v),window.addEventListener("pointercancel",U,v)};return o.forEach(y=>{(r.useGlobalTarget?window:y).addEventListener("pointerdown",h,c),nr(y)&&(y.addEventListener("focus",p=>mS(p,c)),!fS(y)&&!y.hasAttribute("tabindex")&&(y.tabIndex=0))}),d}function rf(i){return ky(i)&&"ownerSVGElement"in i}const ar=new WeakMap;let sr;const Lg=(i,s,r)=>(o,c)=>c&&c[0]?c[0][i+"Size"]:rf(o)&&"getBBox"in o?o.getBBox()[s]:o[r],yS=Lg("inline","width","offsetWidth"),gS=Lg("block","height","offsetHeight");function xS({target:i,borderBoxSize:s}){ar.get(i)?.forEach(r=>{r(i,{get width(){return yS(i,s)},get height(){return gS(i,s)}})})}function vS(i){i.forEach(xS)}function bS(){typeof ResizeObserver>"u"||(sr=new ResizeObserver(vS))}function SS(i,s){sr||bS();const r=Ug(i);return r.forEach(o=>{let c=ar.get(o);c||(c=new Set,ar.set(o,c)),c.add(s),sr?.observe(o)}),()=>{r.forEach(o=>{const c=ar.get(o);c?.delete(s),c?.size||sr?.unobserve(o)})}}const lr=new Set;let ra;function TS(){ra=()=>{const i={get width(){return window.innerWidth},get height(){return window.innerHeight}};lr.forEach(s=>s(i))},window.addEventListener("resize",ra)}function AS(i){return lr.add(i),ra||TS(),()=>{lr.delete(i),!lr.size&&typeof ra=="function"&&(window.removeEventListener("resize",ra),ra=void 0)}}function Gp(i,s){return typeof i=="function"?AS(i):SS(i,s)}function jS(i){return rf(i)&&i.tagName==="svg"}const ES=[...Ng,qt,qe],MS=i=>ES.find(Rg(i)),Hp=()=>({translate:0,scale:1,origin:0,originPoint:0}),oa=()=>({x:Hp(),y:Hp()}),kp=()=>({min:0,max:0}),Kt=()=>({x:kp(),y:kp()}),DS=new WeakMap;function jr(i){return i!==null&&typeof i=="object"&&typeof i.start=="function"}function Ds(i){return typeof i=="string"||Array.isArray(i)}const of=["animate","whileInView","whileFocus","whileHover","whileTap","whileDrag","exit"],uf=["initial",...of];function Er(i){return jr(i.animate)||uf.some(s=>Ds(i[s]))}function Gg(i){return!!(Er(i)||i.variants)}function CS(i,s,r){for(const o in s){const c=s[o],d=r[o];if(ie(c))i.addValue(o,c);else if(ie(d))i.addValue(o,ha(c,{owner:i}));else if(d!==c)if(i.hasValue(o)){const h=i.getValue(o);h.liveStyle===!0?h.jump(c):h.hasAnimated||h.set(c)}else{const h=i.getStaticValue(o);i.addValue(o,ha(h!==void 0?h:c,{owner:i}))}}for(const o in r)s[o]===void 0&&i.removeValue(o);return s}const Rc={current:null},Hg={current:!1},wS=typeof window<"u";function RS(){if(Hg.current=!0,!!wS)if(window.matchMedia){const i=window.matchMedia("(prefers-reduced-motion)"),s=()=>Rc.current=i.matches;i.addEventListener("change",s),s()}else Rc.current=!1}const Yp=["AnimationStart","AnimationComplete","Update","BeforeLayoutMeasure","LayoutMeasure","LayoutAnimationStart","LayoutAnimationComplete"];let yr={};function kg(i){yr=i}function NS(){return yr}class OS{scrapeMotionValuesFromProps(s,r,o){return{}}constructor({parent:s,props:r,presenceContext:o,reducedMotionConfig:c,skipAnimations:d,blockInitialAnimation:h,visualState:y},x={}){this.current=null,this.children=new Set,this.isVariantNode=!1,this.isControllingVariants=!1,this.shouldReduceMotion=null,this.shouldSkipAnimations=!1,this.values=new Map,this.KeyframeResolver=$c,this.features={},this.valueSubscriptions=new Map,this.prevMotionValues={},this.hasBeenMounted=!1,this.events={},this.propEventSubscriptions={},this.notifyUpdate=()=>this.notify("Update",this.latestValues),this.render=()=>{this.current&&(this.triggerBuild(),this.renderInstance(this.current,this.renderState,this.props.style,this.projection))},this.renderScheduledAt=0,this.scheduleRender=()=>{const U=oe.now();this.renderScheduledAt<U&&(this.renderScheduledAt=U,Nt.render(this.render,!1,!0))};const{latestValues:p,renderState:v}=y;this.latestValues=p,this.baseTarget={...p},this.initialValues=r.initial?{...p}:{},this.renderState=v,this.parent=s,this.props=r,this.presenceContext=o,this.depth=s?s.depth+1:0,this.reducedMotionConfig=c,this.skipAnimationsConfig=d,this.options=x,this.blockInitialAnimation=!!h,this.isControllingVariants=Er(r),this.isVariantNode=Gg(r),this.isVariantNode&&(this.variantChildren=new Set),this.manuallyAnimateOnMount=!!(s&&s.current);const{willChange:b,...T}=this.scrapeMotionValuesFromProps(r,{},this);for(const U in T){const C=T[U];p[U]!==void 0&&ie(C)&&C.set(p[U])}}mount(s){if(this.hasBeenMounted)for(const r in this.initialValues)this.values.get(r)?.jump(this.initialValues[r]),this.latestValues[r]=this.initialValues[r];this.current=s,DS.set(s,this),this.projection&&!this.projection.instance&&this.projection.mount(s),this.parent&&this.isVariantNode&&!this.isControllingVariants&&(this.removeFromVariantTree=this.parent.addVariantChild(this)),this.values.forEach((r,o)=>this.bindToMotionValue(o,r)),this.reducedMotionConfig==="never"?this.shouldReduceMotion=!1:this.reducedMotionConfig==="always"?this.shouldReduceMotion=!0:(Hg.current||RS(),this.shouldReduceMotion=Rc.current),this.shouldSkipAnimations=this.skipAnimationsConfig??!1,this.parent?.addChild(this),this.update(this.props,this.presenceContext),this.hasBeenMounted=!0}unmount(){this.projection&&this.projection.unmount(),Zn(this.notifyUpdate),Zn(this.render),this.valueSubscriptions.forEach(s=>s()),this.valueSubscriptions.clear(),this.removeFromVariantTree&&this.removeFromVariantTree(),this.parent?.removeChild(this);for(const s in this.events)this.events[s].clear();for(const s in this.features){const r=this.features[s];r&&(r.unmount(),r.isMounted=!1)}this.current=null}addChild(s){this.children.add(s),this.enteringChildren??(this.enteringChildren=new Set),this.enteringChildren.add(s)}removeChild(s){this.children.delete(s),this.enteringChildren&&this.enteringChildren.delete(s)}bindToMotionValue(s,r){if(this.valueSubscriptions.has(s)&&this.valueSubscriptions.get(s)(),r.accelerate&&Tg.has(s)&&this.current instanceof HTMLElement){const{factory:h,keyframes:y,times:x,ease:p,duration:v}=r.accelerate,b=new bg({element:this.current,name:s,keyframes:y,times:x,ease:p,duration:Ee(v)}),T=h(b);this.valueSubscriptions.set(s,()=>{T(),b.cancel()});return}const o=pa.has(s);o&&this.onBindTransform&&this.onBindTransform();const c=r.on("change",h=>{this.latestValues[s]=h,this.props.onUpdate&&Nt.preRender(this.notifyUpdate),o&&this.projection&&(this.projection.isTransformDirty=!0),this.scheduleRender()});let d;typeof window<"u"&&window.MotionCheckAppearSync&&(d=window.MotionCheckAppearSync(this,s,r)),this.valueSubscriptions.set(s,()=>{c(),d&&d()})}sortNodePosition(s){return!this.current||!this.sortInstanceNodePosition||this.type!==s.type?0:this.sortInstanceNodePosition(this.current,s.current)}updateFeatures(){let s="animation";for(s in yr){const r=yr[s];if(!r)continue;const{isEnabled:o,Feature:c}=r;if(!this.features[s]&&c&&o(this.props)&&(this.features[s]=new c(this)),this.features[s]){const d=this.features[s];d.isMounted?d.update():(d.mount(),d.isMounted=!0)}}}triggerBuild(){this.build(this.renderState,this.latestValues,this.props)}measureViewportBox(){return this.current?this.measureInstanceViewportBox(this.current,this.props):Kt()}getStaticValue(s){return this.latestValues[s]}setStaticValue(s,r){this.latestValues[s]=r}update(s,r){(s.transformTemplate||this.props.transformTemplate)&&this.scheduleRender(),this.prevProps=this.props,this.props=s,this.prevPresenceContext=this.presenceContext,this.presenceContext=r;for(let o=0;o<Yp.length;o++){const c=Yp[o];this.propEventSubscriptions[c]&&(this.propEventSubscriptions[c](),delete this.propEventSubscriptions[c]);const d="on"+c,h=s[d];h&&(this.propEventSubscriptions[c]=this.on(c,h))}this.prevMotionValues=CS(this,this.scrapeMotionValuesFromProps(s,this.prevProps||{},this),this.prevMotionValues),this.handleChildMotionValue&&this.handleChildMotionValue()}getProps(){return this.props}getVariant(s){return this.props.variants?this.props.variants[s]:void 0}getDefaultTransition(){return this.props.transition}getTransformPagePoint(){return this.props.transformPagePoint}getClosestVariantNode(){return this.isVariantNode?this:this.parent?this.parent.getClosestVariantNode():void 0}addVariantChild(s){const r=this.getClosestVariantNode();if(r)return r.variantChildren&&r.variantChildren.add(s),()=>r.variantChildren.delete(s)}addValue(s,r){const o=this.values.get(s);r!==o&&(o&&this.removeValue(s),this.bindToMotionValue(s,r),this.values.set(s,r),this.latestValues[s]=r.get())}removeValue(s){this.values.delete(s);const r=this.valueSubscriptions.get(s);r&&(r(),this.valueSubscriptions.delete(s)),delete this.latestValues[s],this.removeValueFromRenderState(s,this.renderState)}hasValue(s){return this.values.has(s)}getValue(s,r){if(this.props.values&&this.props.values[s])return this.props.values[s];let o=this.values.get(s);return o===void 0&&r!==void 0&&(o=ha(r===null?void 0:r,{owner:this}),this.addValue(s,o)),o}readValue(s,r){let o=this.latestValues[s]!==void 0||!this.current?this.latestValues[s]:this.getBaseTargetFromProps(this.props,s)??this.readValueFromInstance(this.current,s,this.options);return o!=null&&(typeof o=="string"&&(Hy(o)||Yy(o))?o=parseFloat(o):!MS(o)&&qe.test(r)&&(o=zg(s,r)),this.setBaseTarget(s,ie(o)?o.get():o)),ie(o)?o.get():o}setBaseTarget(s,r){this.baseTarget[s]=r}getBaseTarget(s){const{initial:r}=this.props;let o;if(typeof r=="string"||typeof r=="object"){const d=ef(this.props,r,this.presenceContext?.custom);d&&(o=d[s])}if(r&&o!==void 0)return o;const c=this.getBaseTargetFromProps(this.props,s);return c!==void 0&&!ie(c)?c:this.initialValues[s]!==void 0&&o===void 0?void 0:this.baseTarget[s]}on(s,r){return this.events[s]||(this.events[s]=new qc),this.events[s].add(r)}notify(s,...r){this.events[s]&&this.events[s].notify(...r)}scheduleRenderMicrotask(){sf.render(this.render)}}class Yg extends OS{constructor(){super(...arguments),this.KeyframeResolver=lS}sortInstanceNodePosition(s,r){return s.compareDocumentPosition(r)&2?1:-1}getBaseTargetFromProps(s,r){const o=s.style;return o?o[r]:void 0}removeValueFromRenderState(s,{vars:r,style:o}){delete r[s],delete o[s]}handleChildMotionValue(){this.childSubscription&&(this.childSubscription(),delete this.childSubscription);const{children:s}=this.props;ie(s)&&(this.childSubscription=s.on("change",r=>{this.current&&(this.current.textContent=`${r}`)}))}}class Kn{constructor(s){this.isMounted=!1,this.node=s}update(){}}function qg({top:i,left:s,right:r,bottom:o}){return{x:{min:s,max:r},y:{min:i,max:o}}}function zS({x:i,y:s}){return{top:s.min,right:i.max,bottom:s.max,left:i.min}}function US(i,s){if(!s)return i;const r=s({x:i.left,y:i.top}),o=s({x:i.right,y:i.bottom});return{top:r.y,left:r.x,bottom:o.y,right:o.x}}function nc(i){return i===void 0||i===1}function Nc({scale:i,scaleX:s,scaleY:r}){return!nc(i)||!nc(s)||!nc(r)}function di(i){return Nc(i)||Xg(i)||i.z||i.rotate||i.rotateX||i.rotateY||i.skewX||i.skewY}function Xg(i){return qp(i.x)||qp(i.y)}function qp(i){return i&&i!=="0%"}function gr(i,s,r){const o=i-r,c=s*o;return r+c}function Xp(i,s,r,o,c){return c!==void 0&&(i=gr(i,c,o)),gr(i,r,o)+s}function Oc(i,s=0,r=1,o,c){i.min=Xp(i.min,s,r,o,c),i.max=Xp(i.max,s,r,o,c)}function Pg(i,{x:s,y:r}){Oc(i.x,s.translate,s.scale,s.originPoint),Oc(i.y,r.translate,r.scale,r.originPoint)}const Pp=.999999999999,Zp=1.0000000000001;function VS(i,s,r,o=!1){const c=r.length;if(!c)return;s.x=s.y=1;let d,h;for(let y=0;y<c;y++){d=r[y],h=d.projectionDelta;const{visualElement:x}=d.options;x&&x.props.style&&x.props.style.display==="contents"||(o&&d.options.layoutScroll&&d.scroll&&d!==d.root&&(We(i.x,-d.scroll.offset.x),We(i.y,-d.scroll.offset.y)),h&&(s.x*=h.x.scale,s.y*=h.y.scale,Pg(i,h)),o&&di(d.latestValues)&&rr(i,d.latestValues,d.layout?.layoutBox))}s.x<Zp&&s.x>Pp&&(s.x=1),s.y<Zp&&s.y>Pp&&(s.y=1)}function We(i,s){i.min+=s,i.max+=s}function Kp(i,s,r,o,c=.5){const d=Rt(i.min,i.max,c);Oc(i,s,r,d,o)}function Qp(i,s){return typeof i=="string"?parseFloat(i)/100*(s.max-s.min):i}function rr(i,s,r){const o=r??i;Kp(i.x,Qp(s.x,o.x),s.scaleX,s.scale,s.originX),Kp(i.y,Qp(s.y,o.y),s.scaleY,s.scale,s.originY)}function Zg(i,s){return qg(US(i.getBoundingClientRect(),s))}function BS(i,s,r){const o=Zg(i,r),{scroll:c}=s;return c&&(We(o.x,c.offset.x),We(o.y,c.offset.y)),o}const _S={x:"translateX",y:"translateY",z:"translateZ",transformPerspective:"perspective"},LS=ma.length;function GS(i,s,r){let o="",c=!0;for(let h=0;h<LS;h++){const y=ma[h],x=i[y];if(x===void 0)continue;let p=!0;if(typeof x=="number")p=x===(y.startsWith("scale")?1:0);else{const v=parseFloat(x);p=y.startsWith("scale")?v===1:v===0}if(!p||r){const v=wc(x,pr[y]);if(!p){c=!1;const b=_S[y]||y;o+=`${b}(${v}) `}r&&(s[y]=v)}}const d=i.pathRotation;return d&&(c=!1,o+=`rotate(${wc(d,pr.pathRotation)}) `),o=o.trim(),r?o=r(s,c?"":o):c&&(o="none"),o}function cf(i,s,r){const{style:o,vars:c,transformOrigin:d}=i;let h=!1,y=!1;for(const x in s){const p=s[x];if(pa.has(x)){h=!0;continue}else if(ig(x)){c[x]=p;continue}else{const v=wc(p,pr[x]);x.startsWith("origin")?(y=!0,d[x]=v):o[x]=v}}if(s.transform||(h||r?o.transform=GS(s,i.transform,r):o.transform&&(o.transform="none")),y){const{originX:x="50%",originY:p="50%",originZ:v=0}=d;o.transformOrigin=`${x} ${p} ${v}`}}function Kg(i,{style:s,vars:r},o,c){const d=i.style;let h;for(h in s)d[h]=s[h];c?.applyProjectionStyles(d,o);for(h in r)d.setProperty(h,r[h])}function Fp(i,s){return s.max===s.min?0:i/(s.max-s.min)*100}const ys={correct:(i,s)=>{if(!s.target)return i;if(typeof i=="string")if(et.test(i))i=parseFloat(i);else return i;const r=Fp(i,s.target.x),o=Fp(i,s.target.y);return`${r}% ${o}%`}},HS={correct:(i,{treeScale:s,projectionDelta:r})=>{const o=i,c=qe.parse(i);if(c.length>5)return o;const d=qe.createTransformer(i),h=typeof c[0]!="number"?1:0,y=r.x.scale*s.x,x=r.y.scale*s.y;c[0+h]/=y,c[1+h]/=x;const p=Rt(y,x,.5);return typeof c[2+h]=="number"&&(c[2+h]/=p),typeof c[3+h]=="number"&&(c[3+h]/=p),d(c)}},zc={borderRadius:{...ys,applyTo:[...af]},borderTopLeftRadius:ys,borderTopRightRadius:ys,borderBottomLeftRadius:ys,borderBottomRightRadius:ys,boxShadow:HS};function Qg(i,{layout:s,layoutId:r}){return pa.has(i)||i.startsWith("origin")||(s||r!==void 0)&&(!!zc[i]||i==="opacity")}function ff(i,s,r){const o=i.style,c=s?.style,d={};if(!o)return d;for(const h in o)(ie(o[h])||c&&ie(c[h])||Qg(h,i)||r?.getValue(h)?.liveStyle!==void 0)&&(d[h]=o[h]);return d}function kS(i){return window.getComputedStyle(i)}class YS extends Yg{constructor(){super(...arguments),this.type="html",this.renderInstance=Kg}mount(s){Tr(!!s.style),super.mount(s)}readValueFromInstance(s,r){if(pa.has(r))return this.projection?.isProjecting?xc(r):ob(s,r);{const o=kS(s),c=(ig(r)?o.getPropertyValue(r):o[r])||0;return typeof c=="string"?c.trim():c}}measureInstanceViewportBox(s,{transformPagePoint:r}){return Zg(s,r)}build(s,r,o){cf(s,r,o.transformTemplate)}scrapeMotionValuesFromProps(s,r,o){return ff(s,r,o)}}const qS={offset:"stroke-dashoffset",array:"stroke-dasharray"},XS={offset:"strokeDashoffset",array:"strokeDasharray"};function PS(i,s,r=1,o=0,c=!0){i.pathLength=1;const d=c?qS:XS;i[d.offset]=`${-o}`,i[d.array]=`${s} ${r}`}const ZS=["offsetDistance","offsetPath","offsetRotate","offsetAnchor"];function Fg(i,{attrX:s,attrY:r,attrScale:o,pathLength:c,pathSpacing:d=1,pathOffset:h=0,...y},x,p,v){if(cf(i,y,p),x){i.style.viewBox&&(i.attrs.viewBox=i.style.viewBox);return}i.attrs=i.style,i.style={};const{attrs:b,style:T}=i;b.transform&&(T.transform=b.transform,delete b.transform),(T.transform||b.transformOrigin)&&(T.transformOrigin=b.transformOrigin??"50% 50%",delete b.transformOrigin),T.transform&&(T.transformBox=v?.transformBox??"fill-box",delete b.transformBox);for(const U of ZS)b[U]!==void 0&&(T[U]=b[U],delete b[U]);s!==void 0&&(b.x=s),r!==void 0&&(b.y=r),o!==void 0&&(b.scale=o),c!==void 0&&PS(b,c,d,h,!1)}const Jg=new Set(["baseFrequency","diffuseConstant","kernelMatrix","kernelUnitLength","keySplines","keyTimes","limitingConeAngle","markerHeight","markerWidth","numOctaves","targetX","targetY","surfaceScale","specularConstant","specularExponent","stdDeviation","tableValues","viewBox","gradientTransform","pathLength","startOffset","textLength","lengthAdjust"]),Wg=i=>typeof i=="string"&&i.toLowerCase()==="svg";function KS(i,s,r,o){Kg(i,s,void 0,o);for(const c in s.attrs)i.setAttribute(Jg.has(c)?c:nf(c),s.attrs[c])}function $g(i,s,r){const o=ff(i,s,r);for(const c in i)if(ie(i[c])||ie(s[c])){const d=ma.indexOf(c)!==-1?"attr"+c.charAt(0).toUpperCase()+c.substring(1):c;o[d]=i[c]}return o}class QS extends Yg{constructor(){super(...arguments),this.type="svg",this.isSVGTag=!1,this.measureInstanceViewportBox=Kt}getBaseTargetFromProps(s,r){return s[r]}readValueFromInstance(s,r){if(pa.has(r)){const o=Og(r);return o&&o.default||0}return r=Jg.has(r)?r:nf(r),s.getAttribute(r)}scrapeMotionValuesFromProps(s,r,o){return $g(s,r,o)}build(s,r,o){Fg(s,r,this.isSVGTag,o.transformTemplate,o.style)}renderInstance(s,r,o,c){KS(s,r,o,c)}mount(s){this.isSVGTag=Wg(s.tagName),super.mount(s)}}const FS=uf.length;function Ig(i){if(!i)return;if(!i.isControllingVariants){const r=i.parent?Ig(i.parent)||{}:{};return i.props.initial!==void 0&&(r.initial=i.props.initial),r}const s={};for(let r=0;r<FS;r++){const o=uf[r],c=i.props[o];(Ds(c)||c===!1)&&(s[o]=c)}return s}function t0(i,s){if(!Array.isArray(s))return!1;const r=s.length;if(r!==i.length)return!1;for(let o=0;o<r;o++)if(s[o]!==i[o])return!1;return!0}const JS=[...of].reverse(),WS=of.length;function $S(i){return s=>Promise.all(s.map(({animation:r,options:o})=>Fb(i,r,o)))}function IS(i){let s=$S(i),r=Jp(),o=!0,c=!1;const d=p=>(v,b)=>{const T=gi(i,b,p==="exit"?i.presenceContext?.custom:void 0);if(T){const{transition:U,transitionEnd:C,...H}=T;v={...v,...H,...C}}return v};function h(p){s=p(i)}function y(p){const{props:v}=i,b=Ig(i.parent)||{},T=[],U=new Set;let C={},H=1/0;for(let G=0;G<WS;G++){const q=JS[G],_=r[q],k=v[q]!==void 0?v[q]:b[q],Z=Ds(k),nt=q===p?_.isActive:null;nt===!1&&(H=G);let at=k===b[q]&&k!==v[q]&&Z;if(at&&(o||c)&&i.manuallyAnimateOnMount&&(at=!1),_.protectedKeys={...C},!_.isActive&&nt===null||!k&&!_.prevProp||jr(k)||typeof k=="boolean")continue;if(q==="exit"&&_.isActive&&nt!==!0){_.prevResolvedValues&&(C={...C,..._.prevResolvedValues});continue}const Q=t2(_.prevProp,k);let lt=Q||q===p&&_.isActive&&!at&&Z||G>H&&Z,it=!1;const ut=Array.isArray(k)?k:[k];let ht=ut.reduce(d(q),{});nt===!1&&(ht={});const{prevResolvedValues:Xt={}}=_,Ot={...Xt,...ht},At=J=>{lt=!0,U.has(J)&&(it=!0,U.delete(J)),_.needsAnimating[J]=!0;const ft=i.getValue(J);ft&&(ft.liveStyle=!1)};for(const J in Ot){const ft=ht[J],A=Xt[J];if(C.hasOwnProperty(J))continue;let P=!1;jc(ft)&&jc(A)?P=!t0(ft,A)||Q:P=ft!==A,P?ft!=null?At(J):U.add(J):ft!==void 0&&U.has(J)?At(J):_.protectedKeys[J]=!0}_.prevProp=k,_.prevResolvedValues=ht,_.isActive&&(C={...C,...ht}),(o||c)&&i.blockInitialAnimation&&(lt=!1);const z=at&&Q;lt&&(!z||it)&&T.push(...ut.map(J=>{const ft={type:q};if(typeof J=="string"&&(o||c)&&!z&&i.manuallyAnimateOnMount&&i.parent){const{parent:A}=i,P=gi(A,J);if(A.enteringChildren&&P){const{delayChildren:W}=P.transition||{};ft.delay=Ag(A.enteringChildren,i,W)}}return{animation:J,options:ft}}))}if(U.size){const G={};if(typeof v.initial!="boolean"){const q=gi(i,Array.isArray(v.initial)?v.initial[0]:v.initial);q&&q.transition&&(G.transition=q.transition)}U.forEach(q=>{const _=i.getBaseTarget(q),k=i.getValue(q);k&&(k.liveStyle=!0),G[q]=_??null}),T.push({animation:G})}let V=!!T.length;return o&&(v.initial===!1||v.initial===v.animate)&&!i.manuallyAnimateOnMount&&(V=!1),o=!1,c=!1,V?s(T):Promise.resolve()}function x(p,v){if(r[p].isActive===v)return Promise.resolve();i.variantChildren?.forEach(T=>T.animationState?.setActive(p,v)),r[p].isActive=v;const b=y(p);for(const T in r)r[T].protectedKeys={};return b}return{animateChanges:y,setActive:x,setAnimateFunction:h,getState:()=>r,reset:()=>{r=Jp(),c=!0}}}function t2(i,s){return typeof s=="string"?s!==i:Array.isArray(s)?!t0(s,i):!1}function hi(i=!1){return{isActive:i,protectedKeys:{},needsAnimating:{},prevResolvedValues:{}}}function Jp(){return{animate:hi(!0),whileInView:hi(),whileHover:hi(),whileTap:hi(),whileDrag:hi(),whileFocus:hi(),exit:hi()}}function Uc(i,s){i.min=s.min,i.max=s.max}function He(i,s){Uc(i.x,s.x),Uc(i.y,s.y)}function Wp(i,s){i.translate=s.translate,i.scale=s.scale,i.originPoint=s.originPoint,i.origin=s.origin}const e0=1e-4,e2=1-e0,n2=1+e0,n0=.01,i2=0-n0,a2=0+n0;function ue(i){return i.max-i.min}function s2(i,s,r){return Math.abs(i-s)<=r}function $p(i,s,r,o=.5){i.origin=o,i.originPoint=Rt(s.min,s.max,i.origin),i.scale=ue(r)/ue(s),i.translate=Rt(r.min,r.max,i.origin)-i.originPoint,(i.scale>=e2&&i.scale<=n2||isNaN(i.scale))&&(i.scale=1),(i.translate>=i2&&i.translate<=a2||isNaN(i.translate))&&(i.translate=0)}function Ss(i,s,r,o){$p(i.x,s.x,r.x,o?o.originX:void 0),$p(i.y,s.y,r.y,o?o.originY:void 0)}function Ip(i,s,r,o=0){const c=o?Rt(r.min,r.max,o):r.min;i.min=c+s.min,i.max=i.min+ue(s)}function l2(i,s,r,o){Ip(i.x,s.x,r.x,o?.x),Ip(i.y,s.y,r.y,o?.y)}function ty(i,s,r,o=0){const c=o?Rt(r.min,r.max,o):r.min;i.min=s.min-c,i.max=i.min+ue(s)}function xr(i,s,r,o){ty(i.x,s.x,r.x,o?.x),ty(i.y,s.y,r.y,o?.y)}function ey(i,s,r,o,c){return i-=s,i=gr(i,1/r,o),c!==void 0&&(i=gr(i,1/c,o)),i}function r2(i,s=0,r=1,o=.5,c,d=i,h=i){if($e.test(s)&&(s=parseFloat(s),s=Rt(h.min,h.max,s/100)-h.min),typeof s!="number")return;let y=Rt(d.min,d.max,o);i===d&&(y-=s),i.min=ey(i.min,s,r,y,c),i.max=ey(i.max,s,r,y,c)}function ny(i,s,[r,o,c],d,h){r2(i,s[r],s[o],s[c],s.scale,d,h)}const o2=["x","scaleX","originX"],u2=["y","scaleY","originY"];function iy(i,s,r,o){ny(i.x,s,o2,r?r.x:void 0,o?o.x:void 0),ny(i.y,s,u2,r?r.y:void 0,o?o.y:void 0)}function ay(i){return i.translate===0&&i.scale===1}function i0(i){return ay(i.x)&&ay(i.y)}function sy(i,s){return i.min===s.min&&i.max===s.max}function c2(i,s){return sy(i.x,s.x)&&sy(i.y,s.y)}function ly(i,s){return Math.round(i.min)===Math.round(s.min)&&Math.round(i.max)===Math.round(s.max)}function a0(i,s){return ly(i.x,s.x)&&ly(i.y,s.y)}function ry(i){return ue(i.x)/ue(i.y)}function oy(i,s){return i.translate===s.translate&&i.scale===s.scale&&i.originPoint===s.originPoint}function Je(i){return[i("x"),i("y")]}function f2(i,s,r){let o="";const c=i.x.translate/s.x,d=i.y.translate/s.y,h=r?.z||0;if((c||d||h)&&(o=`translate3d(${c}px, ${d}px, ${h}px) `),(s.x!==1||s.y!==1)&&(o+=`scale(${1/s.x}, ${1/s.y}) `),r){const{transformPerspective:p,rotate:v,pathRotation:b,rotateX:T,rotateY:U,skewX:C,skewY:H}=r;p&&(o=`perspective(${p}px) ${o}`),v&&(o+=`rotate(${v}deg) `),b&&(o+=`rotate(${b}deg) `),T&&(o+=`rotateX(${T}deg) `),U&&(o+=`rotateY(${U}deg) `),C&&(o+=`skewX(${C}deg) `),H&&(o+=`skewY(${H}deg) `)}const y=i.x.scale*s.x,x=i.y.scale*s.y;return(y!==1||x!==1)&&(o+=`scale(${y}, ${x})`),o||"none"}const h2=af.length,uy=i=>typeof i=="string"?parseFloat(i):i,cy=i=>typeof i=="number"||et.test(i);function d2(i,s,r,o,c,d){c?(i.opacity=Rt(0,r.opacity??1,m2(o)),i.opacityExit=Rt(s.opacity??1,0,p2(o))):d&&(i.opacity=Rt(s.opacity??1,r.opacity??1,o));for(let h=0;h<h2;h++){const y=af[h];let x=fy(s,y),p=fy(r,y);if(x===void 0&&p===void 0)continue;x||(x=0),p||(p=0),x===0||p===0||cy(x)===cy(p)?(i[y]=Math.max(Rt(uy(x),uy(p),o),0),($e.test(p)||$e.test(x))&&(i[y]+="%")):i[y]=p}(s.rotate||r.rotate)&&(i.rotate=Rt(s.rotate||0,r.rotate||0,o))}function fy(i,s){return i[s]!==void 0?i[s]:i.borderRadius}const m2=s0(0,.5,Wy),p2=s0(.5,.95,Be);function s0(i,s,r){return o=>o<i?0:o>s?1:r(Es(i,s,o))}function y2(i,s,r){const o=ie(i)?i:ha(i);return o.start(tf("",o,s,r)),o.animation}function Cs(i,s,r,o={passive:!0}){return i.addEventListener(s,r,o),()=>i.removeEventListener(s,r,o)}const g2=(i,s)=>i.depth-s.depth;class x2{constructor(){this.children=[],this.isDirty=!1}add(s){Yc(this.children,s),this.isDirty=!0}remove(s){cr(this.children,s),this.isDirty=!0}forEach(s){this.isDirty&&this.children.sort(g2),this.isDirty=!1,this.children.forEach(s)}}function v2(i,s){const r=oe.now(),o=({timestamp:c})=>{const d=c-r;d>=s&&(Zn(o),i(d-s))};return Nt.setup(o,!0),()=>Zn(o)}function or(i){return ie(i)?i.get():i}class b2{constructor(){this.members=[]}add(s){Yc(this.members,s);for(let r=this.members.length-1;r>=0;r--){const o=this.members[r];if(o===s||o===this.lead||o===this.prevLead)continue;const c=o.instance;(!c||c.isConnected===!1)&&!o.snapshot&&(cr(this.members,o),o.unmount())}s.scheduleRender()}remove(s){if(cr(this.members,s),s===this.prevLead&&(this.prevLead=void 0),s===this.lead){const r=this.members[this.members.length-1];r&&this.promote(r)}}relegate(s){for(let r=this.members.indexOf(s)-1;r>=0;r--){const o=this.members[r];if(o.isPresent!==!1&&o.instance?.isConnected!==!1)return this.promote(o),!0}return!1}promote(s,r){const o=this.lead;if(s!==o&&(this.prevLead=o,this.lead=s,s.show(),o)){o.updateSnapshot(),s.scheduleRender();const{layoutDependency:c}=o.options,{layoutDependency:d}=s.options;(c===void 0||c!==d)&&(s.resumeFrom=o,r&&(o.preserveOpacity=!0),o.snapshot&&(s.snapshot=o.snapshot,s.snapshot.latestValues=o.animationValues||o.latestValues),s.root?.isUpdating&&(s.isLayoutDirty=!0)),s.options.crossfade===!1&&o.hide()}}exitAnimationComplete(){this.members.forEach(s=>{s.options.onExitComplete?.(),s.resumingFrom?.options.onExitComplete?.()})}scheduleRender(){this.members.forEach(s=>s.instance&&s.scheduleRender(!1))}removeLeadSnapshot(){this.lead?.snapshot&&(this.lead.snapshot=void 0)}}const ur={hasAnimatedSinceResize:!0,hasEverUpdated:!1},ic=["","X","Y","Z"],S2=1e3;let T2=0;function ac(i,s,r,o){const{latestValues:c}=s;c[i]&&(r[i]=c[i],s.setStaticValue(i,0),o&&(o[i]=0))}function l0(i){if(i.hasCheckedOptimisedAppear=!0,i.root===i)return;const{visualElement:s}=i.options;if(!s)return;const r=Cg(s);if(window.MotionHasOptimisedAnimation(r,"transform")){const{layout:c,layoutId:d}=i.options;window.MotionCancelOptimisedAnimation(r,"transform",Nt,!(c||d))}const{parent:o}=i;o&&!o.hasCheckedOptimisedAppear&&l0(o)}function r0({attachResizeListener:i,defaultParent:s,measureScroll:r,checkIsScrollRoot:o,resetTransform:c}){return class{constructor(h={},y=s?.()){this.id=T2++,this.animationId=0,this.animationCommitId=0,this.children=new Set,this.options={},this.isTreeAnimating=!1,this.isAnimationBlocked=!1,this.isLayoutDirty=!1,this.isProjectionDirty=!1,this.isSharedProjectionDirty=!1,this.isTransformDirty=!1,this.updateManuallyBlocked=!1,this.updateBlockedByResize=!1,this.isUpdating=!1,this.isSVG=!1,this.needsReset=!1,this.shouldResetTransform=!1,this.hasCheckedOptimisedAppear=!1,this.treeScale={x:1,y:1},this.eventHandlers=new Map,this.hasTreeAnimated=!1,this.layoutVersion=0,this.updateScheduled=!1,this.scheduleUpdate=()=>this.update(),this.projectionUpdateScheduled=!1,this.checkUpdateFailed=()=>{this.isUpdating&&(this.isUpdating=!1,this.clearAllSnapshots())},this.updateProjection=()=>{this.projectionUpdateScheduled=!1,this.nodes.forEach(E2),this.nodes.forEach(N2),this.nodes.forEach(O2),this.nodes.forEach(M2)},this.resolvedRelativeTargetAt=0,this.linkedParentVersion=0,this.hasProjected=!1,this.isVisible=!0,this.animationProgress=0,this.sharedNodes=new Map,this.latestValues=h,this.root=y?y.root||y:this,this.path=y?[...y.path,y]:[],this.parent=y,this.depth=y?y.depth+1:0;for(let x=0;x<this.path.length;x++)this.path[x].shouldResetTransform=!0;this.root===this&&(this.nodes=new x2)}addEventListener(h,y){return this.eventHandlers.has(h)||this.eventHandlers.set(h,new qc),this.eventHandlers.get(h).add(y)}notifyListeners(h,...y){const x=this.eventHandlers.get(h);x&&x.notify(...y)}hasListeners(h){return this.eventHandlers.has(h)}mount(h){if(this.instance)return;this.isSVG=rf(h)&&!jS(h),this.instance=h;const{layoutId:y,layout:x,visualElement:p}=this.options;if(p&&!p.current&&p.mount(h),this.root.nodes.add(this),this.parent&&this.parent.children.add(this),this.root.hasTreeAnimated&&(x||y)&&(this.isLayoutDirty=!0),i){let v,b=0;const T=()=>this.root.updateBlockedByResize=!1;Nt.read(()=>{b=window.innerWidth}),i(h,()=>{const U=window.innerWidth;U!==b&&(b=U,this.root.updateBlockedByResize=!0,v&&v(),v=v2(T,250),ur.hasAnimatedSinceResize&&(ur.hasAnimatedSinceResize=!1,this.nodes.forEach(my)))})}y&&this.root.registerSharedNode(y,this),this.options.animate!==!1&&p&&(y||x)&&this.addEventListener("didUpdate",({delta:v,hasLayoutChanged:b,hasRelativeLayoutChanged:T,layout:U})=>{if(this.isTreeAnimationBlocked()){this.target=void 0,this.relativeTarget=void 0;return}const C=this.options.transition||p.getDefaultTransition()||_2,{onLayoutAnimationStart:H,onLayoutAnimationComplete:V}=p.getProps(),G=!this.targetLayout||!a0(this.targetLayout,U),q=!b&&T;if(this.options.layoutRoot||this.resumeFrom||q||b&&(G||!this.currentAnimation)){this.resumeFrom&&(this.resumingFrom=this.resumeFrom,this.resumingFrom.resumingFrom=void 0);const _={...Ic(C,"layout"),onPlay:H,onComplete:V};(p.shouldReduceMotion||this.options.layoutRoot)&&(_.delay=0,_.type=!1),this.startAnimation(_),this.setAnimationOrigin(v,q,_.path)}else b||my(this),this.isLead()&&this.options.onExitComplete&&this.options.onExitComplete();this.targetLayout=U})}unmount(){this.options.layoutId&&this.willUpdate(),this.root.nodes.remove(this);const h=this.getStack();h&&h.remove(this),this.parent&&this.parent.children.delete(this),this.instance=void 0,this.eventHandlers.clear(),Zn(this.updateProjection)}blockUpdate(){this.updateManuallyBlocked=!0}unblockUpdate(){this.updateManuallyBlocked=!1}isUpdateBlocked(){return this.updateManuallyBlocked||this.updateBlockedByResize}isTreeAnimationBlocked(){return this.isAnimationBlocked||this.parent&&this.parent.isTreeAnimationBlocked()||!1}startUpdate(){this.isUpdateBlocked()||(this.isUpdating=!0,this.nodes&&this.nodes.forEach(z2),this.animationId++)}getTransformTemplate(){const{visualElement:h}=this.options;return h&&h.getProps().transformTemplate}willUpdate(h=!0){if(this.root.hasTreeAnimated=!0,this.root.isUpdateBlocked()){this.options.onExitComplete&&this.options.onExitComplete();return}if(window.MotionCancelOptimisedAnimation&&!this.hasCheckedOptimisedAppear&&l0(this),!this.root.isUpdating&&this.root.startUpdate(),this.isLayoutDirty)return;this.isLayoutDirty=!0;for(let v=0;v<this.path.length;v++){const b=this.path[v];b.shouldResetTransform=!0,(typeof b.latestValues.x=="string"||typeof b.latestValues.y=="string")&&(b.isLayoutDirty=!0),b.updateScroll("snapshot"),b.options.layoutRoot&&b.willUpdate(!1)}const{layoutId:y,layout:x}=this.options;if(y===void 0&&!x)return;const p=this.getTransformTemplate();this.prevTransformTemplateValue=p?p(this.latestValues,""):void 0,this.updateSnapshot(),h&&this.notifyListeners("willUpdate")}update(){if(this.updateScheduled=!1,this.isUpdateBlocked()){const x=this.updateBlockedByResize;this.unblockUpdate(),this.updateBlockedByResize=!1,this.clearAllSnapshots(),x&&this.nodes.forEach(C2),this.nodes.forEach(hy);return}if(this.animationId<=this.animationCommitId){this.nodes.forEach(dy);return}this.animationCommitId=this.animationId,this.isUpdating?(this.isUpdating=!1,this.nodes.forEach(w2),this.nodes.forEach(R2),this.nodes.forEach(A2),this.nodes.forEach(j2)):this.nodes.forEach(dy),this.clearAllSnapshots();const y=oe.now();ne.delta=Ie(0,1e3/60,y-ne.timestamp),ne.timestamp=y,ne.isProcessing=!0,Fu.update.process(ne),Fu.preRender.process(ne),Fu.render.process(ne),ne.isProcessing=!1}didUpdate(){this.updateScheduled||(this.updateScheduled=!0,sf.read(this.scheduleUpdate))}clearAllSnapshots(){this.nodes.forEach(D2),this.sharedNodes.forEach(U2)}scheduleUpdateProjection(){this.projectionUpdateScheduled||(this.projectionUpdateScheduled=!0,Nt.preRender(this.updateProjection,!1,!0))}scheduleCheckAfterUnmount(){Nt.postRender(()=>{this.isLayoutDirty?this.root.didUpdate():this.root.checkUpdateFailed()})}updateSnapshot(){this.snapshot||!this.instance||(this.snapshot=this.measure(),this.snapshot&&!ue(this.snapshot.measuredBox.x)&&!ue(this.snapshot.measuredBox.y)&&(this.snapshot=void 0))}updateLayout(){if(!this.instance||(this.updateScroll(),!(this.options.alwaysMeasureLayout&&this.isLead())&&!this.isLayoutDirty))return;if(this.resumeFrom&&!this.resumeFrom.instance)for(let x=0;x<this.path.length;x++)this.path[x].updateScroll();const h=this.layout;this.layout=this.measure(!1),this.layoutVersion++,this.layoutCorrected||(this.layoutCorrected=Kt()),this.isLayoutDirty=!1,this.projectionDelta=void 0,this.notifyListeners("measure",this.layout.layoutBox);const{visualElement:y}=this.options;y&&y.notify("LayoutMeasure",this.layout.layoutBox,h?h.layoutBox:void 0)}updateScroll(h="measure"){let y=!!(this.options.layoutScroll&&this.instance);if(this.scroll&&this.scroll.animationId===this.root.animationId&&this.scroll.phase===h&&(y=!1),y&&this.instance){const x=o(this.instance);this.scroll={animationId:this.root.animationId,phase:h,isRoot:x,offset:r(this.instance),wasRoot:this.scroll?this.scroll.isRoot:x}}}resetTransform(){if(!c)return;const h=this.isLayoutDirty||this.shouldResetTransform||this.options.alwaysMeasureLayout,y=this.projectionDelta&&!i0(this.projectionDelta),x=this.getTransformTemplate(),p=x?x(this.latestValues,""):void 0,v=p!==this.prevTransformTemplateValue;h&&this.instance&&(y||di(this.latestValues)||v)&&(c(this.instance,p),this.shouldResetTransform=!1,this.scheduleRender())}measure(h=!0){const y=this.measurePageBox();let x=this.removeElementScroll(y);return h&&(x=this.removeTransform(x)),L2(x),{animationId:this.root.animationId,measuredBox:y,layoutBox:x,latestValues:{},source:this.id}}measurePageBox(){const{visualElement:h}=this.options;if(!h)return Kt();const y=h.measureViewportBox();if(!(this.scroll?.wasRoot||this.path.some(G2))){const{scroll:p}=this.root;p&&(We(y.x,p.offset.x),We(y.y,p.offset.y))}return y}removeElementScroll(h){const y=Kt();if(He(y,h),this.scroll?.wasRoot)return y;for(let x=0;x<this.path.length;x++){const p=this.path[x],{scroll:v,options:b}=p;p!==this.root&&v&&b.layoutScroll&&(v.wasRoot&&He(y,h),We(y.x,v.offset.x),We(y.y,v.offset.y))}return y}applyTransform(h,y=!1,x){const p=x||Kt();He(p,h);for(let v=0;v<this.path.length;v++){const b=this.path[v];!y&&b.options.layoutScroll&&b.scroll&&b!==b.root&&(We(p.x,-b.scroll.offset.x),We(p.y,-b.scroll.offset.y)),di(b.latestValues)&&rr(p,b.latestValues,b.layout?.layoutBox)}return di(this.latestValues)&&rr(p,this.latestValues,this.layout?.layoutBox),p}removeTransform(h){const y=Kt();He(y,h);for(let x=0;x<this.path.length;x++){const p=this.path[x];if(!di(p.latestValues))continue;let v;p.instance&&(Nc(p.latestValues)&&p.updateSnapshot(),v=Kt(),He(v,p.measurePageBox())),iy(y,p.latestValues,p.snapshot?.layoutBox,v)}return di(this.latestValues)&&iy(y,this.latestValues),y}setTargetDelta(h){this.targetDelta=h,this.root.scheduleUpdateProjection(),this.isProjectionDirty=!0}setOptions(h){this.options={...this.options,...h,crossfade:h.crossfade!==void 0?h.crossfade:!0}}clearMeasurements(){this.scroll=void 0,this.layout=void 0,this.snapshot=void 0,this.prevTransformTemplateValue=void 0,this.targetDelta=void 0,this.target=void 0,this.isLayoutDirty=!1}forceRelativeParentToResolveTarget(){this.relativeParent&&this.relativeParent.resolvedRelativeTargetAt!==ne.timestamp&&this.relativeParent.resolveTargetDelta(!0)}resolveTargetDelta(h=!1){const y=this.getLead();this.isProjectionDirty||(this.isProjectionDirty=y.isProjectionDirty),this.isTransformDirty||(this.isTransformDirty=y.isTransformDirty),this.isSharedProjectionDirty||(this.isSharedProjectionDirty=y.isSharedProjectionDirty);const x=!!this.resumingFrom||this!==y;if(!(h||x&&this.isSharedProjectionDirty||this.isProjectionDirty||this.parent?.isProjectionDirty||this.attemptToResolveRelativeTarget||this.root.updateBlockedByResize))return;const{layout:v,layoutId:b}=this.options;if(!this.layout||!(v||b))return;this.resolvedRelativeTargetAt=ne.timestamp;const T=this.getClosestProjectingParent();T&&this.linkedParentVersion!==T.layoutVersion&&!T.options.layoutRoot&&this.removeRelativeTarget(),!this.targetDelta&&!this.relativeTarget&&(this.options.layoutAnchor!==!1&&T&&T.layout?this.createRelativeTarget(T,this.layout.layoutBox,T.layout.layoutBox):this.removeRelativeTarget()),!(!this.relativeTarget&&!this.targetDelta)&&(this.target||(this.target=Kt(),this.targetWithTransforms=Kt()),this.relativeTarget&&this.relativeTargetOrigin&&this.relativeParent&&this.relativeParent.target?(this.forceRelativeParentToResolveTarget(),l2(this.target,this.relativeTarget,this.relativeParent.target,this.options.layoutAnchor||void 0)):this.targetDelta?(this.resumingFrom?this.applyTransform(this.layout.layoutBox,!1,this.target):He(this.target,this.layout.layoutBox),Pg(this.target,this.targetDelta)):He(this.target,this.layout.layoutBox),this.attemptToResolveRelativeTarget&&(this.attemptToResolveRelativeTarget=!1,this.options.layoutAnchor!==!1&&T&&!!T.resumingFrom==!!this.resumingFrom&&!T.options.layoutScroll&&T.target&&this.animationProgress!==1?this.createRelativeTarget(T,this.target,T.target):this.relativeParent=this.relativeTarget=void 0))}getClosestProjectingParent(){if(!(!this.parent||Nc(this.parent.latestValues)||Xg(this.parent.latestValues)))return this.parent.isProjecting()?this.parent:this.parent.getClosestProjectingParent()}isProjecting(){return!!((this.relativeTarget||this.targetDelta||this.options.layoutRoot)&&this.layout)}createRelativeTarget(h,y,x){this.relativeParent=h,this.linkedParentVersion=h.layoutVersion,this.forceRelativeParentToResolveTarget(),this.relativeTarget=Kt(),this.relativeTargetOrigin=Kt(),xr(this.relativeTargetOrigin,y,x,this.options.layoutAnchor||void 0),He(this.relativeTarget,this.relativeTargetOrigin)}removeRelativeTarget(){this.relativeParent=this.relativeTarget=void 0}calcProjection(){const h=this.getLead(),y=!!this.resumingFrom||this!==h;let x=!0;if((this.isProjectionDirty||this.parent?.isProjectionDirty)&&(x=!1),y&&(this.isSharedProjectionDirty||this.isTransformDirty)&&(x=!1),this.resolvedRelativeTargetAt===ne.timestamp&&(x=!1),x)return;const{layout:p,layoutId:v}=this.options;if(this.isTreeAnimating=!!(this.parent&&this.parent.isTreeAnimating||this.currentAnimation||this.pendingAnimation),this.isTreeAnimating||(this.targetDelta=this.relativeTarget=void 0),!this.layout||!(p||v))return;He(this.layoutCorrected,this.layout.layoutBox);const b=this.treeScale.x,T=this.treeScale.y;VS(this.layoutCorrected,this.treeScale,this.path,y),h.layout&&!h.target&&(this.treeScale.x!==1||this.treeScale.y!==1)&&(h.target=h.layout.layoutBox,h.targetWithTransforms=Kt());const{target:U}=h;if(!U){this.prevProjectionDelta&&(this.createProjectionDeltas(),this.scheduleRender());return}!this.projectionDelta||!this.prevProjectionDelta?this.createProjectionDeltas():(Wp(this.prevProjectionDelta.x,this.projectionDelta.x),Wp(this.prevProjectionDelta.y,this.projectionDelta.y)),Ss(this.projectionDelta,this.layoutCorrected,U,this.latestValues),(this.treeScale.x!==b||this.treeScale.y!==T||!oy(this.projectionDelta.x,this.prevProjectionDelta.x)||!oy(this.projectionDelta.y,this.prevProjectionDelta.y))&&(this.hasProjected=!0,this.scheduleRender(),this.notifyListeners("projectionUpdate",U))}hide(){this.isVisible=!1}show(){this.isVisible=!0}scheduleRender(h=!0){if(this.options.visualElement?.scheduleRender(),h){const y=this.getStack();y&&y.scheduleRender()}this.resumingFrom&&!this.resumingFrom.instance&&(this.resumingFrom=void 0)}createProjectionDeltas(){this.prevProjectionDelta=oa(),this.projectionDelta=oa(),this.projectionDeltaWithTransform=oa()}setAnimationOrigin(h,y=!1,x){const p=this.snapshot,v=p?p.latestValues:{},b={...this.latestValues},T=oa();(!this.relativeParent||!this.relativeParent.options.layoutRoot)&&(this.relativeTarget=this.relativeTargetOrigin=void 0),this.attemptToResolveRelativeTarget=!y;const U=Kt(),C=p?p.source:void 0,H=this.layout?this.layout.source:void 0,V=C!==H,G=this.getStack(),q=!G||G.members.length<=1,_=!!(V&&!q&&this.options.crossfade===!0&&!this.path.some(B2));this.animationProgress=0;let k;const Z=x?.interpolateProjection(h);this.mixTargetDelta=nt=>{const at=nt/1e3,Q=Z?.(at);Q?(T.x.translate=Q.x,T.x.scale=Rt(h.x.scale,1,at),T.x.origin=h.x.origin,T.x.originPoint=h.x.originPoint,T.y.translate=Q.y,T.y.scale=Rt(h.y.scale,1,at),T.y.origin=h.y.origin,T.y.originPoint=h.y.originPoint):(py(T.x,h.x,at),py(T.y,h.y,at)),this.setTargetDelta(T),this.relativeTarget&&this.relativeTargetOrigin&&this.layout&&this.relativeParent&&this.relativeParent.layout&&(xr(U,this.layout.layoutBox,this.relativeParent.layout.layoutBox,this.options.layoutAnchor||void 0),V2(this.relativeTarget,this.relativeTargetOrigin,U,at),k&&c2(this.relativeTarget,k)&&(this.isProjectionDirty=!1),k||(k=Kt()),He(k,this.relativeTarget)),V&&(this.animationValues=b,d2(b,v,this.latestValues,at,_,q)),Q&&Q.rotate!==void 0&&(this.animationValues||(this.animationValues=b),this.animationValues.pathRotation=Q.rotate),this.root.scheduleUpdateProjection(),this.scheduleRender(),this.animationProgress=at},this.mixTargetDelta(this.options.layoutRoot?1e3:0)}startAnimation(h){this.notifyListeners("animationStart"),this.currentAnimation?.stop(),this.resumingFrom?.currentAnimation?.stop(),this.pendingAnimation&&(Zn(this.pendingAnimation),this.pendingAnimation=void 0),this.pendingAnimation=Nt.update(()=>{ur.hasAnimatedSinceResize=!0,this.motionValue||(this.motionValue=ha(0)),this.motionValue.jump(0,!1),this.currentAnimation=y2(this.motionValue,[0,1e3],{...h,velocity:0,isSync:!0,onUpdate:y=>{this.mixTargetDelta(y),h.onUpdate&&h.onUpdate(y)},onComplete:()=>{h.onComplete&&h.onComplete(),this.completeAnimation()}}),this.resumingFrom&&(this.resumingFrom.currentAnimation=this.currentAnimation),this.pendingAnimation=void 0})}completeAnimation(){this.resumingFrom&&(this.resumingFrom.currentAnimation=void 0,this.resumingFrom.preserveOpacity=void 0);const h=this.getStack();h&&h.exitAnimationComplete(),this.resumingFrom=this.currentAnimation=this.animationValues=void 0,this.notifyListeners("animationComplete")}finishAnimation(){this.currentAnimation&&(this.mixTargetDelta&&this.mixTargetDelta(S2),this.currentAnimation.stop()),this.completeAnimation()}applyTransformsToTarget(){const h=this.getLead();let{targetWithTransforms:y,target:x,layout:p,latestValues:v}=h;if(!(!y||!x||!p)){if(this!==h&&this.layout&&p&&o0(this.options.animationType,this.layout.layoutBox,p.layoutBox)){x=this.target||Kt();const b=ue(this.layout.layoutBox.x);x.x.min=h.target.x.min,x.x.max=x.x.min+b;const T=ue(this.layout.layoutBox.y);x.y.min=h.target.y.min,x.y.max=x.y.min+T}He(y,x),rr(y,v),Ss(this.projectionDeltaWithTransform,this.layoutCorrected,y,v)}}registerSharedNode(h,y){this.sharedNodes.has(h)||this.sharedNodes.set(h,new b2),this.sharedNodes.get(h).add(y);const p=y.options.initialPromotionConfig;y.promote({transition:p?p.transition:void 0,preserveFollowOpacity:p&&p.shouldPreserveFollowOpacity?p.shouldPreserveFollowOpacity(y):void 0})}isLead(){const h=this.getStack();return h?h.lead===this:!0}getLead(){const{layoutId:h}=this.options;return h?this.getStack()?.lead||this:this}getPrevLead(){const{layoutId:h}=this.options;return h?this.getStack()?.prevLead:void 0}getStack(){const{layoutId:h}=this.options;if(h)return this.root.sharedNodes.get(h)}promote({needsReset:h,transition:y,preserveFollowOpacity:x}={}){const p=this.getStack();p&&p.promote(this,x),h&&(this.projectionDelta=void 0,this.needsReset=!0),y&&this.setOptions({transition:y})}relegate(){const h=this.getStack();return h?h.relegate(this):!1}resetSkewAndRotation(){const{visualElement:h}=this.options;if(!h)return;let y=!1;const{latestValues:x}=h;if((x.z||x.rotate||x.rotateX||x.rotateY||x.rotateZ||x.skewX||x.skewY)&&(y=!0),!y)return;const p={};x.z&&ac("z",h,p,this.animationValues);for(let v=0;v<ic.length;v++)ac(`rotate${ic[v]}`,h,p,this.animationValues),ac(`skew${ic[v]}`,h,p,this.animationValues);h.render();for(const v in p)h.setStaticValue(v,p[v]),this.animationValues&&(this.animationValues[v]=p[v]);h.scheduleRender()}applyProjectionStyles(h,y){if(!this.instance||this.isSVG)return;if(!this.isVisible){h.visibility="hidden";return}const x=this.getTransformTemplate();if(this.needsReset){this.needsReset=!1,h.visibility="",h.opacity="",h.pointerEvents=or(y?.pointerEvents)||"",h.transform=x?x(this.latestValues,""):"none";return}const p=this.getLead();if(!this.projectionDelta||!this.layout||!p.target){this.options.layoutId&&(h.opacity=this.latestValues.opacity!==void 0?this.latestValues.opacity:1,h.pointerEvents=or(y?.pointerEvents)||""),this.hasProjected&&!di(this.latestValues)&&(h.transform=x?x({},""):"none",this.hasProjected=!1);return}h.visibility="";const v=p.animationValues||p.latestValues;this.applyTransformsToTarget();let b=f2(this.projectionDeltaWithTransform,this.treeScale,v);x&&(b=x(v,b)),h.transform=b;const{x:T,y:U}=this.projectionDelta;h.transformOrigin=`${T.origin*100}% ${U.origin*100}% 0`,p.animationValues?h.opacity=p===this?v.opacity??this.latestValues.opacity??1:this.preserveOpacity?this.latestValues.opacity:v.opacityExit:h.opacity=p===this?v.opacity!==void 0?v.opacity:"":v.opacityExit!==void 0?v.opacityExit:0;for(const C in zc){if(v[C]===void 0)continue;const{correct:H,applyTo:V,isCSSVariable:G}=zc[C],q=b==="none"?v[C]:H(v[C],p);if(V){const _=V.length;for(let k=0;k<_;k++)h[V[k]]=q}else G?this.options.visualElement.renderState.vars[C]=q:h[C]=q}this.options.layoutId&&(h.pointerEvents=p===this?or(y?.pointerEvents)||"":"none")}clearSnapshot(){this.resumeFrom=this.snapshot=void 0}resetTree(){this.root.nodes.forEach(h=>h.currentAnimation?.stop()),this.root.nodes.forEach(hy),this.root.sharedNodes.clear()}}}function A2(i){i.updateLayout()}function j2(i){const s=i.resumeFrom?.snapshot||i.snapshot;if(i.isLead()&&i.layout&&s&&i.hasListeners("didUpdate")){const{layoutBox:r,measuredBox:o}=i.layout,{animationType:c}=i.options,d=s.source!==i.layout.source;if(c==="size")Je(v=>{const b=d?s.measuredBox[v]:s.layoutBox[v],T=ue(b);b.min=r[v].min,b.max=b.min+T});else if(c==="x"||c==="y"){const v=c==="x"?"y":"x";Uc(d?s.measuredBox[v]:s.layoutBox[v],r[v])}else o0(c,s.layoutBox,r)&&Je(v=>{const b=d?s.measuredBox[v]:s.layoutBox[v],T=ue(r[v]);b.max=b.min+T,i.relativeTarget&&!i.currentAnimation&&(i.isProjectionDirty=!0,i.relativeTarget[v].max=i.relativeTarget[v].min+T)});const h=oa();Ss(h,r,s.layoutBox);const y=oa();d?Ss(y,i.applyTransform(o,!0),s.measuredBox):Ss(y,r,s.layoutBox);const x=!i0(h);let p=!1;if(!i.resumeFrom){const v=i.getClosestProjectingParent();if(v&&!v.resumeFrom){const{snapshot:b,layout:T}=v;if(b&&T){const U=i.options.layoutAnchor||void 0,C=Kt();xr(C,s.layoutBox,b.layoutBox,U);const H=Kt();xr(H,r,T.layoutBox,U),a0(C,H)||(p=!0),v.options.layoutRoot&&(i.relativeTarget=H,i.relativeTargetOrigin=C,i.relativeParent=v)}}}i.notifyListeners("didUpdate",{layout:r,snapshot:s,delta:y,layoutDelta:h,hasLayoutChanged:x,hasRelativeLayoutChanged:p})}else if(i.isLead()){const{onExitComplete:r}=i.options;r&&r()}i.options.transition=void 0}function E2(i){i.parent&&(i.isProjecting()||(i.isProjectionDirty=i.parent.isProjectionDirty),i.isSharedProjectionDirty||(i.isSharedProjectionDirty=!!(i.isProjectionDirty||i.parent.isProjectionDirty||i.parent.isSharedProjectionDirty)),i.isTransformDirty||(i.isTransformDirty=i.parent.isTransformDirty))}function M2(i){i.isProjectionDirty=i.isSharedProjectionDirty=i.isTransformDirty=!1}function D2(i){i.clearSnapshot()}function hy(i){i.clearMeasurements()}function C2(i){i.isLayoutDirty=!0,i.updateLayout()}function dy(i){i.isLayoutDirty=!1}function w2(i){i.isAnimationBlocked&&i.layout&&!i.isLayoutDirty&&(i.snapshot=i.layout,i.isLayoutDirty=!0)}function R2(i){const{visualElement:s}=i.options;s&&s.getProps().onBeforeLayoutMeasure&&s.notify("BeforeLayoutMeasure"),i.resetTransform()}function my(i){i.finishAnimation(),i.targetDelta=i.relativeTarget=i.target=void 0,i.isProjectionDirty=!0}function N2(i){i.resolveTargetDelta()}function O2(i){i.calcProjection()}function z2(i){i.resetSkewAndRotation()}function U2(i){i.removeLeadSnapshot()}function py(i,s,r){i.translate=Rt(s.translate,0,r),i.scale=Rt(s.scale,1,r),i.origin=s.origin,i.originPoint=s.originPoint}function yy(i,s,r,o){i.min=Rt(s.min,r.min,o),i.max=Rt(s.max,r.max,o)}function V2(i,s,r,o){yy(i.x,s.x,r.x,o),yy(i.y,s.y,r.y,o)}function B2(i){return i.animationValues&&i.animationValues.opacityExit!==void 0}const _2={duration:.45,ease:[.4,0,.1,1]},gy=i=>typeof navigator<"u"&&navigator.userAgent&&navigator.userAgent.toLowerCase().includes(i),xy=gy("applewebkit/")&&!gy("chrome/")?Math.round:Be;function vy(i){i.min=xy(i.min),i.max=xy(i.max)}function L2(i){vy(i.x),vy(i.y)}function o0(i,s,r){return i==="position"||i==="preserve-aspect"&&!s2(ry(s),ry(r),.2)}function G2(i){return i!==i.root&&i.scroll?.wasRoot}const H2=r0({attachResizeListener:(i,s)=>Cs(i,"resize",s),measureScroll:()=>({x:document.documentElement.scrollLeft||document.body?.scrollLeft||0,y:document.documentElement.scrollTop||document.body?.scrollTop||0}),checkIsScrollRoot:()=>!0}),sc={current:void 0},u0=r0({measureScroll:i=>({x:i.scrollLeft,y:i.scrollTop}),defaultParent:()=>{if(!sc.current){const i=new H2({});i.mount(window),i.setOptions({layoutScroll:!0}),sc.current=i}return sc.current},resetTransform:(i,s)=>{i.style.transform=s!==void 0?s:"none"},checkIsScrollRoot:i=>window.getComputedStyle(i).position==="fixed"}),hf=K.createContext({transformPagePoint:i=>i,isStatic:!1,reducedMotion:"never"});function by(i,s){if(typeof i=="function")return i(s);i!=null&&(i.current=s)}function k2(...i){return s=>{let r=!1;const o=i.map(c=>{const d=by(c,s);return!r&&typeof d=="function"&&(r=!0),d});if(r)return()=>{for(let c=0;c<o.length;c++){const d=o[c];typeof d=="function"?d():by(i[c],null)}}}}function Y2(...i){return K.useCallback(k2(...i),i)}class q2 extends K.Component{getSnapshotBeforeUpdate(s){const r=this.props.childRef.current;if(nr(r)&&s.isPresent&&!this.props.isPresent&&this.props.pop!==!1){const o=r.offsetParent,c=nr(o)&&o.offsetWidth||0,d=nr(o)&&o.offsetHeight||0,h=getComputedStyle(r),y=this.props.sizeRef.current;y.height=parseFloat(h.height),y.width=parseFloat(h.width),y.top=r.offsetTop,y.left=r.offsetLeft,y.right=c-y.width-y.left,y.bottom=d-y.height-y.top,y.direction=h.direction}return null}componentDidUpdate(){}render(){return this.props.children}}function X2({children:i,isPresent:s,anchorX:r,anchorY:o,root:c,pop:d}){const h=K.useId(),y=K.useRef(null),x=K.useRef({width:0,height:0,top:0,left:0,right:0,bottom:0,direction:"ltr"}),{nonce:p}=K.useContext(hf),v=d!==!1?i.props?.ref??i?.ref:void 0,b=Y2(y,v);return K.useInsertionEffect(()=>{const{width:T,height:U,top:C,left:H,right:V,bottom:G,direction:q}=x.current;if(s||d===!1||!y.current||!T||!U)return;const _=q==="rtl",k=r==="left"?_?`right: ${V}`:`left: ${H}`:_?`left: ${H}`:`right: ${V}`,Z=o==="bottom"?`bottom: ${G}`:`top: ${C}`;y.current.dataset.motionPopId=h;const nt=document.createElement("style");p&&(nt.nonce=p);const at=c??document.head;return at.appendChild(nt),nt.sheet&&nt.sheet.insertRule(`
+          [data-motion-pop-id="${h}"] {
+            position: absolute !important;
+            width: ${T}px !important;
+            height: ${U}px !important;
+            ${k}px !important;
+            ${Z}px !important;
+          }
+        `),()=>{y.current?.removeAttribute("data-motion-pop-id"),at.contains(nt)&&at.removeChild(nt)}},[s]),f.jsx(q2,{isPresent:s,childRef:y,sizeRef:x,pop:d,children:d===!1?i:K.cloneElement(i,{ref:b})})}const P2=({children:i,initial:s,isPresent:r,onExitComplete:o,custom:c,presenceAffectsLayout:d,mode:h,anchorX:y,anchorY:x,root:p})=>{const v=Hc(Z2),b=K.useId(),T=K.useRef(r),U=K.useRef(o);kc(()=>{T.current=r,U.current=o});let C=!0,H=K.useMemo(()=>(C=!1,{id:b,initial:s,isPresent:r,custom:c,onExitComplete:V=>{v.set(V,!0);for(const G of v.values())if(!G)return;o&&o()},register:V=>(v.set(V,!1),()=>{v.delete(V),!T.current&&!v.size&&U.current?.()})}),[r,v,o]);return d&&C&&(H={...H}),K.useMemo(()=>{v.forEach((V,G)=>v.set(G,!1))},[r]),K.useEffect(()=>{!r&&!v.size&&o&&o()},[r]),i=f.jsx(X2,{pop:h==="popLayout",isPresent:r,anchorX:y,anchorY:x,root:p,children:i}),f.jsx(Sr.Provider,{value:H,children:i})};function Z2(){return new Map}function c0(i=!0){const s=K.useContext(Sr);if(s===null)return[!0,null];const{isPresent:r,onExitComplete:o,register:c}=s,d=K.useId();K.useEffect(()=>{if(i)return c(d)},[i]);const h=K.useCallback(()=>i&&o&&o(d),[d,o,i]);return!r&&o?[!1,h]:[!0]}const Wl=i=>i.key||"";function Sy(i){const s=[];return K.Children.forEach(i,r=>{K.isValidElement(r)&&s.push(r)}),s}const df=({children:i,custom:s,initial:r=!0,onExitComplete:o,presenceAffectsLayout:c=!0,mode:d="sync",propagate:h=!1,anchorX:y="left",anchorY:x="top",root:p})=>{const[v,b]=c0(h),T=K.useMemo(()=>Sy(i),[i]),U=h&&!v?[]:T.map(Wl),C=K.useRef(!0),H=K.useRef(T),V=Hc(()=>new Map),G=K.useRef(new Set),[q,_]=K.useState(T),[k,Z]=K.useState(T);kc(()=>{C.current=!1,H.current=T;for(let Q=0;Q<k.length;Q++){const lt=Wl(k[Q]);U.includes(lt)?(V.delete(lt),G.current.delete(lt)):V.get(lt)!==!0&&V.set(lt,!1)}},[k,U.length,U.join("-")]);const nt=[];if(T!==q){let Q=[...T];for(let lt=0;lt<k.length;lt++){const it=k[lt],ut=Wl(it);U.includes(ut)||(Q.splice(lt,0,it),nt.push(it))}return d==="wait"&&nt.length&&(Q=nt),Z(Sy(Q)),_(T),null}const{forceRender:at}=K.useContext(Gc);return f.jsx(f.Fragment,{children:k.map(Q=>{const lt=Wl(Q),it=h&&!v?!1:T===k||U.includes(lt),ut=()=>{if(G.current.has(lt))return;if(V.has(lt))G.current.add(lt),V.set(lt,!0);else return;let ht=!0;V.forEach(Xt=>{Xt||(ht=!1)}),ht&&(at?.(),Z(H.current),h&&b?.(),o&&o())};return f.jsx(P2,{isPresent:it,initial:!C.current||r?void 0:!1,custom:s,presenceAffectsLayout:c,mode:d,root:p,onExitComplete:it?void 0:ut,anchorX:y,anchorY:x,children:Q},lt)})})},f0=K.createContext({strict:!1}),Ty={animation:["animate","variants","whileHover","whileTap","exit","whileInView","whileFocus","whileDrag"],exit:["exit"],drag:["drag","dragControls"],focus:["whileFocus"],hover:["whileHover","onHoverStart","onHoverEnd"],tap:["whileTap","onTap","onTapStart","onTapCancel"],pan:["onPan","onPanStart","onPanSessionStart","onPanEnd"],inView:["whileInView","onViewportEnter","onViewportLeave"],layout:["layout","layoutId"]};let Ay=!1;function K2(){if(Ay)return;const i={};for(const s in Ty)i[s]={isEnabled:r=>Ty[s].some(o=>!!r[o])};kg(i),Ay=!0}function h0(){return K2(),NS()}function Q2(i){const s=h0();for(const r in i)s[r]={...s[r],...i[r]};kg(s)}const F2=new Set(["animate","exit","variants","initial","style","values","variants","transition","transformTemplate","custom","inherit","onBeforeLayoutMeasure","onAnimationStart","onAnimationComplete","onUpdate","onDragStart","onDrag","onDragEnd","onMeasureDragConstraints","onDirectionLock","onDragTransitionEnd","_dragX","_dragY","onHoverStart","onHoverEnd","onViewportEnter","onViewportLeave","globalTapTarget","propagate","ignoreStrict","viewport"]);function vr(i){return i.startsWith("while")||i.startsWith("drag")&&i!=="draggable"||i.startsWith("layout")||i.startsWith("onTap")||i.startsWith("onPan")||i.startsWith("onLayout")||F2.has(i)}let d0=i=>!vr(i);function J2(i){typeof i=="function"&&(d0=s=>s.startsWith("on")?!vr(s):i(s))}try{J2(require("@emotion/is-prop-valid").default)}catch{}function W2(i,s,r){const o={};for(const c in i)c==="values"&&typeof i.values=="object"||ie(i[c])||(d0(c)||r===!0&&vr(c)||!s&&!vr(c)||i.draggable&&c.startsWith("onDrag"))&&(o[c]=i[c]);return o}const Mr=K.createContext({});function $2(i,s){if(Er(i)){const{initial:r,animate:o}=i;return{initial:r===!1||Ds(r)?r:void 0,animate:Ds(o)?o:void 0}}return i.inherit!==!1?s:{}}function I2(i){const{initial:s,animate:r}=$2(i,K.useContext(Mr));return K.useMemo(()=>({initial:s,animate:r}),[jy(s),jy(r)])}function jy(i){return Array.isArray(i)?i.join(" "):i}const mf=()=>({style:{},transform:{},transformOrigin:{},vars:{}});function m0(i,s,r){for(const o in s)!ie(s[o])&&!Qg(o,r)&&(i[o]=s[o])}function tT({transformTemplate:i},s){return K.useMemo(()=>{const r=mf();return cf(r,s,i),Object.assign({},r.vars,r.style)},[s])}function eT(i,s){const r=i.style||{},o={};return m0(o,r,i),Object.assign(o,tT(i,s)),o}function nT(i,s){const r={},o=eT(i,s);return i.drag&&i.dragListener!==!1&&(r.draggable=!1,o.userSelect=o.WebkitUserSelect=o.WebkitTouchCallout="none",o.touchAction=i.drag===!0?"none":`pan-${i.drag==="x"?"y":"x"}`),i.tabIndex===void 0&&(i.onTap||i.onTapStart||i.whileTap)&&(r.tabIndex=0),r.style=o,r}const p0=()=>({...mf(),attrs:{}});function iT(i,s,r,o){const c=K.useMemo(()=>{const d=p0();return Fg(d,s,Wg(o),i.transformTemplate,i.style),{...d.attrs,style:{...d.style}}},[s]);if(i.style){const d={};m0(d,i.style,i),c.style={...d,...c.style}}return c}const aT=["animate","circle","defs","desc","ellipse","g","image","line","filter","marker","mask","metadata","path","pattern","polygon","polyline","rect","stop","switch","symbol","svg","text","tspan","use","view"];function pf(i){return typeof i!="string"||i.includes("-")?!1:!!(aT.indexOf(i)>-1||/[A-Z]/u.test(i))}function sT(i,s,r,{latestValues:o},c,d=!1,h){const x=(h??pf(i)?iT:nT)(s,o,c,i),p=W2(s,typeof i=="string",d),v=i!==K.Fragment?{...p,...x,ref:r}:{},{children:b}=s,T=K.useMemo(()=>ie(b)?b.get():b,[b]);return K.createElement(i,{...v,children:T})}function lT({scrapeMotionValuesFromProps:i,createRenderState:s},r,o,c){return{latestValues:rT(r,o,c,i),renderState:s()}}function rT(i,s,r,o){const c={},d=o(i,{});for(const T in d)c[T]=or(d[T]);let{initial:h,animate:y}=i;const x=Er(i),p=Gg(i);s&&p&&!x&&i.inherit!==!1&&(h===void 0&&(h=s.initial),y===void 0&&(y=s.animate));let v=r?r.initial===!1:!1;v=v||h===!1;const b=v?y:h;if(b&&typeof b!="boolean"&&!jr(b)){const T=Array.isArray(b)?b:[b];for(let U=0;U<T.length;U++){const C=ef(i,T[U]);if(C){const{transitionEnd:H,transition:V,...G}=C;for(const q in G){let _=G[q];if(Array.isArray(_)){const k=v?_.length-1:0;_=_[k]}_!==null&&(c[q]=_)}for(const q in H)c[q]=H[q]}}}return c}const y0=i=>(s,r)=>{const o=K.useContext(Mr),c=K.useContext(Sr),d=()=>lT(i,s,o,c);return r?d():Hc(d)},oT=y0({scrapeMotionValuesFromProps:ff,createRenderState:mf}),uT=y0({scrapeMotionValuesFromProps:$g,createRenderState:p0}),cT=Symbol.for("motionComponentSymbol");function fT(i,s,r){const o=K.useRef(r);K.useInsertionEffect(()=>{o.current=r});const c=K.useRef(null);return K.useCallback(d=>{d&&i.onMount?.(d),s&&(d?s.mount(d):s.unmount());const h=o.current;if(typeof h=="function")if(d){const y=h(d);typeof y=="function"&&(c.current=y)}else c.current?(c.current(),c.current=null):h(d);else h&&(h.current=d)},[s])}const g0=K.createContext({});function sa(i){return i&&typeof i=="object"&&Object.prototype.hasOwnProperty.call(i,"current")}function hT(i,s,r,o,c,d){const{visualElement:h}=K.useContext(Mr),y=K.useContext(f0),x=K.useContext(Sr),p=K.useContext(hf),v=p.reducedMotion,b=p.skipAnimations,T=K.useRef(null),U=K.useRef(!1);o=o||y.renderer,!T.current&&o&&(T.current=o(i,{visualState:s,parent:h,props:r,presenceContext:x,blockInitialAnimation:x?x.initial===!1:!1,reducedMotionConfig:v,skipAnimations:b,isSVG:d}),U.current&&T.current&&(T.current.manuallyAnimateOnMount=!0));const C=T.current,H=K.useContext(g0);C&&!C.projection&&c&&(C.type==="html"||C.type==="svg")&&dT(T.current,r,c,H);const V=K.useRef(!1);K.useInsertionEffect(()=>{C&&V.current&&C.update(r,x)});const G=r[Dg],q=K.useRef(!!G&&typeof window<"u"&&!window.MotionHandoffIsComplete?.(G)&&window.MotionHasOptimisedAnimation?.(G));return kc(()=>{U.current=!0,C&&(V.current=!0,window.MotionIsMounted=!0,C.updateFeatures(),C.scheduleRenderMicrotask(),q.current&&C.animationState&&C.animationState.animateChanges())}),K.useEffect(()=>{C&&(!q.current&&C.animationState&&C.animationState.animateChanges(),q.current&&(queueMicrotask(()=>{window.MotionHandoffMarkAsComplete?.(G)}),q.current=!1),C.enteringChildren=void 0)}),C}function dT(i,s,r,o){const{layoutId:c,layout:d,drag:h,dragConstraints:y,layoutScroll:x,layoutRoot:p,layoutAnchor:v,layoutCrossfade:b}=s;i.projection=new r(i.latestValues,s["data-framer-portal-id"]?void 0:x0(i.parent)),i.projection.setOptions({layoutId:c,layout:d,alwaysMeasureLayout:!!h||y&&sa(y),visualElement:i,animationType:typeof d=="string"?d:"both",initialPromotionConfig:o,crossfade:b,layoutScroll:x,layoutRoot:p,layoutAnchor:v})}function x0(i){if(i)return i.options.allowProjection!==!1?i.projection:x0(i.parent)}function lc(i,{forwardMotionProps:s=!1,type:r}={},o,c){o&&Q2(o);const d=r?r==="svg":pf(i),h=d?uT:oT;function y(p,v){let b;const T={...K.useContext(hf),...p,layoutId:mT(p)},{isStatic:U}=T,C=I2(p),H=h(p,U);if(!U&&typeof window<"u"){pT();const V=yT(T);b=V.MeasureLayout,C.visualElement=hT(i,H,T,c,V.ProjectionNode,d)}return f.jsxs(Mr.Provider,{value:C,children:[b&&C.visualElement?f.jsx(b,{visualElement:C.visualElement,...T}):null,sT(i,p,fT(H,C.visualElement,v),H,U,s,d)]})}y.displayName=`motion.${typeof i=="string"?i:`create(${i.displayName??i.name??""})`}`;const x=K.forwardRef(y);return x[cT]=i,x}function mT({layoutId:i}){const s=K.useContext(Gc).id;return s&&i!==void 0?s+"-"+i:i}function pT(i,s){K.useContext(f0).strict}function yT(i){const s=h0(),{drag:r,layout:o}=s;if(!r&&!o)return{};const c={...r,...o};return{MeasureLayout:r?.isEnabled(i)||o?.isEnabled(i)?c.MeasureLayout:void 0,ProjectionNode:c.ProjectionNode}}function gT(i,s){if(typeof Proxy>"u")return lc;const r=new Map,o=(d,h)=>lc(d,h,i,s),c=(d,h)=>o(d,h);return new Proxy(c,{get:(d,h)=>h==="create"?o:(r.has(h)||r.set(h,lc(h,void 0,i,s)),r.get(h))})}const xT=(i,s)=>s.isSVG??pf(i)?new QS(s):new YS(s,{allowProjection:i!==K.Fragment});class vT extends Kn{constructor(s){super(s),s.animationState||(s.animationState=IS(s))}updateAnimationControlsSubscription(){const{animate:s}=this.node.getProps();jr(s)&&(this.unmountControls=s.subscribe(this.node))}mount(){this.updateAnimationControlsSubscription()}update(){const{animate:s}=this.node.getProps(),{animate:r}=this.node.prevProps||{};s!==r&&this.updateAnimationControlsSubscription()}unmount(){this.node.animationState.reset(),this.unmountControls?.()}}let bT=0;class ST extends Kn{constructor(){super(...arguments),this.id=bT++,this.isExitComplete=!1}update(){if(!this.node.presenceContext)return;const{isPresent:s,onExitComplete:r}=this.node.presenceContext,{isPresent:o}=this.node.prevPresenceContext||{};if(!this.node.animationState||s===o)return;if(s&&o===!1){if(this.isExitComplete){const{initial:d,custom:h}=this.node.getProps();if(typeof d=="string"||typeof d=="object"&&d!==null&&!Array.isArray(d)){const y=gi(this.node,d,h);if(y){const{transition:x,transitionEnd:p,...v}=y;for(const b in v)this.node.getValue(b)?.jump(v[b])}}this.node.animationState.reset(),this.node.animationState.animateChanges()}else this.node.animationState.setActive("exit",!1);this.isExitComplete=!1;return}const c=this.node.animationState.setActive("exit",!s);r&&!s&&c.then(()=>{this.isExitComplete=!0,r(this.id)})}mount(){const{register:s,onExitComplete:r}=this.node.presenceContext||{};r&&r(this.id),s&&(this.unmount=s(this.id))}unmount(){}}const TT={animation:{Feature:vT},exit:{Feature:ST}};function Os(i){return{point:{x:i.pageX,y:i.pageY}}}const AT=i=>s=>lf(s)&&i(s,Os(s));function Ts(i,s,r,o){return Cs(i,s,AT(r),o)}const v0=({current:i})=>i?i.ownerDocument.defaultView:null,Ey=(i,s)=>Math.abs(i-s);function jT(i,s){const r=Ey(i.x,s.x),o=Ey(i.y,s.y);return Math.sqrt(r**2+o**2)}const My=new Set(["auto","scroll"]);class b0{constructor(s,r,{transformPagePoint:o,contextWindow:c=window,dragSnapToOrigin:d=!1,distanceThreshold:h=3,element:y}={}){if(this.startEvent=null,this.lastMoveEvent=null,this.lastMoveEventInfo=null,this.lastRawMoveEventInfo=null,this.handlers={},this.contextWindow=window,this.scrollPositions=new Map,this.removeScrollListeners=null,this.onElementScroll=C=>{this.handleScroll(C.target)},this.onWindowScroll=()=>{this.handleScroll(window)},this.updatePoint=()=>{if(!(this.lastMoveEvent&&this.lastMoveEventInfo))return;this.lastRawMoveEventInfo&&(this.lastMoveEventInfo=$l(this.lastRawMoveEventInfo,this.transformPagePoint));const C=rc(this.lastMoveEventInfo,this.history),H=this.startEvent!==null,V=jT(C.offset,{x:0,y:0})>=this.distanceThreshold;if(!H&&!V)return;const{point:G}=C,{timestamp:q}=ne;this.history.push({...G,timestamp:q});const{onStart:_,onMove:k}=this.handlers;H||(_&&_(this.lastMoveEvent,C),this.startEvent=this.lastMoveEvent),k&&k(this.lastMoveEvent,C)},this.handlePointerMove=(C,H)=>{this.lastMoveEvent=C,this.lastRawMoveEventInfo=H,this.lastMoveEventInfo=$l(H,this.transformPagePoint),Nt.update(this.updatePoint,!0)},this.handlePointerUp=(C,H)=>{this.end();const{onEnd:V,onSessionEnd:G,resumeAnimation:q}=this.handlers;if((this.dragSnapToOrigin||!this.startEvent)&&q&&q(),!(this.lastMoveEvent&&this.lastMoveEventInfo))return;const _=rc(C.type==="pointercancel"?this.lastMoveEventInfo:$l(H,this.transformPagePoint),this.history);this.startEvent&&V&&V(C,_),G&&G(C,_)},!lf(s))return;this.dragSnapToOrigin=d,this.handlers=r,this.transformPagePoint=o,this.distanceThreshold=h,this.contextWindow=c||window;const x=Os(s),p=$l(x,this.transformPagePoint),{point:v}=p,{timestamp:b}=ne;this.history=[{...v,timestamp:b}];const{onSessionStart:T}=r;T&&T(s,rc(p,this.history));const U={passive:!0,capture:!0};this.removeListeners=ws(Ts(this.contextWindow,"pointermove",this.handlePointerMove,U),Ts(this.contextWindow,"pointerup",this.handlePointerUp,U),Ts(this.contextWindow,"pointercancel",this.handlePointerUp,U)),y&&this.startScrollTracking(y)}startScrollTracking(s){let r=s.parentElement;for(;r;){const o=getComputedStyle(r);(My.has(o.overflowX)||My.has(o.overflowY))&&this.scrollPositions.set(r,{x:r.scrollLeft,y:r.scrollTop}),r=r.parentElement}this.scrollPositions.set(window,{x:window.scrollX,y:window.scrollY}),window.addEventListener("scroll",this.onElementScroll,{capture:!0}),window.addEventListener("scroll",this.onWindowScroll),this.removeScrollListeners=()=>{window.removeEventListener("scroll",this.onElementScroll,{capture:!0}),window.removeEventListener("scroll",this.onWindowScroll)}}handleScroll(s){const r=this.scrollPositions.get(s);if(!r)return;const o=s===window,c=o?{x:window.scrollX,y:window.scrollY}:{x:s.scrollLeft,y:s.scrollTop},d={x:c.x-r.x,y:c.y-r.y};d.x===0&&d.y===0||(o?this.lastMoveEventInfo&&(this.lastMoveEventInfo.point.x+=d.x,this.lastMoveEventInfo.point.y+=d.y):this.history.length>0&&(this.history[0].x-=d.x,this.history[0].y-=d.y),this.scrollPositions.set(s,c),Nt.update(this.updatePoint,!0))}updateHandlers(s){this.handlers=s}end(){this.removeListeners&&this.removeListeners(),this.removeScrollListeners&&this.removeScrollListeners(),this.scrollPositions.clear(),Zn(this.updatePoint)}}function $l(i,s){return s?{point:s(i.point)}:i}function Dy(i,s){return{x:i.x-s.x,y:i.y-s.y}}function rc({point:i},s){return{point:i,delta:Dy(i,S0(s)),offset:Dy(i,ET(s)),velocity:MT(s,.1)}}function ET(i){return i[0]}function S0(i){return i[i.length-1]}function MT(i,s){if(i.length<2)return{x:0,y:0};let r=i.length-1,o=null;const c=S0(i);for(;r>=0&&(o=i[r],!(c.timestamp-o.timestamp>Ee(s)));)r--;if(!o)return{x:0,y:0};o===i[0]&&i.length>2&&c.timestamp-o.timestamp>Ee(s)*2&&(o=i[1]);const d=Ve(c.timestamp-o.timestamp);if(d===0)return{x:0,y:0};const h={x:(c.x-o.x)/d,y:(c.y-o.y)/d};return h.x===1/0&&(h.x=0),h.y===1/0&&(h.y=0),h}function DT(i,{min:s,max:r},o){return s!==void 0&&i<s?i=o?Rt(s,i,o.min):Math.max(i,s):r!==void 0&&i>r&&(i=o?Rt(r,i,o.max):Math.min(i,r)),i}function Cy(i,s,r){return{min:s!==void 0?i.min+s:void 0,max:r!==void 0?i.max+r-(i.max-i.min):void 0}}function CT(i,{top:s,left:r,bottom:o,right:c}){return{x:Cy(i.x,r,c),y:Cy(i.y,s,o)}}function wy(i,s){let r=s.min-i.min,o=s.max-i.max;return s.max-s.min<i.max-i.min&&([r,o]=[o,r]),{min:r,max:o}}function wT(i,s){return{x:wy(i.x,s.x),y:wy(i.y,s.y)}}function RT(i,s){let r=.5;const o=ue(i),c=ue(s);return c>o?r=Es(s.min,s.max-o,i.min):o>c&&(r=Es(i.min,i.max-c,s.min)),Ie(0,1,r)}function NT(i,s){const r={};return s.min!==void 0&&(r.min=s.min-i.min),s.max!==void 0&&(r.max=s.max-i.min),r}const Vc=.35;function OT(i=Vc){return i===!1?i=0:i===!0&&(i=Vc),{x:Ry(i,"left","right"),y:Ry(i,"top","bottom")}}function Ry(i,s,r){return{min:Ny(i,s),max:Ny(i,r)}}function Ny(i,s){return typeof i=="number"?i:i[s]||0}const zT=new WeakMap;class UT{constructor(s){this.openDragLock=null,this.isDragging=!1,this.currentDirection=null,this.originPoint={x:0,y:0},this.constraints=!1,this.hasMutatedConstraints=!1,this.elastic=Kt(),this.latestPointerEvent=null,this.latestPanInfo=null,this.visualElement=s}start(s,{snapToCursor:r=!1,distanceThreshold:o}={}){const{presenceContext:c}=this.visualElement;if(c&&c.isPresent===!1)return;const d=b=>{r&&this.snapToCursor(Os(b).point),this.stopAnimation()},h=(b,T)=>{const{drag:U,dragPropagation:C,onDragStart:H}=this.getProps();if(U&&!C&&(this.openDragLock&&this.openDragLock(),this.openDragLock=rS(U),!this.openDragLock))return;this.latestPointerEvent=b,this.latestPanInfo=T,this.isDragging=!0,this.currentDirection=null,this.resolveConstraints(),this.visualElement.projection&&(this.visualElement.projection.isAnimationBlocked=!0,this.visualElement.projection.target=void 0),Je(G=>{let q=this.getAxisMotionValue(G).get()||0;if($e.test(q)){const{projection:_}=this.visualElement;if(_&&_.layout){const k=_.layout.layoutBox[G];k&&(q=ue(k)*(parseFloat(q)/100))}}this.originPoint[G]=q}),H&&Nt.update(()=>H(b,T),!1,!0),Ec(this.visualElement,"transform");const{animationState:V}=this.visualElement;V&&V.setActive("whileDrag",!0)},y=(b,T)=>{this.latestPointerEvent=b,this.latestPanInfo=T;const{dragPropagation:U,dragDirectionLock:C,onDirectionLock:H,onDrag:V}=this.getProps();if(!U&&!this.openDragLock)return;const{offset:G}=T;if(C&&this.currentDirection===null){this.currentDirection=BT(G),this.currentDirection!==null&&H&&H(this.currentDirection);return}this.updateAxis("x",T.point,G),this.updateAxis("y",T.point,G),this.visualElement.render(),V&&Nt.update(()=>V(b,T),!1,!0)},x=(b,T)=>{this.latestPointerEvent=b,this.latestPanInfo=T,this.stop(b,T),this.latestPointerEvent=null,this.latestPanInfo=null},p=()=>{const{dragSnapToOrigin:b}=this.getProps();(b||this.constraints)&&this.startAnimation({x:0,y:0})},{dragSnapToOrigin:v}=this.getProps();this.panSession=new b0(s,{onSessionStart:d,onStart:h,onMove:y,onSessionEnd:x,resumeAnimation:p},{transformPagePoint:this.visualElement.getTransformPagePoint(),dragSnapToOrigin:v,distanceThreshold:o,contextWindow:v0(this.visualElement),element:this.visualElement.current})}stop(s,r){const o=s||this.latestPointerEvent,c=r||this.latestPanInfo,d=this.isDragging;if(this.cancel(),!d||!c||!o)return;const{velocity:h}=c;this.startAnimation(h);const{onDragEnd:y}=this.getProps();y&&Nt.postRender(()=>y(o,c))}cancel(){this.isDragging=!1;const{projection:s,animationState:r}=this.visualElement;s&&(s.isAnimationBlocked=!1),this.endPanSession();const{dragPropagation:o}=this.getProps();!o&&this.openDragLock&&(this.openDragLock(),this.openDragLock=null),r&&r.setActive("whileDrag",!1)}endPanSession(){this.panSession&&this.panSession.end(),this.panSession=void 0}updateAxis(s,r,o){const{drag:c}=this.getProps();if(!o||!Il(s,c,this.currentDirection))return;const d=this.getAxisMotionValue(s);let h=this.originPoint[s]+o[s];this.constraints&&this.constraints[s]&&(h=DT(h,this.constraints[s],this.elastic[s])),d.set(h)}resolveConstraints(){const{dragConstraints:s,dragElastic:r}=this.getProps(),o=this.visualElement.projection&&!this.visualElement.projection.layout?this.visualElement.projection.measure(!1):this.visualElement.projection?.layout,c=this.constraints;s&&sa(s)?this.constraints||(this.constraints=this.resolveRefConstraints()):s&&o?this.constraints=CT(o.layoutBox,s):this.constraints=!1,this.elastic=OT(r),c!==this.constraints&&!sa(s)&&o&&this.constraints&&!this.hasMutatedConstraints&&Je(d=>{this.constraints!==!1&&this.getAxisMotionValue(d)&&(this.constraints[d]=NT(o.layoutBox[d],this.constraints[d]))})}resolveRefConstraints(){const{dragConstraints:s,onMeasureDragConstraints:r}=this.getProps();if(!s||!sa(s))return!1;const o=s.current,{projection:c}=this.visualElement;if(!c||!c.layout)return!1;c.root&&(c.root.scroll=void 0,c.root.updateScroll());const d=BS(o,c.root,this.visualElement.getTransformPagePoint());let h=wT(c.layout.layoutBox,d);if(r){const y=r(zS(h));this.hasMutatedConstraints=!!y,y&&(h=qg(y))}return h}startAnimation(s){const{drag:r,dragMomentum:o,dragElastic:c,dragTransition:d,dragSnapToOrigin:h,onDragTransitionEnd:y}=this.getProps(),x=this.constraints||{},p=Je(v=>{if(!Il(v,r,this.currentDirection))return;let b=x&&x[v]||{};(h===!0||h===v)&&(b={min:0,max:0});const T=c?200:1e6,U=c?40:1e7,C={type:"inertia",velocity:o?s[v]:0,bounceStiffness:T,bounceDamping:U,timeConstant:750,restDelta:1,restSpeed:10,...d,...b};return this.startAxisValueAnimation(v,C)});return Promise.all(p).then(y)}startAxisValueAnimation(s,r){const o=this.getAxisMotionValue(s);return Ec(this.visualElement,s),o.start(tf(s,o,0,r,this.visualElement,!1))}stopAnimation(){Je(s=>this.getAxisMotionValue(s).stop())}getAxisMotionValue(s){const r=`_drag${s.toUpperCase()}`,c=this.visualElement.getProps()[r];return c||this.visualElement.getValue(s,this.visualElement.latestValues[s]??0)}snapToCursor(s){Je(r=>{const{drag:o}=this.getProps();if(!Il(r,o,this.currentDirection))return;const{projection:c}=this.visualElement,d=this.getAxisMotionValue(r);if(c&&c.layout){const{min:h,max:y}=c.layout.layoutBox[r],x=d.get()||0;d.set(s[r]-Rt(h,y,.5)+x)}})}scalePositionWithinConstraints(){if(!this.visualElement.current)return;const{drag:s,dragConstraints:r}=this.getProps(),{projection:o}=this.visualElement;if(!sa(r)||!o||!this.constraints)return;this.stopAnimation();const c={x:0,y:0};Je(h=>{const y=this.getAxisMotionValue(h);if(y&&this.constraints!==!1){const x=y.get();c[h]=RT({min:x,max:x},this.constraints[h])}});const{transformTemplate:d}=this.visualElement.getProps();this.visualElement.current.style.transform=d?d({},""):"none",o.root&&o.root.updateScroll(),o.updateLayout(),this.constraints=!1,this.resolveConstraints(),Je(h=>{if(!Il(h,s,null))return;const y=this.getAxisMotionValue(h),{min:x,max:p}=this.constraints[h];y.set(Rt(x,p,c[h]))}),this.visualElement.render()}addListeners(){if(!this.visualElement.current)return;zT.set(this.visualElement,this);const s=this.visualElement.current,r=Ts(s,"pointerdown",p=>{const{drag:v,dragListener:b=!0}=this.getProps(),T=p.target,U=T!==s&&dS(T);v&&b&&!U&&this.start(p)});let o;const c=()=>{const{dragConstraints:p}=this.getProps();sa(p)&&p.current&&(this.constraints=this.resolveRefConstraints(),o||(o=VT(s,p.current,()=>this.scalePositionWithinConstraints())))},{projection:d}=this.visualElement,h=d.addEventListener("measure",c);d&&!d.layout&&(d.root&&d.root.updateScroll(),d.updateLayout()),Nt.read(c);const y=Cs(window,"resize",()=>this.scalePositionWithinConstraints()),x=d.addEventListener("didUpdate",(({delta:p,hasLayoutChanged:v})=>{this.isDragging&&v&&(Je(b=>{const T=this.getAxisMotionValue(b);T&&(this.originPoint[b]+=p[b].translate,T.set(T.get()+p[b].translate))}),this.visualElement.render())}));return()=>{y(),r(),h(),x&&x(),o&&o()}}getProps(){const s=this.visualElement.getProps(),{drag:r=!1,dragDirectionLock:o=!1,dragPropagation:c=!1,dragConstraints:d=!1,dragElastic:h=Vc,dragMomentum:y=!0}=s;return{...s,drag:r,dragDirectionLock:o,dragPropagation:c,dragConstraints:d,dragElastic:h,dragMomentum:y}}}function Oy(i){let s=!0;return()=>{if(s){s=!1;return}i()}}function VT(i,s,r){const o=Gp(i,Oy(r)),c=Gp(s,Oy(r));return()=>{o(),c()}}function Il(i,s,r){return(s===!0||s===i)&&(r===null||r===i)}function BT(i,s=10){let r=null;return Math.abs(i.y)>s?r="y":Math.abs(i.x)>s&&(r="x"),r}class _T extends Kn{constructor(s){super(s),this.removeGroupControls=Be,this.removeListeners=Be,this.controls=new UT(s)}mount(){const{dragControls:s}=this.node.getProps();s&&(this.removeGroupControls=s.subscribe(this.controls)),this.removeListeners=this.controls.addListeners()||Be}update(){const{dragControls:s}=this.node.getProps(),{dragControls:r}=this.node.prevProps||{};s!==r&&(this.removeGroupControls(),s&&(this.removeGroupControls=s.subscribe(this.controls)))}unmount(){this.removeGroupControls(),this.removeListeners(),this.controls.isDragging||this.controls.endPanSession()}}const oc=i=>(s,r)=>{i&&Nt.update(()=>i(s,r),!1,!0)};class LT extends Kn{constructor(){super(...arguments),this.removePointerDownListener=Be}onPointerDown(s){this.session=new b0(s,this.createPanHandlers(),{transformPagePoint:this.node.getTransformPagePoint(),contextWindow:v0(this.node)})}createPanHandlers(){const{onPanSessionStart:s,onPanStart:r,onPan:o,onPanEnd:c}=this.node.getProps();return{onSessionStart:oc(s),onStart:oc(r),onMove:oc(o),onEnd:(d,h)=>{delete this.session,c&&Nt.postRender(()=>c(d,h))}}}mount(){this.removePointerDownListener=Ts(this.node.current,"pointerdown",s=>this.onPointerDown(s))}update(){this.session&&this.session.updateHandlers(this.createPanHandlers())}unmount(){this.removePointerDownListener(),this.session&&this.session.end()}}let uc=!1;class GT extends K.Component{componentDidMount(){const{visualElement:s,layoutGroup:r,switchLayoutGroup:o,layoutId:c}=this.props,{projection:d}=s;d&&(r.group&&r.group.add(d),o&&o.register&&c&&o.register(d),uc&&d.root.didUpdate(),d.addEventListener("animationComplete",()=>{this.safeToRemove()}),d.setOptions({...d.options,layoutDependency:this.props.layoutDependency,onExitComplete:()=>this.safeToRemove()})),ur.hasEverUpdated=!0}getSnapshotBeforeUpdate(s){const{layoutDependency:r,visualElement:o,drag:c,isPresent:d}=this.props,{projection:h}=o;return h&&(h.isPresent=d,s.layoutDependency!==r&&h.setOptions({...h.options,layoutDependency:r}),uc=!0,c||s.layoutDependency!==r||r===void 0||s.isPresent!==d?h.willUpdate():this.safeToRemove(),s.isPresent!==d&&(d?h.promote():h.relegate()||Nt.postRender(()=>{const y=h.getStack();(!y||!y.members.length)&&this.safeToRemove()}))),null}componentDidUpdate(){const{visualElement:s,layoutAnchor:r}=this.props,{projection:o}=s;o&&(o.options.layoutAnchor=r,o.root.didUpdate(),sf.postRender(()=>{!o.currentAnimation&&o.isLead()&&this.safeToRemove()}))}componentWillUnmount(){const{visualElement:s,layoutGroup:r,switchLayoutGroup:o}=this.props,{projection:c}=s;uc=!0,c&&(c.scheduleCheckAfterUnmount(),r&&r.group&&r.group.remove(c),o&&o.deregister&&o.deregister(c))}safeToRemove(){const{safeToRemove:s}=this.props;s&&s()}render(){return null}}function T0(i){const[s,r]=c0(),o=K.useContext(Gc);return f.jsx(GT,{...i,layoutGroup:o,switchLayoutGroup:K.useContext(g0),isPresent:s,safeToRemove:r})}const HT={pan:{Feature:LT},drag:{Feature:_T,ProjectionNode:u0,MeasureLayout:T0}};function zy(i,s,r){const{props:o}=i;i.animationState&&o.whileHover&&i.animationState.setActive("whileHover",r==="Start");const c="onHover"+r,d=o[c];d&&Nt.postRender(()=>d(s,Os(s)))}class kT extends Kn{mount(){const{current:s}=this.node;s&&(this.unmount=uS(s,(r,o)=>(zy(this.node,o,"Start"),c=>zy(this.node,c,"End"))))}unmount(){}}class YT extends Kn{constructor(){super(...arguments),this.isActive=!1}onFocus(){let s=!1;try{s=this.node.current.matches(":focus-visible")}catch{s=!0}!s||!this.node.animationState||(this.node.animationState.setActive("whileFocus",!0),this.isActive=!0)}onBlur(){!this.isActive||!this.node.animationState||(this.node.animationState.setActive("whileFocus",!1),this.isActive=!1)}mount(){this.unmount=ws(Cs(this.node.current,"focus",()=>this.onFocus()),Cs(this.node.current,"blur",()=>this.onBlur()))}unmount(){}}function Uy(i,s,r){const{props:o}=i;if(i.current instanceof HTMLButtonElement&&i.current.disabled)return;i.animationState&&o.whileTap&&i.animationState.setActive("whileTap",r==="Start");const c="onTap"+(r==="End"?"":r),d=o[c];d&&Nt.postRender(()=>d(s,Os(s)))}class qT extends Kn{mount(){const{current:s}=this.node;if(!s)return;const{globalTapTarget:r,propagate:o}=this.node.props;this.unmount=pS(s,(c,d)=>(Uy(this.node,d,"Start"),(h,{success:y})=>Uy(this.node,h,y?"End":"Cancel")),{useGlobalTarget:r,stopPropagation:o?.tap===!1})}unmount(){}}const Bc=new WeakMap,cc=new WeakMap,XT=i=>{const s=Bc.get(i.target);s&&s(i)},PT=i=>{i.forEach(XT)};function ZT({root:i,...s}){const r=i||document;cc.has(r)||cc.set(r,{});const o=cc.get(r),c=JSON.stringify(s);return o[c]||(o[c]=new IntersectionObserver(PT,{root:i,...s})),o[c]}function KT(i,s,r){const o=ZT(s);return Bc.set(i,r),o.observe(i),()=>{Bc.delete(i),o.unobserve(i)}}const QT={some:0,all:1};class FT extends Kn{constructor(){super(...arguments),this.hasEnteredView=!1,this.isInView=!1}startObserver(){this.stopObserver?.();const{viewport:s={}}=this.node.getProps(),{root:r,margin:o,amount:c="some",once:d}=s,h={root:r?r.current:void 0,rootMargin:o,threshold:typeof c=="number"?c:QT[c]},y=x=>{const{isIntersecting:p}=x;if(this.isInView===p||(this.isInView=p,d&&!p&&this.hasEnteredView))return;p&&(this.hasEnteredView=!0),this.node.animationState&&this.node.animationState.setActive("whileInView",p);const{onViewportEnter:v,onViewportLeave:b}=this.node.getProps(),T=p?v:b;T&&T(x)};this.stopObserver=KT(this.node.current,h,y)}mount(){this.startObserver()}update(){if(typeof IntersectionObserver>"u")return;const{props:s,prevProps:r}=this.node;["amount","margin","root"].some(JT(s,r))&&this.startObserver()}unmount(){this.stopObserver?.(),this.hasEnteredView=!1,this.isInView=!1}}function JT({viewport:i={}},{viewport:s={}}={}){return r=>i[r]!==s[r]}const WT={inView:{Feature:FT},tap:{Feature:qT},focus:{Feature:YT},hover:{Feature:kT}},$T={layout:{ProjectionNode:u0,MeasureLayout:T0}},IT={...TT,...WT,...HT,...$T},br=gT(IT,xT);const tA=i=>i.replace(/([a-z0-9])([A-Z])/g,"$1-$2").toLowerCase(),eA=i=>i.replace(/^([A-Z])|[\s-_]+(\w)/g,(s,r,o)=>o?o.toUpperCase():r.toLowerCase()),Vy=i=>{const s=eA(i);return s.charAt(0).toUpperCase()+s.slice(1)},A0=(...i)=>i.filter((s,r,o)=>!!s&&s.trim()!==""&&o.indexOf(s)===r).join(" ").trim(),nA=i=>{for(const s in i)if(s.startsWith("aria-")||s==="role"||s==="title")return!0};var iA={xmlns:"http://www.w3.org/2000/svg",width:24,height:24,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2,strokeLinecap:"round",strokeLinejoin:"round"};const aA=K.forwardRef(({color:i="currentColor",size:s=24,strokeWidth:r=2,absoluteStrokeWidth:o,className:c="",children:d,iconNode:h,...y},x)=>K.createElement("svg",{ref:x,...iA,width:s,height:s,stroke:i,strokeWidth:o?Number(r)*24/Number(s):r,className:A0("lucide",c),...!d&&!nA(y)&&{"aria-hidden":"true"},...y},[...h.map(([p,v])=>K.createElement(p,v)),...Array.isArray(d)?d:[d]]));const Dr=(i,s)=>{const r=K.forwardRef(({className:o,...c},d)=>K.createElement(aA,{ref:d,iconNode:s,className:A0(`lucide-${tA(Vy(i))}`,`lucide-${i}`,o),...c}));return r.displayName=Vy(i),r};const sA=[["path",{d:"M7 7h10v10",key:"1tivn9"}],["path",{d:"M7 17 17 7",key:"1vkiza"}]],lA=Dr("arrow-up-right",sA);const rA=[["path",{d:"m9 18 6-6-6-6",key:"mthhwq"}]],oA=Dr("chevron-right",rA);const uA=[["path",{d:"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z",key:"10ikf1"}]],cA=Dr("play",uA);const fA=[["path",{d:"m18 14 4 4-4 4",key:"10pe0f"}],["path",{d:"m18 2 4 4-4 4",key:"pucp1d"}],["path",{d:"M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22",key:"1ailkh"}],["path",{d:"M2 6h1.972a4 4 0 0 1 3.6 2.2",key:"km57vx"}],["path",{d:"M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45",key:"os18l9"}]],hA=Dr("shuffle",fA),E={gpu:"#d2461d",gpuS:"#fbe4da",gpuL:"#eea486",cpu:"#3a4cb4",cpuS:"#e3e6f7",net:"#0f7bb5",netS:"#ddeef8",l1:"#3d4652",l2:"#b0247a",l2S:"#f6e0ed",sto:"#13866f",stoS:"#d9f0e8",svc:"#857f72",svcS:"#ece8de",pkt:"#f0b400",ink:"#16202c",mut:"#5d6672",line:"#d9d3c5",paper:"#fbfaf6",track:"#ece8de"},By="https://docs.nersc.gov/systems/perlmutter/architecture/";let yf=null;const _c=new Set,j0=()=>_c.forEach(i=>i());function dA(i,s,r){yf={content:i,x:s,y:r},j0()}function mA(){yf=null,j0()}function pe(i){return{onMouseMove:s=>dA(i,s.clientX,s.clientY),onMouseLeave:mA}}function pA(){const i=K.useSyncExternalStore(r=>(_c.add(r),()=>_c.delete(r)),()=>yf);if(!i)return null;const s=Math.min(i.x+14,window.innerWidth-290);return f.jsx("div",{className:"pointer-events-none fixed z-50 max-w-[270px] rounded-[3px] border border-sidebar-border bg-popover px-2.5 py-1.5 text-[11.5px] leading-snug text-popover-foreground shadow-lg",style:{left:s,top:i.y+14},children:i.content})}function Xn({children:i="derived"}){return f.jsx("span",{className:"ml-1 inline-block rounded-[2px] border border-dashed border-[#b8860b] px-1 align-middle font-mono text-[9.5px] uppercase tracking-wider text-[#8a6400]",children:i})}function xi({children:i}){return f.jsx("p",{className:"mt-2 border-l-2 border-[#d9a400] bg-[#fbf3d6] px-2.5 py-1.5 text-[11.5px] leading-snug text-[#6b4f00]",children:i})}function ca({c:i,bg:s,children:r}){return f.jsx("span",{className:"inline-block rounded-[2px] px-1.5 py-[1px] font-mono text-[10.5px] font-semibold",style:{color:i,background:s},children:r})}function As({value:i,options:s,onChange:r,id:o}){return f.jsx("div",{className:"inline-flex rounded-[3px] border border-input bg-card p-0.5",children:s.map(c=>{const d=c.v===i;return f.jsxs("button",{"data-testid":`button-${o}-${c.v}`,onClick:()=>r(c.v),className:`flex items-center gap-1.5 rounded-[2px] px-2.5 py-1 text-[12px] font-medium transition-colors ${d?"bg-primary text-primary-foreground":"text-muted-foreground hover:text-foreground"}`,children:[c.color&&f.jsx("span",{className:"h-2 w-2 rounded-[1px]",style:{background:c.color}}),c.label]},c.v)})})}function Ye({children:i,kicker:s}){return f.jsxs("div",{className:"mb-1.5",children:[s&&f.jsx("div",{className:"font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground",children:s}),f.jsx("h2",{className:"font-cond text-[15px] font-semibold leading-tight",children:i})]})}function xn({children:i}){return f.jsx("h3",{className:"mb-1 mt-3 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted-foreground",children:i})}function _y({children:i,className:s=""}){return f.jsx("div",{className:`rounded-[4px] border border-card-border bg-card ${s}`,children:i})}function zs({main:i,side:s}){return f.jsxs("div",{className:"grid gap-3 lg:grid-cols-[minmax(0,1.65fr)_minmax(280px,1fr)]",children:[f.jsx(_y,{className:"min-w-0 p-3",children:i}),f.jsx(_y,{className:"min-w-0 p-3",children:s})]})}const yA=[{title:"Aggregate peak FP64",unit:"PF",max:75,bars:[{l:"GPU partition Â· A100s",v:69.5,c:E.gpu,x:"Tensor-core FP64: 140 PF"},{l:"GPU partition Â· EPYC CPUs",v:4.5,c:E.gpuL},{l:"CPU partition",v:15.4,c:E.cpu}]},{title:"Aggregate memory",unit:"TB",max:1600,bars:[{l:"GPU partition Â· HBM",v:328,c:E.gpu},{l:"GPU partition Â· DDR4",v:448,c:E.gpuL},{l:"CPU partition Â· DDR4",v:1536,c:E.cpu}]}];function gA(){let i=6;const s=400;return f.jsx(zs,{main:f.jsxs(f.Fragment,{children:[f.jsx(Ye,{kicker:"01 / overview",children:"Partitions and where the compute sits"}),f.jsx("p",{className:"text-muted-foreground",children:"Hover a bar for exact figures. The GPU partition contributes most of the FP64 peak, while the CPU partition holds most of the aggregate memory."}),f.jsxs("svg",{viewBox:"0 0 640 290",className:"mt-2 w-full",children:[yA.map((r,o)=>{const c=i,d=f.jsxs("g",{children:[f.jsxs("text",{x:0,y:c+12,fontSize:12.5,fontWeight:600,fill:E.ink,children:[r.title," ",f.jsxs("tspan",{fill:E.mut,fontWeight:400,children:["(",r.unit==="PF"?"PFLOPS":"TB",")"]})]}),[0,.25,.5,.75,1].map(h=>f.jsxs("g",{children:[f.jsx("line",{x1:190+s*h,x2:190+s*h,y1:c+22,y2:c+22+84,stroke:E.line,strokeDasharray:"2 3"}),f.jsx("text",{x:190+s*h,y:c+22+84+11,fontSize:9,fill:E.mut,textAnchor:"middle",fontFamily:"IBM Plex Mono",children:Math.round(r.max*h)})]},h)),r.bars.map((h,y)=>{const x=c+24+y*28,p=s*h.v/r.max;return f.jsxs("g",{...pe(f.jsxs(f.Fragment,{children:[f.jsx("b",{children:h.l}),f.jsx("br",{}),h.v," ",r.unit,h.x&&f.jsxs(f.Fragment,{children:[f.jsx("br",{}),h.x]})]})),className:"hit",children:[f.jsx("text",{x:0,y:x+13,fontSize:11.5,fill:E.mut,children:h.l}),f.jsx("rect",{x:190,y:x,width:s,height:18,fill:E.track,rx:1}),f.jsx("rect",{x:190,y:x,width:p,height:18,fill:h.c,rx:1,style:{transformBox:"fill-box",transformOrigin:"left",animation:`grow .9s cubic-bezier(.2,.7,.2,1) ${.1+(o*3+y)*.07}s both`}}),f.jsx("text",{x:196+p,y:x+13,fontSize:11.5,fontWeight:600,fill:E.ink,fontFamily:"IBM Plex Mono",children:h.v.toLocaleString()})]},h.l)})]},r.title);return i+=138,d}),f.jsx("style",{children:"@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}"})]}),f.jsx("div",{className:"mt-1 flex flex-wrap gap-3 text-[11.5px] text-muted-foreground",children:[[E.gpu,"GPUs in GPU nodes"],[E.gpuL,"CPUs in GPU nodes"],[E.cpu,"CPU-only partition"]].map(([r,o])=>f.jsxs("span",{className:"flex items-center gap-1.5",children:[f.jsx("span",{className:"h-2.5 w-3.5",style:{background:r}}),o]},o))})]}),side:f.jsxs(f.Fragment,{children:[f.jsx(Ye,{kicker:"specs",children:"System specifications"}),f.jsxs("table",{className:"spec",children:[f.jsx("thead",{children:f.jsxs("tr",{children:[f.jsx("th",{children:"Partition"}),f.jsx("th",{children:"Nodes"}),f.jsx("th",{children:"Per node"}),f.jsx("th",{children:"NICs"})]})}),f.jsxs("tbody",{children:[f.jsxs("tr",{children:[f.jsx("td",{children:f.jsx(ca,{c:E.gpu,bg:E.gpuS,children:"GPU"})}),f.jsx("td",{className:"num",children:"1,536"}),f.jsx("td",{children:"1Ã— EPYC 7763 + 4Ã— A100 40 GB"}),f.jsx("td",{className:"num",children:"4"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:f.jsx(ca,{c:E.gpu,bg:E.gpuS,children:"GPU"})}),f.jsx("td",{className:"num",children:"256"}),f.jsx("td",{children:"1Ã— EPYC 7763 + 4Ã— A100 80 GB"}),f.jsx("td",{className:"num",children:"4"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:f.jsx(ca,{c:E.cpu,bg:E.cpuS,children:"CPU"})}),f.jsx("td",{className:"num",children:"3,072"}),f.jsx("td",{children:"2Ã— EPYC 7763"}),f.jsx("td",{className:"num",children:"1"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"Login"}),f.jsx("td",{className:"num",children:"40"}),f.jsx("td",{children:"2Ã— EPYC 7713 + 1Ã— A100 40 GB"}),f.jsx("td",{children:"-"})]})]})]}),f.jsx(xn,{children:"Reading the architecture top-down"}),f.jsx("table",{className:"spec",children:f.jsxs("tbody",{children:[f.jsxs("tr",{children:[f.jsx("td",{children:"Cabinet"}),f.jsx("td",{children:"8 chassis"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"Chassis"}),f.jsx("td",{children:"8 compute blades (front) + switch blades (rear): 4 GPU / 2 CPU"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"Blade"}),f.jsx("td",{children:"2 GPU nodes or 4 CPU nodes"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"Network group"}),f.jsx("td",{children:"16 switches, all-to-all copper"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"Groups"}),f.jsx("td",{children:"Connected by optical global links"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"A100 GPUs"}),f.jsxs("td",{className:"num",children:["7,168 ",f.jsx(Xn,{children:"derived: 1,792 Ã— 4"})]})]})]})}),f.jsx(xi,{children:`Values come from NERSC's page. Figures marked "derived" are simple arithmetic from those values, not separately published NERSC numbers.`})]})})}const Ly=i=>i==="gpu"?{col:E.gpu,soft:E.gpuS,name:"GPU",sw:4,npb:2,nic:4,cabs:14,grp:2}:{col:E.cpu,soft:E.cpuS,name:"CPU-only",sw:2,npb:4,nic:1,cabs:12,grp:1};function xA({openNode:i}){const[s,r]=K.useState("gpu"),[o,c]=K.useState("system"),[d,h]=K.useState(0),[y,x]=K.useState(0),p=Ly(s),v=["system","cabinet","chassis","blade"],b={system:"System",cabinet:`${p.name} cabinet`,chassis:`Chassis ${d+1}`,blade:`Blade ${y+1}`},T=v.indexOf(o);let U=null,C=null,H="";if(o==="system"&&(H="Compute cabinets (derived count, not the physical floor layout)",U=[...Array(14).fill("gpu"),...Array(12).fill("cpu")].map((G,q)=>{const _=Ly(G),k=q%13,Z=Math.floor(q/13),nt=8+k*48,at=14+Z*170;return f.jsxs("g",{className:"hit","data-testid":`cabinet-${q}`,onClick:()=>{r(G),c("cabinet")},...pe(`${_.name} cabinet ${G==="gpu"?q+1:q-13}: click to open`),children:[f.jsx("rect",{x:nt,y:at,width:40,height:140,rx:2,fill:_.soft,stroke:_.col,strokeWidth:1.5}),Array.from({length:8},(Q,lt)=>f.jsx("rect",{x:nt+4,y:at+6+lt*16.8,width:32,height:13,fill:_.col,opacity:.35},lt)),f.jsx("text",{x:nt+20,y:at+156,fontSize:10,textAnchor:"middle",fill:_.col,fontFamily:"IBM Plex Mono",children:G.toUpperCase()})]},q)}),C=f.jsxs(f.Fragment,{children:[f.jsx(Ye,{kicker:"level 0",children:"System"}),f.jsx("p",{children:"Perlmutter is a heterogeneous HPE Cray EX system with 1,792 GPU nodes and 3,072 CPU-only nodes."}),f.jsxs("table",{className:"spec",children:[f.jsx("thead",{children:f.jsxs("tr",{children:[f.jsx("th",{}),f.jsx("th",{children:"GPU"}),f.jsx("th",{children:"CPU-only"})]})}),f.jsxs("tbody",{children:[f.jsxs("tr",{children:[f.jsx("td",{children:"Nodes per cabinet"}),f.jsx("td",{className:"num",children:"8 Ã— 8 Ã— 2 = 128"}),f.jsx("td",{className:"num",children:"8 Ã— 8 Ã— 4 = 256"})]}),f.jsxs("tr",{children:[f.jsxs("td",{children:["Cabinets ",f.jsx(Xn,{})]}),f.jsx("td",{className:"num",children:"14"}),f.jsx("td",{className:"num",children:"12"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"Switch blades / cabinet"}),f.jsx("td",{className:"num",children:"32"}),f.jsx("td",{className:"num",children:"16"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"Dragonfly groups / cabinet"}),f.jsx("td",{className:"num",children:"2"}),f.jsx("td",{className:"num",children:"1"})]})]})]}),f.jsx(xi,{children:"Cabinet counts are calculated from node counts. I/O, service, and login infrastructure are not shown here."})]})),o==="cabinet"&&(H=`${p.name} cabinet: 8 chassis (click one)`,U=f.jsxs(f.Fragment,{children:[Array.from({length:8},(V,G)=>{const q=8+G*43;return f.jsxs("g",{className:"hit","data-testid":`chassis-${G}`,onClick:()=>{h(G),c("chassis")},...pe(`Chassis ${G+1}: 8 compute blades + ${p.sw} switch blades`),children:[f.jsx("rect",{x:150,y:q,width:340,height:38,rx:2,fill:p.soft,stroke:p.col}),Array.from({length:8},(_,k)=>f.jsx("rect",{x:158+k*30,y:q+5,width:24,height:28,fill:p.col,opacity:.55,rx:1},k)),Array.from({length:p.sw},(_,k)=>f.jsx("rect",{x:405+k*(80/p.sw),y:q+5,width:80/p.sw-4,height:28,fill:E.net,opacity:.7,rx:1},k)),f.jsxs("text",{x:140,y:q+24,fontSize:11,textAnchor:"end",fill:E.mut,fontFamily:"IBM Plex Mono",children:["CH",String(G+1).padStart(2,"0")]})]},G)}),f.jsx("text",{x:158,y:364,fontSize:11,fill:p.col,children:"compute blades (front)"}),f.jsx("text",{x:405,y:364,fontSize:11,fill:E.net,children:"switch blades (rear)"})]}),C=f.jsxs(f.Fragment,{children:[f.jsxs(Ye,{kicker:"level 1",children:[p.name," cabinet"]}),f.jsx("table",{className:"spec",children:f.jsxs("tbody",{children:[f.jsxs("tr",{children:[f.jsx("td",{children:"Chassis"}),f.jsx("td",{className:"num",children:"8"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"Compute blades"}),f.jsx("td",{className:"num",children:"8 per chassis Â· 64 total"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"Switch blades"}),f.jsxs("td",{className:"num",children:[p.sw," per chassis Â· ",p.sw*8," total"]})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"Nodes"}),f.jsxs("td",{className:"num",children:[p.npb," per blade Â· ",64*p.npb," total"]})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"Dragonfly groups"}),f.jsxs("td",{className:"num",children:[p.grp," Ã— 16 switches"]})]})]})}),f.jsx("p",{className:"mt-2",children:s==="gpu"?"The GPU cabinet uses twice as many switch blades because each GPU node has 4 NICs.":"The CPU-only cabinet packs more nodes per blade, but each node has a single NIC."})]})),o==="chassis"){H=`Chassis ${d+1}: no backplane; rear switch blades cross the front compute blades`;const V=Array.from({length:8},(G,q)=>60+q*66);U=f.jsxs(f.Fragment,{children:[V.map((G,q)=>f.jsxs("g",{className:"hit","data-testid":`blade-${q}`,onClick:()=>{x(q),c("blade")},...pe(`Compute blade ${q+1}: ${p.npb} ${s==="gpu"?"GPU":"CPU"} nodes. Click to open.`),children:[f.jsx("rect",{x:G,y:14,width:50,height:300,rx:2,fill:p.soft,stroke:p.col,strokeWidth:1.5}),Array.from({length:p.npb},(_,k)=>f.jsx("rect",{x:G+6,y:24+k*(280/p.npb),width:38,height:280/p.npb-8,rx:1,fill:p.col,opacity:.5},k)),f.jsxs("text",{x:G+25,y:332,fontSize:10.5,textAnchor:"middle",fill:E.mut,fontFamily:"IBM Plex Mono",children:["B",q+1]})]},q)),Array.from({length:p.sw},(G,q)=>{const _=44+q*(250/p.sw)+(p.sw===2?40:0);return f.jsxs("g",{...pe(`Switch blade ${q+1}: L0 links to nodes, L1 links inside the group, L2 optical links to other groups`),style:{pointerEvents:"all"},children:[V.map(k=>f.jsx("circle",{cx:k+25,cy:_+9,r:4,fill:E.paper,stroke:E.net,strokeWidth:1.5},k)),f.jsx("rect",{x:40,y:_,width:560,height:18,rx:2,fill:E.net,opacity:.88}),f.jsxs("text",{x:320,y:_+13,fontSize:11,textAnchor:"middle",fill:"#fff",fontWeight:600,children:["Switch blade ",q+1," (rear) Â· Slingshot"]})]},q)})]}),C=f.jsxs(f.Fragment,{children:[f.jsx(Ye,{kicker:"level 2",children:"Chassis"}),f.jsx("p",{children:"Compute blades sit in the front; switch blades sit at the rear, oriented across them. This orthogonal arrangement connects blades to switches without a chassis backplane."}),f.jsx("table",{className:"spec",children:f.jsxs("tbody",{children:[f.jsxs("tr",{children:[f.jsx("td",{children:"Compute blades"}),f.jsx("td",{className:"num",children:"8"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"Switch blades"}),f.jsx("td",{className:"num",children:p.sw})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"Nodes"}),f.jsx("td",{className:"num",children:8*p.npb})]}),f.jsxs("tr",{children:[f.jsxs("td",{children:["NIC connections ",f.jsx(Xn,{})]}),f.jsxs("td",{className:"num",children:[8*p.npb," Ã— ",p.nic," = ",8*p.npb*p.nic]})]})]})}),f.jsx(xi,{children:"The diagram represents the documented orthogonal blade/switch arrangement, not the exact cable assignment."})]})}if(o==="blade"){H=`Compute blade ${y+1}: ${p.npb} nodes (click a node)`;const V=520/p.npb;U=f.jsxs(f.Fragment,{children:[f.jsx("rect",{x:40,y:10,width:560,height:330,rx:4,fill:p.soft,stroke:p.col,strokeWidth:2}),Array.from({length:p.npb},(G,q)=>{const _=60+q*V,k=V-20;return f.jsxs("g",{className:"hit","data-testid":`node-${q}`,onClick:()=>i(s),...pe("Open the node diagram"),children:[f.jsx("rect",{x:_,y:30,width:k,height:290,rx:3,fill:E.paper,stroke:p.col,strokeWidth:1.5}),f.jsxs("text",{x:_+k/2,y:52,fontSize:12.5,fontWeight:600,textAnchor:"middle",fill:p.col,children:["Node ",q+1]}),s==="gpu"?f.jsxs(f.Fragment,{children:[f.jsx("rect",{x:_+20,y:66,width:k-40,height:40,rx:2,fill:E.cpuS,stroke:E.cpu}),f.jsx("text",{x:_+k/2,y:91,fontSize:11,textAnchor:"middle",fill:E.ink,children:"1Ã— EPYC 7763"}),[0,1,2,3].map(Z=>{const nt=(k-40)/2-4,at=_+20+Z%2*(nt+8),Q=120+Math.floor(Z/2)*50;return f.jsxs("g",{children:[f.jsx("rect",{x:at,y:Q,width:nt,height:42,rx:2,fill:E.gpuS,stroke:E.gpu}),f.jsx("text",{x:at+nt/2,y:Q+25,fontSize:10.5,textAnchor:"middle",fill:E.ink,children:"A100"})]},Z)}),[0,1,2,3].map(Z=>f.jsx("rect",{x:_+20+Z*((k-40)/4),y:232,width:(k-40)/4-5,height:22,rx:1,fill:E.netS,stroke:E.net},Z)),f.jsx("text",{x:_+k/2,y:274,fontSize:10.5,textAnchor:"middle",fill:E.net,children:"4Ã— Slingshot NIC"})]}):f.jsxs(f.Fragment,{children:[[0,1].map(Z=>f.jsxs("g",{children:[f.jsx("rect",{x:_+10,y:66+Z*70,width:k-20,height:58,rx:2,fill:E.cpuS,stroke:E.cpu}),f.jsx("text",{x:_+k/2,y:99+Z*70,fontSize:10,textAnchor:"middle",fill:E.ink,children:"EPYC 7763"})]},Z)),f.jsx("rect",{x:_+16,y:232,width:k-32,height:22,rx:1,fill:E.netS,stroke:E.net}),f.jsx("text",{x:_+k/2,y:274,fontSize:10.5,textAnchor:"middle",fill:E.net,children:"1Ã— NIC"})]})]},q)})]}),C=f.jsxs(f.Fragment,{children:[f.jsx(Ye,{kicker:"level 3",children:"Compute blade"}),f.jsx("p",{children:s==="gpu"?"Each GPU blade contains 2 GPU-accelerated nodes.":"Each CPU-only blade contains 4 CPU nodes."}),f.jsx("table",{className:"spec",children:f.jsxs("tbody",{children:[f.jsxs("tr",{children:[f.jsx("td",{children:"Nodes"}),f.jsx("td",{className:"num",children:p.npb})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"NICs per node"}),f.jsx("td",{className:"num",children:p.nic})]}),f.jsxs("tr",{children:[f.jsxs("td",{children:["Injection bandwidth per node ",f.jsx(Xn,{})]}),f.jsxs("td",{className:"num",children:[p.nic," Ã— 25 GB/s = ",p.nic*25," GB/s"]})]})]})}),f.jsx("p",{className:"mt-2",children:"Click a node to see its CPU, GPU, memory, and NIC layout."})]})}return f.jsx(zs,{main:f.jsxs(f.Fragment,{children:[f.jsxs("div",{className:"mb-2 flex flex-wrap items-center gap-2",children:[f.jsx(As,{id:"cabinet-type",value:s,onChange:V=>{r(V),c("cabinet")},options:[{v:"gpu",label:"GPU cabinet",color:E.gpu},{v:"cpu",label:"CPU-only cabinet",color:E.cpu}]}),f.jsx("span",{className:"text-[12px] text-muted-foreground",children:"Click an element to drill down."})]}),f.jsx("nav",{className:"mb-2 flex flex-wrap items-center gap-1 font-mono text-[11.5px]","aria-label":"Hierarchy",children:v.slice(0,T+1).map((V,G)=>f.jsxs("span",{className:"flex items-center gap-1",children:[G>0&&f.jsx(oA,{className:"h-3 w-3 text-muted-foreground"}),G<T?f.jsx("button",{"data-testid":`crumb-${V}`,className:"text-[#0f7bb5] underline-offset-2 hover:underline",onClick:()=>c(V),children:b[V]}):f.jsx("span",{className:"rounded-[2px] bg-secondary px-1.5 py-0.5 font-semibold",children:b[V]})]},V))}),f.jsx("div",{className:"mb-1 text-[12.5px] font-semibold",children:H}),f.jsx(df,{mode:"wait",children:f.jsx(br.svg,{viewBox:"0 0 640 370",className:"w-full",initial:{opacity:0,scale:.98},animate:{opacity:1,scale:1},exit:{opacity:0,scale:1.02},transition:{duration:.22},children:U},o+s+d+y)})]}),side:f.jsx("div",{children:C},o+s)})}const yn=40,xs=i=>i<28?"gpu":"cpu",tr=i=>i==="gpu"?E.gpu:E.cpu,vA=i=>i==="gpu"?E.gpuS:E.cpuS,aa={lvl:"L0",c:E.net},fc={lvl:"L1",c:E.l1},bA={lvl:"L2",c:E.l2};function SA(i,s,r,o){const c=(h,y,x)=>({k:"node",t:h,l:y,g:x}),d=(h,y)=>({k:"sw",l:h,g:y});return i==="switch"?{nodes:[c(s,"src node"),d("switch A",`group ${r+1}`),c(s,"dst node")],links:[aa,aa],hops:0,text:["Node â†’ switch A over an L0 copper host link.","Switch A delivers directly to another node on the same switch over L0.","Switch-to-switch hops: 0."]}:i==="group"?{nodes:[c(s,"src node"),d("switch A",`group ${r+1}`),d("switch B",`group ${r+1}`),c(s,"dst node")],links:[aa,fc,aa],hops:1,text:["Node â†’ switch A over L0.","Switch A â†’ switch B: one L1 copper hop. Every switch in a 16-switch group connects directly to every other.","Switch B â†’ destination node over L0.","Switch-to-switch hops: 1."]}:{nodes:[c(s,"src node"),d("switch A",`group ${r+1}`),d("switch B",`group ${r+1}`),d("switch C",`group ${o+1}`),d("switch D",`group ${o+1}`),c(xs(o),"dst node")],links:[aa,fc,bA,fc,aa],hops:3,text:[`Node â†’ switch A in group ${r+1} over L0.`,"A â†’ B over L1: move to a switch that has a global link toward the destination group.",`B â†’ C over an optical L2 global link: group ${r+1} â†’ group ${o+1}.`,"C â†’ D over L1 inside the destination group.","D â†’ destination node over L0.","Switch-to-switch hops in this minimal illustrated path: 3 (L1 â†’ L2 â†’ L1)."]}}function TA(){const[i,s]=K.useState("global"),[r,o]=K.useState("gpu"),[c,d]=K.useState(3),[h,y]=K.useState(31),[x,p]=K.useState(!0),[v,b]=K.useState(!0),[T,U]=K.useState("src"),[C,H]=K.useState(null),[V,G]=K.useState(!1),q=K.useRef(0),_=SA(i,r,c,h),k=_.nodes.length-1,Z=C==null?-1:Math.min(Math.floor(C),k-1),nt=C==null?0:C>=k?_.text.length:Math.min(Math.floor(C)+1,_.text.length);K.useEffect(()=>()=>cancelAnimationFrame(q.current),[]);const at=()=>{cancelAnimationFrame(q.current),i==="global"&&h===c&&y((c+11)%yn),G(!0);const O=900*k;let B=null;const I=$=>{B==null&&(B=$);const Tt=Math.min(($-B)/O*k,k);H(Tt),Tt<k&&(q.current=requestAnimationFrame(I))};q.current=requestAnimationFrame(I)},Q=()=>{cancelAnimationFrame(q.current),H(null),G(!1)},lt=()=>{Q();const O=Math.floor(Math.random()*yn);let B=O;for(;B===O;)B=Math.floor(Math.random()*yn);d(O),y(B),s("global"),o(xs(O))},it=(O,B)=>{Q();const I=B||T==="dst";let $=c,Tt=h;I?Tt=O:($=O,o(xs(O))),$===Tt&&(I?$=(O+7)%yn:Tt=(O+7)%yn),d($),y(Tt)},ut=_.nodes.map((O,B)=>30+B*580/k);let ht=null;if(C!=null){const O=Math.min(Math.floor(C),k-1),B=C-O;ht=ut[O]+(ut[O+1]-ut[O])*B}const Xt=C!=null&&C>=k,Ot=(O,B=118)=>{const I=-Math.PI/2+O*2*Math.PI/yn;return[160+B*Math.cos(I),160+B*Math.sin(I)]},At=[];if(v)for(let O=0;O<yn;O++)for(let B=O+1;B<yn;B++){const[I,$]=[Ot(O),Ot(B)];At.push(f.jsx("line",{x1:I[0],y1:I[1],x2:$[0],y2:$[1],stroke:E.l2,strokeWidth:.5,opacity:.08},`${O}-${B}`))}const z=i==="global"&&V,F=z&&Z>=2,J=(O,B=110)=>{const I=-Math.PI/2+O*2*Math.PI/16;return[160+B*Math.cos(I),160+B*Math.sin(I)]},ft=xs(c),A=[];if(x)for(let O=0;O<16;O++)for(let B=O+1;B<16;B++){const[I,$]=[J(O),J(B)];A.push(f.jsx("line",{x1:I[0],y1:I[1],x2:$[0],y2:$[1],stroke:E.l1,strokeWidth:.7,opacity:.2},`${O}-${B}`))}const P=i==="switch"?[2]:[2,9],W=V&&i!=="switch";return f.jsx(zs,{main:f.jsxs(f.Fragment,{children:[f.jsx(Ye,{kicker:"03 / dragonfly",children:"Send a message across the dragonfly"}),f.jsxs("div",{className:"my-2 flex flex-wrap items-center gap-2",children:[f.jsx(As,{id:"dest",value:i,onChange:O=>{Q(),s(O)},options:[{v:"switch",label:"Same switch"},{v:"group",label:"Same group"},{v:"global",label:"Other group"}]}),f.jsx(As,{id:"src-type",value:r,onChange:O=>{Q(),o(O)},options:[{v:"gpu",label:"GPU src",color:E.gpu},{v:"cpu",label:"CPU src",color:E.cpu}]}),f.jsxs("button",{"data-testid":"button-send",onClick:at,className:"flex items-center gap-1.5 rounded-[3px] bg-[#f0b400] px-3 py-1.5 text-[12px] font-semibold text-[#16202c] transition-transform hover:brightness-95 active:translate-y-px",children:[f.jsx(cA,{className:"h-3.5 w-3.5 fill-current"})," Send packet"]}),f.jsxs("button",{"data-testid":"button-random",onClick:lt,className:"flex items-center gap-1.5 rounded-[3px] border border-input bg-card px-2.5 py-1.5 text-[12px] text-muted-foreground hover:text-foreground",children:[f.jsx(hA,{className:"h-3.5 w-3.5"})," Random groups"]})]}),f.jsx("div",{className:"overflow-x-auto rounded-[3px] border border-border bg-[#f7f5ef]",children:f.jsxs("svg",{viewBox:"0 0 640 118",className:"min-w-[520px]",children:[_.links.map((O,B)=>{const I=C!=null&&(Z>B||Xt);return f.jsxs("g",{children:[f.jsx("line",{x1:ut[B],y1:52,x2:ut[B+1],y2:52,stroke:O.c,strokeWidth:O.lvl==="L2"?4:3,strokeDasharray:O.lvl==="L2"?"7 4":void 0,opacity:I||Z===B?1:.45}),f.jsx("rect",{x:(ut[B]+ut[B+1])/2-12,y:30,width:24,height:13,rx:2,fill:O.c}),f.jsx("text",{x:(ut[B]+ut[B+1])/2,y:40,fontSize:9.5,textAnchor:"middle",fontWeight:600,fill:"#fff",fontFamily:"IBM Plex Mono",children:O.lvl})]},B)}),_.nodes.map((O,B)=>f.jsxs("g",{children:[O.k==="node"?f.jsx("rect",{x:ut[B]-16,y:38,width:32,height:28,rx:2,fill:vA(O.t),stroke:tr(O.t),strokeWidth:1.5}):f.jsx("rect",{x:ut[B]-11,y:41,width:22,height:22,rx:2,fill:E.ink,stroke:ht!=null&&Math.abs(ht-ut[B])<6?E.pkt:E.ink,strokeWidth:2}),f.jsx("text",{x:ut[B],y:86,fontSize:10.5,textAnchor:"middle",fill:E.ink,children:O.l}),O.g&&f.jsx("text",{x:ut[B],y:99,fontSize:9.5,textAnchor:"middle",fill:E.mut,fontFamily:"IBM Plex Mono",children:O.g})]},B)),ht!=null&&f.jsxs("g",{children:[f.jsx("circle",{cx:ht,cy:52,r:11,fill:E.pkt,opacity:.25}),f.jsx("circle",{cx:ht,cy:52,r:6.5,fill:E.pkt,stroke:E.ink,strokeWidth:1.5})]})]})}),f.jsxs("div",{className:"mt-1.5 flex flex-wrap gap-3 text-[11.5px] text-muted-foreground",children:[f.jsxs("span",{className:"flex items-center gap-1.5",children:[f.jsx("span",{className:"h-[3px] w-4",style:{background:E.net}}),"L0 host/edge link (copper)"]}),f.jsxs("span",{className:"flex items-center gap-1.5",children:[f.jsx("span",{className:"h-[3px] w-4",style:{background:E.l1}}),"L1 group/local link (copper)"]}),f.jsxs("span",{className:"flex items-center gap-1.5",children:[f.jsx("span",{className:"h-[3px] w-4",style:{background:`repeating-linear-gradient(90deg,${E.l2} 0 5px,transparent 5px 8px)`}}),"L2 global link (optical)"]})]}),f.jsxs("div",{className:"mt-3 flex flex-wrap items-center gap-2 border-t border-border pt-2.5",children:[f.jsx("span",{className:"font-mono text-[10.5px] uppercase tracking-wider text-muted-foreground",children:"Layers"}),[["l1","L1 inside group",x,p,E.l1],["l2","L2 between groups",v,b,E.l2]].map(([O,B,I,$,Tt])=>f.jsxs("button",{"data-testid":`toggle-${O}`,onClick:()=>$(!I),className:`flex items-center gap-1.5 rounded-[3px] border px-2.5 py-1 text-[12px] transition-colors ${I?"border-transparent text-white":"border-input bg-card text-muted-foreground"}`,style:I?{background:Tt}:void 0,children:[f.jsx("span",{className:`h-2 w-2 rounded-[1px] border ${I?"border-white bg-white":"border-current"}`}),B]},O)),f.jsxs("span",{className:"ml-auto flex items-center gap-2 text-[11.5px] text-muted-foreground",children:["Ring click sets",f.jsx(As,{id:"pick",value:T,onChange:O=>U(O),options:[{v:"src",label:"Source"},{v:"dst",label:"Destination"}]})]})]}),f.jsxs("div",{className:"mt-2 grid gap-3 sm:grid-cols-2",children:[f.jsxs("div",{children:[f.jsx(xn,{children:"Compute subsystem Â· groups"}),f.jsxs("svg",{viewBox:"0 0 320 320",className:"w-full",children:[At,f.jsx("path",{d:"M 10 200 A 155 155 0 0 0 120 310",fill:"none",stroke:E.sto,strokeWidth:6,opacity:.5}),f.jsx("text",{x:4,y:316,fontSize:10,fill:E.sto,children:"I/O subsystem"}),f.jsx("path",{d:"M 200 310 A 155 155 0 0 0 310 200",fill:"none",stroke:E.svc,strokeWidth:6,opacity:.5}),f.jsx("text",{x:228,y:316,fontSize:10,fill:E.svc,children:"Service subsystem"}),z&&v&&(()=>{const[O,B]=[Ot(c),Ot(h)];return f.jsx("line",{x1:O[0],y1:O[1],x2:B[0],y2:B[1],stroke:E.l2,strokeWidth:F?3.2:1.6,opacity:F?1:.5,className:"flow"})})(),Array.from({length:yn},(O,B)=>{const[I,$]=Ot(B),Tt=xs(B),xt=B===c,$t=i==="global"&&B===h;return f.jsxs("g",{className:"hit","data-testid":`group-${B}`,onClick:ya=>it(B,ya.shiftKey),...pe(f.jsxs(f.Fragment,{children:[Tt.toUpperCase()," group ",B+1,xt&&" Â· source",$t&&" Â· destination",f.jsx("br",{}),"Click: set ",T==="src"?"source":"destination"," Â· Shift-click: set destination"]})),children:[f.jsx("circle",{cx:I,cy:$,r:11,fill:"transparent"}),f.jsx("circle",{cx:I,cy:$,r:xt||$t?8.5:5.5,fill:xt||$t?E.paper:tr(Tt),stroke:tr(Tt),strokeWidth:xt||$t?3:1}),(xt||$t)&&f.jsx("text",{x:Ot(B,140)[0],y:Ot(B,140)[1]+3,fontSize:9,textAnchor:"middle",fontWeight:700,fill:E.ink,fontFamily:"IBM Plex Mono",children:xt?"SRC":"DST"})]},B)}),f.jsx("text",{x:160,y:154,textAnchor:"middle",fontSize:11.5,fontWeight:600,fill:E.ink,children:"40 compute groups"}),f.jsx("text",{x:160,y:169,textAnchor:"middle",fontSize:10,fill:E.mut,children:"28 GPU Â· 12 CPU (derived)"}),f.jsx("text",{x:160,y:183,textAnchor:"middle",fontSize:9.5,fill:E.mut,children:"click / shift-click groups"})]})]}),f.jsxs("div",{children:[f.jsxs(xn,{children:["Source group ",c+1," (",ft.toUpperCase(),") Â· 16 switches"]}),f.jsxs("svg",{viewBox:"0 0 320 320",className:"w-full",children:[A,W&&(()=>{const[O,B]=[J(2),J(9)],I=Z>=1;return f.jsx("line",{x1:O[0],y1:O[1],x2:B[0],y2:B[1],stroke:E.pkt,strokeWidth:3.4,opacity:I?1:.4,className:"flow"})})(),Array.from({length:16},(O,B)=>{const[I,$]=J(B),[Tt,xt]=J(B,136),$t=V&&P.includes(B);return f.jsxs("g",{...pe(`Switch ${B+1}: L1 copper to all 15 other switches; L0 links to nodes; some ports carry L2 global links`),children:[f.jsx("line",{x1:I,y1:$,x2:Tt,y2:xt,stroke:E.net,strokeWidth:1.4,opacity:.55}),f.jsx("circle",{cx:Tt,cy:xt,r:3,fill:tr(ft)}),f.jsx("rect",{x:I-8,y:$-8,width:16,height:16,rx:2,fill:$t?E.pkt:E.ink,stroke:$t?E.ink:"none"})]},B)}),f.jsx("text",{x:160,y:156,textAnchor:"middle",fontSize:11.5,fontWeight:600,fill:E.ink,children:"all-to-all L1"}),f.jsx("text",{x:160,y:171,textAnchor:"middle",fontSize:10,fill:E.mut,children:"120 switch pairs Â· 4 links each"})]})]})]})]}),side:f.jsxs(f.Fragment,{children:[f.jsx(Ye,{kicker:"trace",children:"What happened"}),f.jsx("div",{"data-testid":"log",className:"min-h-[124px] rounded-[3px] bg-[#16202c] p-2.5 font-mono text-[11.5px] leading-relaxed text-[#e8e4d8]",children:C==null?f.jsxs("span",{className:"text-[#8b93a0]",children:['$ press "Send packet"',f.jsx("span",{className:"ml-0.5 inline-block h-3 w-1.5 animate-pulse bg-[#f0b400] align-middle"})]}):_.text.slice(0,nt).map((O,B)=>f.jsxs("div",{className:"animate-in fade-in slide-in-from-left-1 duration-300",children:[f.jsx("span",{className:"text-[#f0b400]",children:String(B+1).padStart(2,"0")})," ",O]},B))}),f.jsxs("div",{className:"mt-2 flex items-baseline gap-2",children:[f.jsx("span",{className:"font-mono text-[10.5px] uppercase tracking-wider text-muted-foreground",children:"switch-to-switch hops"}),f.jsx("span",{className:"num text-[20px] font-semibold",children:_.hops})]}),f.jsx(xn,{children:"Link levels"}),f.jsx("table",{className:"spec",children:f.jsxs("tbody",{children:[f.jsxs("tr",{children:[f.jsx("td",{children:f.jsx(ca,{c:"#fff",bg:E.net,children:"L0"})}),f.jsx("td",{children:'Copper. Node â†” switch. Each cable carries 2 links, split into two single-link node connections ("host" or "edge" links).'})]}),f.jsxs("tr",{children:[f.jsx("td",{children:f.jsx(ca,{c:"#fff",bg:E.l1,children:"L1"})}),f.jsx("td",{children:'Copper. Switch â†” switch inside a 16-switch group; full all-to-all, 2 cables (4 links) per switch pair ("group" or "local" links).'})]}),f.jsxs("tr",{children:[f.jsx("td",{children:f.jsx(ca,{c:"#fff",bg:E.l2,children:"L2"})}),f.jsx("td",{children:'Optical. Group â†” group, and between the compute, I/O, and service subsystems. Each cable carries 2 links per direction ("global" links).'})]})]})}),f.jsx(xn,{children:"Why dragonfly"}),f.jsx("p",{children:"Dense, inexpensive copper connects switches within a group; fewer long optical cables connect groups. The page describes a 3-hop dragonfly topology, illustrated here as local â†’ global â†’ local switch-to-switch hops."}),f.jsxs(xn,{children:["Groups ",f.jsx(Xn,{})]}),f.jsx("table",{className:"spec",children:f.jsxs("tbody",{children:[f.jsxs("tr",{children:[f.jsx("td",{children:"GPU cabinet"}),f.jsx("td",{children:"2 groups (32 switch blades)"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"CPU cabinet"}),f.jsx("td",{children:"1 group (16 switch blades)"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"GPU cabinets"}),f.jsx("td",{className:"num",children:"1,792 Ã· 128 nodes = 14 â†’ 28 groups"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"CPU cabinets"}),f.jsx("td",{className:"num",children:"3,072 Ã· 256 nodes = 12 â†’ 12 groups"})]})]})}),f.jsx(xi,{children:"The ring and route are schematic. NERSC's page does not publish which switches own each global link, the exact inter-group wiring, routing policy, or I/O and service group counts."})]})})}function ua({x:i,y:s,w:r,h:o,fill:c,stroke:d,label:h,sub:y,t:x}){return f.jsxs("g",{...x?pe(x):{},children:[f.jsx("rect",{x:i,y:s,width:r,height:o,rx:3,fill:c,stroke:d,strokeWidth:1.5}),f.jsx("text",{x:i+r/2,y:s+o/2+(y?-3:4),textAnchor:"middle",fontSize:12,fontWeight:600,fill:E.ink,children:h}),y&&f.jsx("text",{x:i+r/2,y:s+o/2+12,textAnchor:"middle",fontSize:10,fill:E.mut,children:y})]})}function js({x1:i,y1:s,x2:r,y2:o,col:c,w:d=2,lbl:h}){return f.jsxs(f.Fragment,{children:[f.jsx("line",{x1:i,y1:s,x2:r,y2:o,stroke:c,strokeWidth:d,className:"flow"}),h&&f.jsx("text",{x:(i+r)/2+4,y:(s+o)/2-3,fontSize:9.5,fill:c,children:h})]})}function AA(){const i=[60,200,340,480],s=170,r=i.map(c=>[c+50,s+45]),o=[];for(let c=0;c<4;c++)for(let d=c+1;d<4;d++)o.push([c,d]);return f.jsxs(f.Fragment,{children:[f.jsx("text",{x:0,y:16,fontSize:13,fontWeight:600,fill:E.ink,children:"GPU-accelerated node"}),f.jsx(ua,{x:20,y:40,w:140,h:60,fill:E.track,stroke:E.mut,label:"DDR4 Â· 256 GB",sub:"204.8 GB/s",t:"CPU memory: 256 GB DDR4, 204.8 GB/s"}),f.jsx(js,{x1:160,y1:70,x2:230,y2:70,col:E.mut,w:3}),f.jsx(ua,{x:230,y:35,w:180,h:70,fill:E.cpuS,stroke:E.cpu,label:"AMD EPYC 7763",sub:"64 cores Â· Milan",t:"1Ã— AMD EPYC 7763 (Milan), 64 cores"}),o.map(([c,d])=>{const h=r[c],y=r[d],x=40+(d-c)*22;return f.jsx("path",{d:`M ${h[0]} ${h[1]+45} Q ${(h[0]+y[0])/2} ${h[1]+45+x} ${y[0]} ${y[1]+45}`,fill:"none",stroke:E.gpu,strokeWidth:2.4,className:"flow hit",...pe(f.jsxs(f.Fragment,{children:["NVLink 3 between GPU ",c+1," and GPU ",d+1,": 4 links Ã— 25 GB/s per direction = 100 GB/s per direction ",f.jsx("i",{children:"(derived)"})]}))},`${c}${d}`)}),i.map((c,d)=>f.jsxs("g",{children:[f.jsx(js,{x1:320,y1:105,x2:c+50,y2:s,col:E.cpu,w:1.6,lbl:d===0?"PCIe 4.0":void 0}),f.jsx(ua,{x:c,y:s,w:100,h:90,fill:E.gpuS,stroke:E.gpu,label:`A100 #${d+1}`,sub:"40 or 80 GB HBM",t:f.jsxs(f.Fragment,{children:["NVIDIA A100",f.jsx("br",{}),"40 GB HBM2: 1,555 GB/s",f.jsx("br",{}),"80 GB HBM2e: 2,039 GB/s",f.jsx("br",{}),"FP64 9.7 TF Â· FP64 tensor 19.5 TF"]})})]},d)),f.jsx("text",{x:320,y:s+165,textAnchor:"middle",fontSize:10.5,fill:E.gpu,children:"NVLink 3: every GPU pair directly connected Â· 4 links Ã— 25 GB/s/direction"}),[0,1,2,3].map(c=>{const d=440+c*48;return f.jsxs("g",{children:[f.jsx(js,{x1:410,y1:60,x2:d+20,y2:350,col:E.net,w:1.2}),f.jsx(ua,{x:d,y:350,w:42,h:34,fill:E.netS,stroke:E.net,label:"NIC",sub:"25 GB/s",t:f.jsxs(f.Fragment,{children:["HPE Slingshot 11 (Cassini) NIC",f.jsx("br",{}),"200 Gb/s = 25 GB/s Â· PCIe 4.0 to node"]})})]},c)}),f.jsx("text",{x:300,y:372,textAnchor:"end",fontSize:10.5,fill:E.net,children:"4 NICs â†’ 100 GB/s injection (derived)"})]})}function jA(){return f.jsxs(f.Fragment,{children:[f.jsx("text",{x:0,y:16,fontSize:13,fontWeight:600,fill:E.ink,children:"CPU-only node: 2 sockets, 4 NUMA domains per socket (NPS=4)"}),[0,1].map(i=>{const s=30+i*310;return f.jsxs("g",{children:[f.jsx(ua,{x:s,y:40,w:270,h:50,fill:E.track,stroke:E.mut,label:`DDR4 Â· socket ${i+1}`,sub:"204.8 GB/s per socket",t:"512 GB DDR4 in total; 204.8 GB/s memory bandwidth per CPU"}),f.jsx(js,{x1:s+135,y1:90,x2:s+135,y2:120,col:E.mut,w:3}),f.jsx("rect",{x:s,y:120,width:270,height:190,rx:4,fill:E.cpuS,stroke:E.cpu,strokeWidth:1.8}),f.jsxs("text",{x:s+135,y:140,textAnchor:"middle",fontSize:12,fontWeight:600,fill:E.ink,children:["EPYC 7763 Â· socket ",i+1," Â· 64 cores"]}),[0,1,2,3].map(r=>{const o=s+12+r%2*128,c=152+Math.floor(r/2)*76;return f.jsxs("g",{className:"hit",...pe(f.jsxs(f.Fragment,{children:["NUMA domain ",i*4+r,": 16 cores (derived: 64 Ã· 4)",f.jsx("br",{}),"Keeping a process's memory local to its NUMA domain reduces access latency."]})),children:[f.jsx("rect",{x:o,y:c,width:118,height:68,rx:2,fill:E.paper,stroke:E.cpu,strokeDasharray:"4 3"}),f.jsxs("text",{x:o+59,y:c+13,textAnchor:"middle",fontSize:9.5,fill:E.cpu,fontFamily:"IBM Plex Mono",children:["NUMA ",i*4+r]}),Array.from({length:16},(d,h)=>f.jsx("rect",{x:o+8+h%8*13.5,y:c+20+Math.floor(h/8)*22,width:10,height:16,rx:1,fill:E.cpu,opacity:.65},h))]},r)})]},i)}),f.jsx("line",{x1:300,y1:215,x2:340,y2:215,stroke:E.cpu,strokeWidth:4}),f.jsx("text",{x:320,y:205,textAnchor:"middle",fontSize:9.5,fill:E.cpu,children:"inter-socket"}),f.jsx(js,{x1:320,y1:310,x2:320,y2:345,col:E.net}),f.jsx(ua,{x:250,y:345,w:140,h:40,fill:E.netS,stroke:E.net,label:"1Ã— Slingshot NIC",sub:"25 GB/s Â· PCIe 4.0",t:"HPE Slingshot 11 NIC, 200 Gb/s (25 GB/s), PCIe 4.0"})]})}const EA=[["FP64",9.7],["FP32",19.5],["FP64 tensor",19.5],["TF32 tensor",155.9],["FP16 tensor",311.9]];function MA({type:i,setType:s}){return f.jsx(zs,{main:f.jsxs(f.Fragment,{children:[f.jsxs("div",{className:"mb-2 flex flex-wrap items-center gap-2",children:[f.jsx(As,{id:"node-type",value:i,onChange:s,options:[{v:"gpu",label:"GPU node",color:E.gpu},{v:"cpu",label:"CPU node",color:E.cpu}]}),f.jsx("span",{className:"text-[12px] text-muted-foreground",children:"Hover components; animated lines show data paths."})]}),f.jsx("div",{className:"overflow-x-auto",children:f.jsx(df,{mode:"wait",children:f.jsx(br.svg,{viewBox:"0 0 640 400",className:"min-w-[520px]",initial:{opacity:0,y:6},animate:{opacity:1,y:0},exit:{opacity:0,y:-6},transition:{duration:.2},children:i==="gpu"?f.jsx(AA,{}):f.jsx(jA,{})},i)})})]}),side:i==="gpu"?f.jsxs(f.Fragment,{children:[f.jsx(Ye,{kicker:"04 / node",children:"GPU node"}),f.jsx("table",{className:"spec",children:f.jsxs("tbody",{children:[f.jsxs("tr",{children:[f.jsx("td",{children:"CPU"}),f.jsx("td",{children:"1Ã— AMD EPYC 7763, 64 cores"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"GPUs"}),f.jsx("td",{children:"4Ã— NVIDIA A100 (40 GB or 80 GB)"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"CPU memory"}),f.jsx("td",{className:"num",children:"256 GB DDR4 Â· 204.8 GB/s"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"GPU memory bandwidth"}),f.jsx("td",{className:"num",children:"1,555 GB/s (40 GB) Â· 2,039 GB/s (80 GB) per GPU"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"GPUâ€“CPU / NICâ€“CPU"}),f.jsx("td",{children:"PCIe 4.0"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"GPUâ€“GPU"}),f.jsx("td",{children:"4 NVLink 3 links per pair Â· 25 GB/s/direction each"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"Network"}),f.jsx("td",{children:"4Ã— Slingshot 11 NICs Â· 25 GB/s each"})]}),f.jsxs("tr",{children:[f.jsxs("td",{children:["Injection ",f.jsx(Xn,{})]}),f.jsx("td",{className:"num",children:"4 Ã— 25 GB/s = 100 GB/s"})]})]})}),f.jsx(xn,{children:"Per-GPU peak throughput (TFLOPS)"}),f.jsxs("svg",{viewBox:"0 0 300 140",className:"w-full",children:[EA.map(([r,o],c)=>f.jsxs("g",{children:[f.jsx("text",{x:0,y:20+c*27,fontSize:11,fill:E.mut,children:r}),f.jsx("rect",{x:80,y:8+c*27,width:180,height:16,fill:E.track}),f.jsx("rect",{x:80,y:8+c*27,width:180*o/311.9,height:16,fill:E.gpu,style:{transformBox:"fill-box",transformOrigin:"left",animation:`grow .8s cubic-bezier(.2,.7,.2,1) ${c*.06}s both`}}),f.jsx("text",{x:84+180*o/311.9,y:20+c*27,fontSize:11,fontWeight:600,fill:E.ink,fontFamily:"IBM Plex Mono",children:o})]},r)),f.jsx("style",{children:"@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}"})]}),f.jsx(xi,{children:"The bandwidth hierarchy is the key point: HBM inside a GPU is far faster than NVLink between GPUs, which is faster than a single network NIC. Data placement often determines application performance."})]}):f.jsxs(f.Fragment,{children:[f.jsx(Ye,{kicker:"04 / node",children:"CPU-only node"}),f.jsx("table",{className:"spec",children:f.jsxs("tbody",{children:[f.jsxs("tr",{children:[f.jsx("td",{children:"CPUs"}),f.jsx("td",{children:"2Ã— AMD EPYC 7763 (Milan)"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"Cores"}),f.jsx("td",{className:"num",children:"64 per CPU Â· 128 per node"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"Memory"}),f.jsx("td",{className:"num",children:"512 GB DDR4 total Â· 204.8 GB/s per CPU"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"NUMA"}),f.jsx("td",{children:"4 domains per socket (NPS=4)"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"Vector ISA"}),f.jsx("td",{children:"AVX2"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"Peak"}),f.jsx("td",{className:"num",children:"39.2 GFLOPS/core Â· 2.51 TFLOPS/socket"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"Network"}),f.jsx("td",{children:"1Ã— Slingshot 11 NIC Â· 25 GB/s"})]}),f.jsxs("tr",{children:[f.jsxs("td",{children:["Injection ",f.jsx(Xn,{})]}),f.jsx("td",{className:"num",children:"1 Ã— 25 GB/s = 25 GB/s"})]})]})}),f.jsx(xn,{children:"Why NUMA matters"}),f.jsx("p",{children:"With NPS=4, each socket appears as four memory domains. Binding MPI ranks or threads near their memory usually improves bandwidth and latency for memory-intensive codes."}),f.jsx(xi,{children:"Inter-socket link bandwidth is not stated on the NERSC page, so it is shown without a value."})]})})}function DA(){return f.jsx(zs,{main:f.jsxs(f.Fragment,{children:[f.jsx(Ye,{kicker:"05 / storage",children:"Perlmutter scratch file system"}),f.jsx("div",{className:"overflow-x-auto",children:f.jsxs("svg",{viewBox:"0 0 640 330",className:"min-w-[520px]",children:[f.jsxs("g",{...pe("GPU and CPU compute nodes"),children:[f.jsx("rect",{x:10,y:30,width:150,height:110,rx:3,fill:E.gpuS,stroke:E.gpu,strokeWidth:1.5}),f.jsx("rect",{x:10,y:85,width:150,height:55,rx:0,fill:E.cpuS}),f.jsx("rect",{x:10,y:30,width:150,height:110,rx:3,fill:"none",stroke:E.ink,strokeWidth:1,opacity:.3}),f.jsx("text",{x:85,y:62,textAnchor:"middle",fontSize:12,fontWeight:600,fill:E.ink,children:"Compute subsystem"}),f.jsx("text",{x:85,y:108,textAnchor:"middle",fontSize:10,fill:E.mut,children:"GPU + CPU nodes"})]}),f.jsx("rect",{x:10,y:170,width:150,height:60,rx:3,fill:E.svcS,stroke:E.svc,strokeWidth:1.5}),f.jsx("text",{x:85,y:204,textAnchor:"middle",fontSize:12,fontWeight:600,fill:E.ink,children:"Service subsystem"}),f.jsx("line",{x1:160,y1:85,x2:250,y2:140,stroke:E.l2,strokeWidth:3,className:"flow"}),f.jsx("text",{x:180,y:104,fontSize:9.5,fill:E.l2,children:"L2 optical"}),f.jsx("line",{x1:160,y1:200,x2:250,y2:160,stroke:E.l2,strokeWidth:2,className:"flow"}),f.jsx("rect",{x:250,y:110,width:110,height:70,rx:3,fill:E.l2S,stroke:E.l2,strokeWidth:1.5}),f.jsx("text",{x:305,y:142,textAnchor:"middle",fontSize:12,fontWeight:600,fill:E.ink,children:"Slingshot"}),f.jsx("text",{x:305,y:157,textAnchor:"middle",fontSize:10,fill:E.mut,children:"dragonfly fabric"}),f.jsx("line",{x1:360,y1:130,x2:430,y2:80,stroke:E.sto,strokeWidth:3,className:"flow"}),f.jsx("line",{x1:360,y1:160,x2:430,y2:220,stroke:E.sto,strokeWidth:3,className:"flow"}),f.jsxs("g",{className:"hit",...pe("Metadata servers handle file opens, creates, stats, and directory operations"),children:[f.jsx("rect",{x:430,y:40,width:200,height:80,rx:3,fill:E.stoS,stroke:E.sto,strokeWidth:1.5}),f.jsx("text",{x:530,y:58,textAnchor:"middle",fontSize:12,fontWeight:600,fill:E.ink,children:"16 metadata servers (MDS)"}),Array.from({length:16},(i,s)=>f.jsx("rect",{x:442+s*11.5,y:72,width:8,height:30,rx:1,fill:E.sto,opacity:.8},s))]}),f.jsxs("g",{className:"hit",...pe("370 OSSs serve file data in parallel Â· 7.8 TB/s aggregate read Â· 6.6 TB/s write"),children:[f.jsx("rect",{x:430,y:150,width:200,height:130,rx:3,fill:E.stoS,stroke:E.sto,strokeWidth:1.5}),f.jsx("text",{x:530,y:168,textAnchor:"middle",fontSize:12,fontWeight:600,fill:E.ink,children:"370 object storage servers (OSS)"}),Array.from({length:370},(i,s)=>f.jsx("rect",{x:440+s%37*5,y:178+Math.floor(s/37)*9,width:3.5,height:7,fill:E.sto,opacity:.72},s))]}),f.jsx("text",{x:530,y:300,textAnchor:"middle",fontSize:11.5,fontWeight:600,fill:E.sto,children:"44 PB all-flash Â· 4M IOPS (4 KiB random)"}),[["Read",7.8],["Write",6.6]].map(([i,s],r)=>f.jsxs("g",{children:[f.jsx("text",{x:10,y:270+r*22,fontSize:11,fill:E.mut,children:i}),f.jsx("rect",{x:50,y:259+r*22,width:300,height:15,fill:E.track}),f.jsx("rect",{x:50,y:259+r*22,width:300*s/8,height:15,fill:E.sto,style:{transformBox:"fill-box",transformOrigin:"left",animation:`grow .9s cubic-bezier(.2,.7,.2,1) ${r*.1}s both`}}),f.jsxs("text",{x:56+300*s/8,y:271+r*22,fontSize:11,fontWeight:600,fill:E.ink,fontFamily:"IBM Plex Mono",children:[s," TB/s"]})]},i)),f.jsx("style",{children:"@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}"})]})})]}),side:f.jsxs(f.Fragment,{children:[f.jsxs("table",{className:"spec",children:[f.jsx("thead",{children:f.jsxs("tr",{children:[f.jsx("th",{children:"Metric"}),f.jsx("th",{children:"Value"})]})}),f.jsxs("tbody",{children:[f.jsxs("tr",{children:[f.jsx("td",{children:"Media"}),f.jsx("td",{children:"All-flash"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"Capacity"}),f.jsx("td",{className:"num",children:"44 PB"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"Aggregate read"}),f.jsx("td",{className:"num",children:"7.8 TB/s"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"Aggregate write"}),f.jsx("td",{className:"num",children:"6.6 TB/s"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"Random I/O"}),f.jsx("td",{className:"num",children:"4 million IOPS (4 KiB)"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"Metadata servers (MDS)"}),f.jsx("td",{className:"num",children:"16"})]}),f.jsxs("tr",{children:[f.jsx("td",{children:"Object storage servers (OSS)"}),f.jsx("td",{className:"num",children:"370"})]}),f.jsxs("tr",{children:[f.jsxs("td",{children:["Avg read per OSS ",f.jsx(Xn,{})]}),f.jsx("td",{className:"num",children:"â‰ˆ 21 GB/s"})]})]})]}),f.jsx(xn,{children:"How to read it"}),f.jsxs("p",{children:[f.jsx("b",{children:"Metadata servers"})," handle namespace work such as opening files and listing directories. ",f.jsx("b",{children:"OSSs"})," move file data. Large parallel reads and writes are spread across many OSSs; workloads dominated by millions of small files stress metadata instead."]}),f.jsx("p",{children:"The architecture page says L2 cables also connect the compute, I/O, and service subsystems; this diagram shows that relationship schematically."}),f.jsx(xi,{children:"Rough derived comparison: 7.8 TB/s Ã· 370 OSSs â‰ˆ 21 GB/s per OSS on average. That is an aggregate average, not a published per-server limit."})]})})}const CA=[{id:"overview",label:"Overview",c:E.ink},{id:"hier",label:"Physical hierarchy",c:E.gpu},{id:"net",label:"Dragonfly network",c:E.l2},{id:"node",label:"Inside a node",c:E.cpu},{id:"sto",label:"Storage",c:E.sto}],wA=[{v:"1,792",l:"GPU-accelerated nodes",c:E.gpu},{v:"3,072",l:"CPU-only nodes",c:E.cpu},{v:"7,168",l:"NVIDIA A100 GPUs",c:E.gpu,d:"derived: 1,792 Ã— 4"},{v:"69.5 PF",l:"GPU peak FP64 Â· 140 PF FP64 tensor",c:E.gpu},{v:"15.4 PF",l:"CPU partition peak FP64",c:E.cpu},{v:"44 PB",l:"all-flash scratch Â· 7.8 TB/s read",c:E.sto}];function RA(){const[i,s]=K.useState("overview"),[r,o]=K.useState("gpu");return f.jsxs("div",{className:"min-h-[100dvh]",children:[f.jsx("header",{className:"bg-sidebar text-sidebar-foreground",children:f.jsxs("div",{className:"mx-auto flex max-w-[1400px] flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2.5",children:[f.jsxs("div",{className:"flex items-center gap-2.5",children:[f.jsxs("svg",{width:"22",height:"22",viewBox:"0 0 22 22","aria-hidden":!0,children:[f.jsx("rect",{x:"1",y:"1",width:"9",height:"9",fill:E.gpu}),f.jsx("rect",{x:"12",y:"1",width:"9",height:"9",fill:E.cpu}),f.jsx("rect",{x:"1",y:"12",width:"9",height:"9",fill:E.l2}),f.jsx("rect",{x:"12",y:"12",width:"9",height:"9",fill:E.pkt})]}),f.jsxs("h1",{className:"font-cond text-[17px] font-semibold tracking-tight",children:["Perlmutter ",f.jsx("span",{className:"font-normal text-[#a9b0ba]",children:"Field Guide"})]})]}),f.jsx("span",{className:"text-[12px] text-[#a9b0ba]",children:"HPE Cray EX (Shasta) at NERSC Â· heterogeneous CPU + GPU Â· Slingshot 11 dragonfly"}),f.jsxs("a",{"data-testid":"link-source",href:By,target:"_blank",rel:"noopener noreferrer",className:"ml-auto flex items-center gap-1 font-mono text-[11.5px] text-[#f0b400] hover:underline",children:["Source: NERSC docs ",f.jsx(lA,{className:"h-3.5 w-3.5"})]})]})}),f.jsxs("div",{className:"mx-auto max-w-[1400px] px-3 sm:px-4",children:[f.jsx("div",{className:"mt-3 grid grid-cols-2 gap-px overflow-hidden rounded-[4px] border border-card-border bg-card-border sm:grid-cols-3 lg:grid-cols-6",children:wA.map((c,d)=>f.jsxs("div",{"data-testid":`stat-${d}`,className:"relative bg-card px-3 py-2",children:[f.jsx("span",{className:"absolute left-0 top-0 h-full w-[3px]",style:{background:c.c}}),f.jsx("div",{className:"num text-[19px] font-semibold leading-tight",children:c.v}),f.jsx("div",{className:"text-[11.5px] leading-snug text-muted-foreground",children:c.l}),c.d&&f.jsxs("div",{className:"font-mono text-[10px] text-[#8a6400]",children:["(",c.d,")"]})]},d))}),f.jsx("nav",{className:"sticky top-0 z-20 -mx-3 mt-3 overflow-x-auto bg-background/90 px-3 backdrop-blur sm:-mx-4 sm:px-4",children:f.jsx("div",{className:"flex min-w-max gap-0 border-b border-border",children:CA.map((c,d)=>{const h=i===c.id;return f.jsxs("button",{"data-testid":`tab-${c.id}`,onClick:()=>s(c.id),className:`relative flex items-center gap-2 px-3 py-2 text-[12.5px] transition-colors ${h?"font-semibold text-foreground":"text-muted-foreground hover:text-foreground"}`,children:[f.jsx("span",{className:"font-mono text-[10.5px] opacity-60",children:String(d+1).padStart(2,"0")}),c.label,h&&f.jsx(br.span,{layoutId:"tabbar",className:"absolute inset-x-0 -bottom-px h-[2px]",style:{background:c.c}})]},c.id)})})}),f.jsx("main",{className:"py-3",children:f.jsx(df,{mode:"wait",children:f.jsxs(br.div,{initial:{opacity:0,y:4},animate:{opacity:1,y:0},exit:{opacity:0},transition:{duration:.16},children:[i==="overview"&&f.jsx(gA,{}),i==="hier"&&f.jsx(xA,{openNode:c=>{o(c),s("node")}}),i==="net"&&f.jsx(TA,{}),i==="node"&&f.jsx(MA,{type:r,setType:o}),i==="sto"&&f.jsx(DA,{})]},i)})}),f.jsxs("footer",{className:"flex flex-wrap gap-x-4 gap-y-1 border-t border-border pb-5 pt-2.5 text-[11.5px] text-muted-foreground",children:[f.jsx("span",{children:'Built from the public NERSC "Perlmutter Architecture" page. Diagrams are educational schematics, not engineering drawings.'}),f.jsx("span",{children:"Inter-group wiring, routing policy, and I/O and service group counts are not published; those parts are schematic."}),f.jsx("a",{href:By,target:"_blank",rel:"noopener noreferrer",className:"text-[#0f7bb5] hover:underline","data-testid":"link-source-footer",children:"docs.nersc.gov/systems/perlmutter/architecture"})]})]}),f.jsx(pA,{})]})}function Gy(i){if(i instanceof Error)return i;if(typeof i=="string")return new Error(i);try{return new Error(JSON.stringify(i))}catch{return new Error(String(i))}}function NA({error:i,resetError:s}){return f.jsx("div",{className:"min-h-screen w-full flex items-center justify-center bg-gray-50 p-6",children:f.jsxs("div",{className:"max-w-lg w-full text-center",children:[f.jsx("h1",{className:"text-xl font-semibold text-gray-900",children:"Something went wrong"}),f.jsx("p",{className:"mt-2 text-sm text-gray-600",children:"This part of the app hit an error. The rest of the app is still running."}),null,f.jsx("button",{type:"button",onClick:s,className:"mt-4 rounded bg-gray-900 px-4 py-2 text-sm text-white hover:bg-gray-700",children:"Try again"})]})})}class OA extends K.Component{state={error:null};static getDerivedStateFromError(s){return{error:Gy(s)}}componentDidCatch(s,r){console.error("ErrorBoundary caught an error:",Gy(s),r.componentStack)}componentDidUpdate(s){this.state.error!==null&&s.resetKey!==this.props.resetKey&&this.resetError()}resetError=()=>{this.setState({error:null})};render(){const{error:s}=this.state;if(s===null)return this.props.children;const r=this.props.FallbackComponent??NA;return f.jsx(r,{error:s,resetError:this.resetError})}}n1.createRoot(document.getElementById("root"),{onCaughtError:(i,s)=>{console.error(i,s.componentStack)}}).render(f.jsx(OA,{children:f.jsx(RA,{})}));
